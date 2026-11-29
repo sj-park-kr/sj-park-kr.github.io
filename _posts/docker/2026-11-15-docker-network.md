@@ -103,7 +103,7 @@ youtube: KPMHrk7fovM
 <ol class="steps">
 <li><code>docker run</code>에 두 창구를 잇는 규칙(포트 매핑)을 줘요</li>
 <li>Mac·Windows의 가상 머신 속 웹은 공개 창구로 찾아요</li>
-<li>리눅스 Engine에선 조리대 IP 주소로도 닿아요</li>
+<li>리눅스 컴퓨터 자신은 조리대 IP 주소로도 닿아요</li>
 </ol>
 </section>
 
@@ -157,10 +157,10 @@ youtube: KPMHrk7fovM
 </div>
 
 <div class="slide-group">
-<h2 class="slide-group-title">이름표: 같은 구역에서 조리대를 찾아요</h2>
+<h2 class="slide-group-title">이름표: 같은 네트워크에서 조리대를 찾아요</h2>
 
 <section class="slide">
-<h3>IP 주소 대신 컨테이너 이름으로 찾아요</h3>
+<h3>직접 만든 네트워크에선 이름으로 찾아요</h3>
 <svg class="dg" viewBox="0 0 400 210" role="img" aria-label="같은 컴퓨터의 Docker에서 web 컨테이너가 db 컨테이너를 부르는 두 방법을 비교해요. 왼쪽 기본 네트워크(bridge)에서는 IP 주소로 불러야 하고 이름 db로는 찾지 못해요. 오른쪽 직접 만든 네트워크에서는 이름 db로 불러서 db를 다시 만들어도 찾아요.">
 <defs><marker id="n4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="7" y="8" width="191" height="194" rx="12"/>
@@ -174,8 +174,8 @@ youtube: KPMHrk7fovM
 <rect class="line" x="202" y="8" width="191" height="194" rx="12"/>
 <text class="label center" x="297.5" y="34">직접 만든 네트워크</text>
 <path class="line" d="M274,98 L321,98" marker-end="url(#n4)"/>
-<circle class="box" cx="249" cy="98" r="24"/><use class="ic" href="#i-pot" x="234" y="83" width="30" height="30"/>
-<circle class="box" cx="346" cy="98" r="24"/><use class="ic" href="#i-pot" x="331" y="83" width="30" height="30"/>
+<circle class="kafka" cx="249" cy="98" r="24"/><use class="ic" href="#i-pot" x="234" y="83" width="30" height="30"/>
+<circle class="kafka" cx="346" cy="98" r="24"/><use class="ic" href="#i-pot" x="331" y="83" width="30" height="30"/>
 <text class="chip" x="297.5" y="76">db</text>
 <text class="chip" x="249" y="142">web 컨테이너</text><text class="chip" x="346" y="142">db 컨테이너</text>
 <text class="small" x="297.5" y="182">다시 만들어도 찾아요</text>
@@ -185,16 +185,17 @@ youtube: KPMHrk7fovM
 <ol class="steps">
 <li>web과 db는 한 컴퓨터의 Docker에 뜬 컨테이너예요</li>
 <li>db를 새로 만들면 자리 번호(IP 주소)가 바뀔 수 있어요</li>
+<li>그래서 web은 IP 주소 대신 이름 db로 불러요</li>
 </ol>
 </section>
 
 <div class="slide-with-question">
 <section class="slide">
 <h3>이름 안내소가 지금의 자리 번호를 알려줘요</h3>
-<svg class="dg" viewBox="0 0 400 222" role="img" aria-label="사용자 정의 네트워크 안에서 web 컨테이너가 내장 DNS 127.0.0.11에 db가 어디인지 묻고 DNS가 예시 IP 172.18.0.3을 알려 주면 web이 db의 5432번 포트로 접속하며 같은 네트워크 안이라 -p 없이도 닿는 흐름 그림">
+<svg class="dg" viewBox="0 0 400 222" role="img" aria-label="직접 만든 네트워크(사용자 정의 bridge) 안에서 web 컨테이너가 내장 DNS 127.0.0.11에 db가 어디인지 묻고 DNS가 예시 IP 172.18.0.3을 알려 주면 web이 db의 5432번 포트로 접속하며 같은 네트워크 안이라 -p 없이도 닿는 흐름 그림">
 <defs><marker id="n3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="10" y="14" width="380" height="196" rx="12"/>
-<text class="label center" x="200" y="36">사용자 정의 네트워크</text>
+<text class="label center" x="200" y="36">직접 만든 네트워크(사용자 정의 bridge)</text>
 <path class="line" d="M112,72 L289,72" marker-end="url(#n3)"/>
 <path class="line" d="M288,98 L115,98" marker-end="url(#n3)"/>
 <path class="line" d="M85,119 L85,147" marker-end="url(#n3)"/>
@@ -208,7 +209,7 @@ youtube: KPMHrk7fovM
 <ol class="steps">
 <li>웹 앱은 이름 안내소(DNS)에 먼저 물어요 (예시)</li>
 <li>웹 앱은 받은 자리 번호로 DB 창구에 닿아요</li>
-<li>같은 구역 안에서는 DB 포트를 밖에 공개할 필요가 없어요</li>
+<li>같은 네트워크 안에서는 DB 포트를 밖에 공개할 필요가 없어요</li>
 </ol>
 </section>
 <aside class="author-questions" aria-label="초보 독자 질문 목록">
@@ -220,8 +221,8 @@ youtube: KPMHrk7fovM
 </div>
 
 <section class="slide">
-<h3>이름으로 찾으려면 같은 구역에 넣어요</h3>
-<svg class="dg" viewBox="0 0 400 205" role="img" aria-label="기본 bridge에는 자동으로 붙고 사용자 정의 bridge에는 지정한 컨테이너만 붙어 이름으로 찾아요.">
+<h3>이름으로 찾으려면 같은 네트워크에 넣어요</h3>
+<svg class="dg" viewBox="0 0 400 205" role="img" aria-label="기본 네트워크(bridge)에는 자동으로 붙고 직접 만든 네트워크에는 지정한 컨테이너만 붙어 이름으로 찾아요.">
 <rect class="line" x="7" y="8" width="191" height="188" rx="12"/>
 <text class="label center" x="102.5" y="34">기본 네트워크(bridge)</text>
 <circle class="box" cx="102.5" cy="91" r="34"/><use class="ic" href="#i-network" x="79.5" y="68" width="46" height="46"/>
@@ -232,15 +233,15 @@ youtube: KPMHrk7fovM
 <text class="chip" x="297.5" y="149">지정해서 참여</text><text class="small" x="297.5" y="175">이름으로 찾기</text>
 </svg>
 <ol class="steps">
-<li>구역을 고르지 않으면 기본 bridge에 붙어요</li>
-<li>앱 주인은 둘을 같은 구역(mynet)에 넣어요</li>
+<li>네트워크를 고르지 않으면 기본 네트워크(bridge)에 붙어요</li>
+<li>앱 주인은 둘을 같은 네트워크(mynet)에 넣어요</li>
 <li>그 안에서 DB 조리대에 이름표(db)를 붙여요</li>
 </ol>
 </section>
 
 <section class="slide">
 <h3>웹 앱의 DB 주소에는 이름과 포트를 적어요</h3>
-<svg class="dg" viewBox="0 0 400 200" role="img" aria-label="mynet 안에서 웹 조리대가 이름표 db가 붙은 PostgreSQL 18 조리대에 db:5432로 접속해요.">
+<svg class="dg" viewBox="0 0 400 200" role="img" aria-label="직접 만든 네트워크 mynet 안에서 웹 조리대가 이름표 db가 붙은 PostgreSQL 18 조리대에 db:5432로 접속해요.">
 <rect class="line" x="8" y="8" width="384" height="184" rx="12"/>
 <text class="label center" x="200" y="35">mynet</text>
 <path class="line" d="M112,97 H281 l-10,-7 m10,7 l-10,7"/>
