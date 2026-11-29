@@ -53,26 +53,26 @@ summary: "RDB는 책상 사진처럼 한 시점의 값을 남겨요. AOF는 대�
 
 <div class="slide-with-question">
 <section class="slide">
-<h3>서고에 원본이 있어야 다시 채울 수 있어요</h3>
-<svg class="dg" viewBox="0 0 400 195" role="img" aria-label="다시 켠 빈 책상을 채울 원본이 있는지 두 값을 같은 모양으로 비교한 그림. 왼쪽 책 소개는 서고에 원본이 있어 빈 책상을 다시 채워요. 오른쪽 대출 기록은 서고에 원본이 없어 빈 책상을 채울 수 없어요.">
+<h3>원본이 없는 값은 서고에서 못 채워요</h3>
+<svg class="dg" viewBox="0 0 400 195" role="img" aria-label="다시 켠 빈 책상을 채울 원본이 있는지 두 값을 같은 모양으로 비교한 그림. 왼쪽 책 소개는 서고(DB)에 원본이 있어 빈 책상을 다시 채워요. 오른쪽 대출 기록은 서고(DB)에 원본이 없어 빈 책상에 가져올 값이 없어요.">
 <defs><marker id="p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="8" y="7" width="186" height="180" rx="12"/>
 <text class="label center" x="101" y="32">책 소개</text>
 <circle class="box" cx="56" cy="80" r="26"/><use class="ic" href="#i-stack" x="38" y="62" width="36" height="36"/>
 <path class="line" d="M86,80 L118,80" marker-end="url(#p2)"/>
 <circle class="box" cx="146" cy="80" r="26"/><use class="ic" href="#i-desk" x="128" y="62" width="36" height="36"/>
-<text class="chip" x="56" y="122">서고</text><text class="chip" x="146" y="122">빈 책상</text>
+<text class="chip" x="56" y="122">서고(DB)</text><text class="chip" x="146" y="122">빈 책상</text>
 <text class="big" x="101" y="152">원본 있음</text><text class="small" x="101" y="174">서고에서 다시 채워요</text>
 <rect class="line" x="206" y="7" width="186" height="180" rx="12"/>
 <text class="label center" x="299" y="32">대출 기록</text>
 <circle class="bad" cx="254" cy="80" r="26"/><use class="ic" href="#i-stack" x="236" y="62" width="36" height="36"/>
 <circle class="box" cx="344" cy="80" r="26"/><use class="ic" href="#i-desk" x="326" y="62" width="36" height="36"/>
-<text class="chip" x="254" y="122">서고</text><text class="chip" x="344" y="122">빈 책상</text>
-<text class="big" x="299" y="152">원본 없음</text><text class="alert" x="299" y="174">채울 곳이 없어요</text>
+<text class="chip" x="254" y="122">서고(DB)</text><text class="chip" x="344" y="122">빈 책상</text>
+<text class="big" x="299" y="152">원본 없음</text><text class="alert" x="299" y="174">가져올 곳이 없어요</text>
 </svg>
 <ol class="steps">
-<li>Redis는 꺼도 남는 디스크에도 남길 수 있어요</li>
-<li>다시 켜도 값을 되찾는 성질을 영속성이라 해요</li>
+<li>Redis는 꺼도 남는 디스크에도 저장할 수 있어요</li>
+<li>다시 켠 뒤 저장한 값을 되찾는 성질이 영속성이에요</li>
 </ol>
 </section>
 <aside class="author-questions" aria-label="초보 독자 질문 목록">
@@ -89,15 +89,15 @@ summary: "RDB는 책상 사진처럼 한 시점의 값을 남겨요. AOF는 대�
 
 <section class="slide">
 <h3>RDB는 책상 전체를 한 장에 담아요</h3>
-<svg class="dg" viewBox="0 0 400 195" role="img" aria-label="해님 책은 대출 중이고 달님 책은 반납된 순간의 책상과 그 상태를 담은 사진이 나란히 있어요.">
+<svg class="dg" viewBox="0 0 400 195" role="img" aria-label="해님 책은 대출 중이고 달님 책은 반납 완료인 순간의 책상과 그 상태를 담은 사진이 나란히 있어요.">
 <rect class="line" x="8" y="7" width="186" height="180" rx="12"/>
 <text class="label center" x="101" y="32">책상</text>
 <circle class="box" cx="101" cy="86" r="34"/><use class="ic" href="#i-desk" x="79" y="64" width="44" height="44"/>
-<text class="big" x="101" y="147">해님 책 · 빌려 감</text><text class="small" x="101" y="172">달님 책 · 반납됨</text>
+<text class="big" x="101" y="147">해님 책 · 대출 중</text><text class="small" x="101" y="172">달님 책 · 반납 완료</text>
 <rect class="line" x="206" y="7" width="186" height="180" rx="12"/>
 <text class="label center" x="299" y="32">그때 찍은 사진</text>
 <circle class="kafka" cx="299" cy="86" r="34"/><use class="ic" href="#i-camera" x="277" y="64" width="44" height="44"/>
-<text class="big" x="299" y="147">해님 책 · 빌려 감</text><text class="small" x="299" y="172">달님 책 · 반납됨</text>
+<text class="big" x="299" y="147">해님 책 · 대출 중</text><text class="small" x="299" y="172">달님 책 · 반납 완료</text>
 </svg>
 <ol class="steps">
 <li>사진(RDB)에는 그 순간 기록이 모두 담겨요</li>
@@ -109,7 +109,7 @@ summary: "RDB는 책상 사진처럼 한 시점의 값을 남겨요. AOF는 대�
 <div class="slide-with-question">
 <section class="slide">
 <h3>Redis는 정한 조건이 차면 사진을 찍어요</h3>
-<svg class="dg" viewBox="0 0 400 220" role="img" aria-label="마지막 사진부터 시간과 바뀐 횟수를 재요. 1시간이 지났고 그동안 1번 이상 바뀌었거나, 5분이 지났고 100번 이상 바뀌었거나, 1분이 지났고 1만 번 이상 바뀌었으면 책상 사진(RDB)을 찍어요. 한 줄 안의 두 조건은 둘 다 맞아야 해요. Redis 8.0 설정 파일의 기본 조건이에요.">
+<svg class="dg" viewBox="0 0 400 220" role="img" aria-label="마지막 사진부터 시간과 바뀐 횟수를 재요. 1시간이 지났고 그동안 1번 이상 바뀌었거나, 5분이 지났고 100번 이상 바뀌었거나, 1분이 지났고 1만 번 이상 바뀌었으면 책상 사진(RDB)을 찍어요. 한 칸 안의 두 조건은 모두 맞아야 하고 세 칸 중 한 칸만 맞아도 찍어요. Redis 8.0 설정 파일의 기본 조건이에요.">
 <defs><marker id="p3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <circle class="kafka" cx="70" cy="86" r="40"/><use class="ic" href="#i-camera" x="46" y="62" width="48" height="48"/>
 <text class="big" x="70" y="150">책상 사진</text><text class="small" x="70" y="172">RDB</text>
@@ -122,8 +122,8 @@ summary: "RDB는 책상 사진처럼 한 시점의 값을 남겨요. AOF는 대�
 <text class="small" x="270" y="206">Redis 8.0 기본 조건</text>
 </svg>
 <ol class="steps">
-<li>한 줄의 두 조건이 다 맞으면 찍어요 (save 설정)</li>
-<li>줄 하나만 맞아도 찍고 그때부터 다시 재요</li>
+<li>한 칸의 두 조건은 모두 맞아야 해요 (save 설정)</li>
+<li>세 칸 중 한 칸만 맞아도 사진을 찍어요</li>
 <li>조건은 개발자나 서비스 제공자가 바꿀 수 있어요</li>
 </ol>
 <p class="more">참고: <a href="https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/#snapshotting">Redis 공식 문서: 영속성 · 스냅샷</a> · <a href="https://raw.githubusercontent.com/redis/redis/8.0/redis.conf">Redis 8.0 redis.conf</a> · <a href="https://raw.githubusercontent.com/redis/redis/8.0/src/server.c">Redis 8.0 server.c</a></p>
@@ -164,7 +164,7 @@ summary: "RDB는 책상 사진처럼 한 시점의 값을 남겨요. AOF는 대�
 <ol class="steps">
 <li>사진(RDB)은 그 순간 책상 기록을 복사해 둔 파일이에요</li>
 <li>사진은 나중에 책상 기록이 바뀌어도 따라 바뀌지 않아요</li>
-<li>그래서 책은 돌아왔는데 Redis는 '대출 중'이라고 답해요</li>
+<li>다시 켠 Redis는 돌아온 책도 '대출 중'이라 해요</li>
 </ol>
 </section>
 <aside class="author-questions" aria-label="초보 독자 질문 목록">
@@ -268,7 +268,7 @@ summary: "RDB는 책상 사진처럼 한 시점의 값을 남겨요. AOF는 대�
 <ol class="steps">
 <li>둘 다 켜면 재시작 때 AOF로 되살려요</li>
 <li>공식 문서는 AOF만 쓰는 것을 권하지 않아요</li>
-<li>RDB는 백업과 AOF 오류 대비에도 좋아요</li>
+<li>백업과 AOF 버그 대비 등에 RDB가 좋아서예요</li>
 </ol>
 <p class="more">캐시로만 쓸 때는 <a href="{{ '/2026/11/16/why-cache/' | relative_url }}">1편</a>에서 봐요 · 참고: <a href="https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/#ok-so-what-should-i-use">Redis 공식 문서: 영속성 · 무엇을 써야 할까</a></p>
 </section>
@@ -287,7 +287,7 @@ summary: "RDB는 책상 사진처럼 한 시점의 값을 남겨요. AOF는 대�
 </svg>
 <ol class="steps">
 <li>삭제는 일지에 바로, 사진에는 다음 촬영 때 담겨요</li>
-<li>개발자가 예약해 둔 작업이 사진 파일을 복사해요 (백업)</li>
+<li>개발자는 사진을 날짜별로 복사하게 예약해 둬요 (백업)</li>
 <li>백업으로 되살리면 사진 찍은 뒤 변경은 빠져요</li>
 </ol>
 <p class="more">참고: <a href="https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/#backing-up-redis-data">Redis 공식 문서: 영속성 · 백업</a></p>
