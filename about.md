@@ -20,4 +20,5 @@ permalink: /about/
 
 - 이메일: [tjdwp77c@gmail.com](mailto:tjdwp77c@gmail.com)
 - GitHub: [{{ site.github_username }}](https://github.com/{{ site.github_username }})
-- 글 오류 제보: [이슈 남기기](https://github.com/{{ site.github_username }}/dev-log/issues)
+- 포트폴리오: [운영자 프로필](/profile/)
+- 글 오류 제보: [이슈 남기기](https://github.com/{{ site.github_username }}/{{ site.github_username }}.github.io/issues)

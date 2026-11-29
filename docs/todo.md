@@ -7,5 +7,5 @@
 
 ## 글 점검
 
-- [ ] [Docker 볼륨](https://sj-park-kr.github.io/dev-log/2026/11/15/docker-volume/) — 작성자가 다음으로 점검할 글
+- [ ] [Docker 볼륨](https://sj-park-kr.github.io/2026/11/15/docker-volume/) — 작성자가 다음으로 점검할 글
 - [x] 카프카 시리즈 전체 점검 완료

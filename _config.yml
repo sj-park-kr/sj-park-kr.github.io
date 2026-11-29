@@ -2,7 +2,7 @@ title: dev-log
 description: 어려운 개발 개념을 누구나 이해할 수 있게 비유로 설명합니다.
 lang: ko
 url: https://sj-park-kr.github.io
-baseurl: /dev-log # 커스텀 도메인 연결 시 "" 로 변경
+baseurl: "" # 사용자 사이트(루트)에 배포
 github_username: sj-park-kr
 goatcounter_url: https://tjdwp77v.goatcounter.com
 
@@ -31,9 +31,9 @@ logo: /assets/images/og-default.png
 
 # Google Search Console 소유권 확인 코드(content 값)를 아래에 붙여 넣으세요. 비워 두면 태그가 출력되지 않습니다.
 webmaster_verifications:
-  google:
+  google: gxMTcbat-c4f4Twgt5CMsbJxc5ReTtVNBfpv36bR9Wc
 # 네이버 서치어드바이저 소유권 확인 코드(content 값)를 아래에 붙여 넣으세요. 비워 두면 태그가 출력되지 않습니다.
-naver_site_verification:
+naver_site_verification: 65e929516c2a7acc99b6f84962b82a9d4b7e09b4
 
 defaults:
   - scope:
