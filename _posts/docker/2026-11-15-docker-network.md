@@ -132,7 +132,7 @@ youtube: KPMHrk7fovM
 <details class="author-question">
 <summary>초보 독자 Q. 컨테이너 안의 앱이 다른 기기의 API 서버로 요청을 보내는 것도 -p가 있어야 하나요?</summary>
 <p>A. 아니요. bridge 기본 설정에서 컨테이너가 다른 기기에 요청을 보내는 데는 <code>-p</code>가 필요 없어요. <code>-p</code>는 다른 쪽에서 이 컨테이너의 앱으로 접속할 입구를 공개하는 옵션이에요.</p>
-<p>Docker Engine을 직접 돌리는 리눅스 컴퓨터는 자기 안의 컨테이너 IP로 직접 접속할 수 있어요. 같은 bridge 구역의 컨테이너끼리도 IP로 바로 닿아요. 서로 다른 bridge 구역끼리는 기본 설정에서 공개 창구를 거쳐요.</p>
+<p>Docker Engine을 직접 돌리는 리눅스 컴퓨터는 자기 안의 컨테이너 IP로 직접 접속할 수 있어요. 같은 bridge 네트워크의 컨테이너끼리도 IP로 바로 닿아요. 서로 다른 bridge 네트워크끼리는 기본 설정에서 공개 창구를 거쳐요.</p>
 </details>
 </aside>
 </div>
@@ -189,10 +189,32 @@ youtube: KPMHrk7fovM
 </ol>
 </section>
 
+<section class="slide">
+<h3>네트워크를 만들고 컨테이너를 넣어요</h3>
+<svg class="dg" viewBox="0 0 400 236" role="img" aria-label="사용자가 docker run 전에 docker network create mynet으로 mynet 네트워크를 만들고 web과 db 컨테이너를 띄울 때 --network mynet으로 넣으며 db 컨테이너에는 --name db로 이름을 붙여 web이 그 이름 db로 부르는 그림">
+<defs><marker id="n5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box" x="40" y="10" width="320" height="36" rx="6"/><text class="mono" x="200" y="28">docker network create mynet</text>
+<path class="line" d="M200,46 L200,62" marker-end="url(#n5)"/>
+<rect class="line" x="10" y="64" width="380" height="164" rx="12"/>
+<text class="label center" x="200" y="86">mynet</text>
+<circle class="kafka" cx="110" cy="128" r="26"/><use class="ic" href="#i-pot" x="94" y="112" width="32" height="32"/>
+<circle class="kafka" cx="290" cy="128" r="26"/><use class="ic" href="#i-pot" x="274" y="112" width="32" height="32"/>
+<text class="chip" x="110" y="170">web 컨테이너</text><text class="chip" x="290" y="170">db 컨테이너</text>
+<text class="chip mono" x="110" y="192">--network mynet</text><text class="chip mono" x="290" y="192">--network mynet</text>
+<text class="chip mono" x="290" y="212">--name db</text>
+</svg>
+<ol class="steps">
+<li>사용자는 <code>docker run</code> 전에 네트워크를 만들어요</li>
+<li>네트워크를 안 고르면 기본 네트워크(bridge)에 붙어요</li>
+<li>web은 db를 <code>--name</code>에 적은 이름으로 불러요</li>
+</ol>
+<p class="more">참고: <a href="https://docs.docker.com/engine/network/drivers/bridge/">bridge 드라이버</a></p>
+</section>
+
 <div class="slide-with-question">
 <section class="slide">
 <h3>이름 안내소가 지금의 자리 번호를 알려줘요</h3>
-<svg class="dg" viewBox="0 0 400 222" role="img" aria-label="직접 만든 네트워크(사용자 정의 bridge) 안에서 web 컨테이너가 내장 DNS 127.0.0.11에 db가 어디인지 묻고 DNS가 예시 IP 172.18.0.3을 알려 주면 web이 db의 5432번 포트로 접속하며 같은 네트워크 안이라 -p 없이도 닿는 흐름 그림">
+<svg class="dg" viewBox="0 0 400 222" role="img" aria-label="직접 만든 네트워크(사용자 정의 bridge) 안에서 web 컨테이너가 내장 DNS에 db가 어디인지 묻고 DNS가 예시 IP 172.18.0.3을 알려 주면 web이 db의 5432번 포트로 접속하며 같은 네트워크 안이라 -p 없이도 닿는 흐름 그림">
 <defs><marker id="n3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="10" y="14" width="380" height="196" rx="12"/>
 <text class="label center" x="200" y="36">직접 만든 네트워크(사용자 정의 bridge)</text>
@@ -200,18 +222,17 @@ youtube: KPMHrk7fovM
 <path class="line" d="M288,98 L115,98" marker-end="url(#n3)"/>
 <path class="line" d="M85,119 L85,147" marker-end="url(#n3)"/>
 <use class="ic" href="#i-pot" x="64" y="59" width="40" height="40"/><text class="chip" x="85" y="111">web</text>
-<use class="ic" href="#i-tag" x="292" y="53" width="39" height="39"/><text class="chip" x="314" y="105">이름 안내소</text><text class="small" x="314" y="124">127.0.0.11</text>
+<use class="ic" href="#i-tag" x="292" y="53" width="39" height="39"/><text class="chip" x="314" y="105">이름 안내소</text>
 <text class="chip" x="198" y="60">① db?</text><text class="chip" x="202" y="118">② 172.18.0.3 (예시)</text>
 <use class="ic" href="#i-pot" x="65" y="150" width="40" height="40"/><text class="chip" x="85" y="201">db</text>
-<text class="chip" x="189" y="161">③ 172.18.0.3:5432</text>
+<text class="chip" x="175" y="145">③ 172.18.0.3:5432</text>
 <circle class="packet" r="5"><animateMotion dur="3.6s" repeatCount="indefinite" path="M112,72 L289,72 M288,98 L115,98 M85,119 L85,147"/></circle>
 </svg>
 <ol class="steps">
-<li>웹 앱은 이름 안내소(DNS)에 먼저 물어요 (예시)</li>
+<li>웹 앱은 이름 안내소(DNS)에 먼저 물어요</li>
 <li>웹 앱은 받은 자리 번호로 DB 창구에 닿아요</li>
-<li>같은 네트워크 안에서는 DB 포트를 밖에 공개할 필요가 없어요</li>
-</ol>
-</section>
+<li>같은 네트워크면 DB 포트를 공개하지 않아도 돼요</li>
+</ol></section>
 <aside class="author-questions" aria-label="초보 독자 질문 목록">
 <details class="author-question">
 <summary>초보 독자 Q. 컨테이너 IP는 어디서 확인하고 다시 만들면 바뀌나요?</summary>
@@ -219,25 +240,6 @@ youtube: KPMHrk7fovM
 </details>
 </aside>
 </div>
-
-<section class="slide">
-<h3>이름으로 찾으려면 같은 네트워크에 넣어요</h3>
-<svg class="dg" viewBox="0 0 400 205" role="img" aria-label="기본 네트워크(bridge)에는 자동으로 붙고 직접 만든 네트워크에는 지정한 컨테이너만 붙어 이름으로 찾아요.">
-<rect class="line" x="7" y="8" width="191" height="188" rx="12"/>
-<text class="label center" x="102.5" y="34">기본 네트워크(bridge)</text>
-<circle class="box" cx="102.5" cy="91" r="34"/><use class="ic" href="#i-network" x="79.5" y="68" width="46" height="46"/>
-<text class="chip" x="102.5" y="149">자동 참여</text><text class="small" x="102.5" y="175">IP로 찾기</text>
-<rect class="line" x="202" y="8" width="191" height="188" rx="12"/>
-<text class="label center" x="297.5" y="34">직접 만든 네트워크</text>
-<circle class="kafka" cx="297.5" cy="91" r="34"/><use class="ic" href="#i-network" x="274.5" y="68" width="46" height="46"/>
-<text class="chip" x="297.5" y="149">지정해서 참여</text><text class="small" x="297.5" y="175">이름으로 찾기</text>
-</svg>
-<ol class="steps">
-<li>네트워크를 고르지 않으면 기본 네트워크(bridge)에 붙어요</li>
-<li>앱 주인은 둘을 같은 네트워크(mynet)에 넣어요</li>
-<li>그 안에서 DB 조리대에 이름표(db)를 붙여요</li>
-</ol>
-</section>
 
 <section class="slide">
 <h3>웹 앱의 DB 주소에는 이름과 포트를 적어요</h3>
@@ -263,11 +265,11 @@ youtube: KPMHrk7fovM
 
 <section class="slide">
 <h3>필요한 통로를 보고 연결 방식을 골라요</h3>
-<svg class="dg" viewBox="0 0 400 204" role="img" aria-label="bridge에는 구역 안의 통로가 있고 host는 호스트의 창구를 공유하며 none에는 자기 자신과 통하는 루프백만 남아요.">
+<svg class="dg" viewBox="0 0 400 204" role="img" aria-label="bridge에는 네트워크 안의 통로가 있고 host는 호스트의 창구를 공유하며 none에는 자기 자신과 통하는 루프백만 남아요.">
 <rect class="line" x="7" y="8" width="126" height="188" rx="12"/>
 <text class="label center" x="70" y="35">bridge</text>
 <circle class="box" cx="70" cy="88" r="32"/><use class="ic" href="#i-network" x="48" y="66" width="44" height="44"/>
-<text class="chip" x="70" y="149">구역 안 통로</text><text class="small" x="70" y="176">기본 방식</text>
+<text class="chip" x="70" y="149">네트워크 안 통로</text><text class="small" x="70" y="176">기본 방식</text>
 <rect class="line" x="137" y="8" width="126" height="188" rx="12"/>
 <text class="label center" x="200" y="35">host</text>
 <circle class="kafka" cx="200" cy="88" r="32"/><use class="ic" href="#i-door" x="178" y="66" width="44" height="44"/>
@@ -278,7 +280,7 @@ youtube: KPMHrk7fovM
 <text class="chip" x="330" y="149">외부 통로 없음</text><text class="small" x="330" y="176">루프백만 남음</text>
 </svg>
 <ol class="steps">
-<li>보통은 구역을 나누는 bridge를 골라요</li>
+<li>보통은 네트워크를 따로 두는 bridge를 골라요</li>
 <li>호스트 통로나 많은 포트를 직접 써야 하면 host를 골라요</li>
 <li><code>--network none</code>은 자기 안에서만 일할 때 골라요</li>
 </ol>
@@ -286,8 +288,8 @@ youtube: KPMHrk7fovM
 </section>
 
 <section class="slide">
-<h3>호스트 창구를 같이 쓰면 번호가 겹칠 수 있어요</h3>
-<svg class="dg" viewBox="0 0 400 204" role="img" aria-label="8080과 8081, 80은 포트 번호 예시예요. 포트 매핑을 쓰는 bridge에서는 같은 내부 80번도 정문 8080과 8081로 나눌 수 있고 host에서는 한 주소의 80번을 두 앱이 동시에 차지할 수 없어요.">
+<h3>host 방식은 호스트 포트가 비어 있어야 해요</h3>
+<svg class="dg" viewBox="0 0 400 204" role="img" aria-label="8080과 8081, 80은 포트 번호 예시예요. 포트 매핑을 쓰는 bridge에서는 같은 내부 80번도 정문 8080과 8081로 나눌 수 있고 host에서는 앱이 호스트의 80번을 직접 쓰므로 그 포트가 비어 있어야 해요.">
 <rect class="line" x="7" y="8" width="191" height="188" rx="12"/>
 <text class="label center" x="102.5" y="35">bridge</text>
 <circle class="box" cx="102.5" cy="88" r="32"/><use class="ic" href="#i-door" x="80.5" y="66" width="44" height="44"/>
@@ -295,12 +297,12 @@ youtube: KPMHrk7fovM
 <rect class="line" x="202" y="8" width="191" height="188" rx="12"/>
 <text class="label center" x="297.5" y="35">host</text>
 <circle class="bad" cx="297.5" cy="88" r="32"/><use class="ic" href="#i-door" x="275.5" y="66" width="44" height="44"/>
-<text class="chip" x="297.5" y="149">같은 주소의 80</text><text class="small" x="297.5" y="176">이미 쓰면 충돌</text>
+<text class="chip" x="297.5" y="149">호스트의 80</text><text class="small" x="297.5" y="176">비어 있어야 해요</text>
 </svg>
 <ol class="steps">
 <li>host는 컨테이너에 별도 IP를 주지 않고 -p도 무시해요</li>
-<li>같은 주소·포트를 또 공개하면 다음 컨테이너가 시작되지 않아요 (<code>port is already allocated</code>)</li>
-<li>리눅스 Engine과 설정을 켠 Desktop 4.34 이상에서 써요</li>
+<li>앱이 호스트의 80번을 직접 써요 (예시)</li>
+<li>리눅스와 설정을 켠 Desktop 4.34 이상에서 돼요</li>
 </ol>
 <p class="more">참고: <a href="https://docs.docker.com/engine/network/drivers/host/">host 드라이버</a> · <a href="https://docs.docker.com/engine/network/port-publishing/">포트 공개</a></p>
 </section>
