@@ -277,7 +277,7 @@ summary: "복제는 복사 책상이 대표 책상의 기록을 따라 적는 �
 <circle class="kafka" cx="80" cy="170" r="22"/><use class="ic" href="#i-desk" x="65" y="155" width="30" height="30"/><text class="chip" x="80" y="208">대표</text>
 <circle class="new" cx="320" cy="170" r="22"/><use class="ic" href="#i-desk" x="305" y="155" width="30" height="30"/><text class="chip" x="320" y="208">복사 책상</text>
 <rect class="line" x="4" y="244" width="392" height="224" rx="12"/>
-<text class="label center" x="200" y="260">① 통신이 끊겨 대표를 바꿔요</text>
+<text class="label center" x="200" y="260">① 가운데 통신이 끊겨요</text>
 <path class="line dash" d="M200,274 L200,458"/>
 <path class="line dash" d="M104,302 L183,302"/><path class="line dash" d="M217,302 L296,302"/>
 <path class="line dash" d="M298,314 L219,349"/><path class="line dash" d="M181,366 L103,400"/>
@@ -285,16 +285,16 @@ summary: "복제는 복사 책상이 대표 책상의 기록을 따라 적는 �
 <circle class="bad" cx="200" cy="302" r="11"/><text class="chip" x="200" y="302">✕</text>
 <circle class="bad" cx="200" cy="360" r="11"/><text class="chip" x="200" y="360">✕</text>
 <circle class="bad" cx="200" cy="410" r="11"/><text class="chip" x="200" y="410">✕</text>
-<path class="line" d="M80,326 L80,386" marker-end="url(#r7)"/><text class="alert" x="134" y="332">② 바뀐 줄</text><text class="alert" x="134" y="350">모르고 써요</text>
-<path class="line" d="M320,326 L320,386" marker-end="url(#r7)"/><text class="chip" x="356" y="347">새 대표로</text><text class="chip" x="356" y="365">올려요</text>
+<path class="line" d="M80,326 L80,386" marker-end="url(#r7)"/><text class="alert" x="134" y="332">③ 바뀐 줄</text><text class="alert" x="134" y="350">모르고 써요</text>
+<path class="line" d="M320,326 L320,386" marker-end="url(#r7)"/><text class="chip" x="360" y="347">② 새 대표로</text><text class="chip" x="360" y="365">올려요</text>
 <circle class="box" cx="80" cy="302" r="22"/><use class="ic" href="#i-user" x="65" y="287" width="30" height="30"/><text class="chip" x="32" y="302">앱 A</text>
 <circle class="box" cx="320" cy="302" r="22"/><use class="ic" href="#i-eye" x="305" y="287" width="30" height="30"/><text class="chip" x="368" y="302">지킴이</text>
 <circle class="box" cx="80" cy="410" r="22"/><use class="ic" href="#i-desk" x="65" y="395" width="30" height="30"/><text class="chip" x="80" y="448">옛 대표</text>
 <circle class="kafka" cx="320" cy="410" r="22"/><use class="ic" href="#i-desk" x="305" y="395" width="30" height="30"/><text class="chip" x="320" y="448">새 대표</text>
-<text class="chip" x="200" y="492">② 앱 A가 옛 대표에 별님 책 대출을 적어요</text>
+<text class="chip" x="200" y="492">③에서 쓴 별님 책 대출은 옛 대표에만 있어요</text>
 <rect class="new" x="30" y="508" width="160" height="38" rx="8"/><text class="chip" x="110" y="527">옛 대표: 대출 중</text>
 <rect class="box" x="210" y="508" width="160" height="38" rx="8"/><text class="chip" x="290" y="527">새 대표: 기록 없음</text>
-<text class="chip" x="200" y="576">③ 다시 연결되면 옛 대표는 새 대표를 따라 해요</text>
+<text class="chip" x="200" y="576">④ 다시 연결되면 옛 대표는 새 대표를 따라 해요</text>
 <text class="chip" x="200" y="596">새 대표에 없는 별님 책 대출 기록은 지워져요</text>
 <rect class="bad" x="30" y="612" width="160" height="38" rx="8"/><text class="chip" x="110" y="631">옛 대표: 대출 기록 지움</text>
 <rect class="box" x="210" y="612" width="160" height="38" rx="8"/><text class="chip" x="290" y="631">새 대표: 기록 없음</text>
