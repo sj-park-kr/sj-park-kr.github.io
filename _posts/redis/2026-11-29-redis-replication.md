@@ -6,6 +6,7 @@ date: 2026-11-29 15:00:00 +0900
 series: redis
 episode: 4
 summary: "복제는 복사 책상이 대표 책상의 기록을 따라 적는 일이에요. 대표 책상이 멈추면 지킴이(Sentinel)들이 복사 책상 하나를 새 대표로 세워요."
+youtube: Y2uOIBp-7qs
 ---
 
 <div class="lesson lesson-hierarchy storybook">
