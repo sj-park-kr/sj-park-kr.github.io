@@ -48,6 +48,7 @@
 | R | [R 프로젝트 공식 로고](https://www.r-project.org/logo/Rlogo.svg) |
 | Lua | [공식 사이트 로고 PNG](https://www.lua.org/images/lua.png) · 흰 바탕이 있는 로고라 파란 원 부분만 원형으로 잘라 표시(작은 위성 원과 "the programming language" 글자 제외) |
 | Spring | [공식 사이트 SVG](https://spring.io/favicon.svg) |
+| Discord | [공식 브랜드 페이지](https://discord.com/branding)의 [Symbol SVG(Blurple)](https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/66e3d80db9971f10a9757c99_Symbol.svg) · Discord 시리즈 로고로도 씀. 브랜드 페이지는 로고의 수정·색 변경을 금지하며, 커서 용도는 따로 언급하지 않음(2026-11-30 확인) |
 
 MSSQL 배포본의 흰색 바탕 경로 하나는 제거하고 로고 본체와 그라데이션은 그대로 유지한다. TypeScript의 파란 사각형, Redis의 빨간 사각형, Java의 흰색 부분 등 원본 로고에 포함된 요소는 유지한다. Dart PNG에도 "Dart" 글자가 들어 있어 아이콘 부분만 잘라 표시한다. C, C#, Elixir는 정사각형에 쓸 만한 공식 로고를 찾지 못해 넣지 않았다. Java PNG에는 "Java" 글자가 함께 들어 있어 컵이 작게 보이므로, `viewBox`로 컵 부분만 잘라 표시한다. dev.java 로고는 컵이 흰색이라 라이트 테마에서는 Oracle의 청록색 로고(`java-light.svg`)로 바꿔 표시한다.
 

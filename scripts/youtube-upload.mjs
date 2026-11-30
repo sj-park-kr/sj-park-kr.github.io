@@ -32,13 +32,16 @@ async function tokenRequest(params) {
   return json;
 }
 
+// 재생 목록 만들기·추가에 youtube 권한이 필요하다. 저장된 토큰의 권한이 이와 다르면 accessToken()이 다시 로그인시킨다.
+const SCOPE = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube';
+
 async function login() {
   const server = createServer();
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const redirect_uri = `http://127.0.0.1:${server.address().port}`;
   const url = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({
     client_id: app.client_id, redirect_uri, response_type: 'code', access_type: 'offline', prompt: 'consent',
-    scope: 'https://www.googleapis.com/auth/youtube.upload',
+    scope: SCOPE,
   });
   console.log('브라우저에서 업로드할 채널의 계정으로 로그인하세요. 안 열리면 아래 주소를 직접 여세요.\n' + url);
   exec(`start "" "${url}"`);
@@ -51,13 +54,14 @@ async function login() {
   });
   server.close();
   const t = await tokenRequest({ code, redirect_uri, grant_type: 'authorization_code' });
-  writeFileSync(tokenPath, JSON.stringify({ refresh_token: t.refresh_token }));
+  writeFileSync(tokenPath, JSON.stringify({ refresh_token: t.refresh_token, scope: SCOPE }));
   return t.access_token;
 }
 
 async function accessToken() {
   if (!existsSync(tokenPath)) return login();
-  const { refresh_token } = JSON.parse(readFileSync(tokenPath, 'utf8'));
+  const { refresh_token, scope } = JSON.parse(readFileSync(tokenPath, 'utf8'));
+  if (scope !== SCOPE) return login();
   return (await tokenRequest({ refresh_token, grant_type: 'refresh_token' })).access_token;
 }
 
@@ -188,6 +192,41 @@ async function applyThumbnail() {
   return result.items?.[0]?.shortsAspectRatio?.url;
 }
 
+// 글의 시리즈(_data/series.yml의 title)와 같은 이름의 재생 목록에 영상을 넣는다. 없으면 공개로 만든다. 이미 들어 있으면 건너뛴다.
+async function addToPlaylist() {
+  const seriesId = readPost().header[1].match(/^series:[ \t]*(\S+)/m)?.[1];
+  const entry = readFileSync('_data/series.yml', 'utf8').replaceAll('\r\n', '\n').split(/^- id: /m)
+    .find(block => block.startsWith(seriesId + '\n'));
+  const title = entry?.match(/^ {2}title: (.+)$/m)?.[1].trim();
+  if (!title) throw new Error(`_data/series.yml에서 시리즈 ${seriesId}의 title을 찾지 못했습니다`);
+  const description = entry.match(/^ {2}description: (.+)$/m)?.[1].trim() ?? '';
+  const token = await accessToken();
+  const api = async (path, method = 'GET', body) => {
+    const res = await fetch('https://www.googleapis.com/youtube/v3/' + path, {
+      method, headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: body && JSON.stringify(body),
+    });
+    const result = await res.json();
+    if (!res.ok) throw new Error(`${path.split('?')[0]} 실패 ${res.status}: ${result.error?.message}`);
+    return result;
+  };
+  const norm = s => s.trim().toLowerCase();
+  let playlist, pageToken = '';
+  do {
+    const page = await api(`playlists?part=snippet&mine=true&maxResults=50${pageToken && '&pageToken=' + pageToken}`);
+    playlist ??= page.items.find(p => norm(p.snippet.title) === norm(title));
+    pageToken = page.nextPageToken;
+  } while (!playlist && pageToken);
+  if (!playlist) {
+    playlist = await api('playlists?part=snippet,status', 'POST', { snippet: { title, description }, status: { privacyStatus: 'public' } });
+    console.log(`재생 목록 만듦: ${title}`);
+  }
+  const already = await api(`playlistItems?part=id&playlistId=${playlist.id}&videoId=${receipt.id}`);
+  if (already.items.length) { console.log(`재생 목록에 이미 있음: ${title}`); return; }
+  await api('playlistItems?part=snippet', 'POST', { snippet: { playlistId: playlist.id, resourceId: { kind: 'youtube#video', videoId: receipt.id } } });
+  console.log(`재생 목록에 추가: ${title} (https://www.youtube.com/playlist?list=${playlist.id})`);
+}
+
 if (!receipt) await uploadVideo();
 if (publishAt) {
   // 스튜디오에서 바로 보이게 지금 넣되 기록하지 않는다. 공개 뒤 재실행이 채널 쇼츠 목록에 뜬 다음 한 번 더 넣는다.
@@ -232,5 +271,6 @@ if (post) {
     writeFileSync(post, linked + latest.content.slice(header.length));
   }
   console.log(`글 연결 완료: ${post}`);
+  await addToPlaylist();
 }
 console.log(`완료 (${privacy}): https://www.youtube.com/shorts/${receipt.id}`);

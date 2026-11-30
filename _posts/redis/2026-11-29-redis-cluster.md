@@ -6,6 +6,7 @@ date: 2026-11-29 20:50:00 +0900
 series: redis
 episode: 5
 summary: "Redis Cluster는 번호 서랍을 책상 여럿이 나눠 맡는 방식이에요. 키 이름으로 서랍 번호를 계산하고 앱은 그 서랍을 맡은 책상을 찾아가요."
+youtube: HRZq0v-rDGQ
 ---
 
 <div class="lesson lesson-hierarchy storybook">

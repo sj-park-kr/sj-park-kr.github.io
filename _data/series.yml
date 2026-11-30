@@ -104,3 +104,9 @@
   logo: /assets/images/series/observability.svg
   color: "#685536"
   description: 서비스의 건강을 살피는 보건실에서 로그와 지표를 함께 읽어봐요.
+- id: discord
+  title: Discord
+  emoji: "💬"
+  logo: /assets/cursors/discord.svg
+  color: "#4650b8"
+  description: Discord가 많은 사람의 대화를 어떻게 전하는지 구조를 하나씩 파헤쳐요.
