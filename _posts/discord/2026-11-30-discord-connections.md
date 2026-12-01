@@ -144,11 +144,11 @@ summary: "Discord는 접속마다 가벼운 담당을 하나씩 두고 여러 �
 <h2 class="slide-group-title">규모: 가볍게 만들고 나눠요</h2>
 
 <section class="slide">
-<h3>담당은 가벼워서 한곳에 많이 둬요</h3>
-<svg class="dg" viewBox="0 0 400 240" role="img" aria-label="Elixir 프로그램을 돌리는 실행기인 Erlang VM 하나 안에 접속 담당 1, 2, 3과 그 밖의 많은 담당이 함께 있는 그림. 2017년 글 기준으로 세션용 VM 하나가 최대 50만 세션을 가질 수 있었다">
+<h3>담당은 가벼워서 많이 둘 수 있어요</h3>
+<svg class="dg" viewBox="0 0 400 240" role="img" aria-label="실행 프로그램 하나 안에 접속 담당 1, 2, 3과 그 밖의 많은 담당이 함께 있는 그림. 2017년 글 기준으로 실행 프로그램인 Erlang VM 하나가 최대 50만 담당을 둘 수 있었다">
 <rect class="line" x="6" y="6" width="388" height="228" rx="12"/>
 <rect class="line dash" x="26" y="22" width="348" height="130" rx="12"/>
-<text class="label center" x="200" y="46">세션용 Erlang VM 하나</text>
+<text class="label center" x="200" y="46">실행 프로그램 하나</text>
 <circle class="new" cx="76" cy="94" r="24"/><use class="ic" href="#i-plug" x="61" y="79" width="30" height="30"/><text class="chip" x="76" y="136">담당 1</text>
 <circle class="new" cx="156" cy="94" r="24"/><use class="ic" href="#i-plug" x="141" y="79" width="30" height="30"/><text class="chip" x="156" y="136">담당 2</text>
 <circle class="new" cx="236" cy="94" r="24"/><use class="ic" href="#i-plug" x="221" y="79" width="30" height="30"/><text class="chip" x="236" y="136">담당 3</text>
@@ -157,9 +157,9 @@ summary: "Discord는 접속마다 가벼운 담당을 하나씩 두고 여러 �
 <text class="small" x="200" y="212">2017년에 공개한 상한</text>
 </svg>
 <ol class="steps">
-<li>따로 도는 작은 작업 단위가 프로세스예요</li>
-<li>Elixir 프로세스는 메모리와 CPU를 적게 써요</li>
-<li>VM은 Elixir를 돌리는 실행 프로그램이에요</li>
+<li>담당은 프로세스라는 작은 작업 단위예요</li>
+<li>Elixir 언어의 프로세스는 아주 가벼워요</li>
+<li>담당은 실행 프로그램에서 돌아요 (Erlang VM)</li>
 </ol>
 <p class="more">참고: <a href="https://elixir.hexdocs.pm/processes.html">Elixir 문서: Processes</a> · <a href="https://discord.com/blog/how-discord-scaled-elixir-to-5-000-000-concurrent-users">Discord: Elixir 확장 (2017)</a></p>
 </section>
@@ -219,39 +219,43 @@ summary: "Discord는 접속마다 가벼운 담당을 하나씩 두고 여러 �
 </section>
 
 <section class="slide">
-<h3>반장의 컴퓨터는 계산으로 찾아요</h3>
-<svg class="dg" viewBox="0 0 400 340" role="img" aria-label="1 담당이 해시 링이라는 자료로 이 모임의 반장이 있는 컴퓨터를 직접 계산한다. 컴퓨터 A, B, C 가운데 B가 나온다. 2 담당이 컴퓨터 B의 안내소에서 반장을 확인한다. 컴퓨터 이름은 설명용 예시다">
+<h3>연결하려면 반장이 있는 곳부터 찾아요</h3>
+<svg class="dg" viewBox="0 0 400 518" role="img" aria-label="위 그림: 담당이 모임 A 반장에게 새 글을 받게 해 달라고 바로 말하려 하지만 반장의 주소를 몰라 보내지 못한다. 아래 순서 그림: 담당이 주소부터 찾는다. 1 담당이 계산하니 컴퓨터 B가 나온다. 2 담당이 컴퓨터 B의 안내소에 반장 위치를 묻는다. 3 안내소가 담당에게 위치를 알려 준다. 4 담당이 모임 A 반장에게 연결한다. 컴퓨터 이름은 설명용 예시다">
 <defs><marker id="cn7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="328" rx="12"/>
-<circle class="new" cx="48" cy="52" r="24"/><use class="ic" href="#i-plug" x="33" y="37" width="30" height="30"/>
-<text class="chip" x="48" y="92">담당</text>
-<text class="chip" x="236" y="40">① 담당이 직접 계산해요</text>
-<text class="small" x="236" y="66">해시 링: 컴퓨터를 찾는 자료</text>
-<path class="line" d="M74,62 L180,124" marker-end="url(#cn7)"/>
-<rect class="line dash" x="28" y="126" width="96" height="78" rx="12"/>
-<circle class="box" cx="76" cy="154" r="18"/><use class="ic" href="#i-server" x="64" y="142" width="24" height="24"/>
-<text class="chip" x="76" y="190">컴퓨터 A</text>
-<rect class="line dash" x="152" y="126" width="96" height="78" rx="12"/>
-<circle class="kafka" cx="200" cy="154" r="18"/><use class="ic" href="#i-server" x="188" y="142" width="24" height="24"/>
-<text class="chip" x="200" y="190">컴퓨터 B</text>
-<rect class="line dash" x="276" y="126" width="96" height="78" rx="12"/>
-<circle class="box" cx="324" cy="154" r="18"/><use class="ic" href="#i-server" x="312" y="142" width="24" height="24"/>
-<text class="chip" x="324" y="190">컴퓨터 C</text>
-<path class="line" d="M200,206 L200,224" marker-end="url(#cn7)"/>
-<text class="chip" x="292" y="216">② B에서 확인해요</text>
-<rect class="line dash" x="40" y="228" width="320" height="100" rx="12"/>
-<text class="chip" x="200" y="244">컴퓨터 B 안</text>
-<circle class="box" cx="100" cy="274" r="22"/><use class="ic" href="#i-message-square" x="86" y="260" width="28" height="28"/>
-<text class="chip" x="100" y="312">안내소</text>
-<path class="line" d="M128,280 L272,280" marker-end="url(#cn7)"/>
-<text class="chip" x="200" y="266">반장을 알려 줘요</text>
-<circle class="kafka" cx="300" cy="274" r="22"/><use class="ic" href="#i-clipboard-list" x="286" y="260" width="28" height="28"/>
-<text class="chip" x="300" y="312">모임 반장</text>
+<rect class="line" x="6" y="6" width="388" height="118" rx="12"/>
+<text class="label center" x="200" y="28">바로 말하고 싶지만</text>
+<circle class="new" cx="56" cy="68" r="20"/><use class="ic" href="#i-plug" x="43" y="55" width="26" height="26"/><text class="chip" x="56" y="104">담당</text>
+<circle class="kafka" cx="344" cy="68" r="20"/><use class="ic" href="#i-clipboard-list" x="331" y="55" width="26" height="26"/><text class="chip" x="344" y="104">A 반장</text>
+<text class="chip" x="146" y="52">새 글 받게 해 줘요</text>
+<path class="line" d="M80,68 L228,68"/>
+<text class="alert" x="240" y="68">✕</text>
+<text class="alert" x="200" y="104">주소를 몰라 못 보내요</text>
+<rect class="line" x="6" y="132" width="388" height="380" rx="12"/>
+<text class="label center" x="200" y="148">그래서 주소부터 찾아요</text>
+<rect class="line dash" x="214" y="164" width="172" height="102" rx="12"/>
+<text class="chip" x="300" y="180">컴퓨터 B</text>
+<circle class="new" cx="56" cy="214" r="20"/><use class="ic" href="#i-plug" x="43" y="201" width="26" height="26"/>
+<text class="chip" x="56" y="250">담당</text>
+<circle class="box" cx="250" cy="214" r="20"/><use class="ic" href="#i-message-square" x="237" y="201" width="26" height="26"/>
+<text class="chip" x="250" y="250">안내소</text>
+<circle class="kafka" cx="344" cy="214" r="20"/><use class="ic" href="#i-clipboard-list" x="331" y="201" width="26" height="26"/>
+<text class="chip" x="344" y="250">A 반장</text>
+<path class="line dash" d="M56,272 L56,492"/>
+<path class="line dash" d="M250,272 L250,492"/>
+<path class="line dash" d="M344,272 L344,492"/>
+<text class="chip" x="152" y="292">① 계산하니 컴퓨터 B</text>
+<path class="line" d="M56,306 L84,306 L84,330 L56,330" marker-end="url(#cn7)"/>
+<text class="chip" x="152" y="362">② 반장 어디 있어요?</text>
+<path class="line" d="M56,378 L250,378" marker-end="url(#cn7)"/>
+<text class="chip" x="152" y="410">③ 여기 있어요</text>
+<path class="line" d="M250,426 L56,426" marker-end="url(#cn7)"/>
+<text class="chip" x="152" y="460">④ 새 글 받게 연결해요</text>
+<path class="line" d="M56,476 L344,476" marker-end="url(#cn7)"/>
 </svg>
 <ol class="steps">
-<li>계산으로 컴퓨터를 먼저 골라요</li>
-<li>그 컴퓨터의 안내소가 반장을 알려 줘요</li>
-<li>이 방식을 consistent hashing이라 해요</li>
+<li>주소를 모르면 반장에게 말을 못 걸어요</li>
+<li>계산으로는 컴퓨터까지만 알아요 (consistent hashing)</li>
+<li>그 안 어디인지는 안내소에 물어요</li>
 </ol>
 <p class="more">참고: <a href="https://discord.com/blog/how-discord-scaled-elixir-to-5-000-000-concurrent-users">Discord: Elixir 확장 (2017)</a></p>
 </section>
@@ -262,7 +266,7 @@ summary: "Discord는 접속마다 가벼운 담당을 하나씩 두고 여러 �
 
 <section class="slide">
 <h3>2017년엔 위치 조회가 몰려 장애가 났어요</h3>
-<svg class="dg" viewBox="0 0 400 380" role="img" aria-label="담당과 안내소 사이의 순서 그림. 1 담당이 반장 위치를 묻는다. 2 답이 늦어 담당의 요청이 시간 초과된다. 3 그 요청은 안내소 대기 줄에 남는다. 4 담당이 잠시 뒤 또 묻는다. 5 기다리는 담당에게 다른 메시지가 쌓인다. 6 담당들이 있던 VM의 메모리가 바닥난다">
+<svg class="dg" viewBox="0 0 400 380" role="img" aria-label="담당과 안내소 사이의 순서 그림. 1 담당이 반장 위치를 묻는다. 2 답이 늦어 담당의 요청이 시간 초과된다. 3 그 요청은 안내소 대기 줄에 남는다. 4 담당이 잠시 뒤 또 묻는다. 5 기다리는 담당에게 다른 메시지가 쌓인다. 6 담당 쪽 메모리가 바닥난다">
 <defs><marker id="cn8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="368" rx="12"/>
 <circle class="new" cx="60" cy="42" r="20"/><use class="ic" href="#i-plug" x="47" y="29" width="26" height="26"/>
@@ -365,7 +369,7 @@ summary: "Discord는 접속마다 가벼운 담당을 하나씩 두고 여러 �
 <ol class="steps">
 <li>담당은 접속 하나를 맡아요</li>
 <li>반장은 모임 하나를 맡아요</li>
-<li>반장 위치는 해시 링과 안내소로 찾아요</li>
+<li>반장 위치는 계산과 안내소로 찾아요</li>
 </ol>
 <p class="more">참고: <a href="https://discord.com/blog/how-discord-scaled-elixir-to-5-000-000-concurrent-users">Discord: Elixir 확장 (2017)</a></p>
 </section>
