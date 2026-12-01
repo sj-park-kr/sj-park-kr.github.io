@@ -6,6 +6,7 @@ date: 2026-11-30 21:00:00 +0900
 series: redis
 episode: 6
 summary: "Pub/Sub은 공용 책상(Redis)의 안내 방송이에요. 지금 듣겠다고 신청해 둔 연결에 소식을 바로 보내지만 보관하지는 않아요."
+youtube: iOCYm_ey7GQ
 ---
 
 <div class="lesson lesson-hierarchy storybook">
