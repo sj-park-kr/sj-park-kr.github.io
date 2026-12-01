@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Discord는 100만 명이 모인 곳의 글을 어떻게 전할까?"
-description: "그림으로 보는 Discord 실시간 메시지 전달 아키텍처: 팬아웃이 왜 어려운지, 길드 프로세스, Manifold 묶음 전송, 압축, passive 연결, 릴레이와 챙길 일을 설명합니다."
+description: "그림으로 보는 Discord 실시간 메시지 전달 아키텍처: 팬아웃이 왜 어려운지, 길드 프로세스, Manifold 묶음 전송, 압축, 덜 보내기(passive), 릴레이와 챙길 일을 설명합니다."
 date: 2026-11-30 00:10:00 +0900
 series: discord
 episode: 2
@@ -19,6 +19,7 @@ summary: "Discord는 모임마다 반장을 두고 접속한 사람에게 새 �
 <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol>
 <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5M15 8V2M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1zM9 8V2"/></symbol>
 <symbol id="i-split" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4"/></symbol>
 </defs>
 </svg>
 
@@ -99,28 +100,44 @@ summary: "Discord는 모임마다 반장을 두고 접속한 사람에게 새 �
 
 <section class="slide">
 <h3>모임마다 반장이 접속 담당을 알아요</h3>
-<svg class="dg" viewBox="0 0 400 260" role="img" aria-label="1 새 글이 모임의 반장에게 알려진다. 2 반장이 자기 명단에 있는 접속 담당 1, 2, 3과 그 밖의 여러 담당에게 각각 새 글을 보낸다">
+<svg class="dg" viewBox="0 0 400 310" role="img" aria-label="1 새 글이 Discord 안의 모임 반장에게 알려진다. 2 반장이 자기 명단에 있는 담당 1, 2, 3에게 새 글을 보낸다. 3 담당 1은 사용자 1의 앱에, 담당 2는 사용자 2의 앱에, 담당 3은 사용자 3의 앱에 전한다. 반장과 담당은 Discord 안에 있고 앱은 밖에 있다. 담당과 앱은 그린 것보다 더 많다">
 <defs><marker id="dc6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="248" rx="12"/>
-<circle class="box" cx="46" cy="105" r="24"/><use class="ic" href="#i-message-square" x="30" y="89" width="32" height="32"/>
-<text class="chip" x="46" y="148">① 글 도착</text>
-<path class="line" d="M74,105 L128,105" marker-end="url(#dc6)"/>
-<circle class="kafka" cx="170" cy="105" r="38"/><use class="ic" href="#i-clipboard-list" x="146" y="81" width="48" height="48"/>
-<text class="big" x="170" y="164">반장</text><text class="small" x="170" y="184">길드 프로세스</text>
-<rect class="line dash" x="100" y="198" width="140" height="46" rx="8"/>
-<text class="chip" x="170" y="212">반장의 명단</text><text class="small" x="170" y="232">담당 1 · 2 · 3 …</text>
-<text class="chip" x="258" y="36">② 보내요</text>
-<path class="line" d="M210,90 L292,54" marker-end="url(#dc6)"/>
-<path class="line" d="M212,105 L292,105" marker-end="url(#dc6)"/>
-<path class="line" d="M210,120 L292,160" marker-end="url(#dc6)"/>
-<circle class="new" cx="316" cy="48" r="20"/><use class="ic" href="#i-plug" x="303" y="35" width="26" height="26"/><text class="chip" x="366" y="48">담당 1</text>
-<circle class="new" cx="316" cy="105" r="20"/><use class="ic" href="#i-plug" x="303" y="92" width="26" height="26"/><text class="chip" x="366" y="105">담당 2</text>
-<circle class="new" cx="316" cy="166" r="20"/><use class="ic" href="#i-plug" x="303" y="153" width="26" height="26"/><text class="chip" x="366" y="166">담당 3</text>
-<text class="big" x="316" y="214">⋮</text>
+<rect class="line" x="6" y="6" width="388" height="298" rx="12"/>
+<rect class="line dash" x="70" y="18" width="214" height="276" rx="12"/>
+<text class="chip" x="124" y="40">Discord</text>
+<circle class="box" cx="36" cy="132" r="20"/><use class="ic" href="#i-message-square" x="23" y="119" width="26" height="26"/>
+<text class="chip" x="38" y="172">① 글</text>
+<path class="line" d="M58,132 L94,132" marker-end="url(#dc6)"/>
+<circle class="kafka" cx="128" cy="132" r="32"/><use class="ic" href="#i-clipboard-list" x="108" y="112" width="40" height="40"/>
+<text class="big" x="128" y="184">반장</text><text class="small" x="128" y="204">길드 프로세스</text>
+<rect class="line dash" x="76" y="220" width="112" height="46" rx="8"/>
+<text class="chip" x="132" y="234">반장의 명단</text>
+<text class="small" x="132" y="254">담당 1·2·3 …</text>
+<text class="chip" x="205" y="40">② 보내요</text>
+<text class="chip" x="333" y="40">③ 전해요</text>
+<path class="line" d="M164,116 L218,76" marker-end="url(#dc6)"/>
+<circle class="new" cx="240" cy="76" r="20"/><use class="ic" href="#i-plug" x="227" y="63" width="26" height="26"/>
+<text class="chip" x="240" y="108">담당 1</text>
+<path class="line" d="M262,76 L328,76" marker-end="url(#dc6)"/>
+<circle class="box" cx="350" cy="76" r="20"/><use class="ic" href="#i-user-round" x="337" y="63" width="26" height="26"/>
+<text class="chip" x="350" y="108">사용자 1</text>
+<path class="line" d="M164,132 L218,148" marker-end="url(#dc6)"/>
+<circle class="new" cx="240" cy="148" r="20"/><use class="ic" href="#i-plug" x="227" y="135" width="26" height="26"/>
+<text class="chip" x="240" y="180">담당 2</text>
+<path class="line" d="M262,148 L328,148" marker-end="url(#dc6)"/>
+<circle class="box" cx="350" cy="148" r="20"/><use class="ic" href="#i-user-round" x="337" y="135" width="26" height="26"/>
+<text class="chip" x="350" y="180">사용자 2</text>
+<path class="line" d="M164,148 L218,220" marker-end="url(#dc6)"/>
+<circle class="new" cx="240" cy="220" r="20"/><use class="ic" href="#i-plug" x="227" y="207" width="26" height="26"/>
+<text class="chip" x="240" y="252">담당 3</text>
+<path class="line" d="M262,220 L328,220" marker-end="url(#dc6)"/>
+<circle class="box" cx="350" cy="220" r="20"/><use class="ic" href="#i-user-round" x="337" y="207" width="26" height="26"/>
+<text class="chip" x="350" y="252">사용자 3</text>
+<text class="big" x="240" y="278">⋮</text><text class="big" x="350" y="278">⋮</text>
 </svg>
 <ol class="steps">
 <li>모임 하나에 반장(길드 프로세스)이 하나예요</li>
-<li>담당(세션 프로세스)은 접속 하나를 맡아요</li>
+<li>담당(세션 프로세스)은 사용자 접속을 맡아요</li>
 <li>반장은 볼 수 있는 사람의 담당에게 보내요</li>
 </ol>
 <p class="more">담당이 생기는 과정은 <a href="{{ '/2026/11/30/discord-connections/' | relative_url }}">1편</a>에서 봐요 · 참고: <a href="https://discord.com/blog/how-discord-scaled-elixir-to-5-000-000-concurrent-users">Discord: Elixir 확장 (2017)</a> · <a href="https://discord.com/blog/maxjourney-pushing-discords-limits-with-a-million-plus-online-users-in-a-single-server">Maxjourney (2023)</a></p>
@@ -158,43 +175,56 @@ summary: "Discord는 모임마다 반장을 두고 접속한 사람에게 새 �
 </div>
 
 <section class="slide">
-<h3>같은 컴퓨터로 갈 글은 묶어 보내요</h3>
-<svg class="dg" viewBox="0 0 400 380" role="img" aria-label="컴퓨터 A에 담당 1, 2, 3이, 컴퓨터 B에 담당 4, 5, 6이 있을 때의 비교 그림. 위 하나씩 보내기는 반장이 담당마다 따로 새 글을 모두 6번 보낸다. 아래 묶어 보내기는 반장이 컴퓨터마다 새 글과 받을 담당 목록을 한 번씩 모두 2번 보내고 각 컴퓨터의 분배기가 담당에게 나눠 준다. 숫자는 설명용 예시다">
+<h3>반장은 분배기에게 묶어 보내요</h3>
+<svg class="dg" viewBox="0 0 400 440" role="img" aria-label="사용자 1부터 6까지의 담당에게 새 글을 보내는 두 방식을 비교한 그림. 두 방식 모두 받을 사람의 권한은 반장이 확인한다. 위 하나씩 보내기는 반장이 담당마다 따로 모두 6번 보낸다. 아래 분배기 방식은 반장이 분배기 프로세스 A와 B에게 새 글과 받을 담당 목록을 모두 2번 보내고, 분배기 A는 사용자 1, 2, 3의 담당에게, 분배기 B는 사용자 4, 5, 6의 담당에게 나눠 보낸다. 분배기는 컴퓨터마다 있으며 숫자는 설명용 예시다">
 <defs><marker id="dc8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="180" rx="12"/>
-<text class="label center" x="200" y="26">하나씩: 반장이 6번 보내요</text>
-<circle class="kafka" cx="42" cy="108" r="24"/><use class="ic" href="#i-clipboard-list" x="26" y="92" width="32" height="32"/>
-<text class="chip" x="42" y="150">반장</text>
-<rect class="line dash" x="228" y="40" width="156" height="66" rx="8"/>
-<text class="chip" x="352" y="62">컴퓨터</text>
-<text class="chip" x="352" y="82">A</text>
-<rect class="line dash" x="228" y="112" width="156" height="66" rx="8"/>
-<text class="chip" x="352" y="134">컴퓨터</text>
-<text class="chip" x="352" y="154">B</text>
-<path class="line" d="M70,96 L244,53" marker-end="url(#dc8)"/><path class="line" d="M70,100 L244,74" marker-end="url(#dc8)"/><path class="line" d="M70,104 L244,95" marker-end="url(#dc8)"/><path class="line" d="M70,112 L244,125" marker-end="url(#dc8)"/><path class="line" d="M70,116 L244,146" marker-end="url(#dc8)"/><path class="line" d="M70,120 L244,167" marker-end="url(#dc8)"/>
-<rect class="new" x="248" y="44" width="68" height="18" rx="4"/><text class="chip" x="282" y="53">담당 1</text><rect class="new" x="248" y="65" width="68" height="18" rx="4"/><text class="chip" x="282" y="74">담당 2</text><rect class="new" x="248" y="86" width="68" height="18" rx="4"/><text class="chip" x="282" y="95">담당 3</text><rect class="new" x="248" y="116" width="68" height="18" rx="4"/><text class="chip" x="282" y="125">담당 4</text><rect class="new" x="248" y="137" width="68" height="18" rx="4"/><text class="chip" x="282" y="146">담당 5</text><rect class="new" x="248" y="158" width="68" height="18" rx="4"/><text class="chip" x="282" y="167">담당 6</text>
-<rect class="line" x="6" y="196" width="388" height="178" rx="12"/>
-<text class="label center" x="200" y="216">묶어서: 반장이 2번 보내요</text>
-<circle class="kafka" cx="42" cy="296" r="24"/><use class="ic" href="#i-clipboard-list" x="26" y="280" width="32" height="32"/>
-<text class="chip" x="42" y="338">반장</text>
-<rect class="line dash" x="140" y="230" width="244" height="66" rx="8"/>
-<text class="chip" x="352" y="252">컴퓨터</text>
-<text class="chip" x="352" y="272">A</text>
-<rect class="line dash" x="140" y="302" width="244" height="66" rx="8"/>
-<text class="chip" x="352" y="324">컴퓨터</text>
-<text class="chip" x="352" y="344">B</text>
-<path class="line" d="M70,286 L148,266" marker-end="url(#dc8)"/><path class="line" d="M70,306 L148,332" marker-end="url(#dc8)"/>
-<text class="chip" x="98" y="250">글+목록</text>
-<text class="chip" x="98" y="348">글+목록</text>
-<rect class="box" x="152" y="249" width="54" height="28" rx="6"/><text class="chip" x="179" y="263">분배기</text>
-<rect class="box" x="152" y="321" width="54" height="28" rx="6"/><text class="chip" x="179" y="335">분배기</text>
-<path class="line" d="M208,257 L244,243" marker-end="url(#dc8)"/><path class="line" d="M208,263 L244,264" marker-end="url(#dc8)"/><path class="line" d="M208,269 L244,285" marker-end="url(#dc8)"/><path class="line" d="M208,329 L244,315" marker-end="url(#dc8)"/><path class="line" d="M208,335 L244,336" marker-end="url(#dc8)"/><path class="line" d="M208,341 L244,357" marker-end="url(#dc8)"/>
-<rect class="new" x="248" y="234" width="68" height="18" rx="4"/><text class="chip" x="282" y="243">담당 1</text><rect class="new" x="248" y="255" width="68" height="18" rx="4"/><text class="chip" x="282" y="264">담당 2</text><rect class="new" x="248" y="276" width="68" height="18" rx="4"/><text class="chip" x="282" y="285">담당 3</text><rect class="new" x="248" y="306" width="68" height="18" rx="4"/><text class="chip" x="282" y="315">담당 4</text><rect class="new" x="248" y="327" width="68" height="18" rx="4"/><text class="chip" x="282" y="336">담당 5</text><rect class="new" x="248" y="348" width="68" height="18" rx="4"/><text class="chip" x="282" y="357">담당 6</text>
+<rect class="line" x="6" y="6" width="388" height="200" rx="12"/>
+<text class="label center" x="200" y="24">하나씩: 반장이 6번 보내요</text>
+<circle class="kafka" cx="44" cy="118" r="24"/><use class="ic" href="#i-clipboard-list" x="28" y="102" width="32" height="32"/>
+<text class="chip" x="44" y="160">반장</text>
+<path class="line" d="M70,106 L266,51" marker-end="url(#dc8)"/>
+<path class="line" d="M70,111 L266,78" marker-end="url(#dc8)"/>
+<path class="line" d="M70,116 L266,105" marker-end="url(#dc8)"/>
+<path class="line" d="M70,121 L266,132" marker-end="url(#dc8)"/>
+<path class="line" d="M70,126 L266,159" marker-end="url(#dc8)"/>
+<path class="line" d="M70,131 L266,186" marker-end="url(#dc8)"/>
+<rect class="new" x="270" y="40" width="112" height="22" rx="5"/><text class="chip" x="326" y="51">사용자 1 담당</text>
+<rect class="new" x="270" y="67" width="112" height="22" rx="5"/><text class="chip" x="326" y="78">사용자 2 담당</text>
+<rect class="new" x="270" y="94" width="112" height="22" rx="5"/><text class="chip" x="326" y="105">사용자 3 담당</text>
+<rect class="new" x="270" y="121" width="112" height="22" rx="5"/><text class="chip" x="326" y="132">사용자 4 담당</text>
+<rect class="new" x="270" y="148" width="112" height="22" rx="5"/><text class="chip" x="326" y="159">사용자 5 담당</text>
+<rect class="new" x="270" y="175" width="112" height="22" rx="5"/><text class="chip" x="326" y="186">사용자 6 담당</text>
+<rect class="line" x="6" y="216" width="388" height="218" rx="12"/>
+<text class="label center" x="200" y="234">분배기: 반장이 2번 보내요</text>
+<circle class="kafka" cx="44" cy="333" r="24"/><use class="ic" href="#i-clipboard-list" x="28" y="317" width="32" height="32"/>
+<text class="chip" x="44" y="375">반장</text>
+<path class="line" d="M68,320 L142,292" marker-end="url(#dc8)"/>
+<path class="line" d="M68,346 L142,374" marker-end="url(#dc8)"/>
+<text class="chip" x="88" y="281">글+목록</text>
+<text class="chip" x="88" y="390">글+목록</text>
+<circle class="box" cx="166" cy="288" r="22"/><use class="ic" href="#i-split" x="152" y="274" width="28" height="28"/>
+<text class="chip" x="166" y="322">분배기 A</text>
+<circle class="box" cx="166" cy="378" r="22"/><use class="ic" href="#i-split" x="152" y="364" width="28" height="28"/>
+<text class="chip" x="166" y="412">분배기 B</text>
+<path class="line" d="M190,280 L266,261" marker-end="url(#dc8)"/>
+<path class="line" d="M190,288 L266,288" marker-end="url(#dc8)"/>
+<path class="line" d="M190,296 L266,315" marker-end="url(#dc8)"/>
+<path class="line" d="M190,370 L266,351" marker-end="url(#dc8)"/>
+<path class="line" d="M190,378 L266,378" marker-end="url(#dc8)"/>
+<path class="line" d="M190,386 L266,405" marker-end="url(#dc8)"/>
+<rect class="new" x="270" y="250" width="112" height="22" rx="5"/><text class="chip" x="326" y="261">사용자 1 담당</text>
+<rect class="new" x="270" y="277" width="112" height="22" rx="5"/><text class="chip" x="326" y="288">사용자 2 담당</text>
+<rect class="new" x="270" y="304" width="112" height="22" rx="5"/><text class="chip" x="326" y="315">사용자 3 담당</text>
+<rect class="new" x="270" y="340" width="112" height="22" rx="5"/><text class="chip" x="326" y="351">사용자 4 담당</text>
+<rect class="new" x="270" y="367" width="112" height="22" rx="5"/><text class="chip" x="326" y="378">사용자 5 담당</text>
+<rect class="new" x="270" y="394" width="112" height="22" rx="5"/><text class="chip" x="326" y="405">사용자 6 담당</text>
+<rect class="kafka" x="6" y="66" width="76" height="22" rx="5"/><text class="chip" x="44" y="77">권한 확인</text>
+<rect class="kafka" x="6" y="246" width="76" height="22" rx="5"/><text class="chip" x="44" y="257">권한 확인</text>
 </svg>
 <ol class="steps">
-<li>글+목록은 새 글과 받을 담당 목록이에요</li>
-<li>컴퓨터가 2대면 2번만 보내요 (예시)</li>
-<li>받은 쪽 분배기가 담당에게 나눠 줘요</li>
+<li>분배기는 대신 나눠 보내는 프로세스예요</li>
+<li>컴퓨터마다 있어서 2대면 2번이에요 (예시)</li>
+<li>누가 받을지는 여전히 반장이 확인해요</li>
 </ol>
 <p class="more">참고: Discord가 공개한 도구 <a href="https://github.com/discord/manifold">Manifold</a></p>
 </section>
@@ -223,67 +253,92 @@ summary: "Discord는 모임마다 반장을 두고 접속한 사람에게 새 �
 <ol class="steps">
 <li>앱에 보내는 양을 줄이려고 압축해요</li>
 <li>압축 방법을 2024년에 zlib에서 zstd로 바꿨어요</li>
-<li>대신 압축하는 데 컴퓨터 메모리가 들어요</li>
+<li>CPU를 쓰고 앞 내용을 기억할 메모리도 써요</li>
 </ol>
 <p class="more">참고: <a href="https://discord.com/blog/how-discord-reduced-websocket-traffic-by-40-percent">Discord: WebSocket 트래픽 40% 줄이기 (2024)</a></p>
 </section>
 
 <section class="slide">
-<h3>안 눌러 본 모임 소식은 다 보내지 않아요</h3>
-<svg class="dg" viewBox="0 0 400 250" role="img" aria-label="반장이 모임을 눌러 본 사람의 담당에게는 모든 소식을 보내고, 아직 눌러 보지 않은 사람의 담당에게는 모임에서 생기는 메시지 대부분을 빼고 일부만 보내는 그림">
+<h3>접속 안 한 사람에겐 글을 대부분 안 보내요</h3>
+<svg class="dg" viewBox="0 0 400 296" role="img" aria-label="반장이 새 소식을 보내는 두 갈래를 비교한 그림. 두 사람 모두 모임 멤버이고 앱은 켜져 있다. 이 모임에 접속한 사람에게는 담당 1을 거쳐 모두 보낸다. 이 모임에 접속하지 않은 사람에게는 담당 2를 거쳐 메시지 대부분을 보내지 않고 채널, 멤버, 음성 참여자 목록 소식은 보낸다. 여기서 접속은 그 모임에 들어와 보는 것이다">
 <defs><marker id="dc9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="238" rx="12"/>
-<circle class="kafka" cx="64" cy="124" r="36"/><use class="ic" href="#i-clipboard-list" x="42" y="102" width="44" height="44"/>
-<text class="big" x="64" y="182">반장</text>
-<path class="line" d="M102,110 L272,68" marker-end="url(#dc9)"/>
-<text class="chip" x="162" y="66">모두 보내요</text>
-<path class="line dash" d="M102,138 L272,180" marker-end="url(#dc9)"/>
-<text class="chip" x="160" y="194">일부만 보내요</text>
-<circle class="new" cx="312" cy="64" r="30"/><use class="ic" href="#i-plug" x="292" y="44" width="40" height="40"/>
-<text class="chip" x="312" y="112">눌러 본 사람 담당</text>
-<circle class="box" cx="312" cy="180" r="30"/><use class="ic" href="#i-plug" x="292" y="160" width="40" height="40"/>
-<text class="chip" x="312" y="228">안 눌러 본 사람 담당</text>
+<rect class="line" x="6" y="6" width="388" height="284" rx="12"/>
+<circle class="kafka" cx="52" cy="128" r="30"/><use class="ic" href="#i-clipboard-list" x="32" y="108" width="40" height="40"/>
+<text class="big" x="52" y="180">반장</text>
+<path class="line" d="M82,114 L186,70" marker-end="url(#dc9)"/>
+<text class="chip" x="118" y="62">글까지 모두</text>
+<circle class="new" cx="212" cy="70" r="24"/><use class="ic" href="#i-plug" x="196" y="54" width="32" height="32"/>
+<text class="chip" x="212" y="108">담당 1</text>
+<path class="line" d="M238,70 L306,70" marker-end="url(#dc9)"/>
+<circle class="new" cx="332" cy="70" r="24"/><use class="ic" href="#i-user-round" x="316" y="54" width="32" height="32"/>
+<text class="chip" x="332" y="108">접속한 사람</text>
+<path class="line dash" d="M82,142 L186,190" marker-end="url(#dc9)"/>
+<text class="chip" x="118" y="204">목록 소식만</text>
+<circle class="box" cx="212" cy="190" r="24"/><use class="ic" href="#i-plug" x="196" y="174" width="32" height="32"/>
+<text class="chip" x="212" y="228">담당 2</text>
+<path class="line dash" d="M238,190 L306,190" marker-end="url(#dc9)"/>
+<circle class="box" cx="332" cy="190" r="24"/><use class="ic" href="#i-user-round" x="316" y="174" width="32" height="32"/>
+<text class="chip" x="332" y="228">접속 안 한 사람</text>
+<text class="small" x="200" y="248">둘 다 모임 멤버이고 앱은 켜져 있어요</text>
+<text class="small" x="200" y="272">목록: 채널·멤버·음성 참여자</text>
 </svg>
 <ol class="steps">
-<li>열어 보기 전의 연결을 passive라고 해요</li>
-<li>모임을 열면 일반 상태로 바뀌어 받아요</li>
-<li>2023년 큰 모임은 약 90%가 passive였어요</li>
+<li>여기서 접속은 모임에 들어와 보는 거예요</li>
+<li>접속 전 상태를 passive라고 불러요</li>
+<li>모임에 접속하면 모든 소식을 받아요</li>
 </ol>
 <p class="more">참고: <a href="https://discord.com/blog/maxjourney-pushing-discords-limits-with-a-million-plus-online-users-in-a-single-server">Discord: Maxjourney (2023)</a> · <a href="https://discord.com/blog/how-discord-reduced-websocket-traffic-by-40-percent">WebSocket 트래픽 (2024)</a></p>
 </section>
 
 <div class="slide-with-question">
 <section class="slide">
-<h3>더 커지면 도우미가 전달을 나눠 맡아요</h3>
-<svg class="dg" viewBox="0 0 400 310" role="img" aria-label="반장이 새 글을 도우미 1, 도우미 2와 그 밖의 도우미에게 보내면 각 도우미가 볼 권한을 확인한 뒤 자기가 맡은 접속 담당들에게 새 글을 보내는 그림. 도우미 하나는 접속 담당을 최대 15000개 맡는다">
+<h3>도우미는 받을 사람 확인까지 맡아요</h3>
+<svg class="dg" viewBox="0 0 400 458" role="img" aria-label="담당 3은 이 글을 볼 권한이 없는 같은 상황에서 분배기 방식과 도우미 방식을 비교한 그림. 위 분배기 방식은 반장이 권한을 확인해 담당 1과 2만 담은 목록과 글을 분배기에 보내고, 분배기는 목록대로 배달만 한다. 아래 도우미 방식은 반장이 글을 도우미에게 넘기고, 도우미가 권한을 확인해 담당 1과 2에게만 보내며 담당 3으로 가는 길은 도우미에서 막힌다. 도우미는 여럿이며 하나만 그렸다">
 <defs><marker id="dc10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="298" rx="12"/>
-<circle class="kafka" cx="52" cy="120" r="30"/><use class="ic" href="#i-clipboard-list" x="32" y="100" width="40" height="40"/>
-<text class="big" x="52" y="172">반장</text>
-<path class="line" d="M84,108 L170,70" marker-end="url(#dc10)"/>
-<path class="line" d="M84,132 L170,176" marker-end="url(#dc10)"/>
-<text class="chip" x="104" y="62">새 글</text>
-<circle class="box" cx="200" cy="62" r="28"/><use class="ic" href="#i-split" x="182" y="44" width="36" height="36"/>
-<circle class="box" cx="200" cy="184" r="28"/><use class="ic" href="#i-split" x="182" y="166" width="36" height="36"/>
-<text class="chip" x="200" y="108">도우미 1</text><text class="chip" x="200" y="230">도우미 2</text><text class="big" x="200" y="256">⋮</text>
-<text class="chip" x="262" y="36">확인 후</text>
-<path class="line" d="M230,62 L294,62" marker-end="url(#dc10)"/>
-<path class="line" d="M230,184 L294,184" marker-end="url(#dc10)"/>
-<circle class="new" cx="316" cy="62" r="18"/><use class="ic" href="#i-plug" x="304" y="50" width="24" height="24"/><circle class="new" cx="362" cy="62" r="18"/><use class="ic" href="#i-plug" x="350" y="50" width="24" height="24"/><text class="chip" x="339" y="104">담당 1 · 2 …</text>
-<circle class="new" cx="316" cy="184" r="18"/><use class="ic" href="#i-plug" x="304" y="172" width="24" height="24"/><circle class="new" cx="362" cy="184" r="18"/><use class="ic" href="#i-plug" x="350" y="172" width="24" height="24"/><text class="chip" x="339" y="226">담당 3 · 4 …</text>
-<text class="chip" x="200" y="286">도우미마다 담당 최대 15,000개</text>
+<rect class="line" x="6" y="6" width="388" height="218" rx="12"/>
+<text class="label center" x="200" y="26">도우미가 없는 길</text>
+<circle class="kafka" cx="52" cy="112" r="26"/><use class="ic" href="#i-clipboard-list" x="35" y="95" width="34" height="34"/>
+<text class="chip" x="52" y="154">반장</text>
+<path class="line" d="M80,112 L170,112" marker-end="url(#dc10)"/>
+<circle class="box" cx="200" cy="112" r="26"/><use class="ic" href="#i-split" x="183" y="95" width="34" height="34"/>
+<text class="chip" x="200" y="154">분배기</text>
+<path class="line" d="M228,102 L294,60" marker-end="url(#dc10)"/>
+<path class="line" d="M228,112 L294,112" marker-end="url(#dc10)"/>
+<rect class="new" x="298" y="48" width="86" height="24" rx="5"/><text class="chip" x="341" y="60">담당 1</text>
+<rect class="new" x="298" y="100" width="86" height="24" rx="5"/><text class="chip" x="341" y="112">담당 2</text>
+<rect class="box" x="298" y="152" width="86" height="24" rx="5"/><text class="chip" x="341" y="164">담당 3</text>
+<text class="alert" x="341" y="192">권한 없음</text>
+<rect class="kafka" x="14" y="168" width="76" height="22" rx="5"/><text class="chip" x="52" y="179">권한 확인</text>
+<text class="chip" x="126" y="76">글+1·2</text>
+<text class="chip" x="200" y="180">배달만 해요</text>
+<rect class="line" x="6" y="232" width="388" height="218" rx="12"/>
+<text class="label center" x="200" y="252">큰 모임: 도우미를 더한 길</text>
+<circle class="kafka" cx="52" cy="338" r="26"/><use class="ic" href="#i-clipboard-list" x="35" y="321" width="34" height="34"/>
+<text class="chip" x="52" y="380">반장</text>
+<path class="line" d="M80,338 L170,338" marker-end="url(#dc10)"/>
+<circle class="box" cx="200" cy="338" r="26"/><use class="ic" href="#i-shield" x="183" y="321" width="34" height="34"/>
+<text class="chip" x="200" y="380">도우미 1</text>
+<path class="line" d="M228,328 L294,286" marker-end="url(#dc10)"/>
+<path class="line" d="M228,338 L294,338" marker-end="url(#dc10)"/>
+<rect class="new" x="298" y="274" width="86" height="24" rx="5"/><text class="chip" x="341" y="286">담당 1</text>
+<rect class="new" x="298" y="326" width="86" height="24" rx="5"/><text class="chip" x="341" y="338">담당 2</text>
+<rect class="box" x="298" y="378" width="86" height="24" rx="5"/><text class="chip" x="341" y="390">담당 3</text>
+<text class="alert" x="341" y="418">권한 없음</text>
+<rect class="kafka" x="162" y="394" width="76" height="22" rx="5"/><text class="chip" x="200" y="405">권한 확인</text>
+<text class="chip" x="126" y="302">글</text>
+<path class="line" d="M226,350 L262,374"/><text class="alert" x="272" y="381">✕</text>
 </svg>
 <ol class="steps">
-<li>passive로 감당할 모임 크기가 약 3배예요</li>
-<li>더 커지는 모임엔 도우미(릴레이)를 뒀어요</li>
-<li>도우미가 반장 대신 권한을 확인하고 보내요</li>
+<li>큰 모임을 위해 도우미(릴레이)를 더했어요</li>
+<li>분배기는 묶어 보내는 방법이라 역할이 달라요</li>
+<li>하나가 담당을 최대 15,000개 맡아요</li>
 </ol>
 <p class="more">참고: <a href="https://discord.com/blog/maxjourney-pushing-discords-limits-with-a-million-plus-online-users-in-a-single-server">Discord: Maxjourney (2023)</a></p>
 </section>
 <aside class="author-questions" aria-label="초보 독자 질문 목록">
 <details class="author-question">
-<summary>초보 독자 Q. 분배기와 도우미는 같은 건가요?</summary>
-<p>A. 달라요. 분배기가 있는 도구(Manifold)는 컴퓨터 사이에 보내는 횟수를 줄여요. 도우미(릴레이)는 반장 대신 권한을 확인하고 담당에게 보내는 프로그램이에요.</p>
+<summary>초보 독자 Q. 언제부터 도우미를 쓰나요?</summary>
+<p>A. 2023년 글은 큰 모임을 위해 만들었다고 했지만 몇 명부터 쓰는지는 적지 않았어요. 지금도 같은 구조인지는 확인하지 못했어요.</p>
 </details>
 </aside>
 </div>
@@ -302,7 +357,7 @@ summary: "Discord는 모임마다 반장을 두고 접속한 사람에게 새 �
 <text class="chip" x="272" y="52">① 반장이 새 글을 알아요</text>
 <path class="line" d="M62,78 L62,112" marker-end="url(#dc11)"/>
 <text class="chip" x="272" y="95">② 반장이 도우미에게 보내요</text>
-<circle class="box" cx="62" cy="140" r="24"/><use class="ic" href="#i-split" x="47" y="125" width="30" height="30"/>
+<circle class="box" cx="62" cy="140" r="24"/><use class="ic" href="#i-shield" x="47" y="125" width="30" height="30"/>
 <text class="chip" x="122" y="140">도우미 1</text>
 <text class="chip" x="272" y="140">③ 도우미가 권한을 확인해요</text>
 <path class="line" d="M62,166 L62,200" marker-end="url(#dc11)"/>
@@ -324,22 +379,36 @@ summary: "Discord는 모임마다 반장을 두고 접속한 사람에게 새 �
 <div class="slide-with-question">
 <section class="slide">
 <h3>나눠도 챙겨야 할 일은 남아요</h3>
-<svg class="dg" viewBox="0 0 400 190" role="img" aria-label="챙길 일 세 가지 그림. 도우미마다 둔 전체 멤버 목록은 메모리를 차지했고, passive 연결에도 일부 소식은 보내야 하며, 반장에게는 모임 전체를 확인하는 일이 남는다">
-<rect class="line" x="6" y="6" width="388" height="178" rx="12"/>
-<circle class="bad" cx="70" cy="66" r="36"/><use class="ic" href="#i-split" x="46" y="42" width="48" height="48"/>
-<text class="big" x="70" y="130">도우미</text>
-<text class="chip" x="70" y="156">메모리 차지</text>
-<circle class="box" cx="200" cy="66" r="36"/><use class="ic" href="#i-plug" x="176" y="42" width="48" height="48"/>
-<text class="big" x="200" y="130">passive</text>
-<text class="chip" x="200" y="156">일부는 전달</text>
-<circle class="kafka" cx="330" cy="66" r="36"/><use class="ic" href="#i-clipboard-list" x="306" y="42" width="48" height="48"/>
-<text class="big" x="330" y="130">반장</text>
-<text class="chip" x="330" y="156">전체 확인</text>
+<svg class="dg" viewBox="0 0 400 346" role="img" aria-label="나눠도 남는 일 세 가지를 한 칸씩 그린 그림. 첫째, 도우미가 갖던 전체 멤버 목록을 필요한 멤버만 담도록 고쳤다. 둘째, 모임에 접속 안 한 사람에게도 목록 소식은 따로 보낸다. 셋째, 음성 대화에 누가 있는지 확인하는 일은 반장이 한다">
+<defs><marker id="dc12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="line" x="6" y="6" width="388" height="104" rx="12"/>
+<text class="label center" x="200" y="26">도우미의 멤버 목록</text>
+<circle class="box" cx="48" cy="62" r="24"/><use class="ic" href="#i-shield" x="32" y="46" width="32" height="32"/>
+<text class="chip" x="48" y="98">도우미</text>
+<rect class="bad" x="90" y="46" width="100" height="32" rx="6"/><text class="chip" x="140" y="62">전체 멤버</text>
+<path class="line" d="M196,62 L250,62" marker-end="url(#dc12)"/>
+<text class="chip" x="222" y="44">고침</text>
+<rect class="new" x="256" y="46" width="126" height="32" rx="6"/><text class="chip" x="319" y="62">필요한 멤버만</text>
+<rect class="line" x="6" y="121" width="388" height="104" rx="12"/>
+<text class="label center" x="200" y="141">접속 안 한 사람</text>
+<circle class="kafka" cx="48" cy="177" r="24"/><use class="ic" href="#i-clipboard-list" x="32" y="161" width="32" height="32"/>
+<text class="chip" x="48" y="213">반장</text>
+<path class="line" d="M80,177 L312,177" marker-end="url(#dc12)"/>
+<text class="chip" x="196" y="160">목록 소식은 보내요</text>
+<circle class="box" cx="344" cy="177" r="24"/><use class="ic" href="#i-user-round" x="328" y="161" width="32" height="32"/>
+<text class="chip" x="344" y="213">접속 안 한 사람</text>
+<rect class="line" x="6" y="236" width="388" height="104" rx="12"/>
+<text class="label center" x="200" y="256">음성 대화</text>
+<rect class="box" x="20" y="276" width="168" height="32" rx="6"/><text class="chip" x="104" y="292">음성에 누가 있지?</text>
+<path class="line" d="M194,292 L306,292" marker-end="url(#dc12)"/>
+<text class="chip" x="250" y="275">확인할 일</text>
+<circle class="kafka" cx="344" cy="292" r="24"/><use class="ic" href="#i-clipboard-list" x="328" y="276" width="32" height="32"/>
+<text class="chip" x="344" y="328">반장</text>
 </svg>
 <ol class="steps">
-<li>도우미엔 전체 대신 필요한 멤버만 뒀어요</li>
-<li>passive에도 일부 소식은 따로 보내야 해요</li>
-<li>음성 참여자 확인 같은 일은 반장이 해요</li>
+<li>전체 목록은 메모리를 많이 써서 고쳤어요</li>
+<li>접속 전이어도 목록 소식은 보내야 해요</li>
+<li>모임 전체를 봐야 하는 일은 반장 몫이에요</li>
 </ol>
 <p class="more">참고: <a href="https://discord.com/blog/maxjourney-pushing-discords-limits-with-a-million-plus-online-users-in-a-single-server">Maxjourney (2023)</a> · <a href="https://discord.com/blog/how-discord-reduced-websocket-traffic-by-40-percent">WebSocket 트래픽 (2024)</a></p>
 </section>
