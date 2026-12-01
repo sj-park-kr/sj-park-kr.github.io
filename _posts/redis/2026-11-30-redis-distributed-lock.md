@@ -6,6 +6,7 @@ date: 2026-11-30 23:00:00 +0900
 series: redis
 episode: 7
 summary: "분산 락은 공용 책상(Redis)에 두는 '사용 중' 팻말이에요. 같은 일을 맡으려는 앱들이 팻말을 먼저 놓은 한 곳만 일하기로 약속해요."
+youtube: mwa6IV7naFM
 ---
 
 <div class="lesson lesson-hierarchy storybook">

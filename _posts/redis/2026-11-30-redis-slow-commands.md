@@ -6,6 +6,7 @@ date: 2026-11-30 23:30:00 +0900
 series: redis
 episode: 8
 summary: "공용 책상(Redis)은 명령을 하나씩 실행해요. 한 앱이 아주 큰 일을 시키면 그 일이 끝날 때까지 다른 앱의 짧은 명령도 차례를 기다려요."
+youtube: JLy_OMdk9S0
 ---
 
 <div class="lesson lesson-hierarchy storybook">
