@@ -6,6 +6,7 @@ date: 2026-12-01 21:00:00 +0900
 series: redis
 episode: 10
 summary: "요청 수 제한은 정한 시간에 몇 번까지 받을지 정하는 규칙이에요. 앱 서버들이 공용 책상(Redis)의 횟수표를 함께 올리고 답받은 횟수를 보고 막아요."
+youtube: 8gpZeKbTIXc
 ---
 
 <div class="lesson lesson-hierarchy storybook">
