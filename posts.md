@@ -6,6 +6,10 @@ permalink: /posts/
 wide: true
 ---
 
+{% if site.goatcounter_url and site.goatcounter_url != "" %}
+<p><a class="text-link" href="{{ '/stats/' | relative_url }}">글별 방문 통계 <span aria-hidden="true">↗</span></a></p>
+{% endif %}
+
 <ul class="post-list">
   {% for post in site.posts %}
     {% include post-item.html post=post %}
