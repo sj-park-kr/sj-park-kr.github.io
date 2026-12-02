@@ -13,7 +13,7 @@ if (!dir) throw new Error('폴더를 지정하세요: node scripts/youtube-uploa
 const publishAt = /^\d{4}-\d{2}-\d{2}T/.test(mode) ? new Date(mode) : null;
 if (publishAt && !(publishAt > Date.now())) throw new Error('예약 시각은 앞으로의 ISO 시각이어야 합니다 (예: 2026-11-24T22:00:00+09:00)');
 const privacy = publishAt ? 'public' : mode; // 예약 영상은 결국 공개되므로 기록도 public으로 남겨 재실행을 잇는다
-if (!['public', 'unlisted', 'private'].includes(privacy)) throw new Error('공개 범위는 public|unlisted|private 또는 예약 시각');
+if (!['public', 'unlisted', 'private', 'delete'].includes(privacy)) throw new Error('공개 범위는 public|unlisted|private|delete 또는 예약 시각');
 if (post && (privacy !== 'public' || publishAt)) throw new Error('글에는 공개된 영상만 연결하세요. 예약 영상은 공개 뒤 public으로 다시 실행하세요.');
 
 const KEY = 'client_' + 'secret';
@@ -70,6 +70,18 @@ const thumbnail = join(dir, 'thumbnail.png');
 const receiptPath = join(dir, 'youtube-upload.json');
 const videoId = /^[A-Za-z0-9_-]{11}$/;
 const frontMatter = /^\uFEFF?---\r?\n([\s\S]*?\r?\n)---(?=\r?\n|$)/;
+// delete: \uC774 \uD3F4\uB354\uC758 \uC5C5\uB85C\uB4DC \uAE30\uB85D\uC5D0 \uC788\uB294 \uC601\uC0C1\uC744 \uC601\uAD6C \uC0AD\uC81C\uD558\uACE0, \uB2E4\uC2DC \uC62C\uB9B4 \uC218 \uC788\uAC8C \uAE30\uB85D \uC774\uB984\uC744 \uBC14\uAFBC\uB2E4
+if (mode === 'delete') {
+  const { id } = JSON.parse(readFileSync(receiptPath, 'utf8'));
+  if (!videoId.test(id)) throw new Error('\uC5C5\uB85C\uB4DC \uAE30\uB85D\uC758 \uC601\uC0C1 ID\uAC00 \uC798\uBABB\uB410\uC2B5\uB2C8\uB2E4');
+  const res = await fetch(`https://www.googleapis.com/youtube/v3/videos?id=${id}`, {
+    method: 'DELETE', headers: { Authorization: `Bearer ${await accessToken()}` },
+  });
+  if (res.status !== 204) throw new Error(`\uC0AD\uC81C \uC2E4\uD328 ${res.status}: ${await res.text()}`);
+  renameSync(receiptPath, `${receiptPath}.deleted-${id}`);
+  console.log(`\uC0AD\uC81C \uC644\uB8CC: ${id}`);
+  process.exit(0);
+}
 function readPost() {
   const content = readFileSync(post, 'utf8');
   const header = content.match(frontMatter);
