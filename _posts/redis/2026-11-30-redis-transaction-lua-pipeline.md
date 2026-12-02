@@ -6,6 +6,7 @@ date: 2026-11-30 23:47:35 +0900
 series: redis
 episode: 9
 summary: "파이프라인은 명령 전달을 모으고, MULTI/EXEC와 Lua 스크립트는 남의 명령이 끼지 않게 실행해요. 남이 못 끼어도 실패하기 전에 고친 값을 되돌려 주진 않아요."
+youtube: t14gqgGzGd8
 ---
 
 <div class="lesson lesson-hierarchy storybook">
