@@ -7,7 +7,7 @@
   2. Service — 파드 주소가 바뀌는데 어떻게 찾아갈까? (작성됨)
   3. Deployment — 새 버전은 어떻게 멈추지 않고 바꿀까? (작성됨)
   4. ConfigMap·Secret — 설정과 비밀번호를 이미지 밖에 어떻게 둘까?
-  5. liveness·readiness·startup probe — 앱이 살아 있는지 어떻게 알까?
+  5. liveness·readiness·startup probe — 앱이 살아 있는지 어떻게 알까? (작성됨)
   6. requests·limits — 파드가 CPU와 메모리를 다 먹으면 어떻게 될까?
   7. HPA — 손님이 몰리면 파드를 어떻게 늘릴까?
   8. PersistentVolume — 파드가 사라져도 데이터를 어떻게 남길까?
