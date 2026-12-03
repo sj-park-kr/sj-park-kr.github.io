@@ -22,6 +22,17 @@
   - Uber 뒤 후보: 도착 예정 시간([DeepETA](https://www.uber.com/en-US/blog/deepeta-how-uber-predicts-arrival-times/)), 수요에 따른 요금([H3 글](https://www.uber.com/blog/h3/)의 surge 예).
   - Tinder. [참고 영상](https://www.youtube.com/watch?v=18Fg5Akhkqw). 실제 Tinder 구조가 아니라 면접용 설계다. Redis로 "쓰기 + 반대쪽 조회"를 원자적으로 처리한다는 부분은 `MULTI`·Lua script, Cluster의 hash slot 조건까지 확인한다.
 
+## 검색·수익화
+
+- [ ] 애드센스 재신청 — 2026-12-17~12-31쯤(2~3주 대기는 구글 공식 규정이 아닌 외부 글의 권장치). 계정 사용 중지였다면 재신청이 아니라 이의 신청 절차를 따른다.
+  - 신청 전: Search Console에서 새 주소의 글 대부분이 "색인 생성됨", 검색 노출 발생, 애드센스 사이트 목록에 `sj-park-kr.github.io` 등록, `ads.txt` "승인됨" 확인
+- [ ] Kafka 글 검색 노출 올리기 — `카프카` 단독 검색은 작가 위주라 `카프카란`, `아파치 카프카`, `카프카 컨슈머 그룹`, `카프카 파티션`을 노린다.
+  - 제목에 한글 "카프카" 넣기(1편은 검색어를 맨 앞에)
+  - 8편을 모은 카프카 대표 페이지 만들고 각 편에서 링크
+  - 유튜브 설명란·GitHub 프로필·velog·개발 커뮤니티에서 링크
+  - Search Console 실적에서 평균 순위 8~20위 검색어의 글 보강
+  - 네이버 서치어드바이저에 sitemap·RSS 제출
+
 ## 글 점검
 
 - [ ] [Docker 볼륨](https://sj-park-kr.github.io/2026/11/15/docker-volume/) — 작성자가 다음으로 점검할 글

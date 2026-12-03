@@ -6,6 +6,7 @@ date: 2026-12-02 21:00:00 +0900
 series: discord
 episode: 4
 summary: "검색은 책 뒤의 찾아보기처럼 낱말 옆에 글 번호를 미리 적어 둬요. 번호를 먼저 찾고 그 번호의 글을 보관소에서 가져와요."
+youtube: efNO5nSdSUE
 ---
 
 <div class="lesson lesson-hierarchy storybook">

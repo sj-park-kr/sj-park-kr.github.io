@@ -58,6 +58,10 @@
 | 39 | Discord 3 | https://sj-park-kr.github.io/2026/12/01/discord-message-history/ | 대기 |
 | 40 | Redis 10 | https://sj-park-kr.github.io/2026/12/01/redis-rate-limiting/ | 대기 |
 | 41 | Uber 3 | https://sj-park-kr.github.io/2026/12/03/uber-dispatch-matching/ | 대기 |
+| 42 | Uber 4 | https://sj-park-kr.github.io/2026/12/03/uber-realtime-push/ | 대기 |
+| 43 | Uber 5 | https://sj-park-kr.github.io/2026/12/03/uber-trip-state/ | 대기 |
+| 44 | Kubernetes 4 | https://sj-park-kr.github.io/2026/12/03/configmap-secret/ | 대기 |
+| 45 | Kubernetes 5 | https://sj-park-kr.github.io/2026/12/03/health-probes/ | 대기 |
 
 ## 주의
 

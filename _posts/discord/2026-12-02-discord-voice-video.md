@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Discord는 음성방의 소리와 화면을 어떻게 전할까?"
+title: "Discord는 보이스 채널의 소리와 화면을 어떻게 전할까?"
 description: "그림으로 보는 Discord 음성·영상 통화: 왜 UDP로 보내는지, 직접 연결(P2P)·MCU·SFU가 뭐가 다른지, 시그널링은 어떻게 하는지, 화면 공유와 종단 간 암호화(DAVE), 챙길 일을 설명합니다."
 date: 2026-12-02 22:30:00 +0900
 series: discord
 episode: 5
-summary: "Discord 음성방에서 앱은 소리를 중계 서버에 올리고 서버가 나눠 줘요. 2026년 3월부터 Stage 채널이 아니면 서버도 소리와 화면 내용을 열 수 없어요."
+summary: "Discord 보이스 채널에서 앱은 소리를 중계 서버에 올리고 서버가 나눠 줘요. 2026년 3월부터 Stage 채널이 아니면 서버도 소리와 화면 내용을 열 수 없어요."
 ---
 
 <div class="lesson lesson-hierarchy storybook">
@@ -26,18 +26,18 @@ summary: "Discord 음성방에서 앱은 소리를 중계 서버에 올리고 �
 <h2 class="slide-group-title">요구: 모두에게 바로 보내요</h2>
 
 <section class="slide">
-<h3>음성방은 모두에게 보내기가 까다로워요</h3>
-<svg class="dg" viewBox="0 0 400 432" role="img" aria-label="모임 안의 음성방에서 민지의 소리와 화면 데이터가 듣고 보는 사람인 준호, 수아, 지우에게 가야 한다. 어떤 길로 가는지는 아직 그리지 않았다. 어려움은 네 가지다. 받을 사람이 많고, 화면은 계산과 데이터가 크고, 가는 길에서 내용을 엿보면 안 되고, 먼 곳의 참여자는 오가는 시간이 길다">
+<h3>보이스 채널은 모두에게 보내기가 까다로워요</h3>
+<svg class="dg" viewBox="0 0 400 432" role="img" aria-label="모임 안의 보이스 채널에서 민지의 소리와 영상 데이터가 듣고 보는 사람인 준호, 수아, 지우에게 가야 한다. 어떤 길로 가는지는 아직 그리지 않았다. 어려움은 네 가지다. 받을 사람이 많고, 카메라와 화면 공유 영상은 크고, 가는 길에서 내용을 엿보면 안 되고, 먼 곳의 참여자는 오가는 시간이 길다">
 <rect class="line" x="6" y="6" width="388" height="204" rx="12"/>
 <rect class="line dash" x="18" y="16" width="364" height="184" rx="10"/>
 <text class="chip" x="200" y="34">모임 (서버·길드)</text>
 <rect class="line" x="32" y="48" width="336" height="142" rx="10"/>
-<text class="chip" x="200" y="62">음성방</text>
+<text class="chip" x="200" y="62">보이스 채널</text>
 <defs><marker id="vc1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <circle class="kafka" cx="76" cy="118" r="24"/><use class="ic" href="#i-user-round" x="61" y="103" width="31" height="31"/>
 <text class="chip" x="76" y="158">민지</text>
 <path class="line" d="M102,118 L206,118" marker-end="url(#vc1)"/>
-<text class="chip" x="154" y="102">소리·화면</text>
+<text class="chip" x="154" y="102">소리·영상</text>
 <text class="chip" x="154" y="136">데이터</text>
 <rect class="line" x="210" y="74" width="148" height="106" rx="10"/>
 <circle class="box" cx="236" cy="108" r="18"/><use class="ic" href="#i-user-round" x="225" y="97" width="23" height="23"/>
@@ -53,8 +53,8 @@ summary: "Discord 음성방에서 앱은 소리를 중계 서버에 올리고 �
 <text class="small" x="101" y="304">한 사람 말을 여럿이</text>
 <rect class="line" x="204" y="218" width="190" height="100" rx="12"/>
 <circle class="box" cx="299" cy="248" r="20"/><use class="ic" href="#i-monitor" x="286" y="235" width="26" height="26"/>
-<text class="chip" x="299" y="284">화면은 커요</text>
-<text class="small" x="299" y="304">계산(CPU)과 데이터</text>
+<text class="chip" x="299" y="284">영상은 커요</text>
+<text class="small" x="299" y="304">카메라·화면 공유</text>
 <rect class="line" x="6" y="326" width="190" height="100" rx="12"/>
 <circle class="box" cx="101" cy="356" r="20"/><use class="ic" href="#i-lock" x="88" y="343" width="26" height="26"/>
 <text class="chip" x="101" y="392">엿보면 안 돼요</text>
@@ -65,10 +65,11 @@ summary: "Discord 음성방에서 앱은 소리를 중계 서버에 올리고 �
 <text class="small" x="299" y="412">오가는 시간</text>
 </svg>
 <ol class="steps">
-<li>음성방(음성 채널)은 모임 안에서 말하는 곳이에요</li>
-<li>화면은 소리보다 계산과 데이터가 훨씬 커요 (2018)</li>
+<li>보이스 채널(음성 채널)은 모임 안에서 통화하는 곳이에요</li>
+<li>권한 있는 사람은 카메라나 화면 공유를 켜요</li>
+<li>영상은 소리보다 계산과 데이터가 훨씬 많이 들어요 (2018)</li>
 </ol>
-<p class="more">모임은 <a href="{{ '/2026/11/30/discord-connections/' | relative_url }}">1편</a>에서 봐요 · 참고: <a href="https://discord.com/blog/how-discord-handles-two-and-half-million-concurrent-voice-users-using-webrtc">Discord: 음성 (2018)</a></p>
+<p class="more">모임은 <a href="{{ '/2026/11/30/discord-connections/' | relative_url }}">1편</a>에서 봐요 · 참고: <a href="https://discord.com/blog/how-discord-handles-two-and-half-million-concurrent-voice-users-using-webrtc">Discord: 음성 (2018)</a> · <a href="https://support.discord.com/hc/en-us/articles/360041721052-Video-Calls">Discord 도움말: 영상 통화</a></p>
 </section>
 
 <section class="slide">
@@ -179,8 +180,8 @@ summary: "Discord 음성방에서 앱은 소리를 중계 서버에 올리고 �
 </section>
 
 <section class="slide">
-<h3>Discord 중계 서버는 섞지 않고 전해요</h3>
-<svg class="dg" viewBox="0 0 400 580" role="img" aria-label="맨 위는 앱이 마이크 소리를 압축해 작게 만드는 그림. 아래 두 카드는 민지, 준호, 수아의 압축한 소리를 지우 앱에 보내는 두 중계 서버를 비교한다. 섞는 서버는 압축을 풀어 합친 뒤 다시 압축해 하나를 보낸다. Discord의 넘기는 서버는 압축을 풀지 않고 세 소리를 각각 보낸다">
+<h3>Discord 중계 서버는 합치지 않고 전달해요</h3>
+<svg class="dg" viewBox="0 0 400 580" role="img" aria-label="맨 위는 앱이 마이크 소리를 압축해 작게 만드는 그림. 아래 두 카드는 민지, 준호, 수아의 압축한 소리를 지우 앱에 보내는 두 중계 서버를 비교한다. 합치는 서버는 압축을 풀어 합친 뒤 다시 압축해 하나를 보낸다. Discord의 전달하는 서버는 압축을 풀지 않고 세 소리를 각각 보낸다">
 <defs><marker id="vc4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="98" rx="12"/>
 <text class="label center" x="200" y="28">앱은 소리를 압축해 보내요</text>
@@ -193,7 +194,7 @@ summary: "Discord 음성방에서 앱은 소리를 중계 서버에 올리고 �
 <rect class="kafka" x="322" y="46" width="60" height="32" rx="6"/>
 <text class="chip" x="352" y="62">작아짐</text>
 <rect class="line" x="6" y="112" width="388" height="226" rx="12"/>
-<text class="label center" x="200" y="134">섞는 중계 서버 (MCU)</text>
+<text class="label center" x="200" y="134">합치는 중계 서버 (MCU)</text>
 <text class="chip" x="140" y="160">압축한 소리</text>
 <text class="chip" x="44" y="196">민지</text>
 <circle class="box" cx="100" cy="196" r="18"/><use class="ic" href="#i-mic" x="89" y="185" width="23" height="23"/>
@@ -212,7 +213,7 @@ summary: "Discord 음성방에서 앱은 소리를 중계 서버에 올리고 �
 <path class="line" d="M248,246 L322,246" marker-end="url(#vc4)"/>
 <text class="chip" x="284" y="228">합친 1개</text>
 <rect class="line" x="6" y="346" width="388" height="226" rx="12"/>
-<text class="label center" x="200" y="368">넘기는 중계 서버 (SFU): Discord</text>
+<text class="label center" x="200" y="368">전달하는 중계 서버 (SFU): Discord</text>
 <text class="chip" x="140" y="394">압축한 소리</text>
 <text class="chip" x="44" y="430">민지</text>
 <circle class="box" cx="100" cy="430" r="18"/><use class="ic" href="#i-mic" x="89" y="419" width="23" height="23"/>
@@ -226,22 +227,22 @@ summary: "Discord 음성방에서 앱은 소리를 중계 서버에 올리고 �
 <circle class="kafka" cx="220" cy="480" r="26"/><use class="ic" href="#i-server" x="204" y="464" width="33" height="33"/>
 <circle class="box" cx="350" cy="480" r="24"/><use class="ic" href="#i-user-round" x="335" y="465" width="31" height="31"/>
 <text class="chip" x="350" y="524">지우 앱</text>
-<text class="chip" x="220" y="526">안 풀고 넘겨요</text>
+<text class="chip" x="220" y="526">안 풀고 전달해요</text>
 <path class="line" d="M245,466 L324,466" marker-end="url(#vc4)"/>
 <path class="line" d="M248,480 L322,480" marker-end="url(#vc4)"/>
 <path class="line" d="M245,494 L324,494" marker-end="url(#vc4)"/>
 <text class="chip" x="284" y="448">따로 3개</text>
 </svg>
 <ol class="steps">
-<li>섞으면 서버 일이 늘고 소리가 늦어져요</li>
-<li>안 섞으면 지우 앱이 여러 소리를 풀어 틀어요</li>
+<li>합치면 서버 일이 늘고 소리가 늦어져요</li>
+<li>안 합치면 지우 앱이 여러 소리를 풀어 틀어요</li>
 </ol>
 <p class="more">참고: <a href="https://docs.discord.com/developers/topics/voice-connections">음성 연결 문서(개발자용)</a> · <a href="https://www.rfc-editor.org/rfc/rfc7667.html">RTP 구성 명세 RFC 7667</a> · <a href="https://discord.com/blog/how-discord-handles-two-and-half-million-concurrent-voice-users-using-webrtc">Discord: 음성 (2018)</a> · <a href="https://discord.com/blog/discord-patch-notes-february-4-2026">패치 노트 (2026년 2월: Rust 전환)</a></p>
 </section>
 
 <section class="slide">
 <h3>민지 앱은 갈 중계 서버부터 안내받아요</h3>
-<svg class="dg" viewBox="0 0 400 492" role="img" aria-label="위 그림에서 민지 앱은 어느 중계 서버인지 몰라 소리를 보내지 못한다. 아래 통화 전 준비 순서 그림에서 담당과 중계 서버는 모두 Discord 쪽이다. 1 민지 앱이 담당에게 음성방에 입장한다고 알리고, 2 담당이 앱에 접속 주소와 입장표를 전하고, 3 앱이 중계 서버에 입장표를 내고, 4 중계 서버가 앱에 소리 보낼 주소를 알린다. 중간 단계 일부는 줄였다">
+<svg class="dg" viewBox="0 0 400 492" role="img" aria-label="위 그림에서 민지 앱은 어느 중계 서버인지 몰라 소리를 보내지 못한다. 아래 통화 전 준비 순서 그림에서 담당과 중계 서버는 모두 Discord 쪽이다. 1 민지 앱이 담당에게 보이스 채널에 입장한다고 알리고, 2 담당이 앱에 접속 주소와 입장표를 전하고, 3 앱이 중계 서버에 입장표를 내고, 4 중계 서버가 앱에 소리 보낼 주소를 알린다. 중간 단계 일부는 줄였다">
 <defs><marker id="vc5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="100" rx="12"/>
 <text class="label center" x="200" y="28">민지 앱은 주소를 몰라 못 보내요</text>
@@ -292,7 +293,7 @@ summary: "Discord 음성방에서 앱은 소리를 중계 서버에 올리고 �
 
 <section class="slide">
 <h3>조용한 앱이 안 보내면 서버가 덜 보내요</h3>
-<svg class="dg" viewBox="0 0 400 510" role="img" aria-label="네 사람이 있는 음성방에서 중계 서버가 내보내는 소리 수를 비교한 그림. 위는 네 앱이 모두 소리를 보내서 민지, 준호, 수아, 지우 앱이 각각 다른 세 사람의 소리 3개를 받아 서버가 모두 12개를 내보낸다. 아래는 민지 앱만 보내고 나머지는 조용해서 준호, 수아, 지우 앱이 1개씩 받고 민지 앱은 0개라 서버가 3개를 내보낸다. 인원은 설명용 예시다">
+<svg class="dg" viewBox="0 0 400 510" role="img" aria-label="네 사람이 있는 보이스 채널에서 중계 서버가 내보내는 소리 수를 비교한 그림. 위는 네 앱이 모두 소리를 보내서 민지, 준호, 수아, 지우 앱이 각각 다른 세 사람의 소리 3개를 받아 서버가 모두 12개를 내보낸다. 아래는 민지 앱만 보내고 나머지는 조용해서 준호, 수아, 지우 앱이 1개씩 받고 민지 앱은 0개라 서버가 3개를 내보낸다. 인원은 설명용 예시다">
 <defs><marker id="vc6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="226" rx="12"/>
 <text class="label center" x="200" y="28">모두 보내면 서버는 12개를 보내요</text>
@@ -417,49 +418,62 @@ summary: "Discord 음성방에서 앱은 소리를 중계 서버에 올리고 �
 
 <section class="slide">
 <h3>가까운 서버가 모두에게 빠르진 않아요</h3>
-<svg class="dg" viewBox="0 0 400 588" role="img" aria-label="2025년 2월 아이슬란드의 레이캬비크에 중계 서버를 둔 시험. 위는 아이슬란드 사람의 앱이 두기 전에는 네덜란드 로테르담 서버까지 먼 길을 가고, 둔 뒤에는 가까운 아이슬란드 서버를 쓰는 그림. 가운데는 예시 장면으로, 아이슬란드 사람이 독일 3명과의 음성방을 열어 아이슬란드 서버에 잡히면 독일 사람들이 먼 길로 보낸다. 아래 공개 수치는 두기 전과 비교해 아이슬란드끼리는 핑이 9퍼센트 줄었고, 아이슬란드 서버에 잡힌 여러 지역 음성방의 아이슬란드 밖 사람은 핑이 2.7배가 됐다는 것이다">
+<svg class="dg" viewBox="0 0 400 608" role="img" aria-label="아이슬란드에 있는 A와 독일에 있는 B, C, D가 같은 보이스 채널에서 말하는 예를 2025년 2월 아이슬란드 서버 시험의 전과 후로 비교한 그림. 새 서버 전에는 채널이 네덜란드의 로테르담 서버를 써서 B의 소리가 독일에서 가까운 곳을 거쳐 A, C, D에게 간다. 새 서버 후에 A가 연 채널이 아이슬란드의 레이캬비크 서버로 정해지면 B의 소리가 아이슬란드까지 갔다가 A, C, D에게 간다. 로테르담 서버는 없어지지 않았지만 이 채널은 쓰지 않는다. 아래 공개 수치는 새 서버를 만든 뒤 아이슬란드끼리는 핑이 9퍼센트 줄었고, 아이슬란드 서버를 쓴 여러 지역 채널의 아이슬란드 밖 사람은 핑이 2.7배가 됐다는 것이다">
 <defs><marker id="vc8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="184" rx="12"/>
-<text class="label center" x="200" y="28">아이슬란드에도 서버를 뒀어요</text>
-<text class="chip" x="46" y="70">두기 전</text>
-<circle class="box" cx="110" cy="70" r="16"/><use class="ic" href="#i-user-round" x="100" y="60" width="20" height="20"/>
-<path class="line" d="M130,70 L292,70" marker-end="url(#vc8)"/>
-<text class="chip" x="210" y="54">먼 길</text>
-<circle class="kafka" cx="314" cy="70" r="18"/><use class="ic" href="#i-server" x="303" y="59" width="23" height="23"/>
-<text class="chip" x="314" y="100">로테르담(네덜란드)</text>
-<text class="chip" x="46" y="130">둔 뒤</text>
-<circle class="box" cx="110" cy="130" r="16"/><use class="ic" href="#i-user-round" x="100" y="120" width="20" height="20"/>
-<path class="line" d="M130,130 L220,130" marker-end="url(#vc8)"/>
-<text class="chip" x="175" y="114">가까움</text>
-<circle class="kafka" cx="242" cy="130" r="18"/><use class="ic" href="#i-server" x="231" y="119" width="23" height="23"/>
-<text class="chip" x="320" y="130">레이캬비크</text>
-<text class="small" x="200" y="170">레이캬비크는 아이슬란드의 도시</text>
-<rect class="line" x="6" y="198" width="388" height="280" rx="12"/>
-<text class="label center" x="200" y="220">예: 아이슬란드 사람이 방을 열면</text>
-<circle class="box" cx="70" cy="254" r="18"/><use class="ic" href="#i-user-round" x="59" y="243" width="23" height="23"/>
-<text class="chip" x="136" y="254">아이슬란드 1</text>
-<path class="line" d="M70,274 L70,300" marker-end="url(#vc8)"/>
-<circle class="kafka" cx="70" cy="326" r="22"/><use class="ic" href="#i-server" x="56" y="312" width="28" height="28"/>
-<text class="chip" x="70" y="362">레이캬비크</text>
-<text class="chip" x="80" y="386">방이 여기 잡힘</text>
-<circle class="bad" cx="334" cy="266" r="18"/><use class="ic" href="#i-user-round" x="323" y="255" width="23" height="23"/>
-<text class="chip" x="334" y="296">독일 1</text>
-<circle class="bad" cx="334" cy="324" r="18"/><use class="ic" href="#i-user-round" x="323" y="313" width="23" height="23"/>
-<text class="chip" x="334" y="354">독일 2</text>
-<circle class="bad" cx="334" cy="382" r="18"/><use class="ic" href="#i-user-round" x="323" y="371" width="23" height="23"/>
-<text class="chip" x="334" y="412">독일 3</text>
-<path class="line" d="M312,266 L98,316" marker-end="url(#vc8)"/>
-<path class="line" d="M312,324 L98,328" marker-end="url(#vc8)"/>
-<path class="line" d="M312,382 L108,344" marker-end="url(#vc8)"/>
-<text class="chip" x="248" y="244">먼 길로 보내요</text>
-<rect class="line" x="6" y="486" width="388" height="96" rx="12"/>
-<text class="label center" x="200" y="508">공개 수치 (두기 전과 비교)</text>
-<text class="chip" x="200" y="534">아이슬란드끼리: 핑 9% 감소</text>
-<text class="alert" x="200" y="560">섞인 방의 나라 밖 사람: 핑 2.7배</text>
+<rect class="line" x="6" y="6" width="388" height="214" rx="12"/>
+<text class="label center" x="200" y="28">새 서버 전: 로테르담을 써요</text>
+<text class="chip" x="44" y="56">아이슬란드</text>
+<text class="chip" x="348" y="56">독일</text>
+<circle class="box" cx="44" cy="116" r="18"/><use class="ic" href="#i-user-round" x="33" y="105" width="23" height="23"/>
+<text class="chip" x="44" y="148">A</text>
+<circle class="bad" cx="348" cy="84" r="18"/><use class="ic" href="#i-user-round" x="337" y="73" width="23" height="23"/>
+<text class="chip" x="382" y="84">B</text>
+<circle class="bad" cx="348" cy="124" r="18"/><use class="ic" href="#i-user-round" x="337" y="113" width="23" height="23"/>
+<text class="chip" x="382" y="124">C</text>
+<circle class="bad" cx="348" cy="164" r="18"/><use class="ic" href="#i-user-round" x="337" y="153" width="23" height="23"/>
+<text class="chip" x="382" y="164">D</text>
+<circle class="kafka" cx="256" cy="124" r="22"/><use class="ic" href="#i-server" x="242" y="110" width="28" height="28"/>
+<text class="chip" x="256" y="184">로테르담(네덜란드)</text>
+<text class="chip" x="262" y="66">① B가 말해요</text>
+<text class="chip" x="130" y="96">② 서버가 나눠 줘요</text>
+<path class="line" d="M328,86 L277,113" marker-end="url(#vc8)"/>
+<path class="line" d="M232,122 L66,117" marker-end="url(#vc8)"/>
+<path class="line" d="M280,124 L326,124" marker-end="url(#vc8)"/>
+<path class="line" d="M276,134 L328,159" marker-end="url(#vc8)"/>
+<text class="chip" x="200" y="206">B 소리가 독일 가까이로 가요</text>
+<rect class="line" x="6" y="228" width="388" height="270" rx="12"/>
+<text class="label center" x="200" y="250">새 서버 후: A가 같은 채널을 열면</text>
+<text class="chip" x="44" y="278">아이슬란드</text>
+<text class="chip" x="348" y="278">독일</text>
+<circle class="box" cx="44" cy="338" r="18"/><use class="ic" href="#i-user-round" x="33" y="327" width="23" height="23"/>
+<text class="chip" x="44" y="370">A</text>
+<circle class="bad" cx="348" cy="306" r="18"/><use class="ic" href="#i-user-round" x="337" y="295" width="23" height="23"/>
+<text class="chip" x="382" y="306">B</text>
+<circle class="bad" cx="348" cy="346" r="18"/><use class="ic" href="#i-user-round" x="337" y="335" width="23" height="23"/>
+<text class="chip" x="382" y="346">C</text>
+<circle class="bad" cx="348" cy="386" r="18"/><use class="ic" href="#i-user-round" x="337" y="375" width="23" height="23"/>
+<text class="chip" x="382" y="386">D</text>
+<circle class="kafka" cx="130" cy="346" r="22"/><use class="ic" href="#i-server" x="116" y="332" width="28" height="28"/>
+<text class="chip" x="130" y="406">레이캬비크(아이슬란드)</text>
+<text class="chip" x="250" y="296">① B가 말해요</text>
+<text class="chip" x="100" y="306">② 서버가 나눠 줘요</text>
+<path class="line" d="M328,306 L153,340" marker-end="url(#vc8)"/>
+<path class="line" d="M108,345 L66,340" marker-end="url(#vc8)"/>
+<path class="line" d="M154,346 L326,346" marker-end="url(#vc8)"/>
+<path class="line" d="M152,355 L328,383" marker-end="url(#vc8)"/>
+<circle class="line dash" cx="224" cy="434" r="18"/><use class="ic" href="#i-server" x="213" y="423" width="23" height="23"/>
+<text class="chip" x="316" y="434">로테르담: 안 써요</text>
+<text class="alert" x="200" y="476">B 소리가 아이슬란드를 다녀와요</text>
+<rect class="line" x="6" y="506" width="388" height="96" rx="12"/>
+<text class="label center" x="200" y="528">새 서버를 만든 뒤 핑 변화</text>
+<text class="chip" x="200" y="554">아이슬란드끼리: 핑 9% 감소</text>
+<text class="alert" x="200" y="580">이런 채널의 아이슬란드 밖 사람: 핑 2.7배</text>
+<circle class="packet" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M328,86 L277,113 M280,124 L326,124"/></circle>
+<circle class="packet" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M328,306 L153,340 M154,346 L326,346"/></circle>
 </svg>
 <ol class="steps">
 <li>핑은 데이터가 갔다 오는 데 걸리는 시간이에요</li>
-<li>음성방 하나는 중계 서버 하나가 맡아요 (2026)</li>
+<li>보이스 채널 하나는 중계 서버 하나가 맡아요 (2026)</li>
 <li>그래서 참여자 위치를 보고 서버를 골라야 해요</li>
 </ol>
 <p class="more">참고: <a href="https://discord.com/blog/how-we-moved-discord-voice-to-the-edge">Discord: 음성을 Cloudflare 망으로 옮기기 (2026)</a></p>
@@ -566,7 +580,7 @@ summary: "Discord 음성방에서 앱은 소리를 중계 서버에 올리고 �
 <h2 class="slide-group-title">정리: 전체 흐름과 판단</h2>
 
 <section class="slide">
-<h3>음성방의 소리는 이 길로 가요</h3>
+<h3>보이스 채널의 소리는 이 길로 가요</h3>
 <svg class="dg" viewBox="0 0 400 390" role="img" aria-label="1 담당이 민지 앱에 중계 서버를 안내한다. 2 민지가 말하면 앱이 소리를 잠근다. 3 앱이 중계 서버에 UDP로 올린다. 4 중계 서버가 속을 열지 않고 준호 앱과 수아 앱에 보낸다. 5 두 앱이 풀어서 튼다. 준비 단계 일부는 줄였다">
 <defs><marker id="vc11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="378" rx="12"/>
@@ -601,22 +615,22 @@ summary: "Discord 음성방에서 앱은 소리를 중계 서버에 올리고 �
 </section>
 
 <section class="slide">
-<h3>직접 연결과 섞기도 맞는 때가 있어요</h3>
-<svg class="dg" viewBox="0 0 400 358" role="img" aria-label="세 방식이 맞는 때와 대가. 직접 연결은 둘뿐이라 한 번만 보낼 때 맞지만 상대가 내 IP 주소를 알게 된다. 섞는 중계 서버는 받는 앱이 소리 하나만 풀어야 할 때 맞지만 서버가 압축을 풀고 합쳐 다시 압축한다. Discord의 넘기는 중계 서버는 여럿인데 서버에서 섞지 않을 때 맞지만 받는 앱이 소리를 따로 푼다">
+<h3>직접 연결과 합치기도 맞는 때가 있어요</h3>
+<svg class="dg" viewBox="0 0 400 358" role="img" aria-label="세 방식이 맞는 때와 대가. 직접 연결은 둘뿐이라 한 번만 보낼 때 맞지만 상대가 내 IP 주소를 알게 된다. 합치는 중계 서버는 받는 앱이 소리 하나만 풀어야 할 때 맞지만 서버가 압축을 풀고 합쳐 다시 압축한다. Discord의 전달하는 중계 서버는 여럿인데 서버에서 합치지 않을 때 맞지만 받는 앱이 소리를 따로 푼다">
 <rect class="line" x="6" y="6" width="388" height="110" rx="12"/>
 <text class="label center" x="200" y="28">직접 연결</text>
 <circle class="box" cx="42" cy="72" r="20"/><use class="ic" href="#i-user-round" x="29" y="59" width="26" height="26"/>
 <text class="chip" x="228" y="62">맞을 때: 둘뿐이라 한 번만 보낼 때</text>
 <text class="alert" x="228" y="92">대가: 상대가 내 IP를 알게 돼요</text>
 <rect class="line" x="6" y="124" width="388" height="110" rx="12"/>
-<text class="label center" x="200" y="146">섞는 중계 서버</text>
+<text class="label center" x="200" y="146">합치는 중계 서버</text>
 <circle class="kafka" cx="42" cy="190" r="20"/><use class="ic" href="#i-server" x="29" y="177" width="26" height="26"/>
 <text class="chip" x="228" y="180">맞을 때: 받는 앱이 하나만 풀어야 할 때</text>
 <text class="alert" x="228" y="210">대가: 서버가 풀고 합쳐 다시 압축해요</text>
 <rect class="line" x="6" y="242" width="388" height="110" rx="12"/>
-<text class="label center" x="200" y="264">넘기는 중계 서버: Discord</text>
+<text class="label center" x="200" y="264">전달하는 중계 서버: Discord</text>
 <circle class="kafka" cx="42" cy="308" r="20"/><use class="ic" href="#i-server" x="29" y="295" width="26" height="26"/>
-<text class="chip" x="228" y="298">맞을 때: 여럿인데 서버에서 안 섞을 때</text>
+<text class="chip" x="228" y="298">맞을 때: 여럿인데 서버에서 안 합칠 때</text>
 <text class="alert" x="228" y="328">대가: 받는 앱이 소리를 따로 풀어요</text>
 </svg>
 <ol class="steps">

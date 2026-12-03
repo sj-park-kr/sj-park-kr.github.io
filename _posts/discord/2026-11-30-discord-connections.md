@@ -6,6 +6,7 @@ date: 2026-11-30 00:00:00 +0900
 series: discord
 episode: 1
 summary: "Discord는 접속마다 가벼운 담당을 하나씩 두고 여러 컴퓨터에 나눠요. 위치는 계산으로 찾고 한곳에 몰리는 조회는 수를 제한해 막아요."
+youtube: aNLHx3oJK9s
 ---
 
 <div class="lesson lesson-hierarchy storybook">

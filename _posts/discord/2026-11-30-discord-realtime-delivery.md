@@ -6,6 +6,7 @@ date: 2026-11-30 00:10:00 +0900
 series: discord
 episode: 2
 summary: "Discord는 모임마다 반장을 두고 접속한 사람에게 새 글을 전해요. 사람이 많아지면 반장의 일을 묶고 줄이고 나눠요."
+youtube: ov8B-EGi7Os
 ---
 
 <div class="lesson lesson-hierarchy storybook">

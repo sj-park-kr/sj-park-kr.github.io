@@ -6,6 +6,7 @@ date: 2026-12-01 00:00:00 +0900
 series: discord
 episode: 3
 summary: "지난 대화는 화면 맨 위 글보다 오래된 글부터 이어 봐요. Discord가 2023년에 공개한 구조에서는 같은 공지를 동시에 찾으면 보관소에서 한 번만 읽어요."
+youtube: USswas6NUbw
 ---
 
 <div class="lesson lesson-hierarchy storybook">
