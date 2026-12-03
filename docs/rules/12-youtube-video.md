@@ -11,6 +11,20 @@
 5. 승인되면 글 경로와 함께 업로드 스크립트를 실행한다. 공개 재생이 되고 채널 쇼츠 목록에 영상이 나타나면 썸네일을 올린다. 채널의 쇼츠 카드와 개별 쇼츠 링크 미리보기에서 모두 맞춤 썸네일이 확인돼야 글을 연결한다.
 6. 스크립트가 글 front matter의 `youtube:`에 영상 ID를 넣는다. 그러면 글 맨 위, 한 줄 요약 앞에 영상이 뜬다. 최종 보고에 `https://www.youtube.com/shorts/<ID>` 링크를 쓴다.
 
+### 썸네일 시리즈 마크
+2026-12-03 사용자가 같은 시리즈임을 알 수 있게 썸네일에 시리즈 마크(Kafka면 Kafka, Discord면 Discord)를 두기로 했다. 모든 썸네일에 넣는다. 흰 배지로 얹는 방식은 "보기 별로"라고 해서 쓰지 않는다.
+
+- 위치는 노란 부제 말풍선 안, 문구 바로 왼쪽이다. 흰 상자·원·테두리 없이 로고 모양만 글자 높이나 조금 크게 둔다.
+- 이미지 생성 단계에서 넣는다. `node scripts/series-logo.mjs <시리즈 id> <출력.png>`로 원본 로고 PNG를 뽑아 참고 이미지로 함께 보낸다. 프롬프트에는 로고 모양과 색을 그대로 옮기고 다른 곳에는 로고를 그리지 말라고 쓴다.
+- 생성한 뒤 로고 부분을 확대해 원본과 대조한다. 모양이나 색이 다르면 다시 생성한다.
+
+### 썸네일 번짐 막기
+2026-12-03 Discord 4편 썸네일의 문구 뒤가 여러 겹으로 겹쳐 보였다. 참고로 보낸 2편 썸네일에도 같은 번짐이 있어, 참고 이미지를 따라 그린 것으로 추정한다.
+
+- 썸네일 생성 프롬프트에 항상 이 문장을 넣는다: `Text and pill edges must be crisp and clean: one solid dark outline and one simple drop shadow only. No glow, no halo, no purple or red color fringe, no doubled or ghosted edges, no over-sharpening. Do not copy any blur or fringe artifacts from the reference image.`
+- 참고 이미지는 글자 테두리가 또렷한 썸네일을 고른다. 앞 편에 번짐이 있으면 같은 시리즈의 또렷한 편을 쓴다.
+- 생성한 뒤 제목과 부제 부분을 확대해 번짐을 확인한다.
+
 ### 대본 쓰는 법
 2026-11-29 사용자가 "그냥 글을 읽는 것 같다"고 한 뒤, 이야기로 푼 Redis 3편 영상을 보고 "이 형태가 너무 좋다"고 했다. 이 형식을 기본으로 한다. 기준 예시는 `_motion/redis-persistence/`의 `generate.mjs`(대본)와 `motion.js`(장면)다.
 
