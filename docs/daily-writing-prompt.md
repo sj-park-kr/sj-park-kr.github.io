@@ -59,6 +59,7 @@ Orca CLI의 `automations` 가이드에서 `daily`, `--time`, 기존 workspace, `
 - _motion/<슬러그>/에 MP4, thumbnail.png, youtube.md와 제작 원본을 남겨 영상과 썸네일을 공개 전 검토받는다. 승인 대기 상태에서는 현재 파일과 다음 단계를 보고한다.
 - 공개 승인을 받으면 node scripts/youtube-upload.mjs _motion/<슬러그> public <글 경로>를 실행한다. 이 명령이 공개 재생과 쇼츠 미리보기 썸네일을 확인하고 글에 연결한다. 영상 ID가 기록된 경우 같은 명령으로 이어가며, 다시 올리지 않는다.
 - 완료 보고에 공개 쇼츠 링크와 글 경로를 적는다. 커밋과 push는 요청받았을 때 수행한다.
+- push했으면 docs/rules/14-google-indexing.md대로 색인 생성을 요청한다. push 전이면 진행 표에 "대기"로 추가하고 보고한다.
 ```
 
 ## 운영상 전제

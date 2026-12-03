@@ -7,7 +7,9 @@
 ## 진행 상태
 
 - 신청 완료: 1~15번 (1~5번 2026-11-29, 6~15번 2026-11-30, 사용자 확인)
-- 다음 시작: **16번부터**.
+- 추가 신청 완료: 28~31번 (Discord 4·5편, Uber 1·2편, 2026-12-02 사용자 확인)
+- 신청 완료: 16~24번 (2026-12-03, 스크립트). 25번에서 일일 할당량 초과.
+- 다음 시작: **25번부터**.
 
 ## 신청 순서
 
@@ -30,18 +32,32 @@
 | 13 | Docker 5 | https://sj-park-kr.github.io/2026/11/15/image-layers-build-cache/ | 완료 |
 | 14 | Redis 1 | https://sj-park-kr.github.io/2026/11/16/why-cache/ | 완료 |
 | 15 | Redis 2 | https://sj-park-kr.github.io/2026/11/16/data-types/ | 완료 |
-| 16 | Kubernetes 1 | https://sj-park-kr.github.io/2026/11/17/why-kubernetes/ | 대기 |
-| 17 | Network 1 | https://sj-park-kr.github.io/2026/11/18/http-request-response/ | 대기 |
-| 18 | Network 2 | https://sj-park-kr.github.io/2026/11/19/cookie-session-token/ | 대기 |
-| 19 | Network 3 | https://sj-park-kr.github.io/2026/11/19/dns/ | 대기 |
-| 20 | Network 4 | https://sj-park-kr.github.io/2026/11/20/https-tls/ | 대기 |
-| 21 | Network 5 | https://sj-park-kr.github.io/2026/11/20/cors/ | 대기 |
-| 22 | Network 6 | https://sj-park-kr.github.io/2026/11/23/websocket/ | 대기 |
-| 23 | Network 7 | https://sj-park-kr.github.io/2026/11/23/load-balancer/ | 대기 |
-| 24 | Kubernetes 2 | https://sj-park-kr.github.io/2026/11/24/service/ | 대기 |
+| 16 | Kubernetes 1 | https://sj-park-kr.github.io/2026/11/17/why-kubernetes/ | 완료 |
+| 17 | Network 1 | https://sj-park-kr.github.io/2026/11/18/http-request-response/ | 완료 |
+| 18 | Network 2 | https://sj-park-kr.github.io/2026/11/19/cookie-session-token/ | 완료 |
+| 19 | Network 3 | https://sj-park-kr.github.io/2026/11/19/dns/ | 완료 |
+| 20 | Network 4 | https://sj-park-kr.github.io/2026/11/20/https-tls/ | 완료 |
+| 21 | Network 5 | https://sj-park-kr.github.io/2026/11/20/cors/ | 완료 |
+| 22 | Network 6 | https://sj-park-kr.github.io/2026/11/23/websocket/ | 완료 |
+| 23 | Network 7 | https://sj-park-kr.github.io/2026/11/23/load-balancer/ | 완료 |
+| 24 | Kubernetes 2 | https://sj-park-kr.github.io/2026/11/24/service/ | 완료 |
 | 25 | Redis 3 | https://sj-park-kr.github.io/2026/11/25/redis-persistence/ | 대기 |
 | 26 | Kubernetes 3 | https://sj-park-kr.github.io/2026/11/26/deployment-rolling-update/ | 대기 |
 | 27 | Redis 4 | https://sj-park-kr.github.io/2026/11/29/redis-replication/ | 대기 |
+| 28 | Discord 4 | https://sj-park-kr.github.io/2026/12/02/discord-message-search/ | 완료 |
+| 29 | Discord 5 | https://sj-park-kr.github.io/2026/12/02/discord-voice-video/ | 완료 |
+| 30 | Uber 1 | https://sj-park-kr.github.io/2026/12/02/uber-location-ingest/ | 완료 |
+| 31 | Uber 2 | https://sj-park-kr.github.io/2026/12/02/uber-nearby-drivers/ | 완료 |
+| 32 | Redis 5 | https://sj-park-kr.github.io/2026/11/29/redis-cluster/ | 대기 |
+| 33 | Discord 1 | https://sj-park-kr.github.io/2026/11/30/discord-connections/ | 대기 |
+| 34 | Discord 2 | https://sj-park-kr.github.io/2026/11/30/discord-realtime-delivery/ | 대기 |
+| 35 | Redis 6 | https://sj-park-kr.github.io/2026/11/30/redis-pubsub/ | 대기 |
+| 36 | Redis 7 | https://sj-park-kr.github.io/2026/11/30/redis-distributed-lock/ | 대기 |
+| 37 | Redis 8 | https://sj-park-kr.github.io/2026/11/30/redis-slow-commands/ | 대기 |
+| 38 | Redis 9 | https://sj-park-kr.github.io/2026/11/30/redis-transaction-lua-pipeline/ | 대기 |
+| 39 | Discord 3 | https://sj-park-kr.github.io/2026/12/01/discord-message-history/ | 대기 |
+| 40 | Redis 10 | https://sj-park-kr.github.io/2026/12/01/redis-rate-limiting/ | 대기 |
+| 41 | Uber 3 | https://sj-park-kr.github.io/2026/12/03/uber-dispatch-matching/ | 대기 |
 
 ## 주의
 

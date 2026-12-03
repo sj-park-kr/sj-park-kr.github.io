@@ -20,6 +20,7 @@ Claude와 Codex의 공통 진입점이다. 세부 규칙은 `docs/`에서만 관
 | 작성자 질문 추가·수정 | [작성자 질문](docs/rules/09-author-questions.md) |
 | 글 작성·수정 완료 (양식 검토 → 초보자 페르소나 검토, 둘 다 서브에이전트 필수), 검증·게시 준비 | [검토 규칙](docs/rules/08-review.md) |
 | 새 글을 만들 때 함께 진행하는 쇼츠 제작, 음성·썸네일 확인, 유튜브 공개·예약, 글에 영상 연결 | [영상 제작과 유튜브 업로드](docs/rules/12-youtube-video.md) |
+| 새 글을 push한 뒤(반드시 실행), 구글 색인 생성을 요청할 때 | [구글 색인 생성 요청](docs/rules/14-google-indexing.md) |
 | Claude·Codex에서 작성·조사·검토 모델을 정할 때 | [작업별 모델](docs/rules/11-agent-models.md) |
 | 매일 자동으로 새 글 작성 | [자동화 프롬프트와 설정](docs/daily-writing-prompt.md) |
 | 새 글 작성·기존 글 수정·검토, 사용자가 "이해가 안 된다"고 했을 때 (사례 갱신) | [독자가 막힌 이유](docs/rules/13-reader-pitfalls.md) |
