@@ -6,6 +6,7 @@ date: 2026-12-02 22:30:00 +0900
 series: discord
 episode: 5
 summary: "Discord 보이스 채널에서 앱은 소리를 중계 서버에 올리고 서버가 나눠 줘요. 2026년 3월부터 Stage 채널이 아니면 서버도 소리와 화면 내용을 열 수 없어요."
+youtube: Rxt_xqYf4jY
 ---
 
 <div class="lesson lesson-hierarchy storybook">
