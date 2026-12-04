@@ -19,6 +19,7 @@ summary: "Discord 보이스 채널에서 앱은 소리를 중계 서버에 올�
 <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></symbol>
 <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-lock-open" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
 </defs>
 </svg>
 
@@ -481,13 +482,13 @@ summary: "Discord 보이스 채널에서 앱은 소리를 중계 서버에 올�
 </div>
 
 <div class="slide-group">
-<h2 class="slide-group-title">지키기: 엿보기와 서버 고장</h2>
+<h2 class="slide-group-title">지키기: 엿보기, 주소, 서버 고장</h2>
 
 <section class="slide">
 <h3>2026년 3월부턴 서버도 내용을 못 열어요</h3>
-<svg class="dg" viewBox="0 0 400 408" role="img" aria-label="잠그는 구간을 비교한 그림. 위 예전 방식은 민지 앱과 서버 사이, 서버와 준호 앱 사이를 따로 잠가 중계 서버에서 내용을 볼 수 있다. 아래 DAVE는 민지 앱부터 준호 앱까지 한 번에 이어지는 잠금을 더해 중계 서버는 내용을 보지 못한다. 여는 열쇠는 Discord도 모른다">
+<svg class="dg" viewBox="0 0 400 418" role="img" aria-label="민지가 한 말 안녕이 중계 서버를 거쳐 준호에게 가는 동안 어디서 잠겨 있는지 비교한 그림. 위 예전 방식은 민지 앱에서 서버까지 잠긴 채 가고, 중계 서버에서 잠금이 풀려 안녕이 보이고, 다시 잠겨 준호 앱으로 간다. 아래 DAVE는 민지 앱부터 준호 앱까지 한 번에 이어지는 잠금을 더해 중계 서버에서도 알아볼 수 없는 글자로 남는다. 여는 열쇠는 Discord도 모른다. 안녕과 알아볼 수 없는 글자는 설명용 예시다">
 <defs><marker id="vc9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="184" rx="12"/>
+<rect class="line" x="6" y="6" width="388" height="188" rx="12"/>
 <text class="label center" x="200" y="28">전에는: 서버까지만 잠가요</text>
 <text class="chip" x="52" y="58">민지 앱</text>
 <circle class="box" cx="52" cy="94" r="24"/><use class="ic" href="#i-user-round" x="37" y="79" width="31" height="31"/>
@@ -497,29 +498,31 @@ summary: "Discord 보이스 채널에서 앱은 소리를 중계 서버에 올�
 <circle class="box" cx="348" cy="94" r="24"/><use class="ic" href="#i-user-round" x="333" y="79" width="31" height="31"/>
 <path class="line" d="M80,94 L170,94" marker-end="url(#vc9)"/>
 <path class="line" d="M228,94 L318,94" marker-end="url(#vc9)"/>
-<text class="chip" x="124" y="80">소리</text>
-<text class="chip" x="274" y="80">소리</text>
-<path class="line" d="M52,126 L52,138 L188,138 L188,126"/>
-<path class="line" d="M212,126 L212,138 L348,138 L348,126"/>
-<text class="chip" x="120" y="154">앱–서버 잠금</text>
-<text class="chip" x="280" y="154">앱–서버 잠금</text>
-<text class="alert" x="200" y="176">서버가 내용을 볼 수 있어요</text>
-<rect class="line" x="6" y="198" width="388" height="204" rx="12"/>
-<text class="label center" x="200" y="220">DAVE: 앱끼리도 잠가요</text>
-<text class="chip" x="52" y="250">민지 앱</text>
-<circle class="box" cx="52" cy="286" r="24"/><use class="ic" href="#i-user-round" x="37" y="271" width="31" height="31"/>
-<text class="chip" x="200" y="246">중계 서버</text>
-<circle class="kafka" cx="200" cy="286" r="24"/><use class="ic" href="#i-server" x="185" y="271" width="31" height="31"/>
-<text class="chip" x="348" y="250">준호 앱</text>
-<circle class="box" cx="348" cy="286" r="24"/><use class="ic" href="#i-user-round" x="333" y="271" width="31" height="31"/>
-<path class="line" d="M80,286 L170,286" marker-end="url(#vc9)"/>
-<path class="line" d="M228,286 L318,286" marker-end="url(#vc9)"/>
-<text class="chip" x="124" y="272">소리</text>
-<text class="chip" x="274" y="272">소리</text>
-<path class="line" d="M52,318 L52,334 L348,334 L348,318"/>
+<text class="chip" x="124" y="78">잠긴 소리</text>
+<text class="chip" x="274" y="78">잠긴 소리</text>
+<path class="line" d="M52,126 L52,134 L188,134 L188,126"/>
+<path class="line" d="M212,126 L212,134 L348,134 L348,126"/>
+<text class="chip" x="120" y="148">앱–서버 잠금</text>
+<text class="chip" x="280" y="148">앱–서버 잠금</text>
+<text class="alert" x="200" y="178">서버에서 풀려 내용이 보여요</text>
+<g class="packet"><g><rect class="box" x="-34" y="-14" width="68" height="28" rx="6"/><use class="ic" href="#i-lock" x="-29" y="-7" width="14" height="14"/><text class="chip" x="9" y="0">#%&amp;@</text><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.35;0.6" calcMode="discrete" dur="4s" repeatCount="indefinite"/></g><g visibility="hidden"><rect class="bad" x="-34" y="-14" width="68" height="28" rx="6"/><use class="ic" href="#i-lock-open" x="-29" y="-7" width="14" height="14"/><text class="chip" x="9" y="0">안녕</text><animate attributeName="visibility" values="hidden;visible;hidden" keyTimes="0;0.35;0.6" calcMode="discrete" dur="4s" repeatCount="indefinite"/></g><animateMotion path="M80,94 L200,94 L318,94" keyPoints="0;0.504;0.504;1;1" keyTimes="0;0.35;0.6;0.95;1" calcMode="linear" dur="4s" repeatCount="indefinite"/></g>
+<rect class="line" x="6" y="202" width="388" height="210" rx="12"/>
+<text class="label center" x="200" y="224">DAVE: 앱끼리도 잠가요</text>
+<text class="chip" x="52" y="254">민지 앱</text>
+<circle class="box" cx="52" cy="290" r="24"/><use class="ic" href="#i-user-round" x="37" y="275" width="31" height="31"/>
+<text class="chip" x="200" y="250">중계 서버</text>
+<circle class="kafka" cx="200" cy="290" r="24"/><use class="ic" href="#i-server" x="185" y="275" width="31" height="31"/>
+<text class="chip" x="348" y="254">준호 앱</text>
+<circle class="box" cx="348" cy="290" r="24"/><use class="ic" href="#i-user-round" x="333" y="275" width="31" height="31"/>
+<path class="line" d="M80,290 L170,290" marker-end="url(#vc9)"/>
+<path class="line" d="M228,290 L318,290" marker-end="url(#vc9)"/>
+<text class="chip" x="124" y="274">잠긴 소리</text>
+<text class="chip" x="274" y="274">잠긴 소리</text>
+<path class="line" d="M52,322 L52,334 L348,334 L348,322"/>
 <text class="chip" x="200" y="350">앱–앱 잠금 (종단 간)</text>
-<text class="chip" x="200" y="370">서버는 내용을 못 봐요</text>
-<text class="small" x="200" y="390">여는 열쇠는 Discord도 몰라요</text>
+<text class="chip" x="200" y="376">서버는 내용을 못 봐요</text>
+<text class="small" x="200" y="396">여는 열쇠는 Discord도 몰라요</text>
+<g class="packet"><rect class="box" x="-34" y="-14" width="68" height="28" rx="6"/><use class="ic" href="#i-lock" x="-29" y="-7" width="14" height="14"/><text class="chip" x="9" y="0">#%&amp;@</text><animateMotion path="M80,290 L200,290 L318,290" keyPoints="0;0.504;0.504;1;1" keyTimes="0;0.35;0.6;0.95;1" calcMode="linear" dur="4s" repeatCount="indefinite"/></g>
 </svg>
 <ol class="steps">
 <li>아래 방식도 서버까지의 잠금은 함께 써요</li>
@@ -527,6 +530,43 @@ summary: "Discord 보이스 채널에서 앱은 소리를 중계 서버에 올�
 <li>Stage 채널(청중에게 발표하는 방)은 예외예요</li>
 </ol>
 <p class="more">참고: <a href="https://discord.com/blog/meet-dave-e2ee-for-audio-video">Discord: DAVE 소개 (2024)</a> · <a href="https://discord.com/blog/every-voice-and-video-call-on-discord-is-now-end-to-end-encrypted">모든 통화 암호화 (2026)</a></p>
+</section>
+
+<section class="slide">
+<h3>서버를 거치면 내 IP가 감춰져요</h3>
+<svg class="dg" viewBox="0 0 400 362" role="img" aria-label="준호에게 어떤 주소가 보이는지 비교한 그림. 위 직접 연결은 민지 앱이 준호 앱에 바로 보내서 준호 쪽에 민지의 IP 주소가 보인다. 아래는 민지 앱이 중계 서버를 거쳐 보내서 준호 쪽에는 서버의 IP 주소만 보인다. 주소는 설명용 예시다">
+<defs><marker id="vc12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="line" x="6" y="6" width="388" height="170" rx="12"/>
+<text class="label center" x="200" y="28">직접 연결: 상대가 내 IP를 알아요</text>
+<text class="chip" x="52" y="56">민지 앱</text>
+<circle class="box" cx="52" cy="94" r="24"/><use class="ic" href="#i-user-round" x="37" y="79" width="31" height="31"/>
+<text class="chip" x="348" y="56">준호 앱</text>
+<circle class="box" cx="348" cy="94" r="24"/><use class="ic" href="#i-user-round" x="333" y="79" width="31" height="31"/>
+<path class="line" d="M80,94 L318,94" marker-end="url(#vc12)"/>
+<text class="chip" x="200" y="78">소리</text>
+<rect class="bad" x="212" y="134" width="174" height="30" rx="6"/><text class="chip" x="299" y="149">민지 IP 203.0.113.7</text>
+<circle class="packet" r="5"><animateMotion dur="2s" repeatCount="indefinite" path="M80,94 L318,94"/></circle>
+<rect class="line" x="6" y="186" width="388" height="170" rx="12"/>
+<text class="label center" x="200" y="208">서버를 거치면: 서버 IP만 보여요</text>
+<text class="chip" x="52" y="236">민지 앱</text>
+<circle class="box" cx="52" cy="274" r="24"/><use class="ic" href="#i-user-round" x="37" y="259" width="31" height="31"/>
+<text class="chip" x="200" y="234">중계 서버</text>
+<circle class="kafka" cx="200" cy="274" r="24"/><use class="ic" href="#i-server" x="185" y="259" width="31" height="31"/>
+<text class="chip" x="348" y="236">준호 앱</text>
+<circle class="box" cx="348" cy="274" r="24"/><use class="ic" href="#i-user-round" x="333" y="259" width="31" height="31"/>
+<path class="line" d="M80,274 L170,274" marker-end="url(#vc12)"/>
+<path class="line" d="M228,274 L318,274" marker-end="url(#vc12)"/>
+<text class="chip" x="124" y="258">소리</text>
+<text class="chip" x="274" y="258">소리</text>
+<rect class="kafka" x="212" y="314" width="174" height="30" rx="6"/><text class="chip" x="299" y="329">서버 IP 198.51.100.1</text>
+<circle class="packet" r="5"><animateMotion dur="2s" repeatCount="indefinite" path="M80,274 L170,274 M228,274 L318,274"/></circle>
+</svg>
+<ol class="steps">
+<li>IP 주소는 인터넷에서 위치를 가리키는 번호예요 (예시)</li>
+<li>IP가 알려지면 접속 폭주 공격(DDoS)을 받을 수 있어요</li>
+<li>Discord는 서버를 거쳐 IP를 감춰요 (2018)</li>
+</ol>
+<p class="more">참고: <a href="https://discord.com/blog/how-discord-handles-two-and-half-million-concurrent-voice-users-using-webrtc">Discord: 음성 (2018)</a></p>
 </section>
 
 <section class="slide">
@@ -573,72 +613,6 @@ summary: "Discord 보이스 채널에서 앱은 소리를 중계 서버에 올�
 <li>새 서버에 붙기 전엔 소리가 갈 곳이 없어요</li>
 </ol>
 <p class="more">참고: <a href="https://discord.com/blog/how-discord-handles-two-and-half-million-concurrent-voice-users-using-webrtc">Discord: 음성 (2018)</a></p>
-</section>
-</div>
-
-<div class="slide-group">
-<h2 class="slide-group-title">정리: 전체 흐름과 판단</h2>
-
-<section class="slide">
-<h3>보이스 채널의 소리는 이 길로 가요</h3>
-<svg class="dg" viewBox="0 0 400 390" role="img" aria-label="1 담당이 민지 앱에 중계 서버를 안내한다. 2 민지가 말하면 앱이 소리를 잠근다. 3 앱이 중계 서버에 UDP로 올린다. 4 중계 서버가 속을 열지 않고 준호 앱과 수아 앱에 보낸다. 5 두 앱이 풀어서 튼다. 준비 단계 일부는 줄였다">
-<defs><marker id="vc11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="378" rx="12"/>
-<circle class="box" cx="48" cy="60" r="22"/><use class="ic" href="#i-plug" x="34" y="46" width="28" height="28"/>
-<text class="chip" x="48" y="98">담당</text>
-<path class="line" d="M72,60 L170,60" marker-end="url(#vc11)"/>
-<text class="chip" x="121" y="42">① 서버 안내</text>
-<circle class="box" cx="200" cy="60" r="28"/><use class="ic" href="#i-user-round" x="182" y="42" width="36" height="36"/>
-<text class="chip" x="290" y="36">민지 앱</text>
-<text class="chip" x="300" y="60">② 앱이 소리를</text>
-<text class="chip" x="300" y="78">잠가요</text>
-<path class="line" d="M200,90 L200,160" marker-end="url(#vc11)"/>
-<text class="chip" x="284" y="126">③ 앱이 UDP로 보내요</text>
-<circle class="kafka" cx="200" cy="192" r="28"/><use class="ic" href="#i-server" x="182" y="174" width="36" height="36"/>
-<text class="chip" x="100" y="192">중계 서버</text>
-<text class="chip" x="310" y="184">④ 서버가 내용을</text>
-<text class="chip" x="310" y="202">안 열고 보내요</text>
-<path class="line" d="M180,216 L116,286" marker-end="url(#vc11)"/>
-<path class="line" d="M220,216 L284,286" marker-end="url(#vc11)"/>
-<circle class="box" cx="100" cy="310" r="26"/><use class="ic" href="#i-user-round" x="84" y="294" width="33" height="33"/>
-<text class="chip" x="100" y="352">준호 앱</text>
-<circle class="box" cx="300" cy="310" r="26"/><use class="ic" href="#i-user-round" x="284" y="294" width="33" height="33"/>
-<text class="chip" x="300" y="352">수아 앱</text>
-<text class="chip" x="200" y="370">⑤ 두 앱이 풀어서 틀어요</text>
-<circle class="packet" r="5"><animateMotion dur="2s" repeatCount="indefinite" path="M200,90 L200,162 M180,216 L116,286"/></circle>
-<circle class="packet" r="5"><animateMotion dur="2s" repeatCount="indefinite" path="M200,90 L200,162 M220,216 L284,286"/></circle>
-</svg>
-<ol class="steps">
-<li>준비는 담당과 하고 소리는 중계 서버로 가요</li>
-</ol>
-<p class="more">참고: <a href="https://docs.discord.com/developers/topics/voice-connections">음성 연결 문서(개발자용)</a> · <a href="https://discord.com/blog/meet-dave-e2ee-for-audio-video">Discord: DAVE 소개 (2024)</a></p>
-</section>
-
-<section class="slide">
-<h3>직접 연결과 합치기도 맞는 때가 있어요</h3>
-<svg class="dg" viewBox="0 0 400 358" role="img" aria-label="세 방식이 맞는 때와 대가. 직접 연결은 둘뿐이라 한 번만 보낼 때 맞지만 상대가 내 IP 주소를 알게 된다. 합치는 중계 서버는 받는 앱이 소리 하나만 풀어야 할 때 맞지만 서버가 압축을 풀고 합쳐 다시 압축한다. Discord의 전달하는 중계 서버는 여럿인데 서버에서 합치지 않을 때 맞지만 받는 앱이 소리를 따로 푼다">
-<rect class="line" x="6" y="6" width="388" height="110" rx="12"/>
-<text class="label center" x="200" y="28">직접 연결</text>
-<circle class="box" cx="42" cy="72" r="20"/><use class="ic" href="#i-user-round" x="29" y="59" width="26" height="26"/>
-<text class="chip" x="228" y="62">맞을 때: 둘뿐이라 한 번만 보낼 때</text>
-<text class="alert" x="228" y="92">대가: 상대가 내 IP를 알게 돼요</text>
-<rect class="line" x="6" y="124" width="388" height="110" rx="12"/>
-<text class="label center" x="200" y="146">합치는 중계 서버</text>
-<circle class="kafka" cx="42" cy="190" r="20"/><use class="ic" href="#i-server" x="29" y="177" width="26" height="26"/>
-<text class="chip" x="228" y="180">맞을 때: 받는 앱이 하나만 풀어야 할 때</text>
-<text class="alert" x="228" y="210">대가: 서버가 풀고 합쳐 다시 압축해요</text>
-<rect class="line" x="6" y="242" width="388" height="110" rx="12"/>
-<text class="label center" x="200" y="264">전달하는 중계 서버: Discord</text>
-<circle class="kafka" cx="42" cy="308" r="20"/><use class="ic" href="#i-server" x="29" y="295" width="26" height="26"/>
-<text class="chip" x="228" y="298">맞을 때: 여럿인데 서버에서 안 합칠 때</text>
-<text class="alert" x="228" y="328">대가: 받는 앱이 소리를 따로 풀어요</text>
-</svg>
-<ol class="steps">
-<li>IP 주소는 인터넷에서 내 위치를 가리키는 번호예요</li>
-<li>IP가 알려지면 접속 폭주 공격(DDoS)을 받을 수 있어요</li>
-<li>Discord는 서버를 거쳐 IP를 감춰요 (2018)</li>
-</ol>
-<p class="more">참고: <a href="https://www.rfc-editor.org/rfc/rfc7667.html">RTP 구성 명세 RFC 7667</a> · <a href="https://discord.com/blog/how-discord-handles-two-and-half-million-concurrent-voice-users-using-webrtc">Discord: 음성 (2018)</a></p>
 </section>
 </div>
 

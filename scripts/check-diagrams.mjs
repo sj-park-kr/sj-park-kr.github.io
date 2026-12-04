@@ -21,7 +21,7 @@ function inspect() {
   document.querySelectorAll('svg.dg').forEach((svg, i) => {
     const title = svg.closest('section')?.querySelector('h3')?.textContent ?? '';
     const report = msg => out.push(`그림 ${i + 1} "${title}": ${msg}`);
-    const visible = el => !el.closest('defs');
+    const visible = el => !el.closest('defs, g:has(> animateMotion)'); // 움직이는 묶음은 자리가 없어 배치 검사에서 뺀다
     const all = s => [...svg.querySelectorAll(s)].filter(visible);
     const texts = all('text').map(t => ({ s: t.textContent, b: t.getBBox() }));
     const circles = all('circle:not(.packet)').map(c => c.getBBox());
@@ -137,6 +137,7 @@ const fixture = `<style>text{font:13px sans-serif;text-anchor:middle}</style>
 <path class="line" d="M60,230 L60,202" marker-end="url(#m)"/><text x="60" y="198">가리킨 곳</text><circle cx="60" cy="245" r="14" fill="#fff"/>
 <circle cx="200" cy="210" r="20" fill="#fff"/><text x="200" y="244">원 아래 이름</text>
 <path class="line" d="M20,300 L380,300" marker-end="url(#m)"/>
+<g><g><rect x="-34" y="-14" width="68" height="28"/><text x="9" y="0">움직임</text></g><text x="9" y="0">겹친 상태</text><animateMotion path="M80,290 L200,290" dur="4s"/></g>
 <path class="line" d="M20,340 L120,340" marker-end="url(#m)"/><path class="line" d="M150,340 L250,340"/><circle cx="135" cy="372" r="8" fill="#fff"/><circle cx="262" cy="340" r="8" fill="#fff"/><path class="line" d="M300,360 L390,360 M300,406 L390,406"/><text x="345" y="378">① 사건</text><text x="345" y="398">② 다음</text>
 </svg>`;
 
