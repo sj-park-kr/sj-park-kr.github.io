@@ -9,7 +9,8 @@
 - 신청 완료: 1~15번 (1~5번 2026-11-29, 6~15번 2026-11-30, 사용자 확인)
 - 추가 신청 완료: 28~31번 (Discord 4·5편, Uber 1·2편, 2026-12-02 사용자 확인)
 - 신청 완료: 16~24번 (2026-12-03, 스크립트). 25번에서 일일 할당량 초과.
-- 다음 시작: **25번부터**.
+- 신청 완료: 25~27, 32~40번 (2026-12-04, 스크립트). 41번에서 일일 할당량 초과.
+- 다음 시작: **41번부터**.
 
 ## 신청 순서
 
@@ -41,22 +42,22 @@
 | 22 | Network 6 | https://sj-park-kr.github.io/2026/11/23/websocket/ | 완료 |
 | 23 | Network 7 | https://sj-park-kr.github.io/2026/11/23/load-balancer/ | 완료 |
 | 24 | Kubernetes 2 | https://sj-park-kr.github.io/2026/11/24/service/ | 완료 |
-| 25 | Redis 3 | https://sj-park-kr.github.io/2026/11/25/redis-persistence/ | 대기 |
-| 26 | Kubernetes 3 | https://sj-park-kr.github.io/2026/11/26/deployment-rolling-update/ | 대기 |
-| 27 | Redis 4 | https://sj-park-kr.github.io/2026/11/29/redis-replication/ | 대기 |
+| 25 | Redis 3 | https://sj-park-kr.github.io/2026/11/25/redis-persistence/ | 완료 |
+| 26 | Kubernetes 3 | https://sj-park-kr.github.io/2026/11/26/deployment-rolling-update/ | 완료 |
+| 27 | Redis 4 | https://sj-park-kr.github.io/2026/11/29/redis-replication/ | 완료 |
 | 28 | Discord 4 | https://sj-park-kr.github.io/2026/12/02/discord-message-search/ | 완료 |
 | 29 | Discord 5 | https://sj-park-kr.github.io/2026/12/02/discord-voice-video/ | 완료 |
 | 30 | Uber 1 | https://sj-park-kr.github.io/2026/12/02/uber-location-ingest/ | 완료 |
 | 31 | Uber 2 | https://sj-park-kr.github.io/2026/12/02/uber-nearby-drivers/ | 완료 |
-| 32 | Redis 5 | https://sj-park-kr.github.io/2026/11/29/redis-cluster/ | 대기 |
-| 33 | Discord 1 | https://sj-park-kr.github.io/2026/11/30/discord-connections/ | 대기 |
-| 34 | Discord 2 | https://sj-park-kr.github.io/2026/11/30/discord-realtime-delivery/ | 대기 |
-| 35 | Redis 6 | https://sj-park-kr.github.io/2026/11/30/redis-pubsub/ | 대기 |
-| 36 | Redis 7 | https://sj-park-kr.github.io/2026/11/30/redis-distributed-lock/ | 대기 |
-| 37 | Redis 8 | https://sj-park-kr.github.io/2026/11/30/redis-slow-commands/ | 대기 |
-| 38 | Redis 9 | https://sj-park-kr.github.io/2026/11/30/redis-transaction-lua-pipeline/ | 대기 |
-| 39 | Discord 3 | https://sj-park-kr.github.io/2026/12/01/discord-message-history/ | 대기 |
-| 40 | Redis 10 | https://sj-park-kr.github.io/2026/12/01/redis-rate-limiting/ | 대기 |
+| 32 | Redis 5 | https://sj-park-kr.github.io/2026/11/29/redis-cluster/ | 완료 |
+| 33 | Discord 1 | https://sj-park-kr.github.io/2026/11/30/discord-connections/ | 완료 |
+| 34 | Discord 2 | https://sj-park-kr.github.io/2026/11/30/discord-realtime-delivery/ | 완료 |
+| 35 | Redis 6 | https://sj-park-kr.github.io/2026/11/30/redis-pubsub/ | 완료 |
+| 36 | Redis 7 | https://sj-park-kr.github.io/2026/11/30/redis-distributed-lock/ | 완료 |
+| 37 | Redis 8 | https://sj-park-kr.github.io/2026/11/30/redis-slow-commands/ | 완료 |
+| 38 | Redis 9 | https://sj-park-kr.github.io/2026/11/30/redis-transaction-lua-pipeline/ | 완료 |
+| 39 | Discord 3 | https://sj-park-kr.github.io/2026/12/01/discord-message-history/ | 완료 |
+| 40 | Redis 10 | https://sj-park-kr.github.io/2026/12/01/redis-rate-limiting/ | 완료 |
 | 41 | Uber 3 | https://sj-park-kr.github.io/2026/12/03/uber-dispatch-matching/ | 대기 |
 | 42 | Uber 4 | https://sj-park-kr.github.io/2026/12/03/uber-realtime-push/ | 대기 |
 | 43 | Uber 5 | https://sj-park-kr.github.io/2026/12/03/uber-trip-state/ | 대기 |
@@ -66,5 +67,4 @@
 ## 주의
 
 - 주소는 `_config.yml`+파일명으로 추정. 신청 전 브라우저로 열어 404 확인.
-- 25번(Redis 3), 27번(Redis 4): push 전이면 404. 배포 뒤 신청.
 - 새 글 쓰면 표 맨 아래에 추가.
