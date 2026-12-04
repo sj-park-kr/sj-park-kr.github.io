@@ -42,6 +42,7 @@
 편별 목차는 적지 않는다. 각 글의 `series`·`episode`가 기준이다.
 
 - Kafka (총 8편, 전체 점검 완료)
+- Docker (총 5편)
 - Redis (총 10편)
 - Discord (총 5편)
 - Uber (총 5편)
