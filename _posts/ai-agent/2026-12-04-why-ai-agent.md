@@ -6,6 +6,7 @@ date: 2026-12-04 21:50:00 +0900
 series: ai-agent
 episode: 1
 summary: "AI 에이전트는 글로 답하는 조수(LLM)에게 심부름꾼 프로그램을 붙인 거예요. 조수가 할 일을 정하면 프로그램이 실행하고 그 결과를 다시 조수에게 보여 줘요."
+youtube: RU2nFQl-8T0
 ---
 
 <div class="lesson lesson-hierarchy storybook">
