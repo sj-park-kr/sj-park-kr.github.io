@@ -7,6 +7,7 @@ import { readFileSync, readdirSync, writeFileSync, existsSync, renameSync } from
 import { exec } from 'node:child_process';
 import { basename, isAbsolute, join, relative, sep } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
+import { thumbnailError } from './check-thumbnail.mjs';
 
 const [dir, mode = 'public', post] = process.argv.slice(2);
 if (!dir) throw new Error('폴더를 지정하세요: node scripts/youtube-upload.mjs _motion/<슬러그> public [글 파일]');
@@ -111,6 +112,11 @@ if (receipt && (!videoId.test(receipt.id) || receipt.privacy !== privacy || (exi
   throw new Error('기존 업로드 기록이 요청한 공개 범위 또는 글의 영상 ID와 다릅니다');
 }
 if (!receipt && existingPost?.id) receipt = { id: existingPost.id, privacy };
+// 아직 적용 기록이 없는 썸네일은 무엇을 올리기 전에 검사한다
+if (!receipt?.thumbnail && existsSync(thumbnail)) {
+  const error = thumbnailError(readFileSync(thumbnail));
+  if (error) throw new Error(error);
+}
 
 async function uploadVideo() {
   const md = readFileSync(join(dir, 'youtube.md'), 'utf8').replaceAll('\r\n', '\n');

@@ -11,6 +11,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { thumbnailError } from './check-thumbnail.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const read = path => readFileSync(path, 'utf8').replace(/^﻿/, '').replaceAll('\r\n', '\n');
@@ -206,6 +207,9 @@ function selfTest() {
   if (checkVideo(okVideo).length) failures.push(`정상 영상이 걸림: ${checkVideo(okVideo)}`);
   const badVideo = checkVideo({ info: { streams: [], format: { duration: '200' } }, markdown: '', postUrl: 'https://x/' });
   if (badVideo.length !== 10) failures.push(`잘못된 영상 검사 수가 다름: ${badVideo.length}`);
+  const png = (type, data) => { const head = Buffer.alloc(8); head.writeUInt32BE(data.length); head.write(type, 4); return Buffer.concat([Buffer.alloc(8), head, Buffer.from(data), Buffer.alloc(4)]); };
+  if (thumbnailError(png('caBX', 'softwareAgent gpt-image'))) failures.push('GPT 썸네일이 걸림');
+  if (!thumbnailError(png('pHYs', 'gpt-image'))) failures.push('못 잡음: GPT가 아닌 썸네일');
   console.log(failures.length ? `self-test 실패:\n${failures.join('\n')}` : 'self-test 통과');
   return failures.length ? 1 : 0;
 }
@@ -226,6 +230,10 @@ function main(args) {
     const errors = checkVideo({ info, markdown: read(join(dir, 'youtube.md')), postUrl });
     if (!post) errors.push('폴더 이름과 같은 슬러그의 글이 없음');
     if (!readdirSync(dir).includes('thumbnail.png')) errors.push('thumbnail.png가 없음');
+    else {
+      const error = thumbnailError(readFileSync(join(dir, 'thumbnail.png')));
+      if (error) errors.push(error);
+    }
     for (const e of errors) console.log(`오류: ${e}`);
     console.log(`영상 검사: 오류 ${errors.length}개`);
     return errors.length ? 1 : 0;
