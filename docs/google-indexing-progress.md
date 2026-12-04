@@ -10,7 +10,8 @@
 - 추가 신청 완료: 28~31번 (Discord 4·5편, Uber 1·2편, 2026-12-02 사용자 확인)
 - 신청 완료: 16~24번 (2026-12-03, 스크립트). 25번에서 일일 할당량 초과.
 - 신청 완료: 25~27, 32~40번 (2026-12-04, 스크립트). 41번에서 일일 할당량 초과.
-- 다음 시작: **41번부터**.
+- 추가 신청 완료: 41번 (2026-12-04, 스크립트). 42번에서 일일 할당량 초과.
+- 다음 시작: **42번부터**.
 
 ## 신청 순서
 
@@ -58,7 +59,7 @@
 | 38 | Redis 9 | https://sj-park-kr.github.io/2026/11/30/redis-transaction-lua-pipeline/ | 완료 |
 | 39 | Discord 3 | https://sj-park-kr.github.io/2026/12/01/discord-message-history/ | 완료 |
 | 40 | Redis 10 | https://sj-park-kr.github.io/2026/12/01/redis-rate-limiting/ | 완료 |
-| 41 | Uber 3 | https://sj-park-kr.github.io/2026/12/03/uber-dispatch-matching/ | 대기 |
+| 41 | Uber 3 | https://sj-park-kr.github.io/2026/12/03/uber-dispatch-matching/ | 완료 |
 | 42 | Uber 4 | https://sj-park-kr.github.io/2026/12/03/uber-realtime-push/ | 대기 |
 | 43 | Uber 5 | https://sj-park-kr.github.io/2026/12/03/uber-trip-state/ | 대기 |
 | 44 | Kubernetes 4 | https://sj-park-kr.github.io/2026/12/03/configmap-secret/ | 대기 |
