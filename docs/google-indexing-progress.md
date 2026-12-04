@@ -63,6 +63,11 @@
 | 43 | Uber 5 | https://sj-park-kr.github.io/2026/12/03/uber-trip-state/ | 대기 |
 | 44 | Kubernetes 4 | https://sj-park-kr.github.io/2026/12/03/configmap-secret/ | 대기 |
 | 45 | Kubernetes 5 | https://sj-park-kr.github.io/2026/12/03/health-probes/ | 대기 |
+| 46 | Kubernetes 6 | https://sj-park-kr.github.io/2026/12/04/requests-limits/ | 대기 |
+| 47 | Kubernetes 7 | https://sj-park-kr.github.io/2026/12/04/horizontal-pod-autoscaler/ | 대기 |
+| 48 | Kubernetes 8 | https://sj-park-kr.github.io/2026/12/04/persistent-volume/ | 대기 |
+| 49 | Kubernetes 9 | https://sj-park-kr.github.io/2026/12/04/ingress-gateway-api/ | 대기 |
+| 50 | AI 에이전트 1 | https://sj-park-kr.github.io/2026/12/04/why-ai-agent/ | 대기 |
 
 ## 주의
 
