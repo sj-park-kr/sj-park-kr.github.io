@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'ko' | escape }}">
+  {% include head.html %}
+  <body>
+    <a class="skip-link" href="#main">본문 바로가기</a>
+    {% include header.html %}
+    <main id="main" class="wrapper" tabindex="-1">{{ content }}</main>
+    {% include footer.html %}
+    {% include cursor-picker.html %}
+    {% if site.goatcounter_url and site.goatcounter_url != "" %}
+    <script data-goatcounter="{{ site.goatcounter_url | escape }}/count" async src="https://gc.zgo.at/count.js"></script>
+    {% endif %}
+    <script src="{{ '/assets/js/cursor-picker.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  </body>
+</html>
