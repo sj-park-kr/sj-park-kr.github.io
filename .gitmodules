@@ -1,0 +1,3 @@
+[submodule ".authoring"]
+	path = .authoring
+	url = https://github.com/sj-park-kr/dev-log-authoring.git
