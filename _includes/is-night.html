@@ -1,0 +1,1 @@
+{%- assign night = false -%}{%- if page.design == 'night' -%}{%- assign night = true -%}{%- elsif page.layout == 'post' and site.night_from -%}{%- assign post_day = page.date | date: '%Y%m%d' | plus: 0 -%}{%- assign from_day = site.night_from | date: '%Y%m%d' | plus: 0 -%}{%- if post_day >= from_day -%}{%- assign night = true -%}{%- endif -%}{%- endif -%}

@@ -1,0 +1,55 @@
+/* 글 하나에만 켜는 디자인 "야간 서재". front matter에 design: night 를 쓰면 head.html이 이 파일을 불러와요.
+   참고: gestalt.stream (세리프 제목, 장식 없는 본문, 큰 여백). 색은 사이트 기본(라이트·다크 전환 포함)을 그대로 쓴다.
+   안 쓰는 것: 제목 위 작은 라벨, 제목 속 이탤릭 한 단어, 01/02 번호 제목, 테두리 카드, 끝 화살표. */
+body.design-night { --serif: "Noto Serif KR", "Noto Sans KR", serif; }
+body.design-night .site-header { border-bottom: 0; }
+body.design-night .wordmark small { font-weight: 400; }
+
+/* 글머리: 제목, 리드 문단, 시리즈·날짜 한 줄 */
+body.design-night .post { max-width: 860px; padding: clamp(64px, 10vw, 120px) 0 clamp(96px, 14vw, 180px); }
+body.design-night .post-heading { margin-bottom: clamp(80px, 12vw, 160px); }
+body.design-night .post-heading h1 { margin: 0 0 clamp(24px, 3vw, 36px); font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 5vw, 4rem); line-height: 1.25; letter-spacing: -.03em; text-wrap: balance; }
+body.design-night .lead { max-width: 36em; margin: 0 0 clamp(24px, 3vw, 36px); color: var(--muted); font-family: var(--serif); font-size: clamp(1.05rem, 1.7vw, 1.3rem); line-height: 1.85; text-wrap: pretty; }
+body.design-night .post-meta { gap: 8px; font-size: 14px; }
+body.design-night .post-meta a { text-decoration-color: var(--accent); text-underline-offset: .3em; }
+
+/* 본문 */
+body.design-night .post-content { font-size: 1.0625rem; line-height: 1.9; }
+body.design-night .post-content a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .3em; }
+body.design-night .post-content a:hover { color: var(--accent); }
+body.design-night code { padding: .1em .4em; border-radius: 3px; background: var(--soft); color: var(--ink); font-size: .92em; }
+body.design-night .post-video { border-radius: 0; background: transparent; }
+
+/* 구획: 카드와 테두리 대신 큰 여백, 묶음 사이에만 가는 선 한 줄 */
+body.design-night .lesson-hierarchy > .slide-group { margin: 0; }
+body.design-night .post-content .lesson-hierarchy .slide-group-title { margin: clamp(128px, 16vw, 192px) 0 0; padding-top: 32px; border-top: 1px solid var(--line); font-family: var(--serif); font-weight: 600; font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.35; letter-spacing: -.03em; text-wrap: balance; }
+body.design-night .lesson-hierarchy > .slide-group:first-of-type .slide-group-title { margin-top: 0; }
+body.design-night .lesson-hierarchy .slide-group-title::before { content: none; }
+body.design-night .lesson-hierarchy .slide-group > .slide,
+body.design-night .lesson-hierarchy .slide-group > .slide-with-question { margin: clamp(72px, 10vw, 128px) 0 0; }
+body.design-night .slide { padding: 0; border: 0; border-radius: 0; background: none; }
+body.design-night .post-content .lesson-hierarchy .slide h3 { margin: 0 0 clamp(24px, 3vw, 40px); font-family: var(--serif); font-weight: 600; font-size: clamp(1.3rem, 2.4vw, 1.85rem); line-height: 1.5; letter-spacing: -.02em; text-align: left; text-wrap: balance; }
+body.design-night .lesson-hierarchy .slide h3::before { content: none; }
+
+/* 그림: 아이콘 원·색 도형 그림을 그대로 쓰되 카드 틀은 없애고, 카드 사이는 가는 선 하나로 나눈다 */
+body.design-night .slide svg { max-width: 600px; margin: 0; }
+body.design-night .dg rect.line:not(.dash) { display: none; }
+body.design-night .dg .rule { stroke: var(--line); stroke-width: 1; fill: none; }
+
+/* 번호 줄: 동그라미 배지 없이 숫자만 */
+body.design-night .storybook .steps { max-width: 36em; margin: clamp(28px, 4vw, 44px) 0 0; }
+body.design-night .storybook .steps li { margin: 12px 0; padding-left: 2em; font-size: 1.0625rem; line-height: 1.8; }
+body.design-night .storybook .steps li::before { top: 0; width: auto; height: auto; border: 0; border-radius: 0; background: none; color: var(--muted); font-family: var(--serif); font-size: 1rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+body.design-night .storybook .more { max-width: 36em; margin: 28px 0 0; color: var(--muted); font-size: .875rem; line-height: 1.8; text-align: left; }
+body.design-night .slide .point { text-align: left; font-family: var(--serif); font-weight: 400; }
+
+/* 마지막 페이지: 검은 카드 대신 같은 바탕, 글자만 크게 */
+body.design-night .slide.end { background: none; color: var(--ink); text-align: left; }
+body.design-night .slide.end .point { font-size: 1.35rem; }
+body.design-night .slide.end code { color: var(--ink); }
+
+/* 이어 읽기: 카드 없이 글자만 */
+body.design-night .episode-nav { margin-top: clamp(96px, 12vw, 160px); padding-top: 32px; border-top: 1px solid var(--line); }
+body.design-night .episode-nav a { padding: 0; border: 0; border-radius: 0; background: none; }
+body.design-night .episode-nav a:hover strong { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .3em; }
+body.design-night .episode-nav strong { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; line-height: 1.5; }

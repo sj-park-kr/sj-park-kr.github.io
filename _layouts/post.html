@@ -1,11 +1,19 @@
 ---
 layout: default
 ---
+{%- include is-night.html -%}
 {% assign post_series = nil %}
 {% if page.series and site.data.series %}
   {% assign post_series = site.data.series | where: 'id', page.series | first %}
 {% endif %}
 <article class="post"{% if post_series %} style="--series-color: {{ post_series.color | escape }}"{% endif %}>
+  {% if night %}
+  <header class="post-heading">
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.summary and page.summary != empty %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}
+    <p class="post-meta">{% if post_series %}<a href="{{ '/series/' | relative_url }}#{{ post_series.id | escape }}">{{ post_series.title | escape }}{% if page.episode %} {{ page.episode | escape }}편{% endif %}</a><span>·</span>{% endif %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time></p>
+  </header>
+  {% else %}
   <header class="post-heading">
     {% if post_series %}
       <a class="series-badge" href="{{ '/series/' | relative_url }}#{{ post_series.id | escape }}">{% if post_series.logo %}<img class="series-logo-mini" src="{{ post_series.logo | relative_url }}" alt="" width="14" height="14"> {% else %}{{ post_series.emoji }} {% endif %}{{ post_series.title | escape }}{% if page.episode %} #{{ page.episode | escape }}{% endif %}</a>
@@ -15,18 +23,19 @@ layout: default
     <h1>{{ page.title | escape }}</h1>
     <time class="post-meta" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>
   </header>
+  {% endif %}
   {% if page.youtube %}
     <div class="post-video"><iframe src="https://www.youtube-nocookie.com/embed/{{ page.youtube | escape }}" title="{{ page.title | escape }} 영상" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
   {% endif %}
-  {% if page.summary and page.summary != empty %}
+  {% if night != true and page.summary and page.summary != empty %}
     <aside class="summary" aria-label="한 줄 요약"><strong>한 줄 요약</strong><p>{{ page.summary | escape }}</p></aside>
   {% endif %}
   <div class="post-content">{{ content }}</div>
 
   {% if page.previous or page.next %}
     <nav class="episode-nav" aria-label="발행 순서로 이어 읽기">
-      {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>← 이전 편{% if page.previous.episode %} · #{{ page.previous.episode }}{% endif %}</span><strong>{{ page.previous.title | escape }}</strong></a>{% endif %}
-      {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span>다음 편{% if page.next.episode %} · #{{ page.next.episode }}{% endif %} →</span><strong>{{ page.next.title | escape }}</strong></a>{% endif %}
+      {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>{% unless night %}← {% endunless %}이전 편{% if page.previous.episode %} · #{{ page.previous.episode }}{% endif %}</span><strong>{{ page.previous.title | escape }}</strong></a>{% endif %}
+      {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span>다음 편{% if page.next.episode %} · #{{ page.next.episode }}{% endif %}{% unless night %} →{% endunless %}</span><strong>{{ page.next.title | escape }}</strong></a>{% endif %}
     </nav>
   {% endif %}
 </article>

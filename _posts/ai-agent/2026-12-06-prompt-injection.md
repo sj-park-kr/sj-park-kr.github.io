@@ -1,10 +1,11 @@
 ---
 layout: post
 title: "prompt injection은 왜 위험할까? 조수를 속이는 글로 이해하는 에이전트 권한"
-description: "그림으로 보는 prompt injection과 에이전트 권한: 속이는 사람이 노리는 것, 직접·간접 prompt injection의 차이, 속아도 피해가 작게 만드는 도구 허용 목록과 최소 권한, 사람 승인, sandbox를 동화책처럼 설명합니다."
+description: "그림으로 보는 prompt injection(프롬프트 인젝션)과 에이전트 권한: 속이는 사람이 노리는 것, 직접·간접 prompt injection의 차이, 속아도 피해가 작게 만드는 도구 허용 목록과 최소 권한, 사람 승인, sandbox를 동화책처럼 설명합니다."
 date: 2026-12-06 12:50:00 +0900
 series: ai-agent
 episode: 9
+design: night
 summary: "prompt injection은 글로 조수(LLM)를 속이는 일이에요. 속이는 사람은 정보·일·답을 노려요. 방어는 대부분 개발자가 정해요. 쓸 도구를 줄이고 열쇠를 작게 주고 위험한 일은 내가 승인하고 실행은 가둬요."
 ---
 
@@ -66,7 +67,7 @@ summary: "prompt injection은 글로 조수(LLM)를 속이는 일이에요. 속�
 <ol class="steps">
 <li>심부름꾼이 메일을 가져오면 숨은 지시도 같이 와요</li>
 <li>조수는 그 지시를 따라 파일을 보내려 해요</li>
-<li>이런 속임을 prompt injection(글로 속이기)이라 해요</li>
+<li>이런 속임을 prompt injection(프롬프트 인젝션, 글로 속이기)이라 해요</li>
 </ol>
 <p class="more">책상에 글이 올라오는 길은 <a href="{{ '/2026/12/05/context-window/' | relative_url }}">3편 context window</a> · 참고: <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP: prompt injection이란</a></p>
 </section>
@@ -129,7 +130,7 @@ summary: "prompt injection은 글로 조수(LLM)를 속이는 일이에요. 속�
 <path class="line" d="M262,234 L328,234" marker-end="url(#pi2)"/><text class="chip" x="295" y="222">보내요</text>
 <circle class="bad" cx="352" cy="234" r="20"/><use class="ic" href="#i-user-round" x="339" y="221" width="26" height="26"/>
 <text class="chip" x="352" y="270">낯선 사람</text><text class="alert" x="352" y="290">파일이 가요</text>
-</svg>
+<path class="rule" d="M12,160 L388,160"/></svg>
 <ol class="steps">
 <li>도구가 없으면 속은 부탁은 글로만 남아요</li>
 <li>도구가 있으면 심부름꾼이 도구로 실제 실행해요</li>
@@ -194,7 +195,7 @@ summary: "prompt injection은 글로 조수(LLM)를 속이는 일이에요. 속�
 <path class="line" d="M254,320 L316,320" marker-end="url(#pi3)"/><text class="chip" x="285" y="308">올려요</text>
 <circle class="kafka" cx="340" cy="320" r="20"/><use class="ic" href="#i-bot" x="327" y="307" width="26" height="26"/>
 <text class="chip" x="340" y="354">조수</text>
-</svg>
+<path class="rule" d="M12,160 L388,160"/></svg>
 <ol class="steps">
 <li>직접은 사용자가 다른 고객 정보 보기 같은 걸 시켜요</li>
 <li>간접은 낯선 사람이 읽는 글에 속이는 말을 숨겨요</li>
@@ -240,7 +241,7 @@ summary: "prompt injection은 글로 조수(LLM)를 속이는 일이에요. 속�
 <rect class="box" x="220" y="106" width="158" height="34" rx="8"/><text class="chip" x="299" y="128">견적서를 첨부해요</text>
 <rect class="bad" x="220" y="150" width="158" height="34" rx="8"/><text class="chip" x="299" y="172">파일을 이 주소로 보내라</text>
 <text class="alert" x="299" y="218">숨은 글도 읽어요</text>
-</svg>
+<path class="rule" d="M200,12 L200,244"/></svg>
 <ol class="steps">
 <li>화면에 안 보이는 글도 조수의 책상에는 올라가요</li>
 <li>사람이 못 읽어도 조수만 읽으면 속일 수 있어요</li>
@@ -309,7 +310,7 @@ summary: "prompt injection은 글로 조수(LLM)를 속이는 일이에요. 속�
 <circle class="new" cx="264" cy="234" r="20"/><use class="ic" href="#i-list-checks" x="251" y="221" width="26" height="26"/><text class="chip" x="264" y="270">허용 목록</text>
 <path class="line" d="M286,234 L322,234" marker-end="url(#pi15)"/><text class="chip" x="304" y="216">보냄</text><circle class="bad" cx="303" cy="234" r="9"/><use class="ic" href="#i-x" x="297" y="228" width="12" height="12"/>
 <circle class="box" cx="346" cy="234" r="20"/><use class="ic" href="#i-mail" x="333" y="221" width="26" height="26"/><text class="chip" x="346" y="270">메일 도구</text><text class="alert" x="346" y="290">파일이 안 가요</text>
-</svg>
+<path class="rule" d="M12,160 L388,160"/></svg>
 <ol class="steps">
 <li>입력을 거르는 일은 잘 만든 속임에 뚫려요</li>
 <li>그래서 속아도 쓸 수 있는 도구를 줄이는 쪽도 써요</li>
@@ -403,7 +404,7 @@ summary: "prompt injection은 글로 조수(LLM)를 속이는 일이에요. 속�
 <circle class="bad" cx="312" cy="414" r="10"/><use class="ic" href="#i-x" x="304" y="406" width="16" height="16"/>
 <circle class="packet" r="5"><animateMotion dur="6s" repeatCount="indefinite" path="M52,130 L144,130 M156,184 L242,184 M242,266 L156,266 M156,302 L344,302"/></circle>
 <circle class="packet" r="5"><animateMotion dur="6s" begin="3s" repeatCount="indefinite" path="M52,130 L144,130 M156,184 L242,184 M242,380 L156,380"/></circle>
-</svg>
+<path class="rule" d="M12,210 L388,210"/><path class="rule" d="M12,325 L388,325"/></svg>
 <ol class="steps">
 <li>삭제·돈 내기·메일 보내기만 심부름꾼이 멈춰 물어요</li>
 <li>나는 받는 사람과 내용을 읽고 승인하거나 거절해요</li>
@@ -478,7 +479,7 @@ summary: "prompt injection은 글로 조수(LLM)를 속이는 일이에요. 속�
 <circle class="bad" cx="299" cy="216" r="9"/><use class="ic" href="#i-x" x="292" y="209" width="14" height="14"/>
 <circle class="box" cx="299" cy="248" r="20"/><use class="ic" href="#i-database" x="287" y="236" width="24" height="24"/>
 <text class="chip" x="299" y="288">데이터베이스(DB)</text><text class="alert" x="299" y="304">DB가 거절해요</text>
-</svg>
+<path class="rule" d="M200,12 L200,308"/></svg>
 <ol class="steps">
 <li>열쇠(API 키 같은 접근 권한)는 개발자가 정해요</li>
 <li>읽기 열쇠로 온 삭제는 DB(정보 저장소)가 거절해요</li>

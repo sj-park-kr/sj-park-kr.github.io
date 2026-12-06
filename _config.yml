@@ -13,6 +13,8 @@ plugins:
   - jekyll-sitemap
 
 permalink: /:year/:month/:day/:title/
+# 이 날짜(포함) 이후의 글은 design: night 줄이 없어도 야간 서재 디자인으로 나온다. docs/rules/15-night-design.md
+night_from: 2026-12-07
 timezone: Asia/Seoul
 
 exclude:

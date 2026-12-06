@@ -1,7 +1,8 @@
+{%- include is-night.html -%}
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: 'ko' | escape }}">
   {% include head.html %}
-  <body>
+  <body{% if night %} class="design-night"{% endif %}>
     <a class="skip-link" href="#main">본문 바로가기</a>
     {% include header.html %}
     <main id="main" class="wrapper" tabindex="-1">{{ content }}</main>
