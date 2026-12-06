@@ -315,7 +315,7 @@ summary: "책상(context window)이 차면 조수(LLM)가 옛 기록을 요약 �
 
 <section class="slide">
 <h3>줄이는 범위에 맞는 방법을 골라요</h3>
-<svg class="dg" viewBox="0 0 400 270" role="img" aria-label="왼쪽 책상 예시에는 위에서부터 처음 목표, 질문과 답, 도구 결과 1, 2, 3이 있다. 오른쪽 세 막대는 줄이는 범위다. 압축 막대는 다섯 칸 전부, 지우기 막대는 도구 결과 세 칸만, 빼기 막대는 가장 오래된 위 두 칸을 덮는다">
+<svg class="dg" viewBox="0 0 400 270" role="img" aria-label="왼쪽 책상 예시에는 위에서부터 처음 목표, 질문과 답, 도구 결과 1, 2, 3이 있다. 오른쪽 두 막대는 줄이는 범위다. 압축 막대는 다섯 칸 전부, 지우기 막대는 도구 결과 세 칸만 덮는다">
 <rect class="line" x="6" y="6" width="388" height="258" rx="12"/>
 <text class="label center" x="103" y="28">책상 (예시)</text>
 <rect class="me" x="18" y="44" width="170" height="32" rx="7"/><text class="chip" x="103" y="60">처음 목표</text>
@@ -323,9 +323,8 @@ summary: "책상(context window)이 차면 조수(LLM)가 옛 기록을 요약 �
 <rect class="box" x="18" y="124" width="170" height="32" rx="7"/><text class="chip" x="103" y="140">도구 결과 1</text>
 <rect class="box" x="18" y="164" width="170" height="32" rx="7"/><text class="chip" x="103" y="180">도구 결과 2</text>
 <rect class="box" x="18" y="204" width="170" height="32" rx="7"/><text class="chip" x="103" y="220">도구 결과 3</text>
-<rect class="box" x="222" y="44" width="16" height="192" rx="5"/><text class="chip" x="230" y="28">압축</text><text class="chip" x="230" y="252">전부 요약</text>
-<rect class="box" x="288" y="124" width="16" height="112" rx="5"/><text class="chip" x="296" y="28">지우기</text><text class="chip" x="296" y="252">결과만</text>
-<rect class="box" x="354" y="44" width="16" height="72" rx="5"/><text class="chip" x="362" y="28">빼기</text><text class="chip" x="362" y="252">앞부터</text>
+<rect class="box" x="244" y="44" width="16" height="192" rx="5"/><text class="chip" x="252" y="28">압축</text><text class="chip" x="252" y="252">전부 요약</text>
+<rect class="box" x="312" y="124" width="16" height="112" rx="5"/><text class="chip" x="320" y="28">지우기</text><text class="chip" x="320" y="252">결과만</text>
 </svg>
 <ol class="steps">
 <li>대화 전체가 길면 압축을 골라요</li>
