@@ -6,6 +6,7 @@ date: 2026-12-05 11:20:00 +0900
 series: ai-agent
 episode: 4
 summary: "tool calling은 조수(LLM)가 정해진 칸에 부탁을 쓰는 방식이에요. 파일을 열고 API를 부르는 실행은 심부름꾼 프로그램이 하고 결과를 조수의 책상에 올려 줘요."
+youtube: GXHyvWsdH9c
 ---
 
 <div class="lesson lesson-hierarchy storybook">

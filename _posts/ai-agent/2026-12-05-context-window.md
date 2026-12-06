@@ -6,6 +6,7 @@ date: 2026-12-05 11:15:00 +0900
 series: ai-agent
 episode: 3
 summary: "context window는 조수(LLM)가 답할 때 보는 책상이에요. 조수는 앞 대화를 스스로 떠올리는 게 아니라 책상에 다시 올라온 글을 읽어요."
+youtube: J3iYMtLvFjc
 ---
 
 <div class="lesson lesson-hierarchy storybook">

@@ -6,6 +6,7 @@ date: 2026-12-05 11:10:00 +0900
 series: ai-agent
 episode: 2
 summary: "LLM이라는 조수는 답을 찾아 꺼내지 않아요. 앞의 글을 보고 다음 조각(토큰)을 하나씩 골라 이어 쓰기 때문에 매끄럽지만 틀릴 수도 있어요."
+youtube: mn7Y8a9OG30
 ---
 
 <div class="lesson lesson-hierarchy storybook">
