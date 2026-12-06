@@ -13,6 +13,7 @@ summary: "Uber는 지구를 작은 칸으로 나누고 칸 번호로 담당을 �
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
 <!-- 아이콘 원본: https://cdn.jsdelivr.net/npm/lucide-static@1.25.0/icons/ (ISC). 라이선스: assets/icons/LICENSE-lucide.txt. -->
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
 <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
 <symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
 <symbol id="i-server" viewBox="0 0 24 24"><path d="M4 2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM4 14h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zM6 6h.01M6 18h.01"/></symbol>
@@ -144,99 +145,110 @@ summary: "Uber는 지구를 작은 칸으로 나누고 칸 번호로 담당을 �
 <h2 class="slide-group-title">칸: 지도를 잘게 나눠 맡아요</h2>
 
 <section class="slide">
-<h3>그래서 지구를 작은 칸으로 나눠요</h3>
-<svg class="dg" viewBox="0 0 400 270" role="img" aria-label="지도를 칸 1부터 칸 6까지 여섯 칸으로 나눈 그림. 기사의 차가 칸 5 안에 있어 이 위치는 칸 5에 속한다. 네모 모양과 칸 번호는 설명용 예시다">
-<rect class="line" x="6" y="6" width="388" height="258" rx="12"/>
-<rect class="box" x="38" y="26" width="108" height="90"/><rect class="box" x="146" y="26" width="108" height="90"/><rect class="box" x="254" y="26" width="108" height="90"/>
-<rect class="box" x="38" y="116" width="108" height="90"/><rect class="kafka" x="146" y="116" width="108" height="90"/><rect class="box" x="254" y="116" width="108" height="90"/>
-<text class="chip" x="92" y="48">칸 1</text><text class="chip" x="200" y="48">칸 2</text><text class="chip" x="308" y="48">칸 3</text>
-<text class="chip" x="92" y="138">칸 4</text><text class="chip" x="200" y="138">칸 5</text><text class="chip" x="308" y="138">칸 6</text>
-<use class="ic" href="#i-car" x="180" y="152" width="40" height="40"/>
-<text class="chip" x="200" y="236">이 기사의 위치는 칸 5</text>
+<h3>지구를 상자 여섯 면에 옮겨 칸을 나눠요</h3>
+<svg class="dg" viewBox="0 0 400 300" role="img" aria-label="순서 그림. 1 둥근 지구를 상자의 여섯 면에 옮긴다. 2 상자의 한 면을 칸 1부터 칸 6까지 네모 칸으로 나눈다. 기사의 차가 칸 5 안에 있어 이 위치는 칸 5에 속한다. 칸 개수와 번호는 설명용 예시다">
+<defs><marker id="ub5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="line" x="6" y="6" width="388" height="288" rx="12"/>
+<circle class="box" cx="80" cy="72" r="32"/><use class="ic" href="#i-globe" x="60" y="52" width="40" height="40"/><text class="chip" x="80" y="122">지구</text>
+<text class="chip" x="190" y="50">① 상자 면에 옮겨요</text>
+<path class="line" d="M122,72 L268,72" marker-end="url(#ub5)"/>
+<path class="box" d="M320,34 L356,52 L320,70 L284,52 Z"/>
+<path class="box" d="M284,52 L320,70 L320,110 L284,92 Z"/>
+<path class="box" d="M320,70 L356,52 L356,92 L320,110 Z"/>
+<text class="chip" x="320" y="128">상자 면 6개</text>
+<text class="chip" x="200" y="152">② 한 면을 칸으로 나눠요</text>
+<path class="line" d="M320,140 L320,164" marker-end="url(#ub5)"/>
+<rect class="box" x="90" y="168" width="80" height="46"/><rect class="box" x="170" y="168" width="80" height="46"/><rect class="box" x="250" y="168" width="80" height="46"/>
+<rect class="box" x="90" y="214" width="80" height="46"/><rect class="kafka" x="170" y="214" width="80" height="46"/><rect class="box" x="250" y="214" width="80" height="46"/>
+<text class="chip" x="130" y="182">칸 1</text><text class="chip" x="210" y="182">칸 2</text><text class="chip" x="290" y="182">칸 3</text>
+<text class="chip" x="130" y="228">칸 4</text><text class="chip" x="210" y="228">칸 5</text><text class="chip" x="290" y="228">칸 6</text>
+<use class="ic" href="#i-car" x="198" y="234" width="24" height="24"/>
+<text class="chip" x="210" y="278">이 기사의 위치는 칸 5</text>
 </svg>
 <ol class="steps">
 <li>S2는 지구를 칸으로 나누는 Google 도구예요</li>
-<li>칸마다 고유한 번호(cell ID)가 있어요</li>
-<li>Uber 칸은 약 3~6㎢로 곳마다 조금 달라요</li>
+<li>둥근 지구를 상자 여섯 면에 옮겨요</li>
+<li>면마다 네모 칸으로 나눠 위치가 든 칸을 찾아요</li>
 </ol>
 <p class="more">참고: <a href="https://s2geometry.io/devguide/s2cell_hierarchy">S2: Cell Hierarchy</a> · <a href="https://highscalability.com/how-uber-scales-their-real-time-market-platform/">High Scalability: Uber 발표 정리 (2015)</a></p>
 </section>
 
 <section class="slide">
-<h3>칸 번호로 맡을 담당을 정해요</h3>
-<svg class="dg" viewBox="0 0 400 250" role="img" aria-label="칸 1과 칸 4는 담당 A가, 칸 2와 칸 5는 담당 B가, 칸 3과 칸 6은 담당 C가 맡는 그림. 담당은 위치를 맡아 처리하는 프로그램이다. 어느 칸을 누가 맡는지는 설명용 예시다">
+<h3>칸은 넷씩 쪼개 알맞은 크기를 골라요</h3>
+<svg class="dg" viewBox="0 0 400 220" role="img" aria-label="큰 칸 하나를 넷으로 쪼개 4칸, 다시 넷씩 쪼개 16칸이 되는 그림. 기사의 차가 16칸 중 한 칸에 들어 있다. 쪼갤수록 칸이 작아진다. 쪼갠 횟수는 설명용 예시다">
+<defs><marker id="ub6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="line" x="6" y="6" width="388" height="208" rx="12"/>
+<rect class="box" x="20" y="44" width="90" height="90"/>
+<rect class="box" x="155" y="44" width="45" height="45"/><rect class="box" x="200" y="44" width="45" height="45"/><rect class="box" x="155" y="89" width="45" height="45"/><rect class="box" x="200" y="89" width="45" height="45"/>
+<rect class="box" x="290" y="44" width="90" height="90"/><rect class="kafka" x="335" y="66.5" width="22.5" height="22.5"/><path class="line" d="M312.5,44 L312.5,134 M335,44 L335,134 M357.5,44 L357.5,134 M290,66.5 L380,66.5 M290,89 L380,89 M290,111.5 L380,111.5"/>
+<use class="ic" href="#i-car" x="337" y="68" width="18" height="18"/>
+<text class="chip" x="132" y="30">넷으로</text><text class="chip" x="267" y="30">넷으로</text>
+<path class="line" d="M114,78 L150,78" marker-end="url(#ub6)"/>
+<path class="line" d="M249,78 L285,78" marker-end="url(#ub6)"/>
+<text class="chip" x="65" y="152">큰 칸 1개</text><text class="chip" x="200" y="152">4칸</text><text class="chip" x="335" y="152">16칸</text>
+<text class="chip" x="200" y="190">쪼갤수록 칸이 작아져요</text>
+</svg>
+<ol class="steps">
+<li>칸을 넷으로 쪼갤 때마다 단계가 하나 올라가요 (0~30단계)</li>
+<li>Uber는 12번 쪼갠 칸을 썼어요</li>
+<li>그 칸 하나는 한 변 약 2km, 동네 하나 크기예요</li>
+</ol>
+<p class="more">넓이는 약 3~6㎢로 곳마다 조금 달라요 · 참고: <a href="https://s2geometry.io/resources/s2cell_statistics">S2: Cell Statistics</a> · <a href="https://highscalability.com/how-uber-scales-their-real-time-market-platform/">High Scalability: Uber 발표 정리 (2015)</a></p>
+</section>
+
+<section class="slide">
+<h3>칸 번호를 시계에 놓아 맡을 담당을 정해요</h3>
+<svg class="dg" viewBox="0 0 400 270" role="img" aria-label="0분부터 59분까지 있는 시계 그림. 담당 A는 0분, 담당 B는 20분, 담당 C는 40분 자리에 있다. 1 칸 5를 계산식에 넣으면 10이 나와 칸 5는 10분 자리에 놓인다. 2 10분에서 시계 방향으로 처음 만나는 담당 B가 칸 5를 맡는다. 담당 자리와 계산 결과는 설명용 예시다">
 <defs><marker id="ub7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="238" rx="12"/>
-<rect class="box" x="30" y="24" width="100" height="40" rx="6"/><text class="chip" x="80" y="44">칸 1 · 칸 4</text>
-<rect class="box" x="150" y="24" width="100" height="40" rx="6"/><text class="chip" x="200" y="44">칸 2 · 칸 5</text>
-<rect class="box" x="270" y="24" width="100" height="40" rx="6"/><text class="chip" x="320" y="44">칸 3 · 칸 6</text>
-<path class="line" d="M80,68 L80,118" marker-end="url(#ub7)"/>
-<path class="line" d="M200,68 L200,118" marker-end="url(#ub7)"/>
-<path class="line" d="M320,68 L320,118" marker-end="url(#ub7)"/>
-<text class="chip" x="108" y="93">맡김</text><text class="chip" x="228" y="93">맡김</text><text class="chip" x="348" y="93">맡김</text>
-<circle class="new" cx="80" cy="150" r="28"/><use class="ic" href="#i-server" x="62" y="132" width="36" height="36"/><text class="big" x="80" y="208">담당 A</text>
-<circle class="new" cx="200" cy="150" r="28"/><use class="ic" href="#i-server" x="182" y="132" width="36" height="36"/><text class="big" x="200" y="208">담당 B</text>
-<circle class="new" cx="320" cy="150" r="28"/><use class="ic" href="#i-server" x="302" y="132" width="36" height="36"/><text class="big" x="320" y="208">담당 C</text>
-</svg>
-<ol class="steps">
-<li>담당은 칸 속 기사 위치를 맡는 프로그램이에요</li>
-<li>칸 번호가 일을 나누는 기준(shard key)이에요</li>
-<li>2015년 새 구조에선 담당 수백 개가 돌았어요</li>
-</ol>
-<p class="more">참고: <a href="https://highscalability.com/how-uber-scales-their-real-time-market-platform/">High Scalability: Uber 발표 정리 (2015)</a></p>
-</section>
-
-<section class="slide">
-<h3>남의 칸 요청은 맡은 담당에게 넘겨요</h3>
-<svg class="dg" viewBox="0 0 400 270" role="img" aria-label="순서 그림. 1 요청을 보내는 쪽이 칸 5에 관한 요청을 담당 A에게 보낸다. 2 담당 A가 칸 5의 담당이 B라고 계산한다. 3 담당 A가 담당 B에게 요청을 넘긴다. 담당 이름과 칸 번호는 설명용 예시다">
-<defs><marker id="ub8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="258" rx="12"/>
-<circle class="box" cx="60" cy="46" r="20"/><use class="ic" href="#i-server" x="47" y="33" width="26" height="26"/><text class="chip" x="60" y="82">보내는 쪽</text>
-<circle class="new" cx="200" cy="46" r="20"/><use class="ic" href="#i-server" x="187" y="33" width="26" height="26"/><text class="chip" x="200" y="82">담당 A</text>
-<circle class="new" cx="340" cy="46" r="20"/><use class="ic" href="#i-server" x="327" y="33" width="26" height="26"/><text class="chip" x="340" y="82">담당 B</text>
-<path class="line dash" d="M60,98 L60,248"/>
-<path class="line dash" d="M200,98 L200,248"/>
-<path class="line dash" d="M340,98 L340,248"/>
-<text class="chip" x="130" y="118">① 칸 5 요청</text>
-<path class="line" d="M60,134 L200,134" marker-end="url(#ub8)"/>
-<text class="chip" x="130" y="168">② A가 계산</text>
-<path class="line" d="M200,156 L174,156 L174,180 L200,180" marker-end="url(#ub8)"/>
-<text class="chip" x="270" y="206">③ A가 넘겨요</text>
-<path class="line" d="M200,222 L340,222" marker-end="url(#ub8)"/>
-<circle class="packet" r="5"><animateMotion dur="2s" repeatCount="indefinite" path="M60,134 L200,134 L200,222 L340,222"/></circle>
-<text class="small" x="270" y="248">칸 5 담당은 B</text>
+<circle class="line" cx="200" cy="135" r="85"/>
+<circle class="new" cx="200" cy="50" r="20"/><use class="ic" href="#i-server" x="187" y="37" width="26" height="26"/><text class="chip" x="140" y="44">담당 A</text><text class="small" x="140" y="62">0분</text>
+<circle class="new" cx="274" cy="178" r="20"/><use class="ic" href="#i-server" x="261" y="165" width="26" height="26"/><text class="chip" x="274" y="212">담당 B</text><text class="small" x="274" y="230">20분</text>
+<circle class="new" cx="126" cy="178" r="20"/><use class="ic" href="#i-server" x="113" y="165" width="26" height="26"/><text class="chip" x="126" y="212">담당 C</text><text class="small" x="126" y="230">40분</text>
+<text class="chip" x="300" y="28">① 칸 5를 계산하면 10</text>
+<circle class="kafka" cx="274" cy="92" r="7"/><text class="chip" x="336" y="84">칸 5 · 10분</text>
+<path class="line" d="M281,97 A85,85 0 0 1 282,156" marker-end="url(#ub7)"/>
+<circle class="packet" r="5"><animateMotion dur="1.8s" repeatCount="indefinite" path="M274,92 A85,85 0 0 1 282,156"/></circle>
+<text class="chip" x="338" y="128">② 시계 방향</text>
+<text class="chip" x="200" y="252">칸 5의 담당은 B</text>
 </svg>
 <ol class="steps">
-<li>보내는 쪽은 진짜 담당을 몰라도 돼요</li>
-<li>A는 칸 번호로 맡은 곳을 계산해요 (consistent hashing)</li>
-<li>이 일을 돕는 Uber의 도구가 Ringpop이에요</li>
+<li>칸 번호를 계산식(hash)에 넣어 시계 위 자리를 구해요</li>
+<li>그 자리에서 시계 방향 첫 담당이 맡아요 (consistent hashing)</li>
+<li>누가 계산해도 같아서 A로 온 요청도 B로 넘겨요</li>
 </ol>
-<p class="more">Ringpop은 담당 프로그램 안에 넣어 써요 · 참고: <a href="https://highscalability.com/how-uber-scales-their-real-time-market-platform/">High Scalability: Uber 발표 정리 (2015)</a></p>
+<p class="more">담당은 칸 속 기사 위치를 맡는 프로그램이고, 이 시계를 다루는 Uber 도구가 Ringpop이에요 · 참고: <a href="https://highscalability.com/how-uber-scales-their-real-time-market-platform/">High Scalability: Uber 발표 정리 (2015)</a></p>
 </section>
 
 <section class="slide">
-<h3>담당들은 서로 소식을 전해 명단을 맞춰요</h3>
-<svg class="dg" viewBox="0 0 400 270" role="img" aria-label="담당 C가 꺼진 그림. 담당 A가 담당 C의 상태를 확인하다 응답이 없음을 알고, 담당 B에게 C가 빠졌다는 소식을 전한다. 소식이 닿기 전이라 A의 명단은 A와 B뿐이고 B의 명단에는 아직 C가 남아 있다. 고장 상황은 설명용 예시다">
+<h3>담당이 꺼지면 명단에서 빼고 그 칸만 옮겨요</h3>
+<svg class="dg" viewBox="0 0 400 350" role="img" aria-label="위아래 두 카드를 비교한 그림. 위 카드는 C가 있을 때로 명단이 A, B, C이고 담당 A가 칸 1과 4, 담당 B가 칸 2와 5, 담당 C가 칸 3과 6을 맡는다. 아래 카드는 C가 꺼져 명단이 A, B가 된 뒤로 C가 맡던 칸 3과 6이 담당 A에게 옮겨 가고, A의 칸 1과 4, B의 칸 2와 5는 그대로다. 어느 담당이 칸 3과 6을 이어받는지는 설명용 예시다">
 <defs><marker id="ub9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="258" rx="12"/>
-<circle class="new" cx="70" cy="62" r="28"/><use class="ic" href="#i-server" x="52" y="44" width="36" height="36"/><text class="chip" x="70" y="108">담당 A</text>
-<circle class="bad blink" cx="330" cy="62" r="28"/><use class="ic" href="#i-server" x="312" y="44" width="36" height="36"/><text class="chip" x="330" y="108">담당 C 꺼짐</text>
-<text class="chip" x="200" y="38">① A가 C를 확인</text>
-<path class="line" d="M102,62 L188,62"/>
-<text class="alert" x="202" y="62">✕</text>
-<text class="alert" x="200" y="88">답이 없어요</text>
-<rect class="new" x="18" y="124" width="104" height="26" rx="6"/><text class="chip" x="70" y="137">명단: A B</text>
-<circle class="new" cx="248" cy="188" r="28"/><use class="ic" href="#i-server" x="230" y="170" width="36" height="36"/><text class="chip" x="316" y="188">담당 B</text>
-<path class="line dash" d="M98,78 L226,170" marker-end="url(#ub9)"/>
-<text class="chip" x="262" y="136">② A가 알리는 중</text>
-<rect class="box" x="188" y="228" width="120" height="26" rx="6"/><text class="chip" x="248" y="241">명단: A B C</text>
+<rect class="line" x="6" y="6" width="388" height="160" rx="12"/>
+<text class="label center" x="200" y="26">명단 A B C</text>
+<circle class="new" cx="80" cy="70" r="22"/><use class="ic" href="#i-server" x="66" y="56" width="28" height="28"/><text class="chip" x="80" y="108">담당 A</text>
+<circle class="new" cx="200" cy="70" r="22"/><use class="ic" href="#i-server" x="186" y="56" width="28" height="28"/><text class="chip" x="200" y="108">담당 B</text>
+<circle class="new" cx="320" cy="70" r="22"/><use class="ic" href="#i-server" x="306" y="56" width="28" height="28"/><text class="chip" x="320" y="108">담당 C</text>
+<rect class="box" x="30" y="124" width="100" height="24" rx="6"/><text class="chip" x="80" y="136">칸 1·4</text>
+<rect class="box" x="150" y="124" width="100" height="24" rx="6"/><text class="chip" x="200" y="136">칸 2·5</text>
+<rect class="box" x="270" y="124" width="100" height="24" rx="6"/><text class="chip" x="320" y="136">칸 3·6</text>
+<rect class="line" x="6" y="176" width="388" height="168" rx="12"/>
+<text class="label center" x="200" y="196">C가 꺼진 뒤 명단 A B</text>
+<circle class="new" cx="80" cy="240" r="22"/><use class="ic" href="#i-server" x="66" y="226" width="28" height="28"/><text class="chip" x="80" y="278">담당 A</text>
+<circle class="new" cx="200" cy="240" r="22"/><use class="ic" href="#i-server" x="186" y="226" width="28" height="28"/><text class="chip" x="200" y="278">담당 B</text>
+<circle class="bad blink" cx="320" cy="240" r="22"/><use class="ic" href="#i-server" x="306" y="226" width="28" height="28"/><text class="chip" x="320" y="278">담당 C 꺼짐</text>
+<rect class="new" x="20" y="294" width="120" height="24" rx="6"/><text class="chip" x="80" y="306">칸 1·4 · 3·6</text>
+<rect class="box" x="150" y="294" width="100" height="24" rx="6"/><text class="chip" x="200" y="306">칸 2·5</text>
+<text class="alert" x="320" y="306">맡은 칸 없음</text>
+<path class="line dash" d="M320,318 L320,332 L80,332 L80,322" marker-end="url(#ub9)"/>
+<circle class="packet" r="5"><animateMotion dur="2s" repeatCount="indefinite" path="M320,318 L320,332 L80,332 L80,322"/></circle>
 </svg>
 <ol class="steps">
-<li>담당은 켜진 담당 명단을 보고 넘길 곳을 정해요</li>
+<li>답이 없는 담당은 명단에서 빼요</li>
 <li>담당끼리 소식을 퍼뜨려 명단을 맞춰요 (gossip)</li>
-<li>퍼지는 동안은 명단이 서로 다를 수 있어요</li>
+<li>꺼진 담당의 칸만 다른 담당에게 가요</li>
 </ol>
-<p class="more">Ringpop은 명단이 잠깐 달라도 계속 답하는 쪽을 골랐어요 · 참고: <a href="https://highscalability.com/how-uber-scales-their-real-time-market-platform/">High Scalability: Uber 발표 정리 (2015)</a></p>
+<p class="more">담당 수로 나눈 나머지로 정하면 담당이 줄 때 거의 모든 칸이 옮겨 가요 · 참고: <a href="https://highscalability.com/how-uber-scales-their-real-time-market-platform/">High Scalability: Uber 발표 정리 (2015)</a></p>
 </section>
 </div>
 
