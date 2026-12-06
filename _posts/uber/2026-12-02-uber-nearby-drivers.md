@@ -163,7 +163,7 @@ summary: "Uber는 승객 둘레의 원을 덮는 칸을 골라 그 칸의 담당
 </div>
 
 <div class="slide-group">
-<h2 class="slide-group-title">다듬기: 후보를 고르고 느림을 줄여요</h2>
+<h2 class="slide-group-title">다듬기: 후보를 고르고 서버의 느림을 줄여요</h2>
 
 <section class="slide">
 <h3>조건에 맞는 기사만 먼저 골라요</h3>
@@ -207,10 +207,10 @@ summary: "Uber는 승객 둘레의 원을 덮는 칸을 골라 그 칸의 담당
 </section>
 
 <section class="slide">
-<h3>여럿에게 물으면 느린 답에 발목 잡혀요</h3>
-<svg class="dg" viewBox="0 0 400 220" role="img" aria-label="시간 막대 그림. 위치 서비스가 담당 A와 담당 B에게 동시에 묻는다. 담당 A는 빨리 답하지만 담당 B의 답이 늦어 두 답을 모두 모으는 때도 늦어진다. 시간은 설명용 예시다">
+<h3>담당 서버 하나가 느리면 다 기다려요</h3>
+<svg class="dg" viewBox="0 0 400 220" role="img" aria-label="시간 막대 그림. 위치 서비스가 담당 서버 A와 B에게 근처 기사 목록을 동시에 묻는다. 담당 A는 빨리 답하지만 담당 B의 답이 늦어 두 답을 모두 모으는 때도 늦어진다. 시간은 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="208" rx="12"/>
-<text class="chip" x="130" y="32">위치 서비스가 동시에 물음</text><text class="small" x="350" y="32">시간 →</text>
+<text class="chip" x="150" y="32">위치 서비스가 기사 목록을 물음</text><text class="small" x="350" y="32">시간 →</text>
 <text class="chip" x="58" y="72">담당 A</text>
 <text class="chip" x="58" y="122">담당 B</text>
 <rect class="new" x="106" y="60" width="54" height="24" rx="4"/><text class="chip" x="200" y="72">A가 빨리 답함</text>
@@ -219,39 +219,46 @@ summary: "Uber는 승객 둘레의 원을 덮는 칸을 골라 그 칸의 담당
 <text class="alert" x="286" y="182">이때야 답이 다 모여요</text>
 </svg>
 <ol class="steps">
-<li>답을 다 모으려면 느린 담당을 기다려요</li>
+<li>이번엔 기사가 아니라 담당 서버의 답이 늦어요</li>
+<li>답을 다 모으려면 느린 담당 서버를 기다려요</li>
 <li>많이 나눠 물을수록 느린 답을 만나기 쉬워요</li>
 </ol>
-<p class="more">참고: <a href="https://highscalability.com/how-uber-scales-their-real-time-market-platform/">High Scalability: Uber 발표 정리 (2015)</a></p>
+<p class="more">기사가 호출을 받아 주는 일은 <a href="{{ '/2026/12/03/uber-dispatch-matching/' | relative_url }}">3편</a>에서 봐요 · 참고: <a href="https://highscalability.com/how-uber-scales-their-real-time-market-platform/">High Scalability: Uber 발표 정리 (2015)</a></p>
 </section>
 
 <section class="slide">
-<h3>backup request는 예비 요청이에요</h3>
-<svg class="dg" viewBox="0 0 400 350" role="img" aria-label="순서 그림. 1 요청하는 쪽이 서비스 1호에게 요청을 보낸다. 2 잠시 뒤 같은 일을 할 수 있는 서비스 2호에게도 같은 요청을 보낸다. 3 1호가 일을 끝내면 2호의 요청을 취소한다. 4 1호가 요청하는 쪽에 답한다">
+<h3>backup request는 같은 칸을 한 번 더 물어요</h3>
+<svg class="dg" viewBox="0 0 400 412" role="img" aria-label="순서 그림. 담당 A는 칸 1과 4를, 담당 B와 B 복사본은 둘 다 칸 2와 5를 들고 있다. 1 위치 서비스가 A에게 묻는다. 2 B에게도 묻는다. 3 잠시 뒤 B 복사본에도 같은 질문을 한다. 4 B가 먼저 끝내고 복사본의 일을 취소한다. 5 A가 답한다. 6 B가 답한다">
 <defs><marker id="un9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="338" rx="12"/>
-<circle class="box" cx="60" cy="46" r="20"/><use class="ic" href="#i-server" x="47" y="33" width="26" height="26"/><text class="chip" x="60" y="82">요청하는 쪽</text>
-<path class="line dash" d="M60,98 L60,332"/>
-<circle class="box" cx="200" cy="46" r="20"/><use class="ic" href="#i-server" x="187" y="33" width="26" height="26"/><text class="chip" x="200" y="82">서비스 1호</text>
-<path class="line dash" d="M200,98 L200,332"/>
-<circle class="box" cx="340" cy="46" r="20"/><use class="ic" href="#i-server" x="327" y="33" width="26" height="26"/><text class="chip" x="340" y="82">서비스 2호</text>
-<path class="line dash" d="M340,98 L340,332"/>
-<text class="chip" x="130" y="120">① 1호에게 요청</text>
-<path class="line" d="M60,138 L200,138" marker-end="url(#un9)"/>
-<text class="chip" x="130" y="176">② 잠시 뒤 2호에도</text>
-<path class="line" d="M60,194 L340,194" marker-end="url(#un9)"/>
-<text class="chip" x="270" y="232">③ 끝낸 1호가 취소</text>
-<path class="line" d="M200,250 L340,250" marker-end="url(#un9)"/>
-<text class="chip" x="130" y="288">④ 1호가 답함</text>
-<path class="line" d="M200,306 L60,306" marker-end="url(#un9)"/>
-<circle class="packet" r="5"><animateMotion dur="3s" repeatCount="indefinite" path="M60,138 L200,138 M60,194 L340,194 M200,250 L340,250 M200,306 L60,306"/></circle>
+<rect class="line" x="6" y="6" width="388" height="400" rx="12"/>
+<circle class="box" cx="48" cy="40" r="20"/><use class="ic" href="#i-server" x="35" y="27" width="26" height="26"/><text class="chip" x="48" y="76">위치 서비스</text>
+<path class="line dash" d="M48,108 L48,396"/>
+<circle class="box" cx="152" cy="40" r="20"/><use class="ic" href="#i-server" x="139" y="27" width="26" height="26"/><text class="chip" x="152" y="76">담당 A</text><text class="small" x="152" y="94">칸 1·4</text>
+<path class="line dash" d="M152,108 L152,396"/>
+<circle class="kafka" cx="260" cy="40" r="20"/><use class="ic" href="#i-server" x="247" y="27" width="26" height="26"/><text class="chip" x="260" y="76">담당 B</text><text class="small" x="260" y="94">칸 2·5</text>
+<path class="line dash" d="M260,108 L260,396"/>
+<circle class="kafka" cx="356" cy="40" r="20"/><use class="ic" href="#i-server" x="343" y="27" width="26" height="26"/><text class="chip" x="356" y="76">B 복사본</text><text class="small" x="356" y="94">칸 2·5</text>
+<path class="line dash" d="M356,108 L356,396"/>
+<text class="chip" x="100" y="124">① A에게 물음</text>
+<path class="line" d="M48,140 L152,140" marker-end="url(#un9)"/>
+<text class="chip" x="206" y="168">② B에게도 물음</text>
+<path class="line" d="M48,184 L260,184" marker-end="url(#un9)"/>
+<text class="chip" x="308" y="206">③ 잠시 뒤</text><text class="chip" x="308" y="224">복사본에 물음</text>
+<path class="line" d="M48,240 L356,240" marker-end="url(#un9)"/>
+<text class="chip" x="308" y="264">④ B가 끝내고</text><text class="alert" x="308" y="282">복사본 일 취소</text>
+<path class="line" d="M260,298 L356,298" marker-end="url(#un9)"/>
+<text class="chip" x="100" y="324">⑤ A가 답함</text>
+<path class="line" d="M152,340 L48,340" marker-end="url(#un9)"/>
+<text class="chip" x="206" y="364">⑥ B가 답함</text>
+<path class="line" d="M260,380 L48,380" marker-end="url(#un9)"/>
+<circle class="packet" r="5"><animateMotion dur="4s" repeatCount="indefinite" path="M48,140 L152,140 M48,184 L260,184 M48,240 L356,240 M260,298 L356,298 M152,340 L48,340 M260,380 L48,380"/></circle>
 </svg>
 <ol class="steps">
-<li>1호와 2호는 같은 일을 할 수 있어요</li>
-<li>1호가 금방 끝내면 2호 일은 취소돼요</li>
-<li>1호가 실패하면 2호가 이어서 답해요</li>
+<li>B 복사본은 B와 같은 칸의 기사를 들고 있어요</li>
+<li>B와 복사본 중 먼저 끝낸 쪽이 남은 일을 취소해요</li>
+<li>A의 칸은 A만 알아서 A의 답은 기다려요</li>
 </ol>
-<p class="more">발표는 여럿에게 나눠 묻는 시스템의 느림 대책으로 소개했어요 · 참고: <a href="https://highscalability.com/how-uber-scales-their-real-time-market-platform/">High Scalability: Uber 발표 정리 (2015)</a></p>
+<p class="more">발표는 여러 서버에 나눠 묻는 시스템의 느림 대책으로 소개했어요 · 참고: <a href="https://highscalability.com/how-uber-scales-their-real-time-market-platform/">High Scalability: Uber 발표 정리 (2015)</a></p>
 </section>
 </div>
 
