@@ -300,7 +300,7 @@ summary: "Uber는 승객 둘레의 원을 덮는 칸을 골라 그 칸의 담당
 <svg class="dg" viewBox="0 0 400 320" role="img" aria-label="대가 세 가지를 위에서 아래로 그린 그림. 첫째, 위치 서비스가 고른 칸에는 원 밖의 기사도 섞인다. 둘째, 여러 담당 중 하나가 늦으면 전체 답이 늦어진다. 셋째, 같은 요청을 두 곳에 보내면 남은 쪽을 취소하는 장치가 필요하다">
 <rect class="line" x="6" y="6" width="388" height="96" rx="12"/>
 <rect class="kafka" x="24" y="18" width="72" height="72"/><circle class="line dash" cx="60" cy="54" r="28" fill="none"/><use class="ic" href="#i-car" x="24" y="19" width="16" height="16"/>
-<text class="big" x="240" y="42">칸으로 덮기</text><text class="chip" x="240" y="72">원 밖 기사도 섞여요</text>
+<text class="big" x="240" y="42">칸이 원보다 넓어요</text><text class="chip" x="240" y="72">원 밖 기사도 같이 와요</text>
 <rect class="line" x="6" y="112" width="388" height="96" rx="12"/>
 <circle class="new" cx="38" cy="160" r="18"/><use class="ic" href="#i-server" x="26" y="148" width="24" height="24"/>
 <circle class="bad" cx="82" cy="160" r="18"/><use class="ic" href="#i-server" x="70" y="148" width="24" height="24"/>
