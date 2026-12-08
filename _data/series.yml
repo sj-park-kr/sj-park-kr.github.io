@@ -68,6 +68,11 @@
   logo: /assets/images/series/ai-agent.svg
   color: "#336b68"
   description: 도구를 챙겨 일을 해결하는 AI 조수의 하루를 따라가요.
+- id: ai-skill
+  title: AI 스킬
+  emoji: "🧰"
+  color: "#7a4b12"
+  description: AI 조수에게 건네는 쓸 만한 설명서(스킬)를 하나씩 소개해요.
 - id: kubernetes
   title: 쿠버네티스
   emoji: "☸️"
