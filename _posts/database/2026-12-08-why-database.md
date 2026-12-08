@@ -6,6 +6,7 @@ date: 2026-12-08 22:30:00 +0900
 series: database
 episode: 1
 summary: "데이터베이스(DB)는 정리해 모은 데이터, 비유하면 가게 장부예요. 점원(앱)은 장부지기(DBMS, 데이터베이스 관리 시스템)에게 부탁해 겹친 주문·중간에 멈춤·잘못된 값에 대비해요."
+youtube: m5Sgk8zg-Ds
 ---
 
 <div class="lesson lesson-hierarchy storybook">
