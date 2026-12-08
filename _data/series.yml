@@ -71,6 +71,7 @@
 - id: ai-skill
   title: AI 스킬
   emoji: "🧰"
+  logo: /assets/images/series/ai-skill.svg
   color: "#7a4b12"
   description: AI 조수에게 건네는 쓸 만한 설명서(스킬)를 하나씩 소개해요.
 - id: kubernetes
