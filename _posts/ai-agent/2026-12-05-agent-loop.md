@@ -115,7 +115,7 @@ summary: "심부름꾼(에이전트 프로그램)은 조수(LLM)에게 묻고, �
 <li>책상(context window)은 조수가 읽는 글 모음이에요</li>
 <li>이 되풀이가 에이전트 루프(agent loop)예요</li>
 </ol>
-<p class="more">부탁 하나가 오가는 방법은 <a href="{{ '/2026/12/05/tool-calling/' | relative_url }}">4편 tool calling</a>에서 봐요 · 참고: <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">Claude Docs: How tool use works</a></p>
+<p class="more">부탁 하나가 오가는 방법은 <a href="{{ '/2026/12/05/tool-calling/' | relative_url }}">4편 tool calling</a>에서 봐요 · AI 에이전트가 무엇인지는 <a href="{{ '/2026/12/04/why-ai-agent/' | relative_url }}">1편</a>에서 봐요 · 참고: <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">Claude Docs: How tool use works</a></p>
 </section>
 
 <section class="slide">

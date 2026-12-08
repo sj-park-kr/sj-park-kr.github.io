@@ -377,7 +377,7 @@ summary: "Uber는 앱이 계속 묻는 대신 연결을 열어 두고 서버가 
 <li>확인이 없으면 RAMEN이 유효 시간 안에 또 보내요</li>
 <li>받았다는 확인과 기사의 수락은 다른 일이에요</li>
 </ol>
-<p class="more">공개 글을 이어 그려 앞 서버 단계는 생략했어요 · 수락 뒤 운행 상태는 5편에서 다뤄요 · 참고: <a href="https://www.uber.com/blog/real-time-push-platform/">Uber: Real-Time Push Platform (2020)</a> · <a href="https://www.uber.com/blog/ubers-next-gen-push-platform-on-grpc/">Uber: Next Gen Push Platform on gRPC (2022)</a></p>
+<p class="more">공개 글을 이어 그려 앞 서버 단계는 생략했어요 · 수락 뒤 운행 상태는 <a href="{{ '/2026/12/03/uber-trip-state/' | relative_url }}">5편</a>에서 다뤄요 · 참고: <a href="https://www.uber.com/blog/real-time-push-platform/">Uber: Real-Time Push Platform (2020)</a> · <a href="https://www.uber.com/blog/ubers-next-gen-push-platform-on-grpc/">Uber: Next Gen Push Platform on gRPC (2022)</a></p>
 </section>
 
 <section class="slide">

@@ -246,7 +246,7 @@ summary: "쿠버네티스는 여러 배를 지켜보는 항구 관제실이에�
 <li>계획표가 관리하는 묶음은 여유 있는 배에 새로 떠요 (예시)</li>
 <li>새 묶음의 IP가 바뀌어도 고정 창구(Service)로 찾아가요</li>
 </ol>
-<p class="more">참고: <a href="https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/">응답 없는 노드의 기본 대기 시간</a> · <a href="https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/">파드 생명 주기</a></p>
+<p class="more">새 묶음에서도 파일을 남기는 법은 <a href="{{ '/2026/12/04/persistent-volume/' | relative_url }}">8편</a>에서 봐요 · 참고: <a href="https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/">응답 없는 노드의 기본 대기 시간</a> · <a href="https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/">파드 생명 주기</a></p>
 </section>
 <aside class="author-questions" aria-label="초보 독자 질문 목록">
 <details class="author-question">
@@ -299,7 +299,7 @@ summary: "쿠버네티스는 여러 배를 지켜보는 항구 관제실이에�
 <li>노드는 containerd 같은 실행기(런타임)로 이미지를 띄워요</li>
 <li>Docker 엔진을 계속 쓰려면 별도 연결부(cri-dockerd)가 필요해요</li>
 </ol>
-<p class="more">참고: <a href="https://kubernetes.io/blog/2022/02/17/dockershim-faq/">dockershim 제거 FAQ</a></p>
+<p class="more">상자를 만드는 이유는 <a href="{{ '/2026/11/15/why-container/' | relative_url }}">Docker 1편</a>에서 봐요 · 참고: <a href="https://kubernetes.io/blog/2022/02/17/dockershim-faq/">dockershim 제거 FAQ</a></p>
 </section>
 
 <section class="slide">

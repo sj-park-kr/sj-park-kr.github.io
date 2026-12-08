@@ -388,7 +388,7 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <li>작게 적으면 많이 올라가 쫓겨날 수 있어요</li>
 <li>실제 사용량을 재 보며 고쳐요 (크기는 예시)</li>
 </ol>
-<p class="more">참고: <a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#monitoring-compute-memory-resource-usage">자원 사용량 살펴보기</a></p>
+<p class="more">묶음 수를 자동으로 바꾸는 법은 <a href="{{ '/2026/12/04/horizontal-pod-autoscaler/' | relative_url }}">7편</a>에서 봐요 · 참고: <a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#monitoring-compute-memory-resource-usage">자원 사용량 살펴보기</a></p>
 </section>
 </div>
 

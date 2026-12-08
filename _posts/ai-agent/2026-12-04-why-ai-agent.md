@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "AI 에이전트는 왜 생겼을까? 조수와 심부름꾼으로 이해하는 AI Agent"
-description: "그림으로 보는 AI 에이전트: 챗봇과 무엇이 다른지, LLM과 context window, tool calling, agent loop, MCP, RAG가 어떻게 이어지는지, 언제 쓰고 무엇을 조심하는지를 동화책처럼 설명합니다."
+title: "AI 에이전트란? 조수와 심부름꾼으로 이해하는 AI Agent"
+description: "AI 에이전트란 챗봇과 무엇이 다를까? 글로 답하는 AI에게 실행 프로그램을 붙인 원리와 tool calling, agent loop, MCP, RAG, 조심할 점을 그림으로 설명합니다."
 date: 2026-12-04 21:50:00 +0900
 series: ai-agent
 episode: 1
@@ -167,7 +167,7 @@ youtube: RU2nFQl-8T0
 <li>책상은 조수가 답할 때 읽는 글 모음이에요</li>
 <li>내가 붙여 넣거나 심부름꾼이 가져와 올려요</li>
 </ol>
-<p class="more">참고: <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Anthropic: Context windows</a></p>
+<p class="more">책상의 크기는 <a href="{{ '/2026/12/05/context-window/' | relative_url }}">3편</a>에서 봐요 · 긴 작업을 잇는 법은 <a href="{{ '/2026/12/06/compaction-memory/' | relative_url }}">8편</a>에서 봐요 · 참고: <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Anthropic: Context windows</a></p>
 </section>
 
 <section class="slide">
@@ -193,7 +193,7 @@ youtube: RU2nFQl-8T0
 <li>그래서 열어 달라고 써요 (도구 호출, tool call)</li>
 <li>내 컴퓨터의 파일은 심부름꾼이 열어 줘요</li>
 </ol>
-<p class="more">웹 검색 같은 일부 도구는 AI 회사의 컴퓨터에서 실행돼요 · 참고: <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">Anthropic: Tool use</a></p>
+<p class="more">웹 검색 같은 일부 도구는 AI 회사의 컴퓨터에서 실행돼요 · 조수가 글을 만드는 법은 <a href="{{ '/2026/12/05/how-llm-writes/' | relative_url }}">2편</a>에서 봐요 · 부탁을 쓰는 법은 <a href="{{ '/2026/12/05/tool-calling/' | relative_url }}">4편</a>에서 봐요 · 참고: <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">Anthropic: Tool use</a></p>
 </section>
 
 <section class="slide">
@@ -216,7 +216,7 @@ youtube: RU2nFQl-8T0
 <li>끝났는지는 조수가 결과를 읽고 판단해요</li>
 <li>이 되풀이를 에이전트 루프(agent loop)라 해요</li>
 </ol>
-<p class="more">참고: <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic: Building effective agents</a></p>
+<p class="more">되풀이를 멈추는 법은 <a href="{{ '/2026/12/05/agent-loop/' | relative_url }}">5편</a>에서 봐요 · 참고: <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic: Building effective agents</a></p>
 </section>
 </div>
 
@@ -250,7 +250,7 @@ youtube: RU2nFQl-8T0
 <li>MCP는 AI 앱과 도구를 잇는 공개 규칙이에요</li>
 <li>규칙이 같으면 연결을 다시 쓰기 쉬워요</li>
 </ol>
-<p class="more">MCP는 Model Context Protocol, DB는 데이터베이스예요 · 참고: <a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol 소개</a></p>
+<p class="more">MCP는 Model Context Protocol, DB는 데이터베이스예요 · MCP는 <a href="{{ '/2026/12/05/mcp/' | relative_url }}">6편</a>에서 자세히 봐요 · 참고: <a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol 소개</a></p>
 </section>
 
 <section class="slide">
@@ -277,7 +277,7 @@ youtube: RU2nFQl-8T0
 <li>심부름꾼이 규정을 찾아 조수에게 보여 줘요</li>
 <li>이렇게 찾아서 답하는 방법이 RAG예요</li>
 </ol>
-<p class="more">RAG는 검색 증강 생성(Retrieval Augmented Generation)이에요 · 참고: <a href="https://platform.claude.com/docs/en/about-claude/glossary">Anthropic 용어집: RAG</a></p>
+<p class="more">RAG는 검색 증강 생성(Retrieval Augmented Generation)이에요 · RAG는 <a href="{{ '/2026/12/05/rag/' | relative_url }}">7편</a>에서 자세히 봐요 · 참고: <a href="https://platform.claude.com/docs/en/about-claude/glossary">Anthropic 용어집: RAG</a></p>
 </section>
 </div>
 
@@ -323,7 +323,7 @@ youtube: RU2nFQl-8T0
 <li>조수가 틀린 결과를 믿으면 실수가 쌓여요</li>
 <li>문서 속 가짜 명령에 속기도 해요 (prompt injection)</li>
 </ol>
-<p class="more">대책은 심부름꾼에 미리 정하고 권한도 좁게 줘요 · 참고: <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP LLM01:2025 Prompt Injection</a></p>
+<p class="more">대책은 심부름꾼에 미리 정하고 권한도 좁게 줘요 · 가짜 명령을 막는 법은 <a href="{{ '/2026/12/06/prompt-injection/' | relative_url }}">9편</a>에서 봐요 · 참고: <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP LLM01:2025 Prompt Injection</a></p>
 </section>
 </div>
 

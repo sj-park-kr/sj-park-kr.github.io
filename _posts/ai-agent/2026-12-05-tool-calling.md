@@ -49,7 +49,7 @@ youtube: GXHyvWsdH9c
 <li>조수(LLM)는 글을 받아 글을 만들어요</li>
 <li>파일을 여는 일은 프로그램이 해야 해요</li>
 </ol>
-<p class="more">글을 만드는 방법은 <a href="{{ '/2026/12/05/how-llm-writes/' | relative_url }}">2편 LLM</a>에서 봐요</p>
+<p class="more">글을 만드는 방법은 <a href="{{ '/2026/12/05/how-llm-writes/' | relative_url }}">2편 LLM</a>에서 봐요 · AI 에이전트가 무엇인지는 <a href="{{ '/2026/12/04/why-ai-agent/' | relative_url }}">1편</a>에서 봐요</p>
 </section>
 
 <section class="slide">
