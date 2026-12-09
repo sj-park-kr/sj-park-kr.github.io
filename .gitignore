@@ -6,3 +6,5 @@ Gemfile.lock
 node_modules/
 _motion/
 .env
+.claude/skills/
+.agents/
