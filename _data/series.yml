@@ -74,6 +74,12 @@
   logo: /assets/images/series/ai-skill.svg
   color: "#7a4b12"
   description: AI 조수에게 건네는 쓸 만한 설명서(스킬)를 하나씩 소개해요.
+- id: ai-news
+  title: AI 뉴스
+  emoji: "📰"
+  logo: /assets/images/series/ai-news.svg
+  color: "#4a5568"
+  description: AI 작업실에 새로 들어온 도구를 공식 예시로 하나씩 구경해요.
 - id: kubernetes
   title: 쿠버네티스
   emoji: "☸️"

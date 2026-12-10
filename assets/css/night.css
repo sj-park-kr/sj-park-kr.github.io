@@ -35,6 +35,7 @@ body.design-night .lesson-hierarchy .slide h3::before { content: none; }
 body.design-night .slide svg { max-width: 600px; margin: 0; }
 body.design-night .dg rect.line:not(.dash) { display: none; }
 body.design-night .dg .rule { stroke: var(--line); stroke-width: 1; fill: none; }
+body.design-night .slide .demo { max-width: 760px; margin: 0; }
 
 /* 번호 줄: 동그라미 배지 없이 숫자만 */
 body.design-night .storybook .steps { max-width: 36em; margin: clamp(28px, 4vw, 44px) 0 0; }

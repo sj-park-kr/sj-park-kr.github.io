@@ -56,3 +56,5 @@
 MSSQL 배포본의 흰색 바탕 경로 하나는 제거하고 로고 본체와 그라데이션은 그대로 유지한다. TypeScript의 파란 사각형, Redis의 빨간 사각형, Java의 흰색 부분 등 원본 로고에 포함된 요소는 유지한다. Dart PNG에도 "Dart" 글자가 들어 있어 아이콘 부분만 잘라 표시한다. C, C#, Elixir는 정사각형에 쓸 만한 공식 로고를 찾지 못해 넣지 않았다. Java PNG에는 "Java" 글자가 함께 들어 있어 컵이 작게 보이므로, `viewBox`로 컵 부분만 잘라 표시한다. dev.java 로고는 컵이 흰색이라 라이트 테마에서는 Oracle의 청록색 로고(`java-light.svg`)로 바꿔 표시한다.
 
 Git 로고는 Jason Long의 작품이며 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)으로 배포된다. 각 로고와 상표의 권리는 해당 권리자에게 있다.
+
+AI 뉴스 시리즈 로고(`assets/images/series/ai-news.svg`)는 [Lucide newspaper](https://lucide.dev/icons/newspaper) 1.25.0(ISC)에 선 색만 지정했다.

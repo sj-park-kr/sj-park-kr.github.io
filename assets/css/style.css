@@ -289,6 +289,9 @@ hr { margin-block: 36px; border: 0; border-top: 1px solid var(--line); }
 .storybook .steps li { counter-increment: step; position: relative; margin: 8px 0; padding-left: 34px; font-size: 17px; line-height: 1.6; }
 .storybook .steps li::before { content: counter(step); position: absolute; left: 0; top: 1px; display: inline-grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--hl-line); border-radius: 50%; background: var(--hl); color: var(--ink); font-size: 13px; font-weight: 700; }
 .storybook .more { margin: 14px 0 0; color: var(--muted); font-size: 14px; text-align: center; }
+/* AI 뉴스: 그림 자리에 놓는 공식 예시 이미지·영상. 이미지는 누르면 원본 크기로 열려요. */
+.storybook .demo { display: block; max-width: 640px; margin: 0 auto; }
+.storybook .demo img, .storybook video.demo { display: block; width: 100%; height: auto; border-radius: 8px; }
 
 /* 슬라이드 안 SVG 그림 */
 .dg text { font-size: 16px; fill: var(--ink); text-anchor: middle; dominant-baseline: middle; }
