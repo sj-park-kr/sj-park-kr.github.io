@@ -306,6 +306,7 @@ hr { margin-block: 36px; border: 0; border-top: 1px solid var(--line); }
 .dg .bad { fill: var(--bad); stroke: var(--bad-line); stroke-width: 1.5; }
 .dg .me { fill: var(--me); stroke: var(--me-line); stroke-width: 2; }
 .dg .new { fill: var(--good); stroke: var(--good-line); stroke-dasharray: 5 4; }
+.dg .logo-bg { fill: #fff; } /* 검은 선 로고를 다크 모드에서도 보이게 */
 .dg .line { stroke: var(--muted); stroke-width: 1.5; fill: none; }
 .dg .dash { stroke-dasharray: 5 4; }
 .dg .mark { fill: var(--hl-line); }
