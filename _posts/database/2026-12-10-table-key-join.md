@@ -306,7 +306,7 @@ summary: "장부(데이터베이스)에는 손님·상품·주문을 표로 나�
 <ol class="steps">
 <li>AI가 만든 표도 외래 키가 있는지 확인해요</li>
 <li>검사를 따로 켜야 하는 DB인지 확인해요</li>
-<li>큰 표에서 빨리 찾는 법은 3편에서 다뤄요</li>
+<li>큰 표에서 빨리 찾는 법은 <a href="{{ '/2026/12/11/database-index/' | relative_url }}">3편</a>에서 다뤄요</li>
 </ol>
 <p class="more">DB별 차이는 DB별 특징 시리즈에서 봐요 · 참고: <a href="https://www.sqlite.org/foreignkeys.html">SQLite: 외래 키 켜기(PRAGMA foreign_keys)</a></p>
 </section>
