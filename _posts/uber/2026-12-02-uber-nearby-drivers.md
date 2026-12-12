@@ -6,6 +6,7 @@ date: 2026-12-02 23:04:00 +0900
 series: uber
 episode: 2
 summary: "Uber는 승객 둘레의 원을 덮는 칸을 골라 그 칸의 담당에게만 묻고 후보를 도착 예상 시간으로 줄 세웠어요. 2015년에 발표한 구조예요."
+youtube: FMPGYaEWmck
 ---
 
 <div class="lesson lesson-hierarchy storybook">

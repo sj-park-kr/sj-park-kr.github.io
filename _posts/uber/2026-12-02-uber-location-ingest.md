@@ -6,6 +6,7 @@ date: 2026-12-02 22:55:00 +0900
 series: uber
 episode: 1
 summary: "Uber는 지구를 작은 칸으로 나누고 칸 번호로 담당을 정해 기사 위치를 나눠 받았어요. 2015년에 발표한 구조예요."
+youtube: VpljoKiJvbM
 ---
 
 <div class="lesson lesson-hierarchy storybook">
