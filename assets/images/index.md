@@ -1,0 +1,14 @@
+# assets/images: 이미지
+
+위 단계: [assets/](../index.md). 
+
+## 하위 폴더
+
+- [ai-skill/](ai-skill/index.md): AI 스킬 글 이미지
+- [db/](db/index.md): DB 로고 이미지
+- [series/](series/index.md): 시리즈 로고
+
+## 파일
+
+- [favicon.png](favicon.png): 파비콘
+- [og-default.png](og-default.png): 기본 공유 이미지
