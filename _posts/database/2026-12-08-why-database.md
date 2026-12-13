@@ -209,7 +209,7 @@ youtube: m5Sgk8zg-Ds
 <li>빼 달라면 ①이 끝난 뒤에 ②를 빼요 (예시)</li>
 <li>설정에 따라 ②가 오류를 받아 다시 부탁해요</li>
 </ol>
-<p class="more">읽은 뒤 계산해야 할 때의 방법은 6편에서 다뤄요 · 참고: <a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL: 같은 줄을 함께 고칠 때(기본 격리 수준)</a></p>
+<p class="more">읽은 뒤 계산해야 할 때의 방법은 <a href="{{ '/2026/12/13/isolation-lock/' | relative_url }}">6편</a>에서 다뤄요 · 참고: <a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL: 같은 줄을 함께 고칠 때(기본 격리 수준)</a></p>
 </section>
 
 <section class="slide">
@@ -243,7 +243,7 @@ youtube: m5Sgk8zg-Ds
 <li>점원이 장부지기에게 시작과 끝을 말해요</li>
 <li>끝을 말하기 전에 점원이 죽으면 취소돼요</li>
 </ol>
-<p class="more">자세한 약속(ACID)은 5편에서 다뤄요 · 참고: <a href="https://www.postgresql.org/docs/current/tutorial-transactions.html">PostgreSQL: 트랜잭션</a></p>
+<p class="more">자세한 약속(ACID)은 <a href="{{ '/2026/12/13/transaction-acid/' | relative_url }}">5편</a>에서 다뤄요 · 참고: <a href="https://www.postgresql.org/docs/current/tutorial-transactions.html">PostgreSQL: 트랜잭션</a></p>
 </section>
 
 <section class="slide">
@@ -323,7 +323,7 @@ youtube: m5Sgk8zg-Ds
 <li>백업을 복원하면 지운 주문을 되찾을 수 있어요</li>
 <li>백업 뒤에 적은 주문은 그 백업에 없어요</li>
 </ol>
-<p class="more">복제와 장애 복구는 7편에서 다뤄요 · 참고: <a href="https://www.postgresql.org/docs/current/backup.html">PostgreSQL: 백업과 복원</a></p>
+<p class="more">복제와 장애 복구는 <a href="{{ '/2026/12/13/replication-failover/' | relative_url }}">7편</a>에서 다뤄요 · 참고: <a href="https://www.postgresql.org/docs/current/backup.html">PostgreSQL: 백업과 복원</a></p>
 </section>
 
 <section class="slide">
@@ -343,7 +343,7 @@ youtube: m5Sgk8zg-Ds
 <ol class="steps">
 <li>영상은 파일 저장소에 두고 위치만 적기도 해요</li>
 </ol>
-<p class="more">자주 읽는 값의 복사본은 <a href="{{ '/2026/11/16/why-cache/' | relative_url }}">Redis 캐시</a> · 데이터가 서버 한 대에 안 담길 때는 8편에서 다뤄요</p>
+<p class="more">자주 읽는 값의 복사본은 <a href="{{ '/2026/11/16/why-cache/' | relative_url }}">Redis 캐시</a> · 데이터가 서버 한 대에 안 담길 때는 <a href="{{ '/2026/12/13/partitioning-sharding/' | relative_url }}">8편</a>에서 다뤄요</p>
 </section>
 
 <section class="slide">

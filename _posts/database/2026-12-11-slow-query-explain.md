@@ -377,7 +377,7 @@ summary: "실행 계획은 장부지기(DBMS)가 정한 찾는 방법이에요. 
 <li>실제와 비슷한 양의 데이터로 재요</li>
 <li>이렇게 기다리게 하는 잠금도 확인해요</li>
 </ol>
-<p class="more">PostgreSQL은 BEGIN과 ROLLBACK 사이에서 재면 변경을 되돌려요 · 잠금 때문에 기다리는 일은 6편에서 다뤄요 · 참고: <a href="https://www.postgresql.org/docs/current/sql-explain.html">PostgreSQL: EXPLAIN 주의</a> · <a href="https://www.postgresql.org/docs/current/using-explain.html">작은 표의 결과</a></p>
+<p class="more">PostgreSQL은 BEGIN과 ROLLBACK 사이에서 재면 변경을 되돌려요 · 잠금 때문에 기다리는 일은 <a href="{{ '/2026/12/13/isolation-lock/' | relative_url }}">6편</a>에서 다뤄요 · 참고: <a href="https://www.postgresql.org/docs/current/sql-explain.html">PostgreSQL: EXPLAIN 주의</a> · <a href="https://www.postgresql.org/docs/current/using-explain.html">작은 표의 결과</a></p>
 </section>
 </div>
 

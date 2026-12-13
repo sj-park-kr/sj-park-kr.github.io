@@ -352,89 +352,73 @@ summary: "복제는 사본 서버가 원본의 변경을 따라 적는 일이에
 </div>
 
 <div class="slide-group">
-<h2 class="slide-group-title">대비: 사고에 맞춰 무엇까지 준비해요?</h2>
+<h2 class="slide-group-title">백업: 실수로 지운 건 사본도 못 살려요</h2>
 
 <section class="slide">
-<h3>사본이 있어도 백업은 따로 필요해요</h3>
-<svg class="dg" viewBox="0 0 400 432" role="img" aria-label="장애 복구는 두 갈래다. 원본이 멈추면 장애 전환, 내용을 지우면 지우기 직전까지 되돌리는 시점 복구다. 0시에 장부 복사 파일인 백업을 뜨고 그 뒤 변경 기록을 따로 보관하던 중 14시에 주문을 지운다. 사본에서도 지워진다. 1 새 서버에 0시 백업을 되살리고 2 지우기 직전까지 변경 기록을 적용하면 3 지운 주문이 돌아온다. 시각은 설명용 예시다">
-<defs><marker id="rp9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="420" rx="12"/>
-<text class="label center" x="200" y="28">장애 복구는 두 갈래</text>
-<rect class="box" x="18" y="40" width="176" height="56" rx="8"/>
-<text class="chip" x="106" y="62">원본이 멈춤</text>
-<text class="chip" x="106" y="84">장애 전환</text>
-<rect class="new" x="206" y="40" width="176" height="56" rx="8"/>
-<text class="chip" x="294" y="62">내용을 지움</text>
-<text class="chip" x="294" y="84">시점 복구</text>
-<circle class="new" cx="56" cy="136" r="22"/><use class="ic" href="#i-archive" x="42" y="122" width="29" height="29"/>
-<text class="chip" x="56" y="180">0시 백업</text>
-<text class="small" x="56" y="196">복사 파일</text>
-<path class="line" d="M84,136 L310,136" marker-end="url(#rp9)"/>
-<text class="chip" x="198" y="124">변경 기록 보관</text>
-<circle class="bad" cx="340" cy="136" r="22"/><use class="ic" href="#i-x" x="326" y="122" width="29" height="29"/>
-<text class="alert" x="336" y="180">14시에 지움</text>
-<text class="alert" x="330" y="196">사본도 지워짐</text>
-<text class="label center" x="200" y="232">지우기 직전까지 되돌리기</text>
-<rect class="box" x="60" y="244" width="280" height="36" rx="8"/>
-<text class="chip" x="200" y="267">① 새 서버에 0시 백업</text>
-<path class="line" d="M200,284 L200,302" marker-end="url(#rp9)"/>
-<rect class="box" x="60" y="306" width="280" height="36" rx="8"/>
-<text class="chip" x="200" y="329">② 13시 59분까지 기록 적용</text>
-<path class="line" d="M200,346 L200,364" marker-end="url(#rp9)"/>
-<rect class="new" x="60" y="368" width="280" height="36" rx="8"/>
-<text class="chip" x="200" y="391">③ 지운 주문이 돌아옴</text>
+<h3>고장엔 사본이고 실수 삭제엔 백업이에요</h3>
+<svg class="dg" viewBox="0 0 400 428" role="img" aria-label="주문 1번부터 100번까지 있는 가게의 두 사고를 위아래로 비교한다. 사고 1은 원본 컴퓨터 고장이다. 원본은 못 쓰지만 사본에는 1번부터 100번이 있어 점원이 사본을 쓴다. 사고 2는 누가 실수로 주문을 모두 지운 것이다. 1 원본의 주문을 지우고 2 사본이 따라 지워 둘 다 0개가 된다. 그래서 백업에서 되살린다. 번호는 설명용 예시다">
+<defs><marker id="rp11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="line" x="6" y="6" width="388" height="202" rx="12"/>
+<text class="label center" x="200" y="28">사고 1: 원본 컴퓨터가 고장</text>
+<circle class="bad" cx="60" cy="78" r="24"/><use class="ic" href="#i-outage" x="45" y="63" width="31" height="31"/>
+<circle class="box" cx="200" cy="78" r="24"/><use class="ic" href="#i-server" x="185" y="63" width="31" height="31"/>
+<circle class="kafka" cx="340" cy="78" r="24"/><use class="ic" href="#i-book-open" x="325" y="63" width="31" height="31"/>
+<text class="chip" x="60" y="124">원본</text><text class="chip" x="200" y="124">점원</text><text class="chip" x="340" y="124">사본</text>
+<path class="line dash" d="M174,78 L108,78"/><circle class="bad" cx="100" cy="78" r="9"/><use class="ic" href="#i-x" x="94" y="72" width="12" height="12"/>
+<path class="line" d="M226,78 L312,78" marker-end="url(#rp11)"/><text class="chip" x="269" y="66">사본을 써요</text>
+<rect class="bad" x="18" y="136" width="84" height="32" rx="6"/><text class="chip" x="60" y="157">못 써요</text>
+<rect class="kafka" x="292" y="136" width="96" height="32" rx="6"/><text class="chip" x="340" y="157">1~100번</text>
+<text class="chip" x="200" y="194">해결: 사본으로 갈아타요</text>
+<rect class="line" x="6" y="218" width="388" height="204" rx="12"/>
+<text class="label center" x="200" y="240">사고 2: 누가 실수로 모두 지움</text>
+<circle class="box" cx="60" cy="290" r="24"/><use class="ic" href="#i-book-open" x="45" y="275" width="31" height="31"/>
+<circle class="box" cx="340" cy="290" r="24"/><use class="ic" href="#i-book-open" x="325" y="275" width="31" height="31"/>
+<text class="chip" x="60" y="336">원본</text><text class="chip" x="340" y="336">사본</text>
+<path class="line" d="M88,290 L312,290" marker-end="url(#rp11)"/><text class="chip" x="200" y="278">② 따라 지워요</text>
+<circle class="me" cx="200" cy="344" r="18"/><use class="ic" href="#i-user-round" x="188" y="332" width="24" height="24"/>
+<text class="chip" x="200" y="382">누군가</text>
+<path class="line" d="M180,338 L92,302" marker-end="url(#rp11)"/><text class="chip" x="134" y="350">① 다 지워요</text>
+<rect class="bad" x="28" y="346" width="64" height="32" rx="6"/><text class="chip" x="60" y="367">0개</text>
+<rect class="bad" x="308" y="346" width="64" height="32" rx="6"/><text class="chip" x="340" y="367">0개</text>
+<text class="chip" x="200" y="408">해결: 백업에서 되살려요</text>
+<path class="rule" d="M12,213 L388,213"/>
 </svg>
 <ol class="steps">
-<li>누가 실수로 지우면 사본도 따라 지워요</li>
+<li>원본이 고장 나면 사본이 이어받아요</li>
+<li>실수로 지우면 사본도 따라 지워요</li>
+<li>그때는 따로 저장해 둔 백업이 필요해요</li>
+</ol>
+</section>
+
+<section class="slide">
+<h3>변경 기록도 모으면 지우기 직전까지 살려요</h3>
+<svg class="dg" viewBox="0 0 400 270" role="img" aria-label="0시에 주문 1번부터 60번까지를 백업 파일로 뜬다. 그 뒤 61번부터 100번의 변경 기록을 따로 보관하던 중 14시에 주문을 모두 지운다. 백업 파일만 되살리면 1번부터 60번만 돌아온다. 백업에 13시 59분까지의 변경 기록을 적용하면 1번부터 100번이 돌아온다. 번호와 시각은 설명용 예시다">
+<defs><marker id="rp9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="line" x="6" y="6" width="388" height="258" rx="12"/>
+<circle class="new" cx="56" cy="52" r="22"/><use class="ic" href="#i-archive" x="42" y="38" width="29" height="29"/>
+<text class="chip" x="56" y="96">0시 백업</text>
+<text class="small" x="56" y="114">1~60번</text>
+<path class="line" d="M84,52 L310,52" marker-end="url(#rp9)"/>
+<text class="chip" x="198" y="40">61~100번</text>
+<text class="small" x="198" y="74">변경 기록 보관</text>
+<circle class="bad" cx="340" cy="52" r="22"/><use class="ic" href="#i-x" x="326" y="38" width="29" height="29"/>
+<text class="alert" x="336" y="96">14시에 지움</text>
+<text class="label center" x="200" y="146">새 서버에 되살리면</text>
+<rect class="box" x="18" y="160" width="176" height="90" rx="10"/>
+<text class="chip" x="106" y="184">백업만</text>
+<text class="chip" x="106" y="212">1~60번</text>
+<text class="small" x="106" y="238">61~100번은 없음</text>
+<rect class="new" x="206" y="160" width="176" height="90" rx="10"/>
+<text class="chip" x="294" y="184">백업 + 변경 기록</text>
+<text class="chip" x="294" y="212">1~100번</text>
+<text class="small" x="294" y="238">13시 59분까지 적용</text>
+</svg>
+<ol class="steps">
+<li>백업 파일에는 뜬 때까지의 주문만 있어요</li>
 <li>기록 보관은 사고 전에 미리 켜요 (예시)</li>
 <li>지우기 뒤의 주문은 이 장부에 없어요</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/continuous-archiving.html">PostgreSQL: 시점 복구</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/point-in-time-recovery.html">MySQL 8.4: 시점 복구</a></p>
-</section>
-
-<section class="slide">
-<h3>얼마나 멈추고 잃어도 되는지로 골라요</h3>
-<svg class="dg" viewBox="0 0 400 350" role="img" aria-label="세 가지 준비의 멈춤과 손실을 같은 막대로 비교한다. 변경 기록 보관 없이 백업만 있으면 길게 멈추고 백업 뒤 주문을 여럿 잃을 수 있다. 비동기 복제와 장애 전환은 짧게 멈추고 마지막 주문을 잃을 수 있다. 동기 복제와 장애 전환은 짧게 멈추고 잃는 주문이 거의 없다. 셋 모두 백업은 따로 둔다. 막대 길이와 칸 수는 설명용 예시다">
-<rect class="line" x="6" y="6" width="388" height="338" rx="12"/>
-<rect class="box" x="18" y="18" width="364" height="90" rx="10"/>
-<circle class="box" cx="62" cy="46" r="20"/><use class="ic" href="#i-archive" x="49" y="33" width="26" height="26"/>
-<text class="chip" x="62" y="84">백업만</text>
-<text class="small" x="62" y="101">기록 보관 없이</text>
-<text class="small" x="134" y="50">멈춤</text>
-<rect class="bad" x="156" y="35" width="176" height="22" rx="5"/>
-<text class="chip" x="358" y="51">길게</text>
-<text class="small" x="134" y="86">잃음</text>
-<rect class="bad" x="156" y="71" width="20" height="20" rx="4"/>
-<rect class="bad" x="182" y="71" width="20" height="20" rx="4"/>
-<rect class="bad" x="208" y="71" width="20" height="20" rx="4"/>
-<text class="chip" style="text-anchor:start" x="240" y="87">백업 뒤 주문</text>
-<rect class="box" x="18" y="118" width="364" height="90" rx="10"/>
-<circle class="kafka" cx="62" cy="152" r="20"/><use class="ic" href="#i-book-open" x="49" y="139" width="26" height="26"/>
-<text class="chip" x="62" y="194">비동기 복제</text>
-<text class="small" x="134" y="150">멈춤</text>
-<rect class="bad" x="156" y="135" width="44" height="22" rx="5"/>
-<text class="chip" x="226" y="151">짧게</text>
-<text class="small" x="134" y="186">잃음</text>
-<rect class="bad" x="156" y="171" width="20" height="20" rx="4"/>
-<text class="chip" style="text-anchor:start" x="188" y="187">마지막 주문</text>
-<rect class="box" x="18" y="218" width="364" height="90" rx="10"/>
-<circle class="new" cx="62" cy="252" r="20"/><use class="ic" href="#i-book-open" x="49" y="239" width="26" height="26"/>
-<text class="chip" x="62" y="294">동기 복제</text>
-<text class="small" x="134" y="250">멈춤</text>
-<rect class="bad" x="156" y="235" width="44" height="22" rx="5"/>
-<text class="chip" x="226" y="251">짧게</text>
-<text class="small" x="134" y="286">잃음</text>
-<rect class="line dash" x="156" y="271" width="20" height="20" rx="4"/>
-<text class="chip" style="text-anchor:start" x="188" y="287">거의 없음</text>
-<text class="small" x="328" y="286">답은 느려요</text>
-<text class="chip" x="200" y="332">셋 다 백업은 따로 둬요</text>
-</svg>
-<ol class="steps">
-<li>멈춰도 괜찮은 서비스는 백업부터 챙겨요</li>
-<li>바로 이어야 하면 사본과 전환을 더해요</li>
-<li>동기도 설정이 풀리면 잃을 수 있어요 (예시)</li>
-</ol>
-<p class="more">데이터를 여러 대에 나누는 법은 8편에서 다뤄요</p>
 </section>
 
 <section class="slide">
@@ -474,7 +458,7 @@ summary: "복제는 사본 서버가 원본의 변경을 따라 적는 일이에
 <li>사본이 늦을수록 전환 때 더 잃어요</li>
 <li>파일만 있으면 되살아날지 알 수 없어요</li>
 </ol>
-<p class="more">참고: <a href="https://www.postgresql.org/docs/current/warm-standby-failover.html">PostgreSQL: 전환 연습</a></p>
+<p class="more">참고: <a href="https://www.postgresql.org/docs/current/warm-standby-failover.html">PostgreSQL: 전환 연습</a> · 데이터를 여러 대에 나누는 법은 <a href="{{ '/2026/12/13/partitioning-sharding/' | relative_url }}">8편</a>에서 다뤄요</p>
 </section>
 </div>
 
