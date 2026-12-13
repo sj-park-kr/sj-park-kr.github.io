@@ -128,3 +128,9 @@
   logo: /assets/cursors/uber.svg
   color: "#222222"
   description: Uber가 움직이는 기사와 승객을 어떻게 이어 주는지 구조를 하나씩 파헤쳐요.
+- id: db-types
+  title: DB별 특징
+  emoji: "📚"
+  logo: /assets/images/series/db-types.svg
+  color: "#0f766e"
+  description: 장부 모양이 저마다 다른 데이터베이스를 하나씩 펼쳐 비교해요.

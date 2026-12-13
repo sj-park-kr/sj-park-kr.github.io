@@ -168,7 +168,7 @@ summary: "파티셔닝은 큰 표를 작게 나누는 일이고, 샤딩은 나�
 <li>번호를 양쪽에 둬야 같은 손님을 이어요</li>
 <li>반복을 줄이는 2편 정규화와는 목적이 달라요</li>
 </ol>
-<p class="more">번호로 다시 잇는 법은 <a href="{{ '/2026/12/10/table-key-join/' | relative_url }}">2편 테이블과 키</a>에서 봐요 · DB별 차이는 DB별 특징 시리즈에서 봐요 · 참고: <a href="https://learn.microsoft.com/en-us/azure/well-architected/design-guides/partition-data">Microsoft: 수평·수직 분할</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/partitioning-overview.html">MySQL 8.4: 지원하는 분할</a></p>
+<p class="more">번호로 다시 잇는 법은 <a href="{{ '/2026/12/10/table-key-join/' | relative_url }}">2편 테이블과 키</a>에서 봐요 · DB별 차이는 <a href="{{ '/2026/12/13/which-database/' | relative_url }}">DB별 특징 시리즈</a>에서 봐요 · 참고: <a href="https://learn.microsoft.com/en-us/azure/well-architected/design-guides/partition-data">Microsoft: 수평·수직 분할</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/partitioning-overview.html">MySQL 8.4: 지원하는 분할</a></p>
 </section>
 </div>
 
@@ -413,7 +413,7 @@ summary: "파티셔닝은 큰 표를 작게 나누는 일이고, 샤딩은 나�
 <li>5편 트랜잭션은 보통 서버 한 대 안의 일이에요</li>
 <li>지역이 키면 이사 때 앱이나 DB가 데이터를 옮겨요</li>
 </ol>
-<p class="more">트랜잭션은 <a href="{{ '/2026/12/13/transaction-acid/' | relative_url }}">5편 트랜잭션과 ACID</a>에서 봐요 · DB별 차이는 DB별 특징 시리즈에서 봐요 · 참고: <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding">Microsoft: 샤딩에서 고려할 점</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/xa.html">MySQL 8.4: 서버를 넘는 트랜잭션</a></p>
+<p class="more">트랜잭션은 <a href="{{ '/2026/12/13/transaction-acid/' | relative_url }}">5편 트랜잭션과 ACID</a>에서 봐요 · DB별 차이는 <a href="{{ '/2026/12/13/which-database/' | relative_url }}">DB별 특징 시리즈</a>에서 봐요 · 참고: <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding">Microsoft: 샤딩에서 고려할 점</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/xa.html">MySQL 8.4: 서버를 넘는 트랜잭션</a></p>
 </section>
 </div>
 

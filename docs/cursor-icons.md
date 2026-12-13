@@ -58,3 +58,14 @@ MSSQL 배포본의 흰색 바탕 경로 하나는 제거하고 로고 본체와 
 Git 로고는 Jason Long의 작품이며 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)으로 배포된다. 각 로고와 상표의 권리는 해당 권리자에게 있다.
 
 AI 뉴스 시리즈 로고(`assets/images/series/ai-news.svg`)는 [Lucide newspaper](https://lucide.dev/icons/newspaper) 1.25.0(ISC)에 선 색만 지정했다.
+
+DB별 특징 시리즈 로고(`assets/images/series/db-types.svg`)는 [Lucide library](https://lucide.dev/icons/library) 1.25.0(ISC)에 선 색만 지정했다.
+
+DB별 특징 시리즈 본문의 로고(`assets/images/db/`)는 각 공식 사이트에서 받았다(2026-12-13). ICO·GIF는 PNG로 바꿨다. 다크 모드에서 읽히도록 SQLite는 아이콘 부분만 잘라 흰 배경을 지웠고, Cassandra는 글자를 뺀 눈 부분만 잘랐다. PostgreSQL·MySQL·SQL Server·Redis는 `assets/cursors/`의 파일을 다시 쓴다. 상표 사용 조건은 확인하지 못했다.
+
+- Oracle: [favicon-192.png](https://www.oracle.com/asset/web/favicons/favicon-192.png)
+- SQLite: [sqlite370_banner.gif](https://www.sqlite.org/images/sqlite370_banner.gif)
+- MongoDB: [favicon.ico](https://www.mongodb.com/assets/images/global/favicon.ico)
+- Cassandra: [Apache 로고 PNG](https://www.apache.org/logos/res/cassandra/default.png)
+- Elasticsearch: [favicon.ico](https://www.elastic.co/favicon.ico)
+- ClickHouse: [favicon.ico](https://clickhouse.com/favicon.ico)
