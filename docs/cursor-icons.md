@@ -69,3 +69,7 @@ DB별 특징 시리즈 본문의 로고(`assets/images/db/`)는 각 공식 사�
 - Cassandra: [Apache 로고 PNG](https://www.apache.org/logos/res/cassandra/default.png)
 - Elasticsearch: [favicon.ico](https://www.elastic.co/favicon.ico)
 - ClickHouse: [favicon.ico](https://clickhouse.com/favicon.ico)
+- DuckDB: [apple-touch-icon.png](https://duckdb.org/images/favicon/apple-touch-icon.png) (2026-12-14)
+- MariaDB: [cropped-mariaDB_icon-180x180.png](https://mariadb.org/wp-content/uploads/2026/11/cropped-mariaDB_icon-180x180.png) (2026-12-14)
+- DynamoDB: [AWS 아키텍처 아이콘](https://aws.amazon.com/architecture/icons/) ZIP의 `Arch_Amazon-DynamoDB_64@5x.png` (2026-12-14)
+- Neo4j: [apple-touch-icon.png](https://neo4j.com/apple-touch-icon.png) (2026-12-14, 다크 모드용 흰 둥근 바탕 추가)
