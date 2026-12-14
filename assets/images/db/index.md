@@ -10,6 +10,7 @@
 - [dynamodb.png](dynamodb.png)
 - [elasticsearch.png](elasticsearch.png)
 - [mariadb.png](mariadb.png)
+- [milvus.png](milvus.png)
 - [mongodb.png](mongodb.png)
 - [neo4j.png](neo4j.png)
 - [oracle.png](oracle.png)

@@ -12,6 +12,7 @@
 - [2026-12-14-dynamodb.md](2026-12-14-dynamodb.md): DynamoDB(다이나모DB)란? 가게 장부로 이해하는 AWS NoSQL DB
 - [2026-12-14-elasticsearch.md](2026-12-14-elasticsearch.md): Elasticsearch(엘라스틱서치)는 어떤 DB일까? 가게 장부로 이해하는 검색 엔진
 - [2026-12-14-mariadb.md](2026-12-14-mariadb.md): MariaDB(마리아DB)란? 가게 장부로 이해하는 MySQL과의 차이
+- [2026-12-14-milvus.md](2026-12-14-milvus.md): Milvus(밀버스)란? 가게 장부로 이해하는 벡터 DB
 - [2026-12-14-mongodb.md](2026-12-14-mongodb.md): MongoDB(몽고DB)는 어떤 DB일까? 가게 장부로 이해하는 문서 DB
 - [2026-12-14-mysql.md](2026-12-14-mysql.md): MySQL은 어떤 DB일까? 가게 장부로 이해하는 InnoDB·MVCC·복제
 - [2026-12-14-neo4j.md](2026-12-14-neo4j.md): Neo4j(네오포제이)는 어떤 DB일까? 가게 장부로 이해하는 그래프 DB
