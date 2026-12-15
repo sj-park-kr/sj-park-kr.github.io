@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Snowflake(스노우플레이크)란? 가게 장부로 이해하는 클라우드 데이터 웨어하우스"
-description: "클라우드 데이터 웨어하우스 Snowflake(스노우플레이크)란 무엇이고 언제 쓸까요? 저장과 계산 분리(스토리지·컴퓨트), 가상 웨어하우스, 마이크로 파티션, Time Travel, 제로카피 클론, 크레딧 과금, ClickHouse·DuckDB와의 차이, 비용 주의점을 그림으로 이해해요."
+description: "클라우드 데이터 웨어하우스 Snowflake(스노우플레이크)란 무엇이고 언제 쓸까요? 저장·계산 분리, 가상 웨어하우스, Time Travel, 크레딧 과금, ClickHouse·DuckDB 차이를 그림으로 이해해요."
 date: 2026-12-15 20:00:00 +0900
 series: db-types
 episode: 16
@@ -29,31 +29,31 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 
 <section class="slide">
 <h3>장부지기 하나에 큰 물음이 몰리면 서로 기다려요</h3>
-<svg class="dg" viewBox="0 0 400 300" role="img" aria-label="마케팅 점원, 재무 점원, 영업 점원이 모두 같은 장부지기 하나에게 큰 합계 물음을 보낸다. 장부지기 하나가 장부를 읽어 답하는데 물음이 몰려 줄이 길어진다">
+<svg class="dg" viewBox="0 0 400 240" role="img" aria-label="영업 점원과 재무 점원이 줄을 서서 기다리고, 맨 앞의 마케팅 점원이 장부지기 하나에게 물음을 보내 답을 받는다. 장부지기 하나가 장부를 읽어 답한다. 줄 선 점원은 차례를 기다린다">
 <defs><marker id="sn1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="288" rx="12"/>
-<circle class="box" cx="52" cy="50" r="22"/><use class="ic" href="#i-server" x="38" y="36" width="28" height="28"/><text class="chip" x="52" y="94">마케팅 점원</text>
-<circle class="box" cx="52" cy="130" r="22"/><use class="ic" href="#i-server" x="38" y="116" width="28" height="28"/><text class="chip" x="52" y="174">재무 점원</text>
-<circle class="box" cx="52" cy="210" r="22"/><use class="ic" href="#i-server" x="38" y="196" width="28" height="28"/><text class="chip" x="52" y="254">영업 점원</text>
-<path class="line" d="M76,56 L200,116" marker-end="url(#sn1)"/><text class="chip" x="100" y="50">물음</text>
-<path class="line" d="M76,130 L196,130" marker-end="url(#sn1)"/><text class="chip" x="136" y="112">물음</text>
-<path class="line" d="M76,204 L200,146" marker-end="url(#sn1)"/><text class="chip" x="130" y="212">물음</text>
-<circle class="bad" cx="232" cy="130" r="32"/><use class="ic" href="#i-user-round" x="211" y="109" width="42" height="42"/><text class="chip" x="232" y="186">장부지기 하나</text>
-<text class="alert" x="232" y="212">줄이 길어져요</text>
-<path class="line" d="M266,130 L328,130" marker-end="url(#sn1)"/><text class="chip" x="298" y="116">읽어요</text>
-<circle class="new" cx="356" cy="130" r="26"/><use class="ic" href="#i-book-open" x="338" y="112" width="36" height="36"/><text class="chip" x="356" y="176">장부</text>
+<rect class="line" x="6" y="6" width="388" height="228" rx="12"/>
+<rect class="line dash" x="16" y="44" width="134" height="132" rx="8"/><text class="chip" x="83" y="64">기다리는 줄</text>
+<circle class="box" cx="46" cy="104" r="16"/><use class="ic" href="#i-server" x="36" y="94" width="20" height="20"/><text class="chip" x="46" y="138">영업</text><text class="small" x="46" y="156">점원(앱)</text>
+<circle class="box" cx="118" cy="104" r="16"/><use class="ic" href="#i-server" x="108" y="94" width="20" height="20"/><text class="chip" x="118" y="138">재무</text><text class="small" x="118" y="156">점원(앱)</text>
+<circle class="box" cx="194" cy="104" r="18"/><use class="ic" href="#i-server" x="183" y="93" width="22" height="22"/><text class="chip" x="194" y="142">마케팅</text><text class="small" x="194" y="160">점원(앱)</text>
+<path class="line" d="M214,92 L268,92" marker-end="url(#sn1)"/><text class="chip" x="241" y="78">물음</text>
+<path class="line" d="M268,112 L214,112" marker-end="url(#sn1)"/><text class="chip" x="241" y="132">답</text>
+<text class="chip" x="300" y="60">장부지기 하나</text>
+<circle class="bad" cx="300" cy="100" r="30"/><use class="ic" href="#i-user-round" x="280" y="80" width="40" height="40"/>
+<path class="line" d="M300,134 L300,164" marker-end="url(#sn1)"/><text class="chip" x="350" y="152">읽어요</text>
+<circle class="new" cx="300" cy="186" r="20"/><use class="ic" href="#i-book-open" x="286" y="172" width="28" height="28"/><text class="chip" x="300" y="224">장부</text>
 </svg>
 <ol class="steps">
-<li>점원들이 SQL(물음 적는 말)로 큰 합계를 물어요</li>
-<li>장부지기(DB 프로그램) 하나가 다 받아 줄이 길어져요</li>
-<li>월말 결산 때문에 마케팅 보고서가 늦어져요 (예시)</li>
+<li>점원(앱)이 SQL(물음 적는 말)로 매출 합계를 물어요</li>
+<li>장부지기(물음에 답하는 컴퓨터) 하나가 다 받아 줄이 길어져요</li>
+<li>월말 결산(한 달 매출 정리) 때문에 마케팅이 늦어져요 (예시)</li>
 </ol>
 <p class="more">장부와 장부지기가 뭔지는 <a href="{{ '/2026/12/08/why-database/' | relative_url }}">데이터베이스 1편</a>에서 봐요 · 합계와 통계를 내는 일(분석)에 맞춘 장부지기는 <a href="{{ '/2026/12/14/clickhouse/' | relative_url }}">10편</a></p>
 </section>
 
 <section class="slide">
-<h3>장부지기를 늘리려면 장부도 나눠 옮겨요</h3>
-<svg class="dg" viewBox="0 0 400 362" role="img" aria-label="위아래 비교. 위는 컴퓨터 2대가 장부 12줄을 나눠 가진 모습으로 컴퓨터 A는 1번부터 6번 줄, 컴퓨터 B는 7번부터 12번 줄을 가진다. 아래는 컴퓨터를 1대 늘린 모습으로 컴퓨터 A는 1번부터 4번 줄, B는 5번부터 8번 줄, 새 컴퓨터 C는 9번부터 12번 줄을 가진다. 그래서 5번과 6번 줄은 A에서 B로, 9번부터 12번 줄은 B에서 C로 옮겨 가는 화살표가 있다. 줄 수는 설명용 예시다">
+<h3>컴퓨터를 늘리면 장부 줄도 옮겨야 해요</h3>
+<svg class="dg" viewBox="0 0 400 362" role="img" aria-label="위아래 비교. 위는 컴퓨터 2대가 장부 12줄을 나눠 가진 모습으로 컴퓨터 A는 1번부터 6번 줄, 컴퓨터 B는 7번부터 12번 줄을 가진다. 아래는 컴퓨터를 1대 늘린 모습으로 컴퓨터 A는 1번부터 4번 줄, B는 5번부터 8번 줄, 새 컴퓨터 C는 9번부터 12번 줄을 가진다. 그래서 5번부터 6번 줄은 A에서 B로, 9번부터 12번 줄은 B에서 C로 옮겨 가는 화살표가 있다. 줄 수는 설명용 예시다">
 <defs><marker id="sn6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="144" rx="12"/>
 <text class="label center" x="200" y="28">컴퓨터 2대가 장부를 나눠 가져요</text>
@@ -69,22 +69,21 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 <rect class="new" x="24" y="262" width="104" height="30" rx="8"/><text class="chip" x="76" y="282">1~4번 줄</text>
 <rect class="new" x="148" y="262" width="104" height="30" rx="8"/><text class="chip" x="200" y="282">5~8번 줄</text>
 <rect class="new" x="272" y="262" width="104" height="30" rx="8"/><text class="chip" x="324" y="282">9~12번 줄</text>
-<path class="line" d="M100,296 Q138,324 176,296" marker-end="url(#sn6)"/><text class="chip" x="138" y="338">5·6번 이동</text>
+<path class="line" d="M100,296 Q138,324 176,296" marker-end="url(#sn6)"/><text class="chip" x="138" y="338">5~6번 이동</text>
 <path class="line" d="M224,296 Q262,324 300,296" marker-end="url(#sn6)"/><text class="chip" x="262" y="338">9~12번 이동</text>
 <path class="rule" d="M12,155 L388,155"/>
 </svg>
 <ol class="steps">
-<li>옛 방식은 컴퓨터마다 장부 일부를 가져요</li>
-<li>한 대를 늘리면 12줄을 다시 나눠 옮겨요 (예시)</li>
-<li>옮기는 컴퓨터가 계산도 해서 느려져요</li>
+<li>옛 방식은 컴퓨터마다 장부 줄을 나눠 들고 있어요</li>
+<li>새 컴퓨터도 자기 몫이 필요해 줄을 옮겨요 (예시)</li>
+<li>줄을 옮기는 컴퓨터는 물음에도 답해야 해 느려져요</li>
 </ol>
-<p class="more">이 방식을 shared-nothing이라고 불러요 · 참고: <a href="https://dl.acm.org/doi/10.1145/2882903.2903741">2016년 Snowflake 논문 2장: 저장과 계산</a></p>
+<p class="more">참고: <a href="https://dl.acm.org/doi/10.1145/2882903.2903741">2016년 Snowflake 논문 2장: 저장과 계산</a></p>
 </section>
 
 <details class="origin">
 <summary>더 알아보기: 누가 왜 만들었을까?</summary>
-<p>Benoit Dageville, Thierry Cruanes, Marcin Zukowski 등이 클라우드용 데이터 웨어하우스(분석용 큰 장부 창고)를 목표로 만들었어요. 구현은 2012년 말에 시작했고 2015년 6월부터 누구나 쓸 수 있었어요.</p>
-<p>옛 방식은 장부와 계산을 한 컴퓨터에 묶어 두어 컴퓨터를 늘리거나 바꿀 때 장부를 옮겨야 했어요. Snowflake는 이 둘을 나누는 쪽을 골랐어요(2016년 논문 기준).</p>
+<p>Snowflake사의 엔지니어들이 클라우드용 분석 장부(데이터 웨어하우스)를 목표로 2012년 말에 만들기 시작했고 2015년 6월부터 누구나 쓸 수 있었어요.</p>
 <p>참고: <a href="https://dl.acm.org/doi/10.1145/2882903.2903741">The Snowflake Elastic Data Warehouse (SIGMOD 2016)</a> · 이 글의 기능과 과금은 공식 문서로 2026-12-15에 확인했어요</p>
 </details>
 </div>
@@ -93,92 +92,78 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 <h2 class="slide-group-title">구조: 장부는 하나, 장부지기는 빌려 써요</h2>
 
 <section class="slide">
-<h3>Snowflake는 저장과 계산을 나눈 DB예요</h3>
-<svg class="dg" viewBox="0 0 400 336" role="img" aria-label="마케팅 점원과 재무 점원이 SQL로 각자의 장부지기에게 부탁한다. 장부지기 A와 장부지기 B는 계산을 맡고, 둘 다 Snowflake 안에서 클라우드에 하나만 있는 같은 장부를 각자 읽는다. 장부는 저장을 맡는다">
+<h3>Snowflake는 저장·계산을 나눠 안 기다려요</h3>
+<svg class="dg" viewBox="0 0 400 372" role="img" aria-label="마케팅 점원과 재무 점원이 각자의 장부지기에게 물음을 보내고 답을 받는다. 장부지기 A와 장부지기 B는 각각 컴퓨터 3대를 묶은 가상 웨어하우스이고 계산을 맡는다. 두 장부지기는 Snowflake의 하나뿐인 장부를 각자 읽는다. 장부는 저장을 맡는다">
 <defs><marker id="sn2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="324" rx="12"/>
-<circle class="box" cx="60" cy="48" r="24"/><use class="ic" href="#i-server" x="45" y="33" width="30" height="30"/><text class="chip" x="140" y="53">마케팅 점원</text>
-<circle class="box" cx="340" cy="48" r="24"/><use class="ic" href="#i-server" x="325" y="33" width="30" height="30"/><text class="chip" x="260" y="53">재무 점원</text>
-<rect class="line dash" x="16" y="96" width="368" height="224" rx="10"/>
-<image href="{{ '/assets/images/db/snowflake.png' | relative_url }}" x="160" y="104" width="22" height="22" preserveAspectRatio="xMidYMid meet"/><text class="chip" x="232" y="120">Snowflake</text>
-<path class="line" d="M60,74 L60,148" marker-end="url(#sn2)"/><text class="chip" x="86" y="118">SQL</text>
-<path class="line" d="M340,74 L340,148" marker-end="url(#sn2)"/><text class="chip" x="314" y="118">SQL</text>
-<circle class="kafka" cx="60" cy="176" r="26"/><use class="ic" href="#i-user-round" x="44" y="160" width="32" height="32"/><text class="chip" x="140" y="176">장부지기 A</text><text class="small" x="140" y="196">계산</text>
-<circle class="kafka" cx="340" cy="176" r="26"/><use class="ic" href="#i-user-round" x="324" y="160" width="32" height="32"/><text class="chip" x="260" y="176">장부지기 B</text><text class="small" x="260" y="196">계산</text>
-<path class="line" d="M60,202 L180,246" marker-end="url(#sn2)"/><text class="chip" x="96" y="250">읽어요</text>
-<path class="line" d="M340,202 L220,246" marker-end="url(#sn2)"/><text class="chip" x="304" y="250">읽어요</text>
-<circle class="new" cx="200" cy="262" r="28"/><use class="ic" href="#i-book-open" x="182" y="244" width="36" height="36"/><text class="chip" x="200" y="306">장부 (저장)</text>
+<rect class="line" x="6" y="6" width="388" height="360" rx="12"/>
+<text class="chip" x="100" y="26">마케팅 점원(앱)</text><circle class="box" cx="100" cy="56" r="22"/><use class="ic" href="#i-server" x="86" y="42" width="28" height="28"/>
+<text class="chip" x="300" y="26">재무 점원(앱)</text><circle class="box" cx="300" cy="56" r="22"/><use class="ic" href="#i-server" x="286" y="42" width="28" height="28"/>
+<path class="line" d="M90,78 L90,128" marker-end="url(#sn2)"/><text class="chip" x="62" y="106">물음</text>
+<path class="line" d="M112,128 L112,78" marker-end="url(#sn2)"/><text class="chip" x="136" y="106">답</text>
+<path class="line" d="M290,78 L290,128" marker-end="url(#sn2)"/><text class="chip" x="262" y="106">물음</text>
+<path class="line" d="M312,128 L312,78" marker-end="url(#sn2)"/><text class="chip" x="336" y="106">답</text>
+<rect class="line dash" x="16" y="130" width="180" height="106" rx="8"/><text class="chip" x="106" y="152">장부지기 A</text>
+<circle class="kafka" cx="56" cy="184" r="14"/><use class="ic" href="#i-server" x="47" y="175" width="18" height="18"/>
+<circle class="kafka" cx="106" cy="184" r="14"/><use class="ic" href="#i-server" x="97" y="175" width="18" height="18"/>
+<circle class="kafka" cx="156" cy="184" r="14"/><use class="ic" href="#i-server" x="147" y="175" width="18" height="18"/>
+<text class="chip" x="106" y="222">묶음이 받아요</text>
+<rect class="line dash" x="204" y="130" width="180" height="106" rx="8"/><text class="chip" x="294" y="152">장부지기 B</text>
+<circle class="kafka" cx="244" cy="184" r="14"/><use class="ic" href="#i-server" x="235" y="175" width="18" height="18"/>
+<circle class="kafka" cx="294" cy="184" r="14"/><use class="ic" href="#i-server" x="285" y="175" width="18" height="18"/>
+<circle class="kafka" cx="344" cy="184" r="14"/><use class="ic" href="#i-server" x="335" y="175" width="18" height="18"/>
+<text class="chip" x="294" y="222">묶음이 받아요</text>
+<path class="line" d="M110,240 L180,286" marker-end="url(#sn2)"/><text class="chip" x="92" y="272">읽어요</text>
+<path class="line" d="M290,240 L220,286" marker-end="url(#sn2)"/><text class="chip" x="308" y="272">읽어요</text>
+<circle class="new" cx="200" cy="304" r="26"/><use class="ic" href="#i-book-open" x="184" y="288" width="32" height="32"/>
+<image href="{{ '/assets/images/db/snowflake.png' | relative_url }}" x="92" y="337" width="22" height="22" preserveAspectRatio="xMidYMid meet"/><text class="chip" x="240" y="352">Snowflake의 장부(저장)</text>
 </svg>
 <ol class="steps">
-<li>Snowflake사가 운영해요 (내 서버엔 설치 못 해요)</li>
-<li>저장(장부)은 하나, 계산(장부지기)은 여럿이에요</li>
+<li>장부지기 = 가상 웨어하우스 = 컴퓨터 묶음이에요</li>
+<li>가상은 사지 않고 켜고 끄는 컴퓨터라는 뜻이에요</li>
+<li>Snowflake(스노우플레이크)는 클라우드 데이터 웨어하우스예요</li>
 </ol>
-<p class="more">참고: <a href="https://docs.snowflake.com/en/user-guide/intro-key-concepts">Snowflake 핵심 개념: 저장·계산·클라우드 서비스</a></p>
-</section>
-
-<section class="slide">
-<h3>장부지기 하나가 가상 웨어하우스예요</h3>
-<svg class="dg" viewBox="0 0 400 210" role="img" aria-label="점원이 SQL로 부탁하면 가상 웨어하우스(virtual warehouse)가 장부를 읽는다. 가상 웨어하우스는 계산하는 컴퓨터 3대를 묶은 장부지기 하나다">
-<defs><marker id="sn7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="198" rx="12"/>
-<circle class="box" cx="46" cy="100" r="22"/><use class="ic" href="#i-server" x="32" y="86" width="28" height="28"/><text class="chip" x="46" y="144">점원(앱)</text>
-<path class="line" d="M70,100 L126,100" marker-end="url(#sn7)"/><text class="chip" x="98" y="86">SQL</text>
-<rect class="line dash" x="130" y="40" width="144" height="136" rx="8"/>
-<text class="chip" x="202" y="62">가상 웨어하우스</text>
-<circle class="kafka" cx="160" cy="100" r="16"/><use class="ic" href="#i-server" x="150" y="90" width="20" height="20"/>
-<circle class="kafka" cx="202" cy="100" r="16"/><use class="ic" href="#i-server" x="192" y="90" width="20" height="20"/>
-<circle class="kafka" cx="244" cy="100" r="16"/><use class="ic" href="#i-server" x="234" y="90" width="20" height="20"/>
-<text class="chip" x="202" y="152">컴퓨터 묶음</text>
-<path class="line" d="M274,100 L324,100" marker-end="url(#sn7)"/><text class="chip" x="299" y="86">읽어요</text>
-<circle class="new" cx="352" cy="100" r="24"/><use class="ic" href="#i-book-open" x="336" y="84" width="32" height="32"/><text class="chip" x="352" y="144">장부</text>
-</svg>
-<ol class="steps">
-<li>계산하는 컴퓨터 여러 대를 묶은 거예요</li>
-<li>SQL 물음이 오면 이 묶음이 장부를 읽어요</li>
-<li>묶음끼리는 서로 영향을 안 줘요</li>
-</ol>
-<p class="more">참고: <a href="https://docs.snowflake.com/en/user-guide/warehouses-overview">가상 웨어하우스 개요</a> · <a href="https://docs.snowflake.com/en/user-guide/intro-key-concepts">핵심 개념</a></p>
+<p class="more">참고: <a href="https://docs.snowflake.com/en/user-guide/intro-key-concepts">Snowflake 핵심 개념: 저장·계산</a> · <a href="https://docs.snowflake.com/en/user-guide/warehouses-overview">가상 웨어하우스 개요</a></p>
 </section>
 
 <section class="slide">
 <h3>크기를 한 단계 올리면 시간당 크레딧이 2배예요</h3>
-<svg class="dg" viewBox="0 0 400 258" role="img" aria-label="장부지기 하나의 크기마다 시간당 크레딧을 보여 준다. 크레딧은 쓴 양을 재는 단위다. X-Small은 1크레딧, Small은 2크레딧, Medium은 4크레딧, Large는 8크레딧이고 한 단계 오를 때마다 2배다. 표준 웨어하우스 Gen1 기준이다">
+<svg class="dg" viewBox="0 0 400 258" role="img" aria-label="장부지기 하나의 크기마다 시간당 크레딧을 보여 준다. 크레딧은 Snowflake에 내는 이용 단위다. X-Small은 1크레딧, Small은 2크레딧, Medium은 4크레딧, Large는 8크레딧이고 한 단계 오를 때마다 2배다">
 <rect class="line" x="6" y="6" width="388" height="246" rx="12"/>
-<text class="label center" x="200" y="30">시간당 크레딧 (쓴 양을 재는 단위)</text>
-<text class="small" x="200" y="50">표준 웨어하우스 Gen1 기준</text>
+<text class="label center" x="200" y="30">시간당 크레딧 (장부지기 크기별)</text>
+<text class="small" x="200" y="50">크레딧 = Snowflake에 내는 이용 단위</text>
 <text class="chip" x="54" y="88">X-Small</text><rect class="kafka" x="100" y="70" width="28" height="26" rx="6"/><text class="chip" x="146" y="88">1</text>
 <text class="chip" x="54" y="134">Small</text><rect class="kafka" x="100" y="116" width="56" height="26" rx="6"/><text class="chip" x="174" y="134">2</text>
 <text class="chip" x="54" y="180">Medium</text><rect class="kafka" x="100" y="162" width="112" height="26" rx="6"/><text class="chip" x="230" y="180">4</text>
 <text class="chip" x="54" y="226">Large</text><rect class="kafka" x="100" y="208" width="224" height="26" rx="6"/><text class="chip" x="342" y="226">8</text>
 </svg>
 <ol class="steps">
-<li>크레딧은 장부지기가 쓴 양을 재는 단위예요</li>
-<li>이 표는 Gen1 기준이에요 (Gen2는 달라요)</li>
-<li>작은 물음은 큰 크기로도 별로 안 빨라져요</li>
+<li>크레딧은 Snowflake에 내는 이용 단위예요</li>
+<li>복잡한 물음엔 큰 크기가 맞아요</li>
+<li>작은 물음은 큰 크기여도 별 차이 없어요</li>
 </ol>
-<p class="more">2026-12-15 확인 · 참고: <a href="https://docs.snowflake.com/en/user-guide/warehouses-overview">가상 웨어하우스 개요</a> · <a href="https://docs.snowflake.com/en/user-guide/warehouses-considerations">크기 고르기</a></p>
+<p class="more">표는 Gen1 표준 웨어하우스 기준이고 Gen2는 소비량이 달라요 · 2026-12-15 확인 · 참고: <a href="https://docs.snowflake.com/en/user-guide/warehouses-overview">가상 웨어하우스 개요</a> · <a href="https://docs.snowflake.com/en/user-guide/warehouses-considerations">크기 고르기</a></p>
 </section>
 
 <section class="slide">
 <h3>장부지기는 켜져 있는 시간만큼 크레딧을 써요</h3>
-<svg class="dg" viewBox="0 0 400 214" role="img" aria-label="장부지기 하나의 상태를 시간 순으로 보여 준다. 처음에는 꺼져 있어 크레딧 0이다. 1 물음이 오면 저절로 켜져 일하며 크레딧을 쓴다. 물음이 끝나도 쉬는 동안 켜져 있으면 크레딧을 쓴다. 2 쉬는 시간이 10분(기본값)이 되면 저절로 꺼져 다시 크레딧 0이다. 칸의 길이는 설명용 예시다">
+<svg class="dg" viewBox="0 0 400 226" role="img" aria-label="장부지기 하나의 상태를 시간 순으로 보여 준다. 처음에는 꺼져 있어 크레딧 0이다. 1 점원이 물음을 보내면 저절로 켜져 일하며 크레딧을 쓴다. 물음이 끝나도 쉬는 동안 켜져 있으면 크레딧을 쓴다. 2 쉬는 시간이 10분(기본값)이 되면 저절로 꺼져 다시 크레딧 0이다. 칸의 길이는 설명용 예시다">
 <defs><marker id="sn3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="202" rx="12"/>
-<text class="chip" x="110" y="40">① 물음이 오면 켜져요</text>
-<text class="chip" x="292" y="40">② 10분(기본) 쉬면 꺼져요</text>
-<path class="line" d="M120,48 L120,80" marker-end="url(#sn3)"/>
-<path class="line" d="M300,48 L300,80" marker-end="url(#sn3)"/>
-<rect class="box" x="20" y="86" width="100" height="40" rx="8"/><text class="chip" x="70" y="111">꺼짐</text>
-<rect class="kafka" x="120" y="86" width="100" height="40" rx="8"/><text class="chip" x="170" y="111">일해요</text>
-<rect class="bad" x="220" y="86" width="80" height="40" rx="8"/><text class="chip" x="260" y="111">놀아요</text>
-<rect class="box" x="300" y="86" width="80" height="40" rx="8"/><text class="chip" x="340" y="111">꺼짐</text>
-<text class="chip" x="70" y="152">크레딧 0</text>
-<text class="chip" x="195" y="152">크레딧 씀</text><text class="chip" x="260" y="174">(놀아도 씀)</text>
-<text class="chip" x="340" y="152">크레딧 0</text>
-<text class="small" x="200" y="196">칸 길이는 설명용 예시예요</text>
+<rect class="line" x="6" y="6" width="388" height="214" rx="12"/>
+<text class="chip" x="60" y="22">점원(앱)</text><circle class="box" cx="60" cy="46" r="16"/><use class="ic" href="#i-server" x="50" y="36" width="20" height="20"/>
+<path class="line" d="M76,56 L116,94" marker-end="url(#sn3)"/><text class="chip" x="190" y="76">① 물음이 오면 켜져요</text>
+<text class="chip" x="292" y="32">② 10분(기본) 쉬면 꺼져요</text>
+<path class="line" d="M300,40 L300,92" marker-end="url(#sn3)"/>
+<rect class="box" x="20" y="98" width="100" height="40" rx="8"/><text class="chip" x="70" y="123">꺼짐</text>
+<rect class="kafka" x="120" y="98" width="100" height="40" rx="8"/><text class="chip" x="170" y="123">일해요</text>
+<rect class="bad" x="220" y="98" width="80" height="40" rx="8"/><text class="chip" x="260" y="123">놀아요</text>
+<rect class="box" x="300" y="98" width="80" height="40" rx="8"/><text class="chip" x="340" y="123">꺼짐</text>
+<text class="chip" x="70" y="164">크레딧 0</text>
+<text class="chip" x="195" y="164">크레딧 씀</text><text class="chip" x="260" y="186">(놀아도 씀)</text>
+<text class="chip" x="340" y="164">크레딧 0</text>
+<text class="small" x="200" y="208">칸 길이는 설명용 예시예요</text>
 </svg>
 <ol class="steps">
-<li>가게는 켜진 시간을 초 단위로 내요 (최소 60초)</li>
+<li>회사는 켜진 시간만큼 초 단위로 내요 (최소 60초)</li>
 <li>쉬는 시간이 10분(기본)이면 저절로 꺼져요</li>
 <li>장부 보관료는 저장 용량으로 따로 내요</li>
 </ol>
@@ -191,7 +176,7 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 
 <section class="slide">
 <h3>장부는 조각으로 나뉘고 조각 안은 열끼리 모여요</h3>
-<svg class="dg" viewBox="0 0 400 216" role="img" aria-label="장부가 조각 1, 조각 2, 조각 3으로 나뉘어 있다. 조각마다 날짜 열과 금액 열이 세로로 따로 모여 있다. 조각 1은 10월, 조각 2는 11월, 조각 3은 12월 주문이다. 달은 설명용 예시다">
+<svg class="dg" viewBox="0 0 400 216" role="img" aria-label="장부 속 표가 조각 1, 조각 2, 조각 3으로 나뉘어 있다. 조각마다 날짜 열과 금액 열이 세로로 따로 모여 있다. 조각 1은 10월, 조각 2는 11월, 조각 3은 12월 주문이다. 달은 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="204" rx="12"/>
 <text class="chip" x="74" y="34">조각 1 (10월)</text>
 <rect class="line dash" x="20" y="48" width="50" height="112" rx="8"/><text class="chip" x="45" y="108">날짜</text>
@@ -205,11 +190,11 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 <text class="small" x="200" y="190">달은 설명용 예시예요</text>
 </svg>
 <ol class="steps">
-<li>알아서 나뉜 조각을 마이크로 파티션이라 불러요</li>
-<li>조각 안에서는 열끼리 모아 적어요</li>
-<li>열은 날짜·금액처럼 세로로 한 줄이에요</li>
+<li>장부 속 표는 알아서 조각(마이크로 파티션)으로 나뉘어요</li>
+<li>열은 날짜·금액처럼 세로 한 칸, 줄은 가로 한 건이에요</li>
+<li>열끼리 모아 두면 필요한 열만 읽어요</li>
 </ol>
-<p class="more">사람이 나누지 않아도 Snowflake가 알아서 나눠요 · 조각 하나는 압축 전 50~500MB예요 (2026-12-15 확인) · 참고: <a href="https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions">마이크로 파티션</a></p>
+<p class="more">조각 하나는 압축하기 전 50~500MB예요(압축은 파일을 작게 줄이는 일) · 2026-12-15 확인 · 참고: <a href="https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions">마이크로 파티션</a></p>
 </section>
 
 <section class="slide">
@@ -231,7 +216,7 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 <text class="chip" x="326" y="238">읽음</text>
 </svg>
 <ol class="steps">
-<li>조각마다 열의 값 범위를 메모해 둬요</li>
+<li>조각마다 열의 값 범위를 메모(메타데이터)해 둬요</li>
 <li>물음과 안 맞는 조각은 읽지 않아요 (프루닝)</li>
 <li>조각 3개 중 1개만 읽어요 (예시)</li>
 </ol>
@@ -244,59 +229,65 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 
 <section class="slide">
 <h3>지워도 기간 안에는 옛 장부를 읽어요</h3>
-<svg class="dg" viewBox="0 0 400 392" role="img" aria-label="위는 점원이 주문을 전부 지운 뒤로, 장부 지금은 0줄이고 장부 5분 전은 100줄이다. 아래는 5분 뒤 점원이 5분 전 장부를 읽는 모습이다. 2 점원이 5분 전 장부를 달라고 AT(OFFSET =&gt; -60*5)로 묻는다. 60 곱하기 5초는 5분이다. 3 장부가 5분 전 100줄을 점원에게 준다. 5분과 100줄은 설명용 예시다. 길게 보관할수록 저장 비용이 늘고 기간이 끝난 뒤 7일은 Snowflake만 복구한다">
+<svg class="dg" viewBox="0 0 400 364" role="img" aria-label="위는 점원이 주문을 전부 지운 뒤로, 장부에는 지금 0줄이 있고 Snowflake가 보관 중인 5분 전 모습 100줄도 있다. 아래는 5분 뒤 점원이 5분 전 장부를 달라고 하면 장부가 5분 전 100줄을 점원에게 답으로 돌려주는 모습이다. 5분과 100줄은 설명용 예시다. Time Travel 기간이 끝난 뒤 7일은 Snowflake만 복구한다">
 <defs><marker id="sn4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="128" rx="12"/>
+<rect class="line" x="6" y="6" width="388" height="126" rx="12"/>
 <text class="label center" x="200" y="28">점원이 주문을 전부 지운 뒤</text>
 <circle class="box" cx="44" cy="84" r="20"/><use class="ic" href="#i-server" x="30" y="70" width="28" height="28"/><text class="chip" x="44" y="122">점원(앱)</text>
-<path class="line" d="M66,84 L170,84" marker-end="url(#sn4)"/><text class="chip" x="118" y="66">① 전부 지워 줘</text>
-<rect class="box" x="178" y="58" width="92" height="48" rx="8"/><text class="chip" x="224" y="78">장부 지금</text><text class="chip" x="224" y="98">0줄</text>
-<rect class="new" x="282" y="58" width="104" height="48" rx="8"/><text class="chip" x="334" y="78">장부 5분 전</text><text class="chip" x="334" y="98">100줄</text>
-<rect class="line" x="6" y="144" width="388" height="242" rx="12"/>
-<text class="label center" x="200" y="166">5분 뒤 점원이 5분 전 장부를 읽어요</text>
-<text class="chip" x="44" y="194">점원(앱)</text>
-<circle class="box" cx="44" cy="222" r="20"/><use class="ic" href="#i-server" x="30" y="208" width="28" height="28"/>
-<path class="line" d="M66,222 L170,222" marker-end="url(#sn4)"/><text class="chip" x="118" y="204">② 5분 전을 줘</text>
-<rect class="box" x="178" y="198" width="92" height="48" rx="8"/><text class="chip" x="224" y="218">장부 지금</text><text class="chip" x="224" y="238">0줄</text>
-<rect class="kafka" x="282" y="198" width="104" height="48" rx="8"/><text class="chip" x="334" y="218">장부 5분 전</text><text class="chip" x="334" y="238">100줄</text>
-<path class="line" d="M334,250 L334,268 L44,268 L44,246" marker-end="url(#sn4)"/><text class="chip" x="190" y="288">③ 5분 전 100줄</text>
-<text class="mono" x="200" y="314" text-anchor="middle">AT(OFFSET =&gt; -60*5)</text>
-<text class="chip" x="200" y="334">60*5초 = 5분 전</text>
-<text class="small" x="200" y="358">길게 보관할수록 저장 비용이 늘어요</text>
-<text class="small" x="200" y="376">기간 뒤 7일은 Snowflake만 복구해요(Fail-safe)</text>
-<path class="rule" d="M12,139 L388,139"/>
+<path class="line" d="M66,84 L164,84" marker-end="url(#sn4)"/><text class="chip" x="116" y="66">① 전부 지워 줘</text>
+<rect class="line dash" x="168" y="40" width="222" height="84" rx="8"/><text class="chip" x="190" y="58">장부</text>
+<rect class="box" x="176" y="66" width="84" height="48" rx="8"/><text class="chip" x="218" y="86">지금</text><text class="chip" x="218" y="106">0줄</text>
+<rect class="new" x="268" y="66" width="118" height="48" rx="8"/><text class="chip" x="327" y="86">5분 전 모습</text><text class="chip" x="327" y="106">100줄 보관 중</text>
+<rect class="line" x="6" y="142" width="388" height="210" rx="12"/>
+<text class="label center" x="200" y="164">5분 뒤 점원이 옛 장부를 읽어요</text>
+<text class="chip" x="44" y="192">점원(앱)</text><circle class="box" cx="44" cy="224" r="20"/><use class="ic" href="#i-server" x="30" y="210" width="28" height="28"/>
+<path class="line" d="M66,224 L164,224" marker-end="url(#sn4)"/><text class="chip" x="116" y="206">② 5분 전을 줘</text>
+<rect class="line dash" x="168" y="180" width="222" height="84" rx="8"/><text class="chip" x="190" y="198">장부</text>
+<rect class="box" x="176" y="206" width="84" height="48" rx="8"/><text class="chip" x="218" y="226">지금</text><text class="chip" x="218" y="246">0줄</text>
+<rect class="kafka" x="268" y="206" width="118" height="48" rx="8"/><text class="chip" x="327" y="226">5분 전 모습</text><text class="chip" x="327" y="246">100줄 보관 중</text>
+<path class="line" d="M327,268 L327,288 L44,288 L44,246" marker-end="url(#sn4)"/><text class="chip" x="190" y="308">③ 5분 전 100줄</text>
+<text class="small" x="200" y="328">Time Travel 기간이 끝난 뒤</text>
+<text class="small" x="200" y="344">7일은 Snowflake만 복구해요 (Fail-safe)</text>
+<path class="rule" d="M12,137 L388,137"/>
 </svg>
 <ol class="steps">
-<li>Time Travel 기본 보관 기간은 1일이에요</li>
-<li>Enterprise 이상에선 관리자가 90일까지 늘려요</li>
-<li>지운 표는 UNDROP 명령으로 되살려요</li>
+<li>Time Travel(옛 장부 읽기) 기본 기간은 1일이에요</li>
+<li>관리자는 유료 상위 등급(Enterprise)에서 90일로 늘려요</li>
+<li>UNDROP(되살리기 명령)으로 지운 표를 되살려요</li>
 </ol>
-<p class="more">Enterprise는 상위 요금제(에디션)예요 · 2026-12-15 확인 · 참고: <a href="https://docs.snowflake.com/en/user-guide/data-time-travel">Time Travel</a> · <a href="https://docs.snowflake.com/en/user-guide/data-failsafe">Fail-safe</a> · <a href="https://docs.snowflake.com/en/user-guide/intro-editions">에디션</a></p>
+<p class="more">5분 전은 AT(OFFSET =&gt; -60*5)로 물어요 · 길게 보관할수록 저장 비용이 늘어요 · 2026-12-15 확인 · 참고: <a href="https://docs.snowflake.com/en/user-guide/data-time-travel">Time Travel</a> · <a href="https://docs.snowflake.com/en/user-guide/data-failsafe">Fail-safe</a> · <a href="https://docs.snowflake.com/en/user-guide/intro-editions">에디션(요금 등급)</a></p>
 </section>
 
 <section class="slide">
 <h3>복사본은 바꾼 만큼만 저장 공간을 써요</h3>
-<svg class="dg" viewBox="0 0 400 320" role="img" aria-label="위아래 비교. 위는 복사한 직후로 원본 표를 복사하면 복사본 표가 생기고 복사본은 저장 공간이 안 늘어난다. 아래는 점원이 복사본의 줄 하나를 고친 뒤로 원본 표의 저장 공간은 그대로이고 복사본은 고친 만큼 저장 공간이 늘어난다">
+<svg class="dg" viewBox="0 0 400 376" role="img" aria-label="위아래 비교. 위는 복사한 직후로 관리자가 CLONE 명령으로 원본 표를 복사해 복사본 표가 생긴다. 저장 공간은 6칸 그대로다. 아래는 점원이 복사본의 줄을 고친 뒤로 원본 표는 그대로이고 저장 공간은 새로 생긴 2칸이 더해져 8칸이다. 칸 수는 설명용 예시다">
 <defs><marker id="sn5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="152" rx="12"/>
+<rect class="line" x="6" y="6" width="388" height="164" rx="12"/>
 <text class="label center" x="200" y="28">복사한 직후</text>
-<rect class="box" x="20" y="50" width="100" height="44" rx="8"/><text class="chip" x="70" y="77">원본 표</text>
-<path class="line" d="M120,72 L280,72" marker-end="url(#sn5)"/><text class="chip" x="200" y="58">복사해요 (CLONE)</text>
-<rect class="kafka" x="284" y="50" width="100" height="44" rx="8"/><text class="chip" x="334" y="77">복사본 표</text>
-<text class="chip" x="70" y="122">저장 공간 그대로</text><text class="chip" x="334" y="122">공간 안 늘어요</text>
-<rect class="line" x="6" y="168" width="388" height="146" rx="12"/>
-<text class="label center" x="200" y="190">복사본에서 줄 하나를 고친 뒤</text>
-<rect class="box" x="20" y="212" width="100" height="44" rx="8"/><text class="chip" x="70" y="239">원본 표</text>
-<circle class="box" cx="200" cy="234" r="18"/><use class="ic" href="#i-server" x="188" y="222" width="24" height="24"/><text class="chip" x="200" y="270">점원(앱)</text>
-<path class="line" d="M218,234 L280,234" marker-end="url(#sn5)"/><text class="chip" x="249" y="220">줄 고치기</text>
-<rect class="kafka" x="284" y="212" width="100" height="44" rx="8"/><text class="chip" x="334" y="239">복사본 표</text>
-<text class="chip" x="70" y="284">저장 공간 그대로</text><text class="chip" x="334" y="284">고친 만큼 늘어요</text>
-<path class="rule" d="M12,163 L388,163"/>
+<rect class="box" x="20" y="44" width="100" height="40" rx="8"/><text class="chip" x="70" y="69">원본 표</text>
+<path class="line" d="M120,64 L280,64" marker-end="url(#sn5)"/><text class="chip" x="200" y="50">관리자의 CLONE 명령</text>
+<rect class="kafka" x="284" y="44" width="100" height="40" rx="8"/><text class="chip" x="334" y="69">복사본 표</text>
+<text class="chip" x="50" y="124">저장 공간</text>
+<rect class="new" x="96" y="106" width="24" height="24" rx="4"/><rect class="new" x="124" y="106" width="24" height="24" rx="4"/><rect class="new" x="152" y="106" width="24" height="24" rx="4"/><rect class="new" x="180" y="106" width="24" height="24" rx="4"/><rect class="new" x="208" y="106" width="24" height="24" rx="4"/><rect class="new" x="236" y="106" width="24" height="24" rx="4"/>
+<text class="chip" x="300" y="124">6칸</text>
+<text class="chip" x="200" y="154">복사만으로는 안 늘어요</text>
+<rect class="line" x="6" y="180" width="388" height="190" rx="12"/>
+<text class="label center" x="200" y="202">복사본의 줄을 고친 뒤</text>
+<rect class="box" x="20" y="218" width="100" height="40" rx="8"/><text class="chip" x="70" y="243">원본 표</text>
+<circle class="box" cx="200" cy="238" r="16"/><use class="ic" href="#i-server" x="190" y="228" width="20" height="20"/><text class="chip" x="200" y="272">점원(앱)</text>
+<path class="line" d="M216,238 L280,238" marker-end="url(#sn5)"/><text class="chip" x="248" y="224">줄 고치기</text>
+<rect class="kafka" x="284" y="218" width="100" height="40" rx="8"/><text class="chip" x="334" y="243">복사본 표</text>
+<text class="chip" x="50" y="308">저장 공간</text>
+<text class="chip" x="278" y="284">새로 생겨요</text>
+<rect class="new" x="96" y="290" width="24" height="24" rx="4"/><rect class="new" x="124" y="290" width="24" height="24" rx="4"/><rect class="new" x="152" y="290" width="24" height="24" rx="4"/><rect class="new" x="180" y="290" width="24" height="24" rx="4"/><rect class="new" x="208" y="290" width="24" height="24" rx="4"/><rect class="new" x="236" y="290" width="24" height="24" rx="4"/><rect class="kafka" x="264" y="290" width="24" height="24" rx="4"/><rect class="kafka" x="292" y="290" width="24" height="24" rx="4"/>
+<text class="chip" x="352" y="308">8칸</text>
+<text class="small" x="200" y="352">칸 수는 설명용 예시예요</text>
+<path class="rule" d="M12,175 L388,175"/>
 </svg>
 <ol class="steps">
-<li>이 복사를 zero-copy 클론이라고 불러요</li>
-<li>복사본은 원본과 독립이라 시험해 보기 좋아요</li>
-<li>복사본을 고치기 전엔 저장 공간이 안 늘어요</li>
+<li>관리자가 CLONE 명령으로 복사해요 (zero-copy 클론)</li>
+<li>독립이라 복사본을 고쳐도 원본은 그대로예요</li>
+<li>고치기 전엔 저장 공간이 안 늘고 고친 만큼 늘어요</li>
 </ol>
 <p class="more">지난 시점의 장부를 복사할 수도 있어요 · 2026-12-15 확인 · 참고: <a href="https://docs.snowflake.com/en/sql-reference/sql/create-clone">CREATE … CLONE</a></p>
 </section>
@@ -307,40 +298,64 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 
 <section class="slide">
 <h3>여러 팀이 함께 볼 장부엔 Snowflake가 맞아요</h3>
-<svg class="dg" viewBox="0 0 400 240" role="img" aria-label="세 분석 장부지기를 비교한다. ClickHouse는 직접 켠 서버에 두고 쌓이는 기록의 통계에 쓴다. DuckDB는 내 프로그램 안에 두고 내 PC의 파일 분석에 쓴다. Snowflake는 Snowflake사의 클라우드에 두고 여러 팀이 함께 보는 장부에 쓴다">
+<svg class="dg" viewBox="0 0 400 240" role="img" aria-label="세 분석 장부지기를 비교한다. ClickHouse는 직접 켠 서버에 두고 쌓이는 기록의 통계에 쓴다. DuckDB는 내 프로그램 안에 두고 내 PC의 파일 분석에 쓴다. Snowflake는 클라우드 서비스로 쓰고 여러 팀이 함께 보는 장부에 쓴다">
 <rect class="line" x="6" y="6" width="388" height="74" rx="12"/>
 <circle class="box" cx="40" cy="43" r="22"/><use class="ic" href="#i-server" x="27" y="30" width="26" height="26"/><text class="label" x="76" y="48">ClickHouse</text><text class="chip" x="290" y="38">직접 켠 서버</text><text class="small" x="290" y="60">쌓이는 기록의 통계</text>
 <rect class="line" x="6" y="84" width="388" height="74" rx="12"/>
 <circle class="box" cx="40" cy="121" r="22"/><use class="ic" href="#i-laptop" x="27" y="108" width="26" height="26"/><text class="label" x="76" y="126">DuckDB</text><text class="chip" x="290" y="116">내 프로그램 안</text><text class="small" x="290" y="138">내 PC의 파일 분석</text>
 <rect class="line" x="6" y="162" width="388" height="74" rx="12"/>
-<circle class="kafka" cx="40" cy="199" r="22"/><use class="ic" href="#i-cloud" x="27" y="186" width="26" height="26"/><text class="label" x="76" y="204">Snowflake</text><text class="chip" x="290" y="194">Snowflake사의 클라우드</text><text class="small" x="290" y="216">여러 팀이 함께 보는 장부</text>
+<circle class="kafka" cx="40" cy="199" r="22"/><use class="ic" href="#i-cloud" x="27" y="186" width="26" height="26"/><text class="label" x="76" y="204">Snowflake</text><text class="chip" x="290" y="194">클라우드 서비스</text><text class="small" x="290" y="216">여러 팀이 함께 보는 장부</text>
 <path class="rule" d="M12,82 L388,82"/><path class="rule" d="M12,160 L388,160"/>
 </svg>
 <ol class="steps">
 <li>셋 다 합계와 통계에 맞춘 분석 장부지기예요</li>
-<li>Snowflake사가 클라우드에서 돌려 줘요</li>
-<li>내 서버에서 직접 돌려야 하면 못 써요</li>
+<li>Snowflake는 팀마다 장부지기를 빌려 쓴 만큼 내요</li>
+<li>클라우드(인터넷 위 남의 컴퓨터)에서만 돌아 내 서버엔 못 깔아요</li>
 </ol>
 <p class="more">ClickHouse에도 저장과 계산을 나눈 클라우드판이 있어요 · ClickHouse는 <a href="{{ '/2026/12/14/clickhouse/' | relative_url }}">10편</a> · DuckDB는 <a href="{{ '/2026/12/14/duckdb/' | relative_url }}">11편</a> · 참고: <a href="https://clickhouse.com/docs/cloud/reference/shared-merge-tree">ClickHouse Cloud: SharedMergeTree</a></p>
 </section>
 
 <section class="slide">
-<h3>쓸 때는 세 가지를 조심해요</h3>
-<svg class="dg" viewBox="0 0 400 240" role="img" aria-label="조심할 점 세 가지. 첫째 크레딧 한도 없이 쓰면 한도에 닿을 때 알리거나 끄는 설정이 없다. 둘째 주문을 한 건씩 자주 고치는 일은 하이브리드 표가 따로 있다. 셋째 물음이 몰리면 줄을 서는데 다중 클러스터는 Enterprise 이상 기능이다">
+<h3>느린 까닭마다 푸는 방법이 달라요</h3>
+<svg class="dg" viewBox="0 0 400 240" role="img" aria-label="느린 까닭과 푸는 방법 세 쌍. 복잡한 큰 물음이 느리면 크기를 올려 크레딧이 2배로 늘어난다. 같은 장부지기를 쓰는 다른 팀 물음에 밀리면 팀마다 장부지기를 따로 둔다. 한 장부지기에 같은 물음이 몰려 줄을 서면 다중 클러스터로 같은 크기를 더 켠다. 다중 클러스터는 Enterprise 이상이다">
+<defs><marker id="sn8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="74" rx="12"/>
-<circle class="bad" cx="44" cy="43" r="22"/><use class="ic" href="#i-gauge" x="31" y="30" width="26" height="26"/><text class="chip" x="220" y="38">크레딧 한도 없이 쓰기</text><text class="small" x="220" y="60">한도에 닿으면 알리거나 꺼요</text>
+<rect class="bad" x="16" y="18" width="160" height="50" rx="8"/><text class="chip" x="96" y="38">큰 물음이 느려요</text><text class="small" x="96" y="58">복잡한 물음 하나</text>
+<path class="line" d="M180,43 L222,43" marker-end="url(#sn8)"/><text class="chip" x="201" y="30">해결</text>
+<rect class="new" x="226" y="18" width="158" height="50" rx="8"/><text class="chip" x="305" y="38">크기를 올려요</text><text class="small" x="305" y="58">크레딧이 2배로 늘어요</text>
 <rect class="line" x="6" y="84" width="388" height="74" rx="12"/>
-<circle class="bad" cx="44" cy="121" r="22"/><use class="ic" href="#i-pencil" x="31" y="108" width="26" height="26"/><text class="chip" x="220" y="116">주문 한 건씩 자주 고치기</text><text class="small" x="220" y="138">하이브리드 표가 따로 있어요</text>
+<rect class="bad" x="16" y="96" width="160" height="50" rx="8"/><text class="chip" x="96" y="116">다른 팀 물음에 밀려요</text><text class="small" x="96" y="136">같은 장부지기를 써서</text>
+<path class="line" d="M180,121 L222,121" marker-end="url(#sn8)"/><text class="chip" x="201" y="108">해결</text>
+<rect class="new" x="226" y="96" width="158" height="50" rx="8"/><text class="chip" x="305" y="116">장부지기를 나눠요</text><text class="small" x="305" y="136">팀마다 따로</text>
 <rect class="line" x="6" y="162" width="388" height="74" rx="12"/>
-<circle class="bad" cx="44" cy="199" r="22"/><use class="ic" href="#i-users" x="31" y="186" width="26" height="26"/><text class="chip" x="220" y="194">물음이 몰리면 줄을 서요</text><text class="small" x="220" y="216">다중 클러스터는 Enterprise 이상</text>
+<rect class="bad" x="16" y="174" width="160" height="50" rx="8"/><text class="chip" x="96" y="194">한 장부지기에 몰려요</text><text class="small" x="96" y="214">같은 물음이 줄을 서요</text>
+<path class="line" d="M180,199 L222,199" marker-end="url(#sn8)"/><text class="chip" x="201" y="186">해결</text>
+<rect class="new" x="226" y="174" width="158" height="50" rx="8"/><text class="chip" x="305" y="194">다중 클러스터</text><text class="small" x="305" y="214">Enterprise 이상</text>
 <path class="rule" d="M12,82 L388,82"/><path class="rule" d="M12,160 L388,160"/>
 </svg>
 <ol class="steps">
-<li>리소스 모니터로 쓸 크레딧 상한(한도)을 걸어요</li>
-<li>한 건씩 읽고 쓰기에 맞춘 표는 하이브리드 표예요</li>
-<li>다중 클러스터는 같은 크기 장부지기를 더 켜요</li>
+<li>큰 물음 하나는 크기를 올려 풀어요</li>
+<li>서로 밀리면 팀마다 장부지기를 따로 둬요</li>
+<li>다중 클러스터는 같은 크기 장부지기를 더 켜는 기능이에요</li>
 </ol>
-<p class="more">2026-12-15 확인 · 참고: <a href="https://docs.snowflake.com/en/user-guide/resource-monitors">리소스 모니터</a> · <a href="https://docs.snowflake.com/en/user-guide/tables-hybrid">하이브리드 표</a> · <a href="https://docs.snowflake.com/en/user-guide/warehouses-multicluster">다중 클러스터</a></p>
+<p class="more">2026-12-15 확인 · 참고: <a href="https://docs.snowflake.com/en/user-guide/warehouses-considerations">웨어하우스 고려사항</a> · <a href="https://docs.snowflake.com/en/user-guide/warehouses-multicluster">다중 클러스터</a></p>
+</section>
+
+<section class="slide">
+<h3>Snowflake를 쓸 때는 두 가지를 조심해요</h3>
+<svg class="dg" viewBox="0 0 400 164" role="img" aria-label="조심할 점 두 가지. 첫째 크레딧 한도 없이 쓰면 한도에 닿을 때 알리거나 끄는 설정이 없다. 둘째 주문을 한 건씩 자주 고치는 일은 하이브리드 표가 따로 있다">
+<rect class="line" x="6" y="6" width="388" height="74" rx="12"/>
+<circle class="bad" cx="44" cy="34" r="20"/><use class="ic" href="#i-gauge" x="31" y="21" width="26" height="26"/><text class="chip" x="44" y="70">비용</text><text class="chip" x="230" y="34">크레딧 한도 없이 쓰기</text><text class="small" x="230" y="56">한도에 닿으면 알리거나 꺼요</text>
+<rect class="line" x="6" y="84" width="388" height="74" rx="12"/>
+<circle class="bad" cx="44" cy="112" r="20"/><use class="ic" href="#i-pencil" x="31" y="99" width="26" height="26"/><text class="chip" x="44" y="148">고치기</text><text class="chip" x="230" y="112">주문 한 건씩 자주 고치기</text><text class="small" x="230" y="134">하이브리드 표가 따로 있어요</text>
+<path class="rule" d="M12,82 L388,82"/>
+</svg>
+<ol class="steps">
+<li>리소스 모니터(사용량 감시 기능)로 크레딧 상한을 걸어요</li>
+<li>일반 표는 열끼리 모아 큰 합계에 맞아요</li>
+<li>한 건씩 읽고 쓰는 표는 하이브리드 표가 따로 있어요</li>
+</ol>
+<p class="more">2026-12-15 확인 · 참고: <a href="https://docs.snowflake.com/en/user-guide/resource-monitors">리소스 모니터</a> · <a href="https://docs.snowflake.com/en/user-guide/tables-hybrid">하이브리드 표</a></p>
 </section>
 </div>
 

@@ -74,3 +74,6 @@ DB별 특징 시리즈 본문의 로고(`assets/images/db/`)는 각 공식 사�
 - DynamoDB: [AWS 아키텍처 아이콘](https://aws.amazon.com/architecture/icons/) ZIP의 `Arch_Amazon-DynamoDB_64@5x.png` (2026-12-14)
 - Neo4j: [apple-touch-icon.png](https://neo4j.com/apple-touch-icon.png) (2026-12-14, 다크 모드용 흰 둥근 바탕 추가)
 - Milvus: [milvus-icon-color.png](https://github.com/milvus-io/artwork/blob/master/icon/color/milvus-icon-color.png) (2026-12-14, 220px로 축소)
+- Snowflake: [apple-touch-icon.png](https://docs.snowflake.com/images/favicon/apple-touch-icon.png) (2026-12-15, 180px 그대로, 별도 라이선스 표기 없음·상표)
+- InfluxDB: [cubo.png](https://www.influxdata.com/images/cubo.png) (2026-12-15, 220px 정사각형으로 맞춤, 라이선스·상표 조건 미확인)
+- Firestore: [Firebase 브랜드 자산 ZIP](https://firebase.google.com/static/downloads/brand-guidelines/firebase-brand-assets.zip)의 `Product_Logomark_Cloud_Firestore_Full_Color.png` (2026-12-15, 원본 132×123, [브랜드 가이드라인](https://firebase.google.com/brand-guidelines))
