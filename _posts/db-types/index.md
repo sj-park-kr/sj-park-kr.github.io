@@ -4,6 +4,9 @@
 
 ## 파일
 
+- [2026-12-15-firestore.md](2026-12-15-firestore.md): Firestore 문서 DB
+- [2026-12-15-influxdb.md](2026-12-15-influxdb.md): InfluxDB 시계열 DB
+- [2026-12-15-snowflake.md](2026-12-15-snowflake.md): Snowflake 클라우드 데이터 웨어하우스
 - [2026-12-13-postgresql.md](2026-12-13-postgresql.md): PostgreSQL은 어떤 DB일까? 가게 장부로 이해하는 MVCC·jsonb·확장
 - [2026-12-13-which-database.md](2026-12-13-which-database.md): 데이터베이스 종류는 뭐가 있을까? 가게 장부로 이해하는 DB 선택
 - [2026-12-14-cassandra.md](2026-12-14-cassandra.md): Cassandra(카산드라)는 어떤 DB일까? 가게 장부로 이해하는 분산 DB

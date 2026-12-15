@@ -4,6 +4,9 @@
 
 ## 파일
 
+- [firestore.png](firestore.png)
+- [influxdb.png](influxdb.png)
+- [snowflake.png](snowflake.png)
 - [cassandra.png](cassandra.png)
 - [clickhouse.png](clickhouse.png)
 - [duckdb.png](duckdb.png)
