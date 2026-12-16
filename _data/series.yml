@@ -134,6 +134,12 @@
   logo: /assets/images/series/db-types.svg
   color: "#0f766e"
   description: 장부 모양이 저마다 다른 데이터베이스를 하나씩 펼쳐 비교해요.
+- id: dropbox
+  title: Dropbox
+  emoji: "🗂️"
+  logo: /assets/cursors/dropbox.svg
+  color: "#0b56d0"
+  description: Dropbox가 파일을 조각내 보관하고 맞추는 구조를 하나씩 파헤쳐요.
 - id: git
   title: Git
   emoji: "🌿"
