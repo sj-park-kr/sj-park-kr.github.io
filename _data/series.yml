@@ -134,3 +134,9 @@
   logo: /assets/images/series/db-types.svg
   color: "#0f766e"
   description: 장부 모양이 저마다 다른 데이터베이스를 하나씩 펼쳐 비교해요.
+- id: git
+  title: Git
+  emoji: "🌿"
+  logo: /assets/cursors/git.svg
+  color: "#b83a1d"
+  description: 코드의 사진을 앨범에 모으는 Git을 하나씩 펼쳐 봐요.
