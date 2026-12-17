@@ -12,15 +12,26 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
+<!-- 퍼즐 보관소 미니어처는 직접 그림 -->
+<linearGradient id="dp-blue" x2="0" y2="1"><stop/><stop offset="1"/></linearGradient>
+<linearGradient id="dp-gold" x2="0" y2="1"><stop/><stop offset="1"/></linearGradient>
+<linearGradient id="dp-sea" x2="0" y2="1"><stop/><stop offset="1"/></linearGradient>
+<linearGradient id="dp-steel" x2="0" y2="1"><stop/><stop offset="1"/></linearGradient>
+<linearGradient id="dp-sky" x2="0" y2="1"><stop/><stop offset="1"/></linearGradient>
+<linearGradient id="dp-box" x2="0" y2="1"><stop/><stop offset="1"/></linearGradient>
+<linearGradient id="dp-new" x2="0" y2="1"><stop/><stop offset="1"/></linearGradient>
+<linearGradient id="dp-bad" x2="0" y2="1"><stop/><stop offset="1"/></linearGradient>
+<linearGradient id="dp-kafka" x2="0" y2="1"><stop/><stop offset="1"/></linearGradient>
+<linearGradient id="dp-me" x2="0" y2="1"><stop/><stop offset="1"/></linearGradient>
+<symbol id="dp-puzzle" viewBox="0 0 24 24"><g transform="translate(0 1.6)"><path class="dp-wood" d="M4 6Q2 6 2 8v3c6-3 6 7 0 4v4q0 2 2 2h5c-3-6 7-6 4 0h4q2 0 2-2v-4c6 3 6-7 0-4V8q0-2-2-2h-4c3-6-7-6-4 0Z"/></g><path class="dp-gold" d="M4 6Q2 6 2 8v3c6-3 6 7 0 4v4q0 2 2 2h5c-3-6 7-6 4 0h4q2 0 2-2v-4c6 3 6-7 0-4V8q0-2-2-2h-4c3-6-7-6-4 0Z"/><path class="dp-shine" d="M3 9V8q0-1 2-1h4v1H5q-1 0-1 1Z"/></symbol>
+<symbol id="dp-hard-drive" viewBox="0 0 24 24"><rect class="dp-deep" x="1" y="11" width="22" height="10" rx="3"/><path class="dp-steel" d="M1 14l3-9q.5-2 3-2h10q2.5 0 3 2l3 9Z"/><rect class="dp-blue" x="1" y="12" width="22" height="8" rx="3"/><rect class="dp-deep" x="4" y="15" width="10" height="2" rx="1"/><circle class="dp-mint" cx="19" cy="16" r="1.5"/></symbol>
+<symbol id="dp-server" viewBox="0 0 24 24"><rect class="dp-deep" x="2" y="4" width="20" height="18" rx="3"/><rect class="dp-blue" x="2" y="2" width="20" height="8" rx="2"/><rect class="dp-deep" x="5" y="5" width="8" height="2" rx="2"/><circle class="dp-mint" cx="18" cy="6" r="1.5"/><rect class="dp-blue" x="2" y="12" width="20" height="8" rx="2"/><rect class="dp-deep" x="5" y="15" width="8" height="2" rx="2"/><circle class="dp-mint" cx="18" cy="16" r="1.5"/></symbol>
+<symbol id="dp-warehouse" viewBox="0 0 24 24"><rect class="dp-wood" x="2" y="9" width="20" height="14" rx="2"/><rect class="dp-gold" x="2" y="7" width="20" height="14" rx="2"/><rect class="dp-deep" x="5" y="10" width="14" height="12" rx="1"/><rect class="dp-blue" x="6" y="15" width="6" height="7" rx="1"/><rect class="dp-mint" x="13" y="15" width="5" height="7" rx="1"/><rect class="dp-gold" x="9" y="11" width="6" height="4" rx="1"/><path class="dp-sea" d="M0 8 12 1l12 7v3L12 5 0 11Z"/><path class="dp-mint" d="M0 8 12 1l12 7v1L12 3 0 9Z"/></symbol>
+<symbol id="dp-calculator" viewBox="0 0 24 24"><rect class="dp-deep" x="3" y="2" width="18" height="21" rx="2"/><rect class="dp-blue" x="3" y="1" width="18" height="20" rx="2"/><rect class="dp-paper" x="5" y="3" width="14" height="5" rx="1"/><rect class="dp-deep" x="5" y="10" width="3" height="3" rx="1"/><rect class="dp-deep" x="5" y="15" width="3" height="3" rx="1"/><rect class="dp-deep" x="10" y="10" width="3" height="3" rx="1"/><rect class="dp-deep" x="10" y="15" width="3" height="3" rx="1"/><rect class="dp-gold" x="15" y="10" width="3" height="3" rx="1"/><rect class="dp-gold" x="15" y="15" width="3" height="3" rx="1"/></symbol>
+<symbol id="dp-clock-3" viewBox="0 0 24 24"><circle class="dp-deep" cx="12" cy="13" r="11"/><circle class="dp-gold" cx="12" cy="11.5" r="11"/><circle class="dp-paper" cx="12" cy="11.5" r="8.5"/><path class="dp-deep" d="M11 5h2v6h5v2h-7Z"/></symbol>
 <!-- 아이콘 원본: https://cdn.jsdelivr.net/npm/lucide-static@1.25.0/icons/ (ISC). 라이선스: assets/icons/LICENSE-lucide.txt. -->
-<symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></symbol>
-<symbol id="i-server" viewBox="0 0 24 24"><path d="M4 2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM4 14h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zM6 6h.01M6 18h.01"/></symbol>
-<symbol id="i-warehouse" viewBox="0 0 24 24"><path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11"/><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z"/><path d="M6 13h12"/><path d="M6 17h12"/></symbol>
-<symbol id="i-calculator" viewBox="0 0 24 24"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
-<symbol id="i-clock-3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></symbol>
 <symbol id="i-search-check" viewBox="0 0 24 24"><path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
-<symbol id="i-hard-drive" viewBox="0 0 24 24"><path d="M10 16h.01"/><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M21.946 12.013H2.054"/><path d="M6 16h.01"/></symbol>
 </defs>
 </svg>
 
@@ -33,31 +44,31 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <rect class="line" x="6" y="6" width="188" height="258" rx="12"/>
 <text class="label center" x="100" y="30">서부 보관소</text>
 <circle class="kafka" cx="54" cy="82" r="26"/>
-<use class="ic" href="#i-hard-drive" x="38" y="66" width="32" height="32"/>
+<use class="dp-toy" href="#dp-hard-drive" x="32.5" y="60.5" width="43" height="43"/>
 <text class="chip" x="54" y="124">컴퓨터 1</text>
 <circle class="kafka" cx="146" cy="82" r="26"/>
-<use class="ic" href="#i-hard-drive" x="130" y="66" width="32" height="32"/>
+<use class="dp-toy" href="#dp-hard-drive" x="124.5" y="60.5" width="43" height="43"/>
 <text class="chip" x="146" y="124">컴퓨터 2</text>
 <circle class="kafka" cx="54" cy="168" r="26"/>
-<use class="ic" href="#i-hard-drive" x="38" y="152" width="32" height="32"/>
+<use class="dp-toy" href="#dp-hard-drive" x="32.5" y="146.5" width="43" height="43"/>
 <text class="chip" x="54" y="210">컴퓨터 3</text>
 <circle class="kafka" cx="146" cy="168" r="26"/>
-<use class="ic" href="#i-hard-drive" x="130" y="152" width="32" height="32"/>
+<use class="dp-toy" href="#dp-hard-drive" x="124.5" y="146.5" width="43" height="43"/>
 <text class="chip" x="146" y="210">컴퓨터 4</text>
 <text class="chip" x="100" y="244">4MB × 4 = 16MB</text>
 <rect class="line" x="206" y="6" width="188" height="258" rx="12"/>
 <text class="label center" x="300" y="30">중부 보관소</text>
 <circle class="kafka" cx="254" cy="82" r="26"/>
-<use class="ic" href="#i-hard-drive" x="238" y="66" width="32" height="32"/>
+<use class="dp-toy" href="#dp-hard-drive" x="232.5" y="60.5" width="43" height="43"/>
 <text class="chip" x="254" y="124">컴퓨터 1</text>
 <circle class="kafka" cx="346" cy="82" r="26"/>
-<use class="ic" href="#i-hard-drive" x="330" y="66" width="32" height="32"/>
+<use class="dp-toy" href="#dp-hard-drive" x="324.5" y="60.5" width="43" height="43"/>
 <text class="chip" x="346" y="124">컴퓨터 2</text>
 <circle class="kafka" cx="254" cy="168" r="26"/>
-<use class="ic" href="#i-hard-drive" x="238" y="152" width="32" height="32"/>
+<use class="dp-toy" href="#dp-hard-drive" x="232.5" y="146.5" width="43" height="43"/>
 <text class="chip" x="254" y="210">컴퓨터 3</text>
 <circle class="kafka" cx="346" cy="168" r="26"/>
-<use class="ic" href="#i-hard-drive" x="330" y="152" width="32" height="32"/>
+<use class="dp-toy" href="#dp-hard-drive" x="324.5" y="146.5" width="43" height="43"/>
 <text class="chip" x="346" y="210">컴퓨터 4</text>
 <text class="chip" x="300" y="244">4MB × 4 = 16MB</text>
 <path class="rule" d="M200,12 L200,262"/>
@@ -93,7 +104,7 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <use class="ic" href="#i-x" x="330" y="66" width="32" height="32"/>
 <text class="alert" x="346" y="124">고장</text>
 <circle class="kafka" cx="146" cy="168" r="26"/>
-<use class="ic" href="#i-hard-drive" x="130" y="152" width="32" height="32"/>
+<use class="dp-toy" href="#dp-hard-drive" x="124.5" y="146.5" width="43" height="43"/>
 <text class="chip" x="146" y="210">멀쩡</text>
 <text class="chip" x="100" y="244">1벌이 남아요</text>
 <text class="alert" x="300" y="244">남은 사본이 없어요</text>
@@ -122,7 +133,7 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <h3>파일 조각도 0과 1로 이루어져 있어요</h3>
 <svg class="dg" viewBox="0 0 400 234" role="img" aria-label="여행.mov의 조각 2를 통 1에 넣은 예시다. 네 통에서 같은 위치의 네 자리를 보면 0101, 0110, 1000, 0001이다. 각각 숫자 5, 6, 8, 1을 뜻한다.">
 <rect class="line" x="6" y="6" width="388" height="222" rx="12"/>
-<use class="ic" href="#i-puzzle" x="35" y="14" width="30" height="30"/>
+<use class="dp-toy" href="#dp-puzzle" x="35" y="14" width="30" height="30"/>
 <text class="chip" x="216" y="30">여행.mov · 조각 2(c91e)의 내용</text>
 <text class="big" x="200" y="60">… 1011　0101　1100 …</text>
 <text class="small" x="200" y="93">통마다 같은 위치의 네 자리</text>
@@ -197,7 +208,7 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <text class="small" x="356" y="24">컴퓨터 5</text>
 <rect class="new" x="326" y="36" width="60" height="106" rx="6"/>
 <text class="chip" x="356" y="52">계산 통</text>
-<use class="ic" href="#i-calculator" x="341" y="81" width="30" height="30"/>
+<use class="dp-toy" href="#dp-calculator" x="341" y="81" width="30" height="30"/>
 <text class="big" x="356" y="164">20</text>
 <text class="big" x="200" y="208">5 + 6 + 8 + 1 = 20</text>
 <text class="small" x="200" y="238">한 위치의 계산을 덧셈으로 풀어 본 예시</text>
@@ -225,25 +236,25 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <text class="small" x="122" y="24">컴퓨터 2</text>
 <rect class="kafka" x="92" y="36" width="60" height="62" rx="6"/>
 <text class="chip" x="122" y="54">통 2</text>
-<use class="ic" href="#i-puzzle" x="109" y="67" width="26" height="26"/>
+<use class="dp-toy" href="#dp-puzzle" x="109" y="67" width="26" height="26"/>
 <text class="big" x="122" y="130">6</text>
 <rect class="line dash" x="164" y="8" width="72" height="136" rx="10"/>
 <text class="small" x="200" y="24">컴퓨터 3</text>
 <rect class="kafka" x="170" y="36" width="60" height="62" rx="6"/>
 <text class="chip" x="200" y="54">통 3</text>
-<use class="ic" href="#i-puzzle" x="187" y="67" width="26" height="26"/>
+<use class="dp-toy" href="#dp-puzzle" x="187" y="67" width="26" height="26"/>
 <text class="big" x="200" y="130">8</text>
 <rect class="line dash" x="242" y="8" width="72" height="136" rx="10"/>
 <text class="small" x="278" y="24">컴퓨터 4</text>
 <rect class="kafka" x="248" y="36" width="60" height="62" rx="6"/>
 <text class="chip" x="278" y="54">통 4</text>
-<use class="ic" href="#i-puzzle" x="265" y="67" width="26" height="26"/>
+<use class="dp-toy" href="#dp-puzzle" x="265" y="67" width="26" height="26"/>
 <text class="big" x="278" y="130">1</text>
 <rect class="line dash" x="320" y="8" width="72" height="136" rx="10"/>
 <text class="small" x="356" y="24">컴퓨터 5</text>
 <rect class="new" x="326" y="36" width="60" height="62" rx="6"/>
 <text class="chip" x="356" y="54">계산 통</text>
-<use class="ic" href="#i-calculator" x="343" y="67" width="26" height="26"/>
+<use class="dp-toy" href="#dp-calculator" x="343" y="67" width="26" height="26"/>
 <text class="big" x="356" y="130">20</text>
 <path class="line" d="M122,148 L122,192" marker-end="url(#ec1)"/>
 <path class="line" d="M200,148 L168,192" marker-end="url(#ec1)"/>
@@ -269,7 +280,7 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <h3>두 통을 잃으면 합만으로는 부족해요</h3>
 <svg class="dg" viewBox="0 0 400 194" role="img" aria-label="통 1과 2를 잃었을 때 전체 합 20에서 8과 1을 빼면 11이다. 5와 6도 4와 7도 합이 11인 예시다.">
 <rect class="line" x="6" y="6" width="388" height="182" rx="12"/>
-<text class="label center" x="200" y="30">통 1과 통 2의 합</text>
+<use class="dp-toy" href="#dp-calculator" x="18" y="18" width="24" height="24"/><text class="label center" x="200" y="30">통 1과 통 2의 합</text>
 <text class="big" x="200" y="62">20 − 8 − 1 = 11</text>
 <rect class="box" x="22" y="90" width="166" height="72" rx="8"/>
 <text class="chip" x="105" y="110">통 1이 5라면</text>
@@ -299,11 +310,11 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <text class="alert" x="150" y="96">나</text>
 <rect class="kafka" x="220" y="18" width="60" height="58" rx="6"/>
 <text class="chip" x="250" y="36">통 3</text>
-<use class="ic" href="#i-puzzle" x="238" y="46" width="24" height="24"/>
+<use class="dp-toy" href="#dp-puzzle" x="238" y="46" width="24" height="24"/>
 <text class="big" x="250" y="96">8</text>
 <rect class="kafka" x="320" y="18" width="60" height="58" rx="6"/>
 <text class="chip" x="350" y="36">통 4</text>
-<use class="ic" href="#i-puzzle" x="338" y="46" width="24" height="24"/>
+<use class="dp-toy" href="#dp-puzzle" x="338" y="46" width="24" height="24"/>
 <text class="big" x="350" y="96">1</text>
 <rect class="new" x="16" y="114" width="368" height="56" rx="8"/>
 <text class="chip" x="200" y="130">계산 통 A: 그냥 더해 20</text>
@@ -333,25 +344,24 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <rect class="line" x="6" y="6" width="388" height="278" rx="12"/>
 <rect class="line dash" x="156" y="14" width="230" height="262" rx="10"/>
 <text class="label center" x="330" y="30">서부 보관소</text>
-<circle class="box" cx="54" cy="150" r="30"/>
-<use class="ic" href="#i-server" x="36" y="132" width="36" height="36"/>
+<rect class="box" x="24" y="120" width="60" height="60" rx="15"/><use class="dp-toy" href="#dp-server" x="29.5" y="125.5" width="49" height="49"/>
 <text class="chip" x="54" y="196">접수 서버</text>
 <text class="chip" x="54" y="104">새 조각 2</text>
 <path class="line" d="M84,135 L232,64" marker-end="url(#ec2)"/>
 <circle class="kafka" cx="258" cy="64" r="24"/>
-<use class="ic" href="#i-hard-drive" x="243" y="49" width="30" height="30"/>
+<use class="dp-toy" href="#dp-hard-drive" x="238.5" y="44.5" width="39" height="39"/>
 <text class="chip" x="330" y="64">컴퓨터 1</text>
 <path class="line" d="M84,145 L232,122" marker-end="url(#ec2)"/>
 <circle class="kafka" cx="258" cy="122" r="24"/>
-<use class="ic" href="#i-hard-drive" x="243" y="107" width="30" height="30"/>
+<use class="dp-toy" href="#dp-hard-drive" x="238.5" y="102.5" width="39" height="39"/>
 <text class="chip" x="330" y="122">컴퓨터 2</text>
 <path class="line" d="M84,155 L232,180" marker-end="url(#ec2)"/>
 <circle class="kafka" cx="258" cy="180" r="24"/>
-<use class="ic" href="#i-hard-drive" x="243" y="165" width="30" height="30"/>
+<use class="dp-toy" href="#dp-hard-drive" x="238.5" y="160.5" width="39" height="39"/>
 <text class="chip" x="330" y="180">컴퓨터 3</text>
 <path class="line" d="M84,165 L232,238" marker-end="url(#ec2)"/>
 <circle class="kafka" cx="258" cy="238" r="24"/>
-<use class="ic" href="#i-hard-drive" x="243" y="223" width="30" height="30"/>
+<use class="dp-toy" href="#dp-hard-drive" x="238.5" y="218.5" width="39" height="39"/>
 <text class="chip" x="330" y="238">컴퓨터 4</text>
 <circle class="packet" r="5"><animateMotion dur="1.8s" repeatCount="indefinite" path="M84,135 L232,64"/></circle>
 <circle class="packet" r="5"><animateMotion dur="1.8s" repeatCount="indefinite" path="M84,145 L232,122"/></circle>
@@ -372,26 +382,26 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <defs><marker id="ec3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="154" rx="12"/>
 <rect class="line" x="6" y="168" width="388" height="116" rx="12"/>
-<text class="label center" x="200" y="28">채우는 중인 통</text>
-<rect class="box" x="18" y="44" width="88" height="30" rx="6"/>
+<use class="dp-toy" href="#dp-hard-drive" x="18" y="16" width="24" height="24"/><text class="label center" x="200" y="28">채우는 중인 통</text>
+<rect class="box" x="18" y="44" width="88" height="30" rx="6"/><rect class="dp-steel" x="17" y="42" width="90" height="5" rx="2"/>
 <text class="chip" x="62" y="59">통 1 = 2</text>
-<rect class="new" x="18" y="84" width="88" height="30" rx="6"/>
+<rect class="new" x="18" y="84" width="88" height="30" rx="6"/><rect class="dp-steel" x="17" y="82" width="90" height="5" rx="2"/>
 <text class="chip" x="62" y="99">계산 통 17</text>
-<rect class="box" x="156" y="44" width="88" height="30" rx="6"/>
+<rect class="box" x="156" y="44" width="88" height="30" rx="6"/><rect class="dp-steel" x="155" y="42" width="90" height="5" rx="2"/>
 <text class="chip" x="200" y="59">통 1 = 3</text>
-<rect class="new" x="156" y="84" width="88" height="30" rx="6"/>
+<rect class="new" x="156" y="84" width="88" height="30" rx="6"/><rect class="dp-steel" x="155" y="82" width="90" height="5" rx="2"/>
 <text class="chip" x="200" y="99">계산 통 18</text>
-<rect class="box" x="294" y="44" width="88" height="30" rx="6"/>
+<rect class="box" x="294" y="44" width="88" height="30" rx="6"/><rect class="dp-steel" x="293" y="42" width="90" height="5" rx="2"/>
 <text class="chip" x="338" y="59">통 1 = 5</text>
-<rect class="new" x="294" y="84" width="88" height="30" rx="6"/>
+<rect class="new" x="294" y="84" width="88" height="30" rx="6"/><rect class="dp-steel" x="293" y="82" width="90" height="5" rx="2"/>
 <text class="chip" x="338" y="99">계산 통 20</text>
 <path class="line" d="M110,59 L150,59" marker-end="url(#ec3)"/>
 <path class="line" d="M248,59 L288,59" marker-end="url(#ec3)"/>
 <text class="alert" x="200" y="140">조각이 올 때마다 계산 통도 고쳐요</text>
-<text class="label center" x="200" y="190">다 찬 통</text>
-<rect class="box" x="96" y="206" width="88" height="30" rx="6"/>
+<use class="dp-toy" href="#dp-hard-drive" x="18" y="178" width="24" height="24"/><text class="label center" x="200" y="190">다 찬 통</text>
+<rect class="box" x="96" y="206" width="88" height="30" rx="6"/><rect class="dp-steel" x="95" y="204" width="90" height="5" rx="2"/>
 <text class="chip" x="140" y="221">통 1 = 5</text>
-<rect class="new" x="216" y="206" width="88" height="30" rx="6"/>
+<rect class="new" x="216" y="206" width="88" height="30" rx="6"/><rect class="dp-steel" x="215" y="204" width="90" height="5" rx="2"/>
 <text class="chip" x="260" y="221">계산 통 20</text>
 <text class="big" x="200" y="262">한 번만 계산해요</text>
 <path class="rule" d="M12,164 L388,164"/>
@@ -409,26 +419,26 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <svg class="dg" viewBox="0 0 400 266" role="img" aria-label="위 카드는 채우는 중인 통 1부터 통 4까지를 4벌씩 두어 16벌, 원래의 4배 자리를 쓴다. 아래 카드는 다 찬 뒤 통을 1벌씩만 두고 계산 통 하나를 더해 5통, 원래의 1.25배 자리를 쓴다. 이해하기 쉽게 통 4개와 계산 통 1개로 줄인 예시다">
 <rect class="line" x="6" y="6" width="388" height="122" rx="12"/>
 <rect class="line" x="6" y="136" width="388" height="122" rx="12"/>
-<text class="label center" x="200" y="28">채우는 중: 통마다 4벌</text>
-<rect class="kafka" x="18" y="44" width="66" height="38" rx="6"/>
+<use class="dp-toy" href="#dp-hard-drive" x="18" y="16" width="24" height="24"/><text class="label center" x="200" y="28">채우는 중: 통마다 4벌</text>
+<rect class="kafka" x="18" y="44" width="66" height="38" rx="6"/><rect class="dp-steel" x="17" y="42" width="68" height="5" rx="2"/>
 <text class="chip" x="51" y="63">통 1 ×4</text>
-<rect class="kafka" x="18" y="174" width="66" height="38" rx="6"/>
+<rect class="kafka" x="18" y="174" width="66" height="38" rx="6"/><rect class="dp-steel" x="17" y="172" width="68" height="5" rx="2"/>
 <text class="chip" x="51" y="193">통 1</text>
-<rect class="kafka" x="92" y="44" width="66" height="38" rx="6"/>
+<rect class="kafka" x="92" y="44" width="66" height="38" rx="6"/><rect class="dp-steel" x="91" y="42" width="68" height="5" rx="2"/>
 <text class="chip" x="125" y="63">통 2 ×4</text>
-<rect class="kafka" x="92" y="174" width="66" height="38" rx="6"/>
+<rect class="kafka" x="92" y="174" width="66" height="38" rx="6"/><rect class="dp-steel" x="91" y="172" width="68" height="5" rx="2"/>
 <text class="chip" x="125" y="193">통 2</text>
-<rect class="kafka" x="166" y="44" width="66" height="38" rx="6"/>
+<rect class="kafka" x="166" y="44" width="66" height="38" rx="6"/><rect class="dp-steel" x="165" y="42" width="68" height="5" rx="2"/>
 <text class="chip" x="199" y="63">통 3 ×4</text>
-<rect class="kafka" x="166" y="174" width="66" height="38" rx="6"/>
+<rect class="kafka" x="166" y="174" width="66" height="38" rx="6"/><rect class="dp-steel" x="165" y="172" width="68" height="5" rx="2"/>
 <text class="chip" x="199" y="193">통 3</text>
-<rect class="kafka" x="240" y="44" width="66" height="38" rx="6"/>
+<rect class="kafka" x="240" y="44" width="66" height="38" rx="6"/><rect class="dp-steel" x="239" y="42" width="68" height="5" rx="2"/>
 <text class="chip" x="273" y="63">통 4 ×4</text>
-<rect class="kafka" x="240" y="174" width="66" height="38" rx="6"/>
+<rect class="kafka" x="240" y="174" width="66" height="38" rx="6"/><rect class="dp-steel" x="239" y="172" width="68" height="5" rx="2"/>
 <text class="chip" x="273" y="193">통 4</text>
 <text class="big" x="200" y="108">16벌 ÷ 4통 = 4배</text>
-<text class="label center" x="200" y="158">다 찬 뒤: 1벌씩과 계산 통</text>
-<rect class="new" x="318" y="174" width="66" height="38" rx="6"/>
+<use class="dp-toy" href="#dp-hard-drive" x="18" y="146" width="24" height="24"/><text class="label center" x="200" y="158">다 찬 뒤: 1벌씩과 계산 통</text>
+<rect class="new" x="318" y="174" width="66" height="38" rx="6"/><rect class="dp-steel" x="317" y="172" width="68" height="5" rx="2"/>
 <text class="chip" x="351" y="193">계산 통</text>
 <text class="big" x="200" y="238">5통 ÷ 4통 = 1.25배</text>
 <path class="rule" d="M12,132 L388,132"/>
@@ -455,7 +465,7 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <circle class="bad" cx="134" cy="66" r="17"/>
 <use class="ic" href="#i-x" x="123" y="55" width="22" height="22"/>
 <circle class="kafka" cx="176" cy="66" r="17"/>
-<use class="ic" href="#i-hard-drive" x="165" y="55" width="22" height="22"/>
+<use class="dp-toy" href="#dp-hard-drive" x="162" y="52" width="28" height="28"/>
 <text class="chip" x="290" y="66">3대 고장 견딤</text>
 <rect class="bad" x="70" y="104" width="240" height="24" rx="5"/>
 <text class="big" x="200" y="142">4벌 ÷ 1 = 4배</text>
@@ -466,17 +476,17 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <circle class="bad" cx="92" cy="222" r="13"/>
 <use class="ic" href="#i-x" x="84" y="214" width="16" height="16"/>
 <circle class="kafka" cx="122" cy="222" r="13"/>
-<use class="ic" href="#i-hard-drive" x="114" y="214" width="16" height="16"/>
+<use class="dp-toy" href="#dp-hard-drive" x="111.5" y="211.5" width="21" height="21"/>
 <circle class="kafka" cx="152" cy="222" r="13"/>
-<use class="ic" href="#i-hard-drive" x="144" y="214" width="16" height="16"/>
+<use class="dp-toy" href="#dp-hard-drive" x="141.5" y="211.5" width="21" height="21"/>
 <circle class="kafka" cx="182" cy="222" r="13"/>
-<use class="ic" href="#i-hard-drive" x="174" y="214" width="16" height="16"/>
+<use class="dp-toy" href="#dp-hard-drive" x="171.5" y="211.5" width="21" height="21"/>
 <circle class="new" cx="212" cy="222" r="13"/>
-<use class="ic" href="#i-hard-drive" x="204" y="214" width="16" height="16"/>
+<use class="dp-toy" href="#dp-hard-drive" x="201.5" y="211.5" width="21" height="21"/>
 <circle class="new" cx="242" cy="222" r="13"/>
-<use class="ic" href="#i-hard-drive" x="234" y="214" width="16" height="16"/>
+<use class="dp-toy" href="#dp-hard-drive" x="231.5" y="211.5" width="21" height="21"/>
 <circle class="new" cx="272" cy="222" r="13"/>
-<use class="ic" href="#i-hard-drive" x="264" y="214" width="16" height="16"/>
+<use class="dp-toy" href="#dp-hard-drive" x="261.5" y="211.5" width="21" height="21"/>
 <text class="chip" x="340" y="222">3대 고장 견딤</text>
 <rect class="kafka" x="70" y="258" width="90" height="24" rx="5"/>
 <text class="big" x="200" y="297">9통 ÷ 6통 = 1.5배</text>
@@ -502,64 +512,53 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <rect class="line" x="6" y="166" width="388" height="228" rx="12"/>
 <text class="label center" x="200" y="26">평소</text>
 <circle class="kafka" cx="30" cy="56" r="17"/>
-<use class="ic" href="#i-hard-drive" x="19" y="45" width="22" height="22"/>
+<use class="dp-toy" href="#dp-hard-drive" x="16" y="42" width="28" height="28"/>
 <text class="chip" x="30" y="86">1</text>
-<circle class="box" cx="72" cy="56" r="17"/>
-<use class="ic" href="#i-hard-drive" x="61" y="45" width="22" height="22"/>
+<rect class="box" x="55" y="39" width="34" height="34" rx="8"/><use class="dp-toy" href="#dp-hard-drive" x="58" y="42" width="28" height="28"/>
 <text class="chip" x="72" y="86">2</text>
-<circle class="box" cx="115" cy="56" r="17"/>
-<use class="ic" href="#i-hard-drive" x="104" y="45" width="22" height="22"/>
+<rect class="box" x="98" y="39" width="34" height="34" rx="8"/><use class="dp-toy" href="#dp-hard-drive" x="101" y="42" width="28" height="28"/>
 <text class="chip" x="115" y="86">3</text>
-<circle class="box" cx="158" cy="56" r="17"/>
-<use class="ic" href="#i-hard-drive" x="147" y="45" width="22" height="22"/>
+<rect class="box" x="141" y="39" width="34" height="34" rx="8"/><use class="dp-toy" href="#dp-hard-drive" x="144" y="42" width="28" height="28"/>
 <text class="chip" x="158" y="86">4</text>
-<circle class="box" cx="200" cy="56" r="17"/>
-<use class="ic" href="#i-hard-drive" x="189" y="45" width="22" height="22"/>
+<rect class="box" x="183" y="39" width="34" height="34" rx="8"/><use class="dp-toy" href="#dp-hard-drive" x="186" y="42" width="28" height="28"/>
 <text class="chip" x="200" y="86">5</text>
-<circle class="box" cx="242" cy="56" r="17"/>
-<use class="ic" href="#i-hard-drive" x="231" y="45" width="22" height="22"/>
+<rect class="box" x="225" y="39" width="34" height="34" rx="8"/><use class="dp-toy" href="#dp-hard-drive" x="228" y="42" width="28" height="28"/>
 <text class="chip" x="242" y="86">6</text>
-<circle class="box" cx="285" cy="56" r="17"/>
-<use class="ic" href="#i-hard-drive" x="274" y="45" width="22" height="22"/>
+<rect class="box" x="268" y="39" width="34" height="34" rx="8"/><use class="dp-toy" href="#dp-hard-drive" x="271" y="42" width="28" height="28"/>
 <text class="chip" x="285" y="86">7</text>
-<circle class="box" cx="328" cy="56" r="17"/>
-<use class="ic" href="#i-hard-drive" x="317" y="45" width="22" height="22"/>
+<rect class="box" x="311" y="39" width="34" height="34" rx="8"/><use class="dp-toy" href="#dp-hard-drive" x="314" y="42" width="28" height="28"/>
 <text class="chip" x="328" y="86">8</text>
-<circle class="box" cx="370" cy="56" r="17"/>
-<use class="ic" href="#i-hard-drive" x="359" y="45" width="22" height="22"/>
+<rect class="box" x="353" y="39" width="34" height="34" rx="8"/><use class="dp-toy" href="#dp-hard-drive" x="356" y="42" width="28" height="28"/>
 <text class="chip" x="370" y="86">9</text>
 <path class="line" d="M40,98 L178,128" marker-end="url(#ec4)"/>
 <text class="chip" x="76" y="128">조각 2</text>
-<circle class="box" cx="200" cy="130" r="20"/>
-<use class="ic" href="#i-server" x="188" y="118" width="24" height="24"/>
+<rect class="box" x="180" y="110" width="40" height="40" rx="10"/><use class="dp-toy" href="#dp-server" x="183.5" y="113.5" width="33" height="33"/>
 <text class="chip" x="262" y="130">접수 서버</text>
 <text class="label center" x="200" y="186">컴퓨터 1이 멈추면</text>
 <circle class="bad" cx="30" cy="214" r="17"/>
 <use class="ic" href="#i-x" x="19" y="203" width="22" height="22"/>
 <text class="chip" x="30" y="244">1</text>
 <circle class="kafka" cx="72" cy="214" r="17"/>
-<use class="ic" href="#i-hard-drive" x="61" y="203" width="22" height="22"/>
+<use class="dp-toy" href="#dp-hard-drive" x="58" y="200" width="28" height="28"/>
 <text class="chip" x="72" y="244">2</text>
 <circle class="kafka" cx="115" cy="214" r="17"/>
-<use class="ic" href="#i-hard-drive" x="104" y="203" width="22" height="22"/>
+<use class="dp-toy" href="#dp-hard-drive" x="101" y="200" width="28" height="28"/>
 <text class="chip" x="115" y="244">3</text>
 <circle class="kafka" cx="158" cy="214" r="17"/>
-<use class="ic" href="#i-hard-drive" x="147" y="203" width="22" height="22"/>
+<use class="dp-toy" href="#dp-hard-drive" x="144" y="200" width="28" height="28"/>
 <text class="chip" x="158" y="244">4</text>
 <circle class="kafka" cx="200" cy="214" r="17"/>
-<use class="ic" href="#i-hard-drive" x="189" y="203" width="22" height="22"/>
+<use class="dp-toy" href="#dp-hard-drive" x="186" y="200" width="28" height="28"/>
 <text class="chip" x="200" y="244">5</text>
 <circle class="kafka" cx="242" cy="214" r="17"/>
-<use class="ic" href="#i-hard-drive" x="231" y="203" width="22" height="22"/>
+<use class="dp-toy" href="#dp-hard-drive" x="228" y="200" width="28" height="28"/>
 <text class="chip" x="242" y="244">6</text>
 <circle class="kafka" cx="285" cy="214" r="17"/>
-<use class="ic" href="#i-hard-drive" x="274" y="203" width="22" height="22"/>
+<use class="dp-toy" href="#dp-hard-drive" x="271" y="200" width="28" height="28"/>
 <text class="chip" x="285" y="244">7</text>
-<circle class="box" cx="328" cy="214" r="17"/>
-<use class="ic" href="#i-hard-drive" x="317" y="203" width="22" height="22"/>
+<rect class="box" x="311" y="197" width="34" height="34" rx="8"/><use class="dp-toy" href="#dp-hard-drive" x="314" y="200" width="28" height="28"/>
 <text class="chip" x="328" y="244">8</text>
-<circle class="box" cx="370" cy="214" r="17"/>
-<use class="ic" href="#i-hard-drive" x="359" y="203" width="22" height="22"/>
+<rect class="box" x="353" y="197" width="34" height="34" rx="8"/><use class="dp-toy" href="#dp-hard-drive" x="356" y="200" width="28" height="28"/>
 <text class="chip" x="370" y="244">9</text>
 <path class="line" d="M72,256 L178,288" marker-end="url(#ec4)"/>
 <path class="line" d="M115,256 L187,288" marker-end="url(#ec4)"/>
@@ -568,12 +567,11 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <path class="line" d="M242,256 L214,288" marker-end="url(#ec4)"/>
 <path class="line" d="M285,256 L223,288" marker-end="url(#ec4)"/>
 <circle class="new" cx="200" cy="308" r="20"/>
-<use class="ic" href="#i-warehouse" x="187" y="295" width="26" height="26"/>
+<use class="dp-toy" href="#dp-warehouse" x="183.5" y="291.5" width="33" height="33"/>
 <text class="chip" x="286" y="308">보관소가 계산</text>
 <path class="line" d="M178,312 L96,340" marker-end="url(#ec4)"/>
 <text class="chip" x="150" y="344">조각 2</text>
-<circle class="box" cx="70" cy="348" r="20"/>
-<use class="ic" href="#i-server" x="58" y="336" width="24" height="24"/>
+<rect class="box" x="50" y="328" width="40" height="40" rx="10"/><use class="dp-toy" href="#dp-server" x="53.5" y="331.5" width="33" height="33"/>
 <text class="chip" x="70" y="381">접수 서버</text>
 <text class="small" x="304" y="362">1~6 데이터 · 7~9 계산</text>
 <path class="rule" d="M12,162 L388,162"/>
@@ -591,49 +589,49 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <svg class="dg" viewBox="0 0 400 318" role="img" aria-label="통 1을 잃었을 때의 비교. 위 Reed-Solomon 6+3은 통 2부터 6과 계산 통 하나, 모두 6통을 읽고 자리는 1.5배다. 아래 LRC는 통 1, 2, 3의 묶음 A와 통 4, 5, 6의 묶음 B에 계산 통을 하나씩 두고 전체용 계산 통 2개를 더한다. 통 2, 통 3, 계산 A 세 통만 읽고 자리는 1.67배다">
 <rect class="line" x="6" y="6" width="388" height="128" rx="12"/>
 <rect class="line" x="6" y="142" width="388" height="170" rx="12"/>
-<text class="label center" x="200" y="28">Reed-Solomon 6+3</text>
-<rect class="bad" x="20" y="46" width="28" height="30" rx="4"/>
+<use class="dp-toy" href="#dp-hard-drive" x="18" y="16" width="24" height="24"/><text class="label center" x="200" y="28">Reed-Solomon 6+3</text>
+<rect class="bad" x="20" y="46" width="28" height="30" rx="4"/><rect class="dp-steel" x="19" y="44" width="30" height="5" rx="2"/>
 <text class="chip" x="34" y="61">1</text>
-<rect class="kafka" x="54" y="46" width="28" height="30" rx="4"/>
+<rect class="kafka" x="54" y="46" width="28" height="30" rx="4"/><rect class="dp-steel" x="53" y="44" width="30" height="5" rx="2"/>
 <text class="chip" x="68" y="61">2</text>
-<rect class="kafka" x="88" y="46" width="28" height="30" rx="4"/>
+<rect class="kafka" x="88" y="46" width="28" height="30" rx="4"/><rect class="dp-steel" x="87" y="44" width="30" height="5" rx="2"/>
 <text class="chip" x="102" y="61">3</text>
-<rect class="kafka" x="122" y="46" width="28" height="30" rx="4"/>
+<rect class="kafka" x="122" y="46" width="28" height="30" rx="4"/><rect class="dp-steel" x="121" y="44" width="30" height="5" rx="2"/>
 <text class="chip" x="136" y="61">4</text>
-<rect class="kafka" x="156" y="46" width="28" height="30" rx="4"/>
+<rect class="kafka" x="156" y="46" width="28" height="30" rx="4"/><rect class="dp-steel" x="155" y="44" width="30" height="5" rx="2"/>
 <text class="chip" x="170" y="61">5</text>
-<rect class="kafka" x="190" y="46" width="28" height="30" rx="4"/>
+<rect class="kafka" x="190" y="46" width="28" height="30" rx="4"/><rect class="dp-steel" x="189" y="44" width="30" height="5" rx="2"/>
 <text class="chip" x="204" y="61">6</text>
-<rect class="kafka" x="248" y="46" width="34" height="30" rx="4"/>
+<rect class="kafka" x="248" y="46" width="34" height="30" rx="4"/><rect class="dp-steel" x="247" y="44" width="36" height="5" rx="2"/>
 <text class="chip" x="265" y="61">계</text>
-<rect class="box" x="288" y="46" width="34" height="30" rx="4"/>
+<rect class="box" x="288" y="46" width="34" height="30" rx="4"/><rect class="dp-steel" x="287" y="44" width="36" height="5" rx="2"/>
 <text class="chip" x="305" y="61">계</text>
-<rect class="box" x="328" y="46" width="34" height="30" rx="4"/>
+<rect class="box" x="328" y="46" width="34" height="30" rx="4"/><rect class="dp-steel" x="327" y="44" width="36" height="5" rx="2"/>
 <text class="chip" x="345" y="61">계</text>
 <text class="big" x="200" y="108">6통 읽기 · 9 ÷ 6 = 1.5배</text>
-<text class="label center" x="200" y="162">LRC: 묶음마다 계산 통</text>
+<use class="dp-toy" href="#dp-hard-drive" x="18" y="150" width="24" height="24"/><text class="label center" x="200" y="162">LRC: 묶음마다 계산 통</text>
 <rect class="line dash" x="14" y="178" width="134" height="70" rx="8"/>
 <rect class="line dash" x="154" y="178" width="134" height="70" rx="8"/>
 <rect class="line dash" x="294" y="178" width="94" height="70" rx="8"/>
-<rect class="bad" x="20" y="188" width="26" height="30" rx="4"/>
+<rect class="bad" x="20" y="188" width="26" height="30" rx="4"/><rect class="dp-steel" x="19" y="186" width="28" height="5" rx="2"/>
 <text class="chip" x="33" y="203">1</text>
-<rect class="kafka" x="50" y="188" width="26" height="30" rx="4"/>
+<rect class="kafka" x="50" y="188" width="26" height="30" rx="4"/><rect class="dp-steel" x="49" y="186" width="28" height="5" rx="2"/>
 <text class="chip" x="63" y="203">2</text>
-<rect class="kafka" x="80" y="188" width="26" height="30" rx="4"/>
+<rect class="kafka" x="80" y="188" width="26" height="30" rx="4"/><rect class="dp-steel" x="79" y="186" width="28" height="5" rx="2"/>
 <text class="chip" x="93" y="203">3</text>
-<rect class="kafka" x="112" y="188" width="32" height="30" rx="4"/>
+<rect class="kafka" x="112" y="188" width="32" height="30" rx="4"/><rect class="dp-steel" x="111" y="186" width="34" height="5" rx="2"/>
 <text class="chip" x="128" y="203">계A</text>
-<rect class="box" x="160" y="188" width="26" height="30" rx="4"/>
+<rect class="box" x="160" y="188" width="26" height="30" rx="4"/><rect class="dp-steel" x="159" y="186" width="28" height="5" rx="2"/>
 <text class="chip" x="173" y="203">4</text>
-<rect class="box" x="190" y="188" width="26" height="30" rx="4"/>
+<rect class="box" x="190" y="188" width="26" height="30" rx="4"/><rect class="dp-steel" x="189" y="186" width="28" height="5" rx="2"/>
 <text class="chip" x="203" y="203">5</text>
-<rect class="box" x="220" y="188" width="26" height="30" rx="4"/>
+<rect class="box" x="220" y="188" width="26" height="30" rx="4"/><rect class="dp-steel" x="219" y="186" width="28" height="5" rx="2"/>
 <text class="chip" x="233" y="203">6</text>
-<rect class="box" x="252" y="188" width="32" height="30" rx="4"/>
+<rect class="box" x="252" y="188" width="32" height="30" rx="4"/><rect class="dp-steel" x="251" y="186" width="34" height="5" rx="2"/>
 <text class="chip" x="268" y="203">계B</text>
-<rect class="box" x="302" y="188" width="36" height="30" rx="4"/>
+<rect class="box" x="302" y="188" width="36" height="30" rx="4"/><rect class="dp-steel" x="301" y="186" width="38" height="5" rx="2"/>
 <text class="chip" x="320" y="203">계</text>
-<rect class="box" x="344" y="188" width="36" height="30" rx="4"/>
+<rect class="box" x="344" y="188" width="36" height="30" rx="4"/><rect class="dp-steel" x="343" y="186" width="38" height="5" rx="2"/>
 <text class="chip" x="362" y="203">계</text>
 <text class="chip" x="81" y="234">묶음 A</text>
 <text class="chip" x="221" y="234">묶음 B</text>
@@ -656,7 +654,7 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <defs><marker id="ec5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="258" rx="12"/>
 <circle class="bad" cx="72" cy="58" r="26"/>
-<use class="ic" href="#i-hard-drive" x="56" y="42" width="32" height="32"/>
+<use class="dp-toy" href="#dp-hard-drive" x="50.5" y="36.5" width="43" height="43"/>
 <text class="chip" x="72" y="98">15분 넘게 꺼짐</text>
 <circle class="box" cx="72" cy="196" r="26"/>
 <use class="ic" href="#i-search-check" x="56" y="180" width="32" height="32"/>
@@ -664,12 +662,12 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <path class="line" d="M98,70 L194,122" marker-end="url(#ec5)"/>
 <path class="line" d="M98,188 L194,138" marker-end="url(#ec5)"/>
 <circle class="kafka" cx="220" cy="130" r="26"/>
-<use class="ic" href="#i-warehouse" x="204" y="114" width="32" height="32"/>
+<use class="dp-toy" href="#dp-warehouse" x="198.5" y="108.5" width="43" height="43"/>
 <text class="chip" x="220" y="170">조각 보관소</text>
 <path class="line" d="M246,130 L314,130" marker-end="url(#ec5)"/>
 <text class="chip" x="278" y="110">다시 적기</text>
 <circle class="new" cx="342" cy="130" r="26"/>
-<use class="ic" href="#i-hard-drive" x="326" y="114" width="32" height="32"/>
+<use class="dp-toy" href="#dp-hard-drive" x="320.5" y="108.5" width="43" height="43"/>
 <text class="chip" x="342" y="170">새 자리</text>
 <text class="small" x="272" y="226">남은 사본이나 계산 통을 써요</text>
 <circle class="packet" r="5"><animateMotion dur="1.8s" repeatCount="indefinite" path="M98,70 L194,122"/></circle>
@@ -693,7 +691,7 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <svg class="dg" viewBox="0 0 400 304" role="img" aria-label="위 카드는 4MB 조각 2를 서부와 중부 보관소에 통째로 두어 8MB를 쓴다. 아래 카드는 앞 반쪽을 서부, 뒤 반쪽을 중부, 계산값을 동부 보관소에 2MB씩 두어 6MB를 쓴다. 지역 안의 여분은 뺀 크기이고 지역 배치는 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="130" rx="12"/>
 <rect class="line" x="6" y="144" width="388" height="152" rx="12"/>
-<text class="label center" x="200" y="28">지금까지: 지역마다 통째로</text>
+<use class="dp-toy" href="#dp-warehouse" x="18" y="16" width="24" height="24"/><text class="label center" x="200" y="28">지금까지: 지역마다 통째로</text>
 <rect class="box" x="70" y="44" width="116" height="54" rx="8"/>
 <text class="chip" x="128" y="62">조각 2</text>
 <text class="small" x="128" y="84">4MB</text>
@@ -703,7 +701,7 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <text class="small" x="272" y="84">4MB</text>
 <text class="chip" x="272" y="118">중부 보관소</text>
 <text class="big" x="362" y="71">8MB</text>
-<text class="label center" x="200" y="166">오래된 조각: 반씩 세 곳에</text>
+<use class="dp-toy" href="#dp-warehouse" x="18" y="154" width="24" height="24"/><text class="label center" x="200" y="166">오래된 조각: 반씩 세 곳에</text>
 <rect class="kafka" x="18" y="182" width="100" height="54" rx="8"/>
 <text class="chip" x="68" y="200">앞 반쪽</text>
 <text class="small" x="68" y="222">2MB</text>
@@ -732,7 +730,7 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <h3>계산값이 1이면 두 자리가 달라요</h3>
 <svg class="dg" viewBox="0 0 400 218" role="img" aria-label="첫 자리만 본 예시다. 앞 반쪽의 1과 뒤 반쪽의 0이 달라 계산값은 1이다. 앞 자리를 잃어도 계산값이 1이면 뒤의 0과 달라야 하므로 앞은 1이다.">
 <rect class="line" x="6" y="6" width="388" height="206" rx="12"/>
-<text class="label center" x="200" y="28">두 반쪽의 첫 자리</text>
+<use class="dp-toy" href="#dp-calculator" x="18" y="16" width="24" height="24"/><text class="label center" x="200" y="28">두 반쪽의 첫 자리</text>
 <text class="chip" x="72" y="58">앞 · 서부</text>
 <text class="chip" x="200" y="58">뒤 · 중부</text>
 <text class="chip" x="328" y="58">계산값 · 동부</text>
@@ -762,7 +760,7 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <svg class="dg" viewBox="0 0 400 328" role="img" aria-label="위 카드는 앞 반쪽 1000과 뒤 반쪽 0110을 칸마다 견줘 다르면 1, 같으면 0을 적어 계산값 1110을 만든다. 아래 카드는 서부 보관소가 멈춰 앞 반쪽이 없을 때 뒤 반쪽 0110과 계산값 1110을 같은 방법으로 견줘 앞 반쪽 1000을 되살린다. 값은 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="154" rx="12"/>
 <rect class="line" x="6" y="168" width="388" height="154" rx="12"/>
-<text class="label center" x="200" y="26">만들 때: 위아래가 다르면 1</text>
+<use class="dp-toy" href="#dp-calculator" x="18" y="14" width="24" height="24"/><text class="label center" x="200" y="26">만들 때: 위아래가 다르면 1</text>
 <text class="chip" x="72" y="54">앞 반쪽</text>
 <rect class="kafka" x="160" y="40" width="32" height="28" rx="5"/>
 <text class="big" x="176" y="55">1</text>
@@ -794,7 +792,7 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <rect class="new" x="274" y="120" width="32" height="28" rx="5"/>
 <text class="big" x="290" y="135">0</text>
 <text class="small" x="346" y="134">동부</text>
-<text class="label center" x="200" y="188">서부 보관소가 멈추면</text>
+<use class="dp-toy" href="#dp-calculator" x="18" y="176" width="24" height="24"/><text class="label center" x="200" y="188">서부 보관소가 멈추면</text>
 <text class="chip" x="72" y="216">뒤 반쪽</text>
 <rect class="kafka" x="160" y="202" width="32" height="28" rx="5"/>
 <text class="big" x="176" y="217">0</text>
@@ -845,11 +843,11 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <defs><marker id="ec6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="318" rx="12"/>
 <circle class="kafka" cx="52" cy="44" r="22"/>
-<use class="ic" href="#i-hard-drive" x="38" y="30" width="28" height="28"/>
+<use class="dp-toy" href="#dp-hard-drive" x="34" y="26" width="36" height="36"/>
 <text class="chip" x="92" y="44" style="text-anchor:start">① 지역마다 4대가 조각 2를 적어요</text>
 <path class="line" d="M52,68 L52,90" marker-end="url(#ec6)"/>
 <circle class="new" cx="52" cy="116" r="22"/>
-<use class="ic" href="#i-calculator" x="38" y="102" width="28" height="28"/>
+<use class="dp-toy" href="#dp-calculator" x="34" y="98" width="36" height="36"/>
 <text class="chip" x="92" y="116" style="text-anchor:start">② 통이 차면 계산 통을 만들어요</text>
 <path class="line" d="M52,140 L52,252" marker-end="url(#ec6)"/>
 <rect class="line dash" x="96" y="146" width="288" height="90" rx="8"/>
@@ -857,8 +855,7 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <text class="chip" x="240" y="190">남은 통으로 계산해서 읽어요</text>
 <text class="chip" x="240" y="216">새 자리에 다시 만들어 둬요</text>
 <path class="line dash" d="M72,128 L96,160"/>
-<circle class="box" cx="52" cy="278" r="22"/>
-<use class="ic" href="#i-warehouse" x="38" y="264" width="28" height="28"/>
+<rect class="box" x="30" y="256" width="44" height="44" rx="11"/><use class="dp-toy" href="#dp-warehouse" x="34" y="260" width="36" height="36"/>
 <text class="chip" x="92" y="278" style="text-anchor:start">③ 한참 안 열면 지역끼리 반씩 둬요</text>
 <circle class="packet" r="5"><animateMotion dur="4s" repeatCount="indefinite" path="M52,68 L52,252"/></circle>
 </svg>
@@ -875,7 +872,7 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <circle class="bad" cx="70" cy="64" r="38"/><use class="ic" href="#i-x" x="47" y="41" width="46" height="46"/>
 <text class="big" x="70" y="128">많은 고장</text>
 <text class="small" x="70" y="154">한꺼번에 나요</text>
-<circle class="box" cx="200" cy="64" r="38"/><use class="ic" href="#i-clock-3" x="177" y="41" width="46" height="46"/>
+<rect class="box" x="162" y="26" width="76" height="76" rx="19"/><use class="dp-toy" href="#dp-clock-3" x="169" y="33" width="62" height="62"/>
 <text class="big" x="200" y="128">늦은 복구</text>
 <text class="small" x="200" y="154">고장이 겹쳐요</text>
 <circle class="box" cx="330" cy="64" r="38"/><use class="ic" href="#i-search-check" x="307" y="41" width="46" height="46"/>

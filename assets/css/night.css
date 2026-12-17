@@ -141,3 +141,59 @@ body.design-night .episode-nav strong { font-family: var(--serif); font-weight: 
   0%, 20%, 95%, 100% { transform: scaleY(1); }
   50%, 68% { transform: scaleY(.04) skewX(-6deg); }
 }
+
+/* Dropbox puzzle workshop */
+#dp-blue stop { stop-color: #98cfff; }
+#dp-blue stop:last-child { stop-color: #487cc7; }
+.dp-blue { fill: url(#dp-blue); }
+#dp-gold stop { stop-color: #ffe7a4; }
+#dp-gold stop:last-child { stop-color: #ed9948; }
+.dp-gold { fill: url(#dp-gold); }
+#dp-sea stop { stop-color: #68dbcb; }
+#dp-sea stop:last-child { stop-color: #18877e; }
+.dp-sea { fill: url(#dp-sea); }
+#dp-steel stop { stop-color: #e5f4ff; }
+#dp-steel stop:last-child { stop-color: #829dca; }
+.dp-steel { fill: url(#dp-steel); }
+#dp-sky stop { stop-color: #fff9e6; }
+#dp-sky stop:last-child { stop-color: #97dcff; }
+.dp-sky { fill: url(#dp-sky); }
+#dp-box stop { stop-color: var(--surface); }
+#dp-box stop:last-child { stop-color: color-mix(in srgb, var(--accent) 20%, var(--surface)); }
+.storybook:has(#dp-gold) .dg :is(rect,circle).box { fill: url(#dp-box); }
+#dp-new stop { stop-color: var(--good); }
+#dp-new stop:last-child { stop-color: color-mix(in srgb, var(--good-line) 20%, var(--good)); }
+.storybook:has(#dp-gold) .dg :is(rect,circle).new { fill: url(#dp-new); }
+#dp-bad stop { stop-color: var(--bad); }
+#dp-bad stop:last-child { stop-color: color-mix(in srgb, var(--bad-line) 20%, var(--bad)); }
+.storybook:has(#dp-gold) .dg :is(rect,circle).bad { fill: url(#dp-bad); }
+#dp-kafka stop { stop-color: var(--hl); }
+#dp-kafka stop:last-child { stop-color: color-mix(in srgb, var(--hl-line) 20%, var(--hl)); }
+.storybook:has(#dp-gold) .dg :is(rect,circle).kafka { fill: url(#dp-kafka); }
+#dp-me stop { stop-color: var(--me); }
+#dp-me stop:last-child { stop-color: color-mix(in srgb, var(--me-line) 20%, var(--me)); }
+.storybook:has(#dp-gold) .dg :is(rect,circle).me { fill: url(#dp-me); }
+.dp-deep { fill: #233655; }
+.dp-paper { fill: #fffaf0; }
+.dp-mint { fill: #85f4cb; }
+.dp-wood { fill: #a25631; }
+.dp-skin { fill: #ffcb9e; }
+.dp-shine { fill: #fffa; }
+.storybook:has(#dp-gold) .dg .dp-toy { filter: drop-shadow(0 2px 1px #13274738); }
+.storybook:has(#dp-gold) .dg :is(rect,circle):is(.box,.bad,.new,.kafka,.me) {
+  stroke-width: 1.1;
+  filter: drop-shadow(0 2px 0 #1a32432b) drop-shadow(0 2px 2px #12294516);
+}
+.storybook:has(#dp-gold) .dg .box { stroke: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.storybook:has(#dp-gold) .dg rect.box:not([rx]), .storybook:has(#dp-gold) .dg rect.new:not([rx]) { rx: 3px; }
+.storybook:has(#dp-gold) .dg .chip { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .storybook:has(#dp-gold) .dp-send { animation: dp-send 2.8s ease-in-out infinite; }
+}
+@keyframes dp-send {
+  0%, 12% { opacity: 0; transform: translateY(-24px); }
+  24%, 70% { opacity: 1; }
+  85%, 100% { opacity: 0; transform: translateY(30px); }
+}
+.dp-perforation { fill: none; stroke: var(--muted); stroke-width: 3; stroke-dasharray: 4 6; }
