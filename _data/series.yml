@@ -146,3 +146,9 @@
   logo: /assets/cursors/git.svg
   color: "#b83a1d"
   description: 코드의 사진을 앨범에 모으는 Git을 하나씩 펼쳐 봐요.
+- id: tinder
+  title: Tinder
+  emoji: "🔥"
+  logo: /assets/cursors/tinder.svg
+  color: "#fd267a"
+  description: 소개팅 주선소에서 가까운 사람을 찾고 서로의 마음을 확인하는 과정을 설계해 봐요.
