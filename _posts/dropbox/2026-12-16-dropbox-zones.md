@@ -32,40 +32,31 @@ summary: "Dropbox는 퍼즐 조각(블록)을 멀리 떨어진 지역 보관소(
 <h2 class="slide-group-title">문제: 한 건물에 두면 함께 멈춰요</h2>
 
 <section class="slide">
-<h3>지역 보관소 안의 건물이 데이터센터예요</h3>
-<svg class="dg" viewBox="0 0 400 310" role="img" aria-label="조각 보관소는 여러 지역 보관소로 이뤄진다. 서부 지역 보관소 안에는 데이터센터라는 건물이 있고 그 안의 컴퓨터에 조각 1, 2, 3이 담긴다. 수천 km 떨어진 중부 지역 보관소에도 데이터센터가 있다. 건물과 컴퓨터의 수는 설명용 예시다">
-<rect class="line" x="6" y="6" width="388" height="298" rx="12"/>
-<text class="label center" x="200" y="28">조각 보관소(Magic Pocket)</text>
-<rect class="line" x="16" y="46" width="256" height="248" rx="12"/>
-<text class="label center" x="144" y="68">미국 서부 지역 보관소</text>
-<rect class="line dash" x="26" y="84" width="236" height="198" rx="12"/>
-<circle class="box" cx="62" cy="120" r="24"/><use class="ic" href="#i-building-2" x="46" y="104" width="32" height="32"/>
-<text class="big" x="164" y="112">데이터센터</text>
-<text class="small" x="164" y="136">컴퓨터를 둔 건물</text>
-<circle class="kafka" cx="66" cy="202" r="24"/><use class="ic" href="#i-hard-drive" x="51" y="187" width="30" height="30"/>
-<text class="chip" x="66" y="246">조각 1</text>
-<circle class="kafka" cx="144" cy="202" r="24"/><use class="ic" href="#i-hard-drive" x="129" y="187" width="30" height="30"/>
-<text class="chip" x="144" y="246">조각 2</text>
-<circle class="kafka" cx="222" cy="202" r="24"/><use class="ic" href="#i-hard-drive" x="207" y="187" width="30" height="30"/>
-<text class="chip" x="222" y="246">조각 3</text>
-<rect class="line" x="282" y="46" width="102" height="248" rx="12"/>
-<text class="label center" x="333" y="68">미국 중부</text>
-<text class="label center" x="333" y="90">지역 보관소</text>
-<circle class="box" cx="333" cy="178" r="28"/><use class="ic" href="#i-building-2" x="315" y="160" width="36" height="36"/>
-<text class="chip" x="333" y="228">데이터센터</text>
-<text class="small" x="333" y="266">수천 km 밖</text>
-<path class="rule" d="M277,52 L277,288"/>
+<h3>한 지역에 데이터센터가 여럿일 수 있어요</h3>
+<svg class="dg" viewBox="0 0 400 234" role="img" aria-label="Dropbox 조각 보관소 안에 미국 서부와 중부의 지역 보관소가 있다. 서부에는 데이터센터 두 곳이 있고 중부에는 한 곳이 있다. 건물 수는 예시다.">
+<rect class="line" x="6" y="6" width="388" height="222" rx="12"/>
+<text class="label center" x="200" y="30">조각 보관소(Magic Pocket)</text>
+<rect class="line dash" x="16" y="54" width="230" height="162" rx="12"/>
+<text class="label center" x="131" y="78">서부 보관소</text>
+<rect class="line dash" x="256" y="54" width="128" height="162" rx="12"/>
+<text class="label center" x="320" y="78">중부 보관소</text>
+<circle class="box" cx="78" cy="136" r="30"/><use class="ic" href="#i-building-2" x="59" y="117" width="38" height="38"/>
+<text class="chip" x="78" y="190">데이터센터 1</text>
+<circle class="box" cx="184" cy="136" r="30"/><use class="ic" href="#i-building-2" x="165" y="117" width="38" height="38"/>
+<text class="chip" x="184" y="190">데이터센터 2</text>
+<circle class="box" cx="320" cy="136" r="30"/><use class="ic" href="#i-building-2" x="301" y="117" width="38" height="38"/>
+<text class="chip" x="320" y="190">데이터센터 3</text>
 </svg>
 <ol class="steps">
-<li>데이터센터의 컴퓨터에 조각(블록)을 담아요</li>
-<li>지역 보관소(zone)는 먼 지방 한 곳이에요</li>
-<li>지역 보관소를 모두 합쳐 조각 보관소예요</li>
+<li>데이터센터는 서버를 모아 둔 건물이에요</li>
+<li>서버에 파일 조각(블록)을 저장해요</li>
+<li>지역별로 센터를 묶은 게 지역 보관소(zone)예요</li>
 </ol>
-<p class="more">한 지역에 건물이 여러 채일 수 있어요. 2022년 글에는 3곳인 예가 나와요 · 참고: <a href="https://dropbox.tech/infrastructure/inside-the-magic-pocket">Inside the Magic Pocket (2016)</a> · <a href="https://dropbox.tech/infrastructure/how-we-optimized-magic-pocket-for-cold-storage">오래된 파일 저장 (2019)</a> · <a href="https://dropbox.tech/infrastructure/disaster-readiness-test-failover-blackhole-sjc">데이터센터 차단 실험 (2022)</a></p>
+<p class="more">건물 수는 예시예요 · 참고: <a href="https://dropbox.tech/infrastructure/inside-the-magic-pocket">Inside the Magic Pocket (2016)</a> · <a href="https://dropbox.tech/infrastructure/how-we-optimized-magic-pocket-for-cold-storage">오래된 파일 저장 (2019)</a> · <a href="https://dropbox.tech/infrastructure/disaster-readiness-test-failover-blackhole-sjc">데이터센터 차단 실험 (2022)</a></p>
 </section>
 
 <section class="slide">
-<h3>한 건물에만 두면 사본이 함께 멈춰요</h3>
+<h3>한 건물에만 두면 정전 때 사본도 못 읽어요</h3>
 <svg class="dg" viewBox="0 0 400 340" role="img" aria-label="위아래 두 카드를 비교한 그림. 한 건물의 컴퓨터 네 대에 조각 2의 사본이 하나씩 있다. 위 카드는 컴퓨터 1만 고장 나서 남은 컴퓨터에서 받는다. 아래 카드는 데이터센터 건물이 정전돼 컴퓨터 네 대가 모두 멈춰 받을 곳이 없다. 컴퓨터 네 대는 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="160" rx="12"/>
 <text class="label center" x="200" y="28">컴퓨터 한 대가 고장 나면</text>
@@ -84,9 +75,9 @@ summary: "Dropbox는 퍼즐 조각(블록)을 멀리 떨어진 지역 보관소(
 <path class="rule" d="M12,170 L388,170"/>
 </svg>
 <ol class="steps">
-<li>파일을 받으려면 조각이 다 필요해요</li>
-<li>건물의 전기나 통신이 끊기면 함께 멈춰요</li>
-<li>그래서 먼 지방의 건물에도 둬야 해요</li>
+<li>한 건물에 같은 조각을 네 벌 둬요 (예시)</li>
+<li>전기가 끊기면 네 대가 다 멈춰요</li>
+<li>큰 지진은 근처 건물까지 덮칠 수 있어요</li>
 </ol>
 <p class="more">파일을 조각내는 이야기는 <a href="{{ '/2026/12/16/dropbox-blocks/' | relative_url }}">1편</a>에서 봐요</p>
 </section>
@@ -96,7 +87,7 @@ summary: "Dropbox는 퍼즐 조각(블록)을 멀리 떨어진 지역 보관소(
 <h2 class="slide-group-title">지역 보관소: 먼 곳에 따로 둬요</h2>
 
 <section class="slide">
-<h3>먼 다른 지역에도 같은 조각을 둬요</h3>
+<h3>멀리 떨어진 두 지역에 같은 조각을 둬요</h3>
 <svg class="dg" viewBox="0 0 400 270" role="img" aria-label="수천 km 떨어진 서부 보관소와 중부 보관소가 조각 1, 2, 3을 저마다 보관한다. 서부 보관소가 통째로 멈춰도 중부 보관소에서 조각 1, 2, 3을 꺼낸다. 어느 지역이 멈추는지는 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="258" rx="12"/>
 <text class="chip" x="200" y="62">수천 km</text>
@@ -126,13 +117,13 @@ summary: "Dropbox는 퍼즐 조각(블록)을 멀리 떨어진 지역 보관소(
 <ol class="steps">
 <li>Dropbox는 지역 두 곳 이상에 조각을 둬요</li>
 <li>한 건물이나 한 지역이 멈춰도 남아요</li>
-<li>막 올려 아직 못 건너간 조각은 예외예요</li>
+<li>아직 복사 중인 조각은 한쪽에만 있어요</li>
 </ol>
 <p class="more">2016년 글에는 미국 서부·중부·동부가 나와요. 저장할 나라를 고른 고객은 거리가 다를 수 있어요 · 오래 안 여는 조각은 두는 방식이 달라요 (<a href="{{ '/2026/12/16/dropbox-erasure-coding/' | relative_url }}">5편</a>) · 참고: <a href="https://dropbox.tech/infrastructure/inside-the-magic-pocket">Inside the Magic Pocket</a> · <a href="https://dropbox.tech/infrastructure/how-we-optimized-magic-pocket-for-cold-storage">오래된 파일 저장 (2019)</a> · <a href="https://aem.dropbox.com/cms/content/dam/dropbox/www/en-us/business/solutions/solutions/dfb_security_whitepaper.pdf">Dropbox 보안 백서</a></p>
 </section>
 
 <section class="slide">
-<h3>갓 올린 조각은 지역 안에도 네 벌이에요</h3>
+<h3>새 조각은 지역마다 네 벌씩 보관해요</h3>
 <svg class="dg" viewBox="0 0 400 400" role="img" aria-label="서부 보관소와 중부 보관소에 조각 2의 사본이 컴퓨터 네 대씩 있다. 서부의 1번 컴퓨터가 고장 나자 접수 서버는 같은 서부의 2번 컴퓨터에 조각 2를 달라고 한다">
 <defs><marker id="dz4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="388" rx="12"/>
@@ -162,12 +153,12 @@ summary: "Dropbox는 퍼즐 조각(블록)을 멀리 떨어진 지역 보관소(
 <circle class="box" cx="339" cy="278" r="26"/><use class="ic" href="#i-hard-drive" x="323" y="262" width="32" height="32"/>
 <text class="chip" x="339" y="322">4번</text>
 <text class="small" x="106" y="362">네 대 모두 조각 2</text>
-<text class="small" x="294" y="362">여기도 네 대</text>
+<text class="small" x="294" y="362">네 대 모두 조각 2</text>
 <path class="rule" d="M200,118 L200,378"/>
 </svg>
 <ol class="steps">
 <li>한 대가 고장 나면 옆 컴퓨터에서 읽어요</li>
-<li>두 지역을 합치면 조각 2는 8벌이에요</li>
+<li>중부까지 복사하면 모두 여덟 벌이에요</li>
 <li>지역이 멈추면 네 벌도 함께 못 써요</li>
 </ol>
 <p class="more">접수 서버(Block Server)는 앱과 보관소 사이에서 조각을 받아요 · 지역마다 4벌은 갓 올린 조각의 2023년 발표 기준이고 네 대가 한 건물인지는 공개 자료에서 못 찾았어요 · 오래된 조각은 <a href="{{ '/2026/12/16/dropbox-erasure-coding/' | relative_url }}">5편</a> · 참고: <a href="https://www.infoq.com/articles/dropbox-magic-pocket-exabyte-storage">Dropbox 발표 정리 (2023)</a></p>
@@ -175,38 +166,38 @@ summary: "Dropbox는 퍼즐 조각(블록)을 멀리 떨어진 지역 보관소(
 </div>
 
 <div class="slide-group">
-<h2 class="slide-group-title">복사 시점: 답한 뒤에 건너가요</h2>
+<h2 class="slide-group-title">저장 응답: 다른 지역의 복사를 기다릴까요?</h2>
 
 <section class="slide">
-<h3>중부 복사를 안 기다리고 먼저 답해요</h3>
-<svg class="dg" viewBox="0 0 400 320" role="img" aria-label="같은 조각 저장을 두 방식으로 비교한 시간 막대 그림. 위는 서부와 중부에 함께 저장해도 먼 중부가 늦게 끝나 그때야 답한다. 아래는 서부 저장이 끝나면 바로 접수 서버에 답하고 중부 복사는 그 뒤에 한다. 시간 길이는 설명용 예시다">
+<h3>중부의 확인까지 기다리면 답이 늦어져요</h3>
+<svg class="dg" viewBox="0 0 400 320" role="img" aria-label="같은 조각 저장을 두 방식으로 비교한 시간 막대 그림. 위는 서부에 저장한 뒤 중부로 조각을 보내고 확인이 돌아와야 접수 서버에 답한다. 아래는 서부 저장이 끝나면 바로 접수 서버에 답하고 중부 복사는 그 뒤에 한다. 시간 길이는 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="146" rx="12"/>
-<text class="label center" x="200" y="28">중부까지 기다리면</text>
+<text class="label center" x="200" y="28">중부의 확인도 기다릴 때 (가정)</text>
 <text class="chip" x="40" y="62">서부</text><text class="chip" x="40" y="96">중부</text>
 <rect class="box" x="70" y="50" width="60" height="24" rx="4"/>
-<rect class="bad" x="70" y="84" width="260" height="24" rx="4"/><text class="chip" x="200" y="96">멀어서 늦게 끝나요</text>
+<rect class="bad" x="130" y="84" width="200" height="24" rx="4"/><text class="chip" x="230" y="96">조각 전송과 저장 확인</text>
 <path class="line dash" d="M330,44 L330,118"/>
-<text class="alert" x="276" y="136">이때야 답해요</text>
+<text class="alert" x="276" y="136">저장 완료 응답</text>
 <rect class="line" x="6" y="160" width="388" height="154" rx="12"/>
-<text class="label center" x="200" y="182">서부만 기다리면</text>
+<text class="label center" x="200" y="182">서부에 저장하면 바로 답할 때 (Dropbox)</text>
 <text class="chip" x="40" y="218">서부</text><text class="chip" x="40" y="252">중부</text>
 <rect class="kafka" x="70" y="206" width="60" height="24" rx="4"/>
 <path class="line dash" d="M130,200 L130,274"/>
-<text class="chip" x="234" y="218">바로 답해요</text>
-<rect class="new" x="130" y="240" width="200" height="24" rx="4"/><text class="chip" x="230" y="252">뒤에서 복사</text>
+<text class="chip" x="234" y="218">저장 완료 응답</text>
+<rect class="new" x="130" y="240" width="200" height="24" rx="4"/><text class="chip" x="230" y="252">중부에 조각 복사</text>
 <text class="small" x="200" y="296">시간 → (길이는 예시)</text>
 <path class="rule" d="M12,156 L388,156"/>
 </svg>
 <ol class="steps">
-<li>접수 서버가 조각을 서부에 맡겨요</li>
-<li>서부 디스크에 다 쓰면 바로 답해요</li>
-<li>중부 복사는 뒤에서 해요 (1초 안 목표)</li>
+<li>중부로 조각을 보내고 답을 받기까지 시간이 걸려요</li>
+<li>서부는 저장을 마치면 접수 서버에 바로 답해요</li>
+<li>복사 프로그램이 따로 중부에 조각을 보내요</li>
 </ol>
-<p class="more">위 칸은 비교용 가정이에요 · 답을 받은 뒤 순서표에 적어야 새 파일이 돼요 (<a href="{{ '/2026/12/16/dropbox-metadata/' | relative_url }}">2편</a>) · 참고: <a href="https://dropbox.tech/infrastructure/inside-the-magic-pocket">Inside the Magic Pocket: 복사 (2016)</a></p>
+<p class="more">2016년 자료에 따르면 다른 지역에도 1초 안에 복사했어요 · 답을 받은 뒤 순서표에 적어야 새 파일이 돼요 (<a href="{{ '/2026/12/16/dropbox-metadata/' | relative_url }}">2편</a>) · 참고: <a href="https://dropbox.tech/infrastructure/inside-the-magic-pocket">Inside the Magic Pocket: 복사 (2016)</a></p>
 </section>
 
 <section class="slide">
-<h3>복사 전에 멈추면 못 받거나 잃을 수 있어요</h3>
+<h3>중부에 복사하기 전엔 서부에만 있어요</h3>
 <svg class="dg" viewBox="0 0 400 368" role="img" aria-label="새 조각 2번이 중부로 복사되기 전에 서부가 멈춘 두 경우를 비교한 그림. 위는 전기나 통신만 끊겨 조각이 서부에 남아 있지만 서부가 돌아올 때까지 받지 못한다. 아래는 서부 디스크까지 망가져 조각을 되찾지 못할 수 있다">
 <rect class="line" x="6" y="6" width="388" height="174" rx="12"/>
 <text class="label center" x="200" y="28">전기나 통신만 끊기면</text>
@@ -223,7 +214,7 @@ summary: "Dropbox는 퍼즐 조각(블록)을 멀리 떨어진 지역 보관소(
 <text class="chip" x="320" y="140">아직 없음</text>
 <text class="alert" x="200" y="166">돌아올 때까지 못 받아요</text>
 <rect class="line" x="6" y="188" width="388" height="174" rx="12"/>
-<text class="label center" x="200" y="210">서부 디스크까지 망가지면</text>
+<text class="label center" x="200" y="210">서부의 사본이 모두 망가지면</text>
 <circle class="bad" cx="80" cy="254" r="28"/><use class="ic" href="#i-warehouse" x="62" y="236" width="36" height="36"/>
 <circle class="box" cx="320" cy="254" r="28"/><use class="ic" href="#i-warehouse" x="302" y="236" width="36" height="36"/>
 <text class="chip" x="80" y="296">서부 망가짐</text>
@@ -240,11 +231,11 @@ summary: "Dropbox는 퍼즐 조각(블록)을 멀리 떨어진 지역 보관소(
 <path class="rule" d="M12,184 L388,184"/>
 </svg>
 <ol class="steps">
-<li>디스크가 멀쩡하면 서부가 돌아온 뒤 받아요</li>
-<li>디스크까지 망가지면 잃을 수 있어요</li>
+<li>서부가 정전되면 복구될 때까지 못 받아요</li>
+<li>서부의 사본이 다 망가지면 조각을 잃을 수 있어요</li>
 <li>복사가 끝난 조각은 중부에서 받아요</li>
 </ol>
-<p class="more">두 경우는 복사 방식에서 따져 본 거예요. 이때의 처리 방법은 공식 글에서 못 찾았어요 · Dropbox는 이 복사 틈을 잃을 확률 계산에 넣는다고 해요 · 참고: <a href="https://dropbox.tech/infrastructure/inside-the-magic-pocket">Inside the Magic Pocket (2016)</a></p>
+<p class="more">두 경우는 복사 방식에서 따져 본 거예요. 이때의 처리 방법은 공식 글에서 못 찾았어요 · Dropbox는 조각을 잃을 확률을 계산할 때 복사에 걸리는 시간도 고려해요 · 참고: <a href="https://dropbox.tech/infrastructure/inside-the-magic-pocket">Inside the Magic Pocket (2016)</a></p>
 </section>
 </div>
 
@@ -252,7 +243,7 @@ summary: "Dropbox는 퍼즐 조각(블록)을 멀리 떨어진 지역 보관소(
 <h2 class="slide-group-title">고장: 다른 지역에서 꺼내요</h2>
 
 <section class="slide">
-<h3>서부가 답이 없거나 늦으면 중부에 물어요</h3>
+<h3>서부의 응답이 늦으면 중부에도 요청해요</h3>
 <svg class="dg" viewBox="0 0 400 370" role="img" aria-label="순서 그림. 노트북의 요청을 받은 접수 서버가 1 서부 보관소에 조각 2를 요청한다. 2 서부의 답이 실패하거나 정해 둔 시간이 지나도 오지 않는다. 3 접수 서버가 중부 보관소에도 조각 2를 요청한다. 4 중부 보관소가 조각 2를 보내 준다. 5 접수 서버가 노트북에 조각 2를 보낸다">
 <defs><marker id="dz10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="358" rx="12"/>
@@ -313,8 +304,8 @@ summary: "Dropbox는 퍼즐 조각(블록)을 멀리 떨어진 지역 보관소(
 <text class="chip" x="308" y="174">④ 확인</text>
 </svg>
 <ol class="steps">
-<li>중부가 멈춘 동안의 새 조각은 빠져 있어요</li>
-<li>돌아오면 빠진 조각을 서둘러 옮겨요</li>
+<li>중부가 멈춘 동안엔 서부에만 새 조각이 생겨요</li>
+<li>중부가 복구되면 새 조각을 중부로 복사해요</li>
 <li>조각이 두 지역에 다 있는지도 검사해요</li>
 </ol>
 <p class="more">이번에는 중부가 멈췄던 경우예요 · 참고: <a href="https://dropbox.tech/infrastructure/pocket-watch">Pocket watch (2016)</a> · <a href="https://dropbox.tech/infrastructure/inside-the-magic-pocket">Inside the Magic Pocket</a></p>
@@ -322,70 +313,97 @@ summary: "Dropbox는 퍼즐 조각(블록)을 멀리 떨어진 지역 보관소(
 </div>
 
 <div class="slide-group">
-<h2 class="slide-group-title">순서표: 이것도 지켜야 해요</h2>
+<h2 class="slide-group-title">순서표: 파일 이름은 어느 지역에서 바꿀까요?</h2>
 
 <section class="slide">
-<h3>순서표는 지역 한 곳이 맡고 있어요</h3>
-<svg class="dg" viewBox="0 0 400 270" role="img" aria-label="왼쪽 카드는 조각 보관소로 서부와 중부가 동시에 일한다. 오른쪽 카드는 순서표 담당으로 지역 하나가 일하고 다른 지역은 대기한다. 조각 보관소를 두 지역만 그린 것은 설명용 예시다">
-<rect class="line" x="6" y="6" width="190" height="258" rx="12"/>
-<text class="label center" x="101" y="30">조각 보관소</text>
-<circle class="kafka" cx="101" cy="82" r="28"/><use class="ic" href="#i-warehouse" x="84" y="65" width="34" height="34"/><text class="chip" x="101" y="124">서부: 일해요</text>
-<circle class="kafka" cx="101" cy="180" r="28"/><use class="ic" href="#i-warehouse" x="84" y="163" width="34" height="34"/><text class="chip" x="101" y="222">중부: 일해요</text>
-<text class="small" x="101" y="248">동시에 일해요</text>
-<rect class="line" x="204" y="6" width="190" height="258" rx="12"/>
-<text class="label center" x="299" y="30">순서표 담당</text>
-<circle class="kafka" cx="299" cy="82" r="28"/><use class="ic" href="#i-clipboard-list" x="282" y="65" width="34" height="34"/><text class="chip" x="299" y="124">한 지역: 일해요</text>
-<circle class="new" cx="299" cy="180" r="28"/><use class="ic" href="#i-clipboard-list" x="282" y="163" width="34" height="34"/><text class="chip" x="299" y="222">다른 지역: 대기</text>
-<text class="small" x="299" y="248">한 곳이 맡아요</text>
-<path class="rule" d="M200,12 L200,262"/>
+<h3>두 지역에서 따로 바꾸면 이름이 달라져요</h3>
+<svg class="dg" viewBox="0 0 400 258" role="img" aria-label="가상의 예시다. 두 사람이 같은 여행.mov의 이름을 동시에 바꾼다. 서부는 제주.mov로 중부는 부산.mov로 각각 확정해 두 장부의 이름이 달라진다.">
+<defs><marker id="dz12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="line" x="6" y="6" width="190" height="246" rx="12"/>
+<text class="label center" x="101" y="28">서부의 여행.mov</text>
+<circle class="me" cx="101" cy="68" r="24"/><use class="ic" href="#i-laptop" x="86" y="53" width="30" height="30"/>
+<path class="line" d="M101,94 L101,150" marker-end="url(#dz12)"/>
+<text class="chip" x="152" y="122">제주.mov로</text>
+<circle class="bad" cx="101" cy="176" r="24"/><use class="ic" href="#i-clipboard-list" x="86" y="161" width="30" height="30"/>
+<text class="big" x="101" y="226">제주.mov</text>
+<rect class="line" x="204" y="6" width="190" height="246" rx="12"/>
+<text class="label center" x="299" y="28">중부의 여행.mov</text>
+<circle class="me" cx="299" cy="68" r="24"/><use class="ic" href="#i-laptop" x="284" y="53" width="30" height="30"/>
+<path class="line" d="M299,94 L299,150" marker-end="url(#dz12)"/>
+<text class="chip" x="350" y="122">부산.mov로</text>
+<circle class="bad" cx="299" cy="176" r="24"/><use class="ic" href="#i-clipboard-list" x="284" y="161" width="30" height="30"/>
+<text class="big" x="299" y="226">부산.mov</text>
+<path class="rule" d="M200,12 L200,246"/>
 </svg>
 <ol class="steps">
-<li>순서표를 못 읽으면 달라고 할 조각을 몰라요</li>
-<li>그래서 다른 지역에도 장부를 복사해 둬요</li>
-<li>문제가 생기면 대기하던 곳이 넘겨받아요</li>
+<li>두 사람이 여행.mov의 이름을 동시에 바꿔요 (예시)</li>
+<li>각 지역이 따로 확정하면 장부가 서로 달라져요</li>
+<li>어느 이름을 최종 이름으로 쓸지 정해야 해요</li>
 </ol>
-<p class="more">두 지역이 함께 적는 방식은 만들기 어려워 이 방식부터 골랐어요. 연습에서는 사람이 절차를 밟아 넘겼어요 (2022) · 순서표(메타데이터) 구조는 <a href="{{ '/2026/12/16/dropbox-metadata/' | relative_url }}">2편</a> · 참고: <a href="https://dropbox.tech/infrastructure/disaster-readiness-test-failover-blackhole-sjc">데이터센터 차단 실험</a></p>
 </section>
 
 <section class="slide">
-<h3>갑자기 멈추면 방금 바뀐 게 빠질 수 있어요</h3>
-<svg class="dg" viewBox="0 0 400 378" role="img" aria-label="위는 평소로 맡은 지역의 순서표 장부에 101, 102, 103번 줄이 있고 대기 지역에는 뒤에서 복사돼 101, 102번 줄까지만 와 있다. 아래는 맡은 지역이 갑자기 멈춘 때로 103번 줄은 멈춘 지역에만 있고 대기 지역에는 없다. 줄 번호는 설명용 예시다">
+<h3>Dropbox는 한 지역에서 이름을 확정했어요</h3>
+<svg class="dg" viewBox="0 0 400 270" role="img" aria-label="왼쪽 카드는 조각 보관소로 서부와 중부가 동시에 일한다. 오른쪽 카드는 순서표 담당으로 지역 하나가 일하고 다른 지역은 대기한다. 조각 보관소를 두 지역만 그린 것은 설명용 예시다">
+<rect class="line" x="6" y="6" width="190" height="258" rx="12"/>
+<text class="label center" x="101" y="30">조각 보관소</text>
+<circle class="kafka" cx="101" cy="82" r="28"/><use class="ic" href="#i-warehouse" x="84" y="65" width="34" height="34"/><text class="chip" x="101" y="124">서부에서 조각 읽기</text>
+<circle class="kafka" cx="101" cy="180" r="28"/><use class="ic" href="#i-warehouse" x="84" y="163" width="34" height="34"/><text class="chip" x="101" y="222">중부에서 조각 읽기</text>
+<text class="small" x="101" y="248">동시에 일해요</text>
+<rect class="line" x="204" y="6" width="190" height="258" rx="12"/>
+<text class="label center" x="299" y="30">순서표 담당</text>
+<circle class="kafka" cx="299" cy="82" r="28"/><use class="ic" href="#i-clipboard-list" x="282" y="65" width="34" height="34"/><text class="chip" x="299" y="124">한 지역에서 이름 확정</text>
+<circle class="new" cx="299" cy="180" r="28"/><use class="ic" href="#i-clipboard-list" x="282" y="163" width="34" height="34"/><text class="chip" x="299" y="222">다른 지역에 장부 복사</text>
+<text class="small" x="299" y="248">대기 중인 사본</text>
+<path class="rule" d="M200,12 L200,262"/>
+</svg>
+<ol class="steps">
+<li>장부에 파일 이름과 조각 순서(메타데이터)를 적어요</li>
+<li>한 곳에서 두 요청의 순서를 정할 수 있어요</li>
+<li>다른 지역은 장부를 복사해 두고 대기했어요</li>
+</ol>
+<p class="more">2022년 공개 자료 기준이에요. 두 지역에서 빠르게 쓰면서 같은 결과를 보여 주기가 어려웠어요 · 순서표(메타데이터) 구조는 <a href="{{ '/2026/12/16/dropbox-metadata/' | relative_url }}">2편</a> · 참고: <a href="https://dropbox.tech/infrastructure/disaster-readiness-test-failover-blackhole-sjc">데이터센터 차단 실험</a></p>
+</section>
+
+<section class="slide">
+<h3>복사 전에 멈추면 옛 이름만 남을 수 있어요</h3>
+<svg class="dg" viewBox="0 0 400 378" role="img" aria-label="한 지역에서 여행.mov를 제주.mov로 바꾼 뒤 새 이름을 복사하기 전에 그 지역이 멈춘다. 대기 지역에는 여행.mov로 남아 있다. 지역과 이름은 예시다">
 <defs><marker id="dz14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="160" rx="12"/>
-<text class="label center" x="200" y="28">평소</text>
+<text class="label center" x="200" y="28">이름을 바꾼 직후</text>
 <circle class="kafka" cx="80" cy="66" r="28"/><use class="ic" href="#i-clipboard-list" x="63" y="49" width="34" height="34"/>
 <circle class="new" cx="320" cy="66" r="28"/><use class="ic" href="#i-clipboard-list" x="303" y="49" width="34" height="34"/>
 <text class="big" x="80" y="112">맡은 지역</text>
 <text class="big" x="320" y="112">대기 지역</text>
-<text class="chip" x="200" y="50">뒤에서 복사</text>
+<text class="chip" x="200" y="50">새 이름 복사</text>
 <path class="line" d="M116,66 L284,66" marker-end="url(#dz14)"/>
 <circle class="packet" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M116,66 L284,66"/></circle>
 <rect class="box" x="20" y="128" width="120" height="28" rx="6"/>
-<text class="chip" x="80" y="142">101·102·103</text>
+<text class="chip" x="80" y="142">제주.mov</text>
 <rect class="box" x="260" y="128" width="120" height="28" rx="6"/>
-<text class="chip" x="320" y="142">101·102</text>
+<text class="chip" x="320" y="142">여행.mov</text>
 <rect class="line" x="6" y="174" width="388" height="198" rx="12"/>
 <text class="label center" x="200" y="196">맡은 지역이 갑자기 멈추면</text>
 <circle class="bad" cx="80" cy="240" r="28"/><use class="ic" href="#i-clipboard-list" x="63" y="223" width="34" height="34"/>
 <circle class="kafka" cx="320" cy="240" r="28"/><use class="ic" href="#i-clipboard-list" x="303" y="223" width="34" height="34"/>
 <text class="big" x="80" y="286">멈춤</text>
 <text class="big" x="320" y="286">대기 지역</text>
-<text class="chip" x="200" y="216">복사 끊김</text>
+<text class="chip" x="200" y="216">새 이름 전송 실패</text>
 <path class="line" d="M116,240 L186,240"/>
 <circle class="bad" cx="200" cy="240" r="12"/><use class="ic" href="#i-x" x="193" y="233" width="14" height="14"/>
 <rect class="box" x="20" y="304" width="120" height="28" rx="6"/>
-<text class="chip" x="80" y="318">101·102·103</text>
+<text class="chip" x="80" y="318">제주.mov</text>
 <rect class="box" x="260" y="304" width="120" height="28" rx="6"/>
-<text class="chip" x="320" y="318">101·102</text>
-<text class="alert" x="200" y="354">103번 줄은 대기 지역에 없어요</text>
+<text class="chip" x="320" y="318">여행.mov</text>
+<text class="alert" x="200" y="354">대기 지역에는 옛 이름만 있어요</text>
 <path class="rule" d="M12,170 L388,170"/>
 </svg>
 <ol class="steps">
-<li>디스크가 멀쩡하면 103번은 잠깐 못 봐요</li>
-<li>디스크까지 망가지면 잃을 수 있어요</li>
-<li>갑작스러운 멈춤은 넘겨받기도 아주 어려워요</li>
+<li>여행.mov를 제주.mov로 바꿨어요 (예시)</li>
+<li>대기 지역에는 아직 옛 이름만 있어요</li>
+<li>이때는 대기 지역이 바로 일을 맡기 어려워요</li>
 </ol>
-<p class="more">줄 번호는 예시예요. 103번을 못 보거나 잃는 두 경우는 복사 방식에서 따져 본 거예요. 돌아온 뒤 합치는 방법은 공개 글에서 못 찾았어요 · 참고: <a href="https://dropbox.tech/infrastructure/disaster-readiness-test-failover-blackhole-sjc">데이터센터 차단 실험 (2022)</a></p>
+<p class="more">새 이름을 적은 디스크가 모두 망가지면 변경 기록을 잃을 수 있다는 예시예요 · 참고: <a href="https://dropbox.tech/infrastructure/disaster-readiness-test-failover-blackhole-sjc">데이터센터 차단 실험 (2022)</a></p>
 </section>
 
 <section class="slide">
@@ -405,8 +423,8 @@ summary: "Dropbox는 퍼즐 조각(블록)을 멀리 떨어진 지역 보관소(
 <circle class="packet" r="5"><animateMotion dur="2s" repeatCount="indefinite" path="M102,174 L282,174"/></circle>
 </svg>
 <ol class="steps">
-<li>서비스는 다른 지역에서 하게 준비했어요</li>
-<li>30분 동안 전체 접속률은 그대로였어요</li>
+<li>먼저 대기 지역에 장부 관리를 넘겼어요</li>
+<li>30분 동안 전체 접속률은 떨어지지 않았어요</li>
 <li>갑자기 멈춘 상황을 시험한 건 아니에요</li>
 </ol>
 <p class="more">2021년 11월 18일, 데이터센터 시설 3곳. 일부 내부 서비스에는 뜻밖의 영향이 있었어요 · 참고: <a href="https://dropbox.tech/infrastructure/disaster-readiness-test-failover-blackhole-sjc">That time we unplugged a data center (2022)</a></p>
@@ -455,9 +473,9 @@ summary: "Dropbox는 퍼즐 조각(블록)을 멀리 떨어진 지역 보관소(
 <path class="rule" d="M200,12 L200,222"/>
 </svg>
 <ol class="steps">
-<li>4MB 조각 2 하나가 8벌이 돼요</li>
+<li>4MB짜리 조각을 여덟 벌 두면 32MB예요</li>
 <li>12MB 파일이면 96MB를 써요 (예시)</li>
-<li>지역 사고를 견디려고 치르는 값이에요</li>
+<li>한 지역이 멈춰도 읽을 수 있게 공간을 더 써요</li>
 </ol>
 <p class="more">압축 전 계산이에요 · 오래 안 여는 조각은 자리를 덜 쓰게 나눠 둬요 (<a href="{{ '/2026/12/16/dropbox-erasure-coding/' | relative_url }}">5편</a>)</p>
 </section>

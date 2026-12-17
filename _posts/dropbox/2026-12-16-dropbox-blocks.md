@@ -5,7 +5,7 @@ description: "드롭박스(Dropbox)는 큰 파일을 조금 고치면 전부 다
 date: 2026-12-16 08:10:00 +0900
 series: dropbox
 episode: 1
-summary: "Dropbox 앱은 파일을 퍼즐 조각처럼 4MB씩 잘라 이름표를 붙여요. 이름표를 견줘서 보관소에 없는 조각만 올려요."
+summary: "Dropbox 앱은 파일을 퍼즐 조각처럼 4MB씩 잘라 이름표를 붙여요. 이름표를 비교해 보관소에 없는 조각만 올려요."
 youtube: pyhkh0JjGqA
 ---
 
@@ -48,40 +48,60 @@ youtube: pyhkh0JjGqA
 </svg>
 <ol class="steps">
 <li>파일 가운데 4MB만 덮어썼다고 해 봐요</li>
-<li>서버(파일을 맡는 컴퓨터)에는 옛 파일이 있어요</li>
+<li>서버(파일을 맡는 컴퓨터)에는 이전 파일이 있어요</li>
 <li>그런데 안 고친 8MB까지 또 올려요 (예시)</li>
+</ol>
+</section>
+
+<section class="slide">
+<h3>Dropbox 앱은 바뀐 곳을 직접 찾아야 해요</h3>
+<svg class="dg" viewBox="0 0 400 240" role="img" aria-label="편집 앱에서 여행.mov의 가운데만 고쳐 저장했다. Dropbox 앱은 여행.mov가 바뀐 건 알지만 편집 내역을 받지 않아 어느 부분이 바뀌었는지는 모르는 상황이다">
+<rect class="line" x="6" y="6" width="388" height="108" rx="12"/>
+<text class="label center" x="200" y="30">편집 앱에서 여행.mov를 저장할 때</text>
+<rect class="box" x="32" y="50" width="112" height="42"/><text class="chip" x="88" y="71">그대로</text>
+<rect class="new" x="144" y="50" width="112" height="42"/><text class="chip" x="200" y="71">고친 부분</text>
+<rect class="box" x="256" y="50" width="112" height="42"/><text class="chip" x="312" y="71">그대로</text>
+<rect class="line" x="6" y="126" width="388" height="108" rx="12"/>
+<text class="label center" x="200" y="150">Dropbox 앱이 저장된 파일을 볼 때</text>
+<rect class="box" x="32" y="170" width="336" height="42"/><text class="chip" x="200" y="191">여행.mov가 바뀌었어요</text>
+<path class="rule" d="M12,120 L388,120"/>
+</svg>
+<ol class="steps">
+<li>영상을 고치고 저장한 건 편집 앱이에요</li>
+<li>Dropbox 앱은 편집 내역을 받지 못해요</li>
+<li>고친 곳만 보내려면 그 위치부터 찾아야 해요</li>
 </ol>
 </section>
 
 <div class="slide-with-question">
 <section class="slide">
-<h3>옛 파일을 받아 견줘도 12MB가 오가요</h3>
-<svg class="dg" viewBox="0 0 400 260" role="img" aria-label="단순한 가정의 순서 그림. 바뀐 곳을 찾으려고 노트북이 서버에 있는 옛 파일 12MB를 먼저 내려받은 다음 새 파일과 견준다. 받는 데에만 12MB가 오간다. 크기는 설명용 예시다">
+<h3>이전 파일을 받는 데만 12MB가 들어요</h3>
+<svg class="dg" viewBox="0 0 400 260" role="img" aria-label="단순한 가정의 순서 그림. 바뀐 곳을 찾으려고 노트북이 서버에 있는 이전 파일 12MB를 먼저 내려받은 다음 새 파일과 비교한다. 받는 데에만 12MB가 오간다. 크기는 설명용 예시다">
 <defs><marker id="db2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="248" rx="12"/>
 <circle class="box" cx="56" cy="66" r="30"/><use class="ic" href="#i-laptop" x="37" y="47" width="38" height="38"/>
 <text class="big" x="56" y="116">노트북</text><text class="small" x="56" y="138">새 파일</text>
 <circle class="box" cx="344" cy="66" r="30"/><use class="ic" href="#i-server" x="326" y="48" width="36" height="36"/>
-<text class="big" x="344" y="116">서버</text><text class="small" x="344" y="138">옛 파일</text>
+<text class="big" x="344" y="116">서버</text><text class="small" x="344" y="138">이전 파일</text>
 <text class="label center" x="200" y="26">바뀐 곳 찾기 (단순한 가정)</text>
-<text class="chip" x="200" y="50">① 옛 파일 12MB를 받아요</text>
+<text class="chip" x="200" y="50">① 이전 파일 12MB를 받아요</text>
 <path class="line" d="M308,66 L92,66" marker-end="url(#db2)"/>
 <circle class="packet" r="5"><animateMotion dur="1.6s" repeatCount="indefinite" path="M308,66 L92,66"/></circle>
-<text class="chip" x="120" y="174">② 노트북이 둘을 견줘요</text>
+<text class="chip" x="120" y="174">② 두 파일을 비교해요</text>
 <rect class="box" x="52" y="190" width="62" height="36" rx="6"/><text class="chip" x="83" y="208">새 파일</text>
-<rect class="box" x="128" y="190" width="62" height="36" rx="6"/><text class="chip" x="159" y="208">옛 파일</text>
+<rect class="box" x="128" y="190" width="62" height="36" rx="6"/><text class="chip" x="159" y="208">이전 파일</text>
 <text class="alert" x="296" y="208">받는 데만 12MB</text>
 </svg>
 <ol class="steps">
-<li>저장하면 노트북에는 새 파일만 남아요</li>
-<li>바뀐 곳을 알려면 옛 파일과 견줘야 해요</li>
-<li>옛 파일을 통째로 받으면 아낀 게 없어요</li>
+<li>편집 앱이 이전 파일을 덮어썼다고 해 봐요</li>
+<li>이전 파일은 서버에만 남아 있어요 (예시)</li>
+<li>비교하려고 내려받아도 통째로 올릴 때만큼 데이터를 써요</li>
 </ol>
 </section>
 <aside class="author-questions" aria-label="초보 독자 질문 목록">
 <details class="author-question">
-<summary>초보 독자 Q. 노트북에 옛 파일을 남겨 두면 안 돼?</summary>
-<p>A. 남겨 두면 받지 않고 견줄 수 있지만 저장 공간이 파일 크기만큼 더 들어요. 뒤에 나오는 이름표를 쓰면 옛 파일 없이도 어느 조각이 새것인지 알 수 있어요.</p>
+<summary>초보 독자 Q. 노트북에 이전 파일을 남겨 두면 안 돼?</summary>
+<p>A. 남겨 두면 바로 비교할 수 있지만 저장 공간이 파일 크기만큼 더 들어요. 뒤에 나오는 이름표를 쓰면 이전 파일 없이도 어느 조각이 새것인지 알 수 있어요.</p>
 </details>
 </aside>
 </div>
@@ -165,12 +185,12 @@ youtube: pyhkh0JjGqA
 <svg class="dg" viewBox="0 0 400 290" role="img" aria-label="조각 내용으로 이름표를 만드는 세 줄 비교 그림. 내용이 abc인 조각의 이름표는 ba78이고 내용이 똑같이 abc인 다른 조각의 이름표도 ba78이다. 내용이 abd로 한 글자 다른 조각의 이름표는 a52d로 전혀 다르다. 내용은 설명용으로 아주 짧게 줄였고 이름표는 SHA-256 결과의 앞 네 자리만 적은 짧은 예시다">
 <defs><marker id="db5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="278" rx="12"/>
-<text class="label center" x="84" y="32">조각 속 내용</text>
+<text class="label center" x="84" y="32">조각 내용</text>
 <text class="label center" x="308" y="32">이름표 (줄인 예시)</text>
 <rect class="box" x="40" y="54" width="88" height="40" rx="6"/><text class="chip mono" x="84" y="74">abc</text>
 <rect class="box" x="40" y="114" width="88" height="40" rx="6"/><text class="chip mono" x="84" y="134">abc</text>
 <rect class="new" x="40" y="212" width="88" height="40" rx="6"/><text class="chip mono" x="84" y="232">abd</text>
-<text class="chip" x="180" y="56">계산</text>
+<text class="chip" x="180" y="56">SHA-256</text>
 <path class="line" d="M134,74 L232,74" marker-end="url(#db5)"/>
 <path class="line" d="M134,134 L232,134" marker-end="url(#db5)"/>
 <path class="line" d="M134,232 L232,232" marker-end="url(#db5)"/>
@@ -181,10 +201,11 @@ youtube: pyhkh0JjGqA
 <text class="alert" x="200" y="268">한 글자만 달라도 확 달라요</text>
 </svg>
 <ol class="steps">
-<li>앱이 조각 내용을 계산해 이름표(해시)를 만들어요</li>
-<li>이름표만 견주면 같은 조각인지 알 수 있어요</li>
+<li>앱은 조각마다 같은 계산법(SHA-256)을 써요</li>
+<li>조각의 내용으로 구한 값이 이름표(해시)예요</li>
+<li>그래서 이름표만 비교해도 바뀐 조각을 찾아요</li>
 </ol>
-<p class="more">SHA-256은 내용으로 긴 값을 만드는 계산법이에요 · 그림에는 앞 4자리만 적었어요 · 참고: <a href="https://dropbox.tech/infrastructure/inside-the-magic-pocket">Dropbox: Inside the Magic Pocket (2016)</a></p>
+<p class="more">그림에는 해시 앞 4자리만 적었어요 (예시) · 참고: <a href="https://dropbox.tech/infrastructure/inside-the-magic-pocket">Dropbox: Inside the Magic Pocket (2016)</a></p>
 </section>
 <aside class="author-questions" aria-label="초보 독자 질문 목록">
 <details class="author-question">
@@ -223,29 +244,29 @@ youtube: pyhkh0JjGqA
 
 <section class="slide">
 <h3>한 조각을 고치면 그 이름표만 바뀌어요</h3>
-<svg class="dg" viewBox="0 0 400 270" role="img" aria-label="위아래 비교 그림. 고치기 전 조각 1, 2, 3의 이름표는 7f3a, c91e, 04bd다. 파일 길이는 그대로 두고 조각 2 속만 덮어쓰면 조각 2의 이름표만 e5a2로 바뀌고 조각 1의 7f3a와 조각 3의 04bd는 그대로다. 이름표 값은 설명용 예시다">
+<svg class="dg" viewBox="0 0 400 270" role="img" aria-label="위아래 비교 그림. 고치기 전 조각 1, 2, 3의 이름표는 7f3a, c91e, 04bd다. 파일 길이는 그대로 두고 2번 조각만 덮어쓰면 조각 2의 이름표만 e5a2로 바뀌고 조각 1의 7f3a와 조각 3의 04bd는 그대로다. 이름표 값은 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="122" rx="12"/>
 <text class="label center" x="200" y="28">고치기 전 (이름표는 예시)</text>
 <rect class="box" x="30" y="46" width="108" height="64" rx="8"/><text class="chip" x="84" y="66">1번</text><text class="chip mono" x="84" y="90">7f3a</text>
 <rect class="box" x="146" y="46" width="108" height="64" rx="8"/><text class="chip" x="200" y="66">2번</text><text class="chip mono" x="200" y="90">c91e</text>
 <rect class="box" x="262" y="46" width="108" height="64" rx="8"/><text class="chip" x="316" y="66">3번</text><text class="chip mono" x="316" y="90">04bd</text>
 <rect class="line" x="6" y="138" width="388" height="126" rx="12"/>
-<text class="label center" x="200" y="160">조각 2 안을 고친 뒤</text>
+<text class="label center" x="200" y="160">2번 조각을 고친 뒤</text>
 <rect class="box" x="30" y="178" width="108" height="64" rx="8"/><text class="chip" x="84" y="198">1번</text><text class="chip mono" x="84" y="222">7f3a</text>
 <rect class="new blink" x="146" y="178" width="108" height="64" rx="8"/><text class="chip" x="200" y="198">2번(새)</text><text class="chip mono" x="200" y="222">e5a2</text>
 <rect class="box" x="262" y="178" width="108" height="64" rx="8"/><text class="chip" x="316" y="198">3번</text><text class="chip mono" x="316" y="222">04bd</text>
 <path class="rule" d="M12,133 L388,133"/>
 </svg>
 <ol class="steps">
-<li>2번(새)은 내용이 달라 새 이름표를 받아요</li>
+<li>2번 조각만 같은 길이로 덮어썼어요 (예시)</li>
 <li>안 고친 1번과 3번은 이름표가 그대로예요</li>
-<li>길이는 그대로 두고 속만 덮어쓴 경우예요</li>
+<li>앱은 이전 파일을 내려받을 필요가 없어요</li>
 </ol>
 </section>
 
 <section class="slide">
 <h3>순서표 담당은 없는 조각을 알려 줘요</h3>
-<svg class="dg" viewBox="0 0 400 326" role="img" aria-label="순서 그림. 1 Dropbox 앱이 순서표 담당에게 이름표 7f3a, e5a2, 04bd 세 개를 적어 달라고 한다. 2 순서표 담당이 처음 보는 이름표가 e5a2라고 확인한다. 3 순서표 담당이 앱에 e5a2 조각을 보내라고 답하고 아직 적지 않는다. 이름표 값은 설명용 예시다">
+<svg class="dg" viewBox="0 0 400 326" role="img" aria-label="순서 그림. 1 Dropbox 앱이 순서표 담당에게 이름표 7f3a, e5a2, 04bd 세 개를 적어 달라고 한다. 2 순서표 담당이 보관소에 e5a2 조각이 없음을 확인한다. 3 순서표 담당이 앱에 e5a2 조각을 보내라고 답하고 아직 적지 않는다. 이름표 값은 설명용 예시다">
 <defs><marker id="db8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="314" rx="12"/>
 <circle class="box" cx="66" cy="40" r="22"/><use class="ic" href="#i-laptop" x="51" y="25" width="30" height="30"/>
@@ -253,10 +274,10 @@ youtube: pyhkh0JjGqA
 <text class="chip" x="66" y="76">Dropbox 앱</text><text class="chip" x="306" y="76">순서표 담당</text>
 <path class="line dash" d="M66,90 L66,310"/>
 <path class="line dash" d="M306,90 L306,310"/>
-<text class="chip" x="186" y="108">① 셋을 적어 주세요</text>
+<text class="chip" x="186" y="108">① 이 순서표를 저장해 주세요</text>
 <path class="line" d="M66,124 L306,124" marker-end="url(#db8)"/>
 <text class="chip mono" x="186" y="144">7f3a e5a2 04bd</text>
-<rect class="new" x="234" y="162" width="144" height="52" rx="6"/><text class="chip" x="306" y="178">② 처음 보는 건</text><text class="chip mono" x="306" y="200">e5a2</text>
+<rect class="new" x="234" y="162" width="144" height="52" rx="6"/><text class="chip" x="306" y="178">② 없는 조각</text><text class="chip mono" x="306" y="200">e5a2</text>
 <text class="chip" x="186" y="244">③ e5a2를 보내세요</text>
 <path class="line" d="M306,260 L66,260" marker-end="url(#db8)"/>
 <text class="alert" x="186" y="292">아직 안 적어요</text>
@@ -264,8 +285,8 @@ youtube: pyhkh0JjGqA
 </svg>
 <ol class="steps">
 <li>앱은 파일 대신 이름표를 먼저 보내요</li>
-<li>순서표 담당은 모르는 이름표를 골라 줘요</li>
-<li>조각 없이 적으면 파일을 못 맞춰요</li>
+<li>순서표 담당은 보관소에 없는 조각을 알려 줘요</li>
+<li>조각이 다 있어야 파일을 다시 만들 수 있어요</li>
 </ol>
 <p class="more">Dropbox가 2014년에 공개한 순서라 지금은 다를 수 있어요 · 참고: <a href="https://dropbox.tech/infrastructure/streaming-file-synchronization">Dropbox: Streaming File Synchronization (2014)</a></p>
 </section>
@@ -303,8 +324,8 @@ youtube: pyhkh0JjGqA
 </section>
 
 <section class="slide">
-<h3>12MB 대신 4MB만 올리면 돼요</h3>
-<svg class="dg" viewBox="0 0 400 276" role="img" aria-label="고친 뒤의 조각 셋 가운데 2번(새) e5a2만 조각 보관소로 내려가고 1번 7f3a와 3번 04bd는 보내지 않는다. 올리는 양은 4MB이고 통째로 올리면 12MB다. 크기는 설명용 예시다">
+<h3>12MB 중 다시 올릴 조각은 4MB예요</h3>
+<svg class="dg" viewBox="0 0 400 276" role="img" aria-label="고친 뒤의 조각 셋 가운데 2번(새) e5a2만 조각 보관소로 내려가고 1번 7f3a와 3번 04bd는 보내지 않는다. 선택한 조각의 크기는 4MB이고 통째로 올리면 12MB다. 크기는 설명용 예시다">
 <defs><marker id="db10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="264" rx="12"/>
 <text class="label center" x="200" y="28">고친 뒤의 조각 (예시)</text>
@@ -320,8 +341,8 @@ youtube: pyhkh0JjGqA
 <text class="alert" x="90" y="240">통째면 12MB</text>
 </svg>
 <ol class="steps">
-<li>보낼 조각이 셋에서 하나로 줄어요</li>
-<li>이게 블록 단위 동기화예요</li>
+<li>서버는 1번과 3번 조각을 그대로 써요 (예시)</li>
+<li>이렇게 조각별로 파일을 맞춰요 (블록 동기화)</li>
 </ol>
 <p class="more">순서표도 오가지만 조각보다 훨씬 작아요 · 참고: <a href="https://www.dropbox.com/business/trust/security/architecture">Dropbox 보안 구조: 바뀐 블록만 동기화</a></p>
 </section>
@@ -385,36 +406,38 @@ youtube: pyhkh0JjGqA
 </div>
 
 <section class="slide">
-<h3>보낼 때는 압축과 rsync로 더 줄여요</h3>
-<svg class="dg" viewBox="0 0 400 250" role="img" aria-label="Dropbox 앱이 새 조각 2, 3, 4를 압축과 rsync로 요청 크기를 줄여 접수 서버에 보낸다. 새 조각은 셋 그대로이고 이 예시에서 얼마나 줄어드는지는 공개되지 않았다">
-<defs><marker id="db11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="238" rx="12"/>
-<text class="label center" x="200" y="30">새 조각은 셋 그대로</text>
-<rect class="new" x="92" y="48" width="68" height="34" rx="6"/><text class="chip" x="126" y="65">조각 2</text>
-<rect class="new" x="166" y="48" width="68" height="34" rx="6"/><text class="chip" x="200" y="65">조각 3</text>
-<rect class="new" x="240" y="48" width="68" height="34" rx="6"/><text class="chip" x="274" y="65">조각 4</text>
-<circle class="box" cx="58" cy="140" r="28"/><use class="ic" href="#i-laptop" x="40" y="122" width="36" height="36"/>
-<text class="chip" x="58" y="188">Dropbox 앱</text>
-<circle class="box" cx="342" cy="140" r="28"/><use class="ic" href="#i-server" x="325" y="123" width="34" height="34"/>
-<text class="chip" x="342" y="188">접수 서버</text>
-<text class="chip" x="200" y="116">압축 + rsync</text>
-<path class="line" d="M92,140 L306,140" marker-end="url(#db11)"/>
-<circle class="packet" r="5"><animateMotion dur="1.8s" repeatCount="indefinite" path="M92,140 L306,140"/></circle>
-<text class="chip" x="200" y="164">더 작아진 요청</text>
-<text class="alert" x="200" y="222">얼마나 작아지는지는 몰라요</text>
+<h3>새 조각도 일부만 보낼 수 있어요</h3>
+<svg class="dg" viewBox="0 0 400 282" role="img" aria-label="앞 그림에서 새로 올릴 조각 중 2번만 확대한 rsync 원리 예시다. 서버에는 5, 6, 7, 8이 있다. 앱은 5를 복사하라는 지시와 새 내용과 6, 7을 복사하라는 지시를 보내 서버가 5, 새, 6, 7을 만들게 한다">
+<rect class="line" x="6" y="6" width="388" height="270" rx="12"/>
+<text class="label center" x="200" y="28">2번 조각 확대 (rsync 원리 예시)</text>
+<text class="chip" x="82" y="72">서버의 2번 조각</text>
+<rect class="box" x="158" y="52" width="48" height="40" rx="6"/><text class="chip" x="182" y="72">5</text>
+<rect class="box" x="212" y="52" width="48" height="40" rx="6"/><text class="chip" x="236" y="72">6</text>
+<rect class="box" x="266" y="52" width="48" height="40" rx="6"/><text class="chip" x="290" y="72">7</text>
+<rect class="box" x="320" y="52" width="48" height="40" rx="6"/><text class="chip" x="344" y="72">8</text>
+<text class="chip" x="82" y="130">새 2번 조각</text>
+<rect class="box" x="158" y="110" width="48" height="40" rx="6"/><text class="chip" x="182" y="130">5</text>
+<rect class="kafka" x="212" y="110" width="48" height="40" rx="6"/><text class="chip" x="236" y="130">새</text>
+<rect class="box" x="266" y="110" width="48" height="40" rx="6"/><text class="chip" x="290" y="130">6</text>
+<rect class="box" x="320" y="110" width="48" height="40" rx="6"/><text class="chip" x="344" y="130">7</text>
+<path class="rule" d="M20,170 L380,170"/>
+<text class="label center" x="200" y="192">앱이 서버에 보내는 것</text>
+<rect class="box" x="26" y="212" width="108" height="42" rx="6"/><text class="chip" x="80" y="233">5 복사 지시</text>
+<rect class="kafka" x="140" y="212" width="92" height="42" rx="6"/><text class="chip" x="186" y="233">새 내용</text>
+<rect class="box" x="238" y="212" width="136" height="42" rx="6"/><text class="chip" x="306" y="233">6과 7 복사 지시</text>
 </svg>
 <ol class="steps">
-<li>이름표는 어느 조각이 새것인지 알려 줘요</li>
-<li>압축과 rsync는 보내는 크기를 줄여요</li>
-<li>rsync는 바뀐 부분 위주로 보내는 방법이에요</li>
+<li>이름표로 고른 새 조각은 2·3·4번이에요 (예시)</li>
+<li>서버는 2번 조각에서 5·6·7을 복사할 수 있어요</li>
+<li>앱은 복사 지시와 새 내용만 보내요 (rsync)</li>
 </ol>
-<p class="more">Dropbox 2014년 글은 이 둘로 요청 크기를 줄였다고만 해요. 끼워 넣은 경우에 얼마나 주는지는 적지 않았어요 · 참고: <a href="https://dropbox.tech/infrastructure/streaming-file-synchronization">Dropbox: Streaming File Synchronization (2014)</a> · <a href="https://rsync.samba.org/tech_report/node2.html">rsync 알고리즘 설명</a></p>
+<p class="more">Dropbox는 2014년에 압축과 rsync로 전송량을 줄였다고 밝혔어요. 그림은 원리 예시예요 · 참고: <a href="https://dropbox.tech/infrastructure/streaming-file-synchronization">Dropbox: Streaming File Synchronization (2014)</a> · <a href="https://rsync.samba.org/tech_report/node2.html">rsync 알고리즘 설명</a></p>
 </section>
 
 <div class="slide-with-question">
 <section class="slide">
-<h3>뒤가 밀리거나 새로 쓰면 많이 올려요</h3>
-<svg class="dg" viewBox="0 0 400 274" role="img" aria-label="12MB 파일을 네 가지로 저장할 때 새로 올리는 조각 수를 비교한 그림. 가운데 덮어쓰기는 1개, 끝에 덧붙이기는 1개, 중간에 끼워 넣기는 3개다. 영상 다시 내보내기는 속이 다 새로 써지는 경우 전부다. 조각 수는 설명용 예시다">
+<h3>저장 방식에 따라 새 조각 수가 달라져요</h3>
+<svg class="dg" viewBox="0 0 400 274" role="img" aria-label="12MB 파일을 네 가지로 저장할 때 새로 올리는 조각 수를 비교한 그림. 가운데 덮어쓰기는 1개, 끝에 덧붙이기는 1개, 중간에 끼워 넣기는 3개다. 영상 다시 내보내기는 모든 조각의 내용이 달라진 경우 전부다. 조각 수는 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="262" rx="12"/>
 <text class="label center" x="200" y="30">12MB 파일을 이렇게 저장하면 (예시)</text>
 <text class="chip" x="90" y="69">가운데 덮어쓰기</text>
@@ -443,14 +466,14 @@ youtube: pyhkh0JjGqA
 </svg>
 <ol class="steps">
 <li>중간에 끼워 넣으면 뒤 조각까지 새것이 돼요</li>
-<li>파일 속을 새로 다 쓰면 거의 다시 올려요</li>
+<li>영상 전체가 바뀌면 모든 조각을 다시 올려요</li>
 </ol>
 <p class="more">영상 내보내기는 편집한 영상을 새 파일로 뽑는 일이에요 · 컴퓨터에 설치한 Dropbox 앱 이야기예요 · 참고: <a href="https://www.dropbox.com/business/trust/security/architecture">Dropbox 보안 구조: Block Servers</a></p>
 </section>
 <aside class="author-questions" aria-label="초보 독자 질문 목록">
 <details class="author-question">
 <summary>초보 독자 Q. 여행.mov 같은 영상은 정말 4MB만 올라가?</summary>
-<p>A. 저장하는 앱에 따라 달라요. 앞에서는 길이를 그대로 두고 가운데만 덮어썼다고 정한 예시예요. 편집 앱이 파일 속을 다 새로 쓰면 대부분이 새 조각이 돼요.</p>
+<p>A. 저장하는 앱에 따라 달라요. 앞에서는 길이를 그대로 두고 가운데만 덮어썼다고 정한 예시예요. 편집 앱이 영상을 다시 내보내면 한 장면만 고쳐도 파일 전체가 달라질 수 있어요.</p>
 </details>
 </aside>
 </div>

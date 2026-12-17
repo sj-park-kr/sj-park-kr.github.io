@@ -5,7 +5,7 @@ description: "드롭박스(Dropbox)는 파일 이름·폴더와 실제 내용을
 date: 2026-12-16 08:20:00 +0900
 series: dropbox
 episode: 2
-summary: "Dropbox는 이름과 조각 순서를 적은 순서표와 조각 내용을 따로 맡겨요. 그래서 이름을 바꾸거나 예전 버전으로 돌아갈 때 순서표를 보고 조각을 다시 쓸 수 있어요."
+summary: "Dropbox는 파일 이름과 조각 순서를 장부에 적고 조각은 보관소에 둬요. 파일 이름만 바꾸면 동영상을 다시 올릴 필요가 없어요."
 ---
 
 <div class="lesson lesson-hierarchy storybook">
@@ -32,7 +32,7 @@ summary: "Dropbox는 이름과 조각 순서를 적은 순서표와 조각 내�
 <h2 class="slide-group-title">문제: 이름과 내용은 따로 바뀌어요</h2>
 
 <section class="slide">
-<h3>파일 내용은 크고 이름은 아주 작아요</h3>
+<h3>큰 동영상도 이름은 몇 글자예요</h3>
 <svg class="dg" viewBox="0 0 400 220" role="img" aria-label="여행.mov 파일을 둘로 나눠 본 그림. 왼쪽의 이름은 글자 몇 개뿐이라 작고 오른쪽의 내용은 12MB를 차지하는 큰 덩어리다. 크기는 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="208" rx="12"/>
 <circle class="me" cx="70" cy="98" r="22"/><use class="ic" href="#i-type" x="57" y="85" width="26" height="26"/>
@@ -44,33 +44,34 @@ summary: "Dropbox는 이름과 조각 순서를 적은 순서표와 조각 내�
 <text class="chip" x="260" y="168">12MB (예시)</text>
 </svg>
 <ol class="steps">
-<li>파일(퍼즐 그림) 여행.mov를 예로 들어요</li>
-<li>이름은 글자 몇 개라 아주 작아요</li>
-<li>내용이 그대로여도 이름은 바꿀 수 있어요</li>
+<li>12MB짜리 동영상을 찍었어요 (예시)</li>
+<li>여행.mov라는 이름으로 Dropbox에 올렸어요</li>
 </ol>
 </section>
 
 <section class="slide">
-<h3>이름 칸에 내용을 담으면 또 써야 해요</h3>
-<svg class="dg" viewBox="0 0 400 250" role="img" aria-label="비교용 가정 그림. 보관하는 곳이 파일 이름으로 만든 칸에 내용을 담는다. 파일 이름을 제주.mov로 바꾸면 여행.mov 칸의 12MB를 새 제주.mov 칸에 또 쓰고 옛 칸은 지운다. 크기는 설명용 예시다">
-<defs><marker id="db2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="238" rx="12"/>
-<text class="label center" x="200" y="28">이름 칸에 담으면 (비교용 가정)</text>
-<text class="chip" x="200" y="58">이름을 제주.mov로 바꿔요</text>
-<rect class="box" x="18" y="80" width="140" height="120" rx="10"/><text class="chip" x="88" y="100">여행.mov 칸</text><use class="ic" href="#i-puzzle" x="68" y="114" width="40" height="40"/><text class="chip" x="88" y="178">12MB</text>
-<rect class="new" x="242" y="80" width="140" height="120" rx="10"/><text class="chip" x="312" y="100">제주.mov 칸</text><use class="ic" href="#i-puzzle" x="292" y="114" width="40" height="40"/><text class="chip" x="312" y="178">12MB</text>
-<text class="chip" x="200" y="124">옮겨요</text>
-<path class="line" d="M164,140 L236,140" marker-end="url(#db2)"/>
-<circle class="packet" r="5"><animateMotion dur="1.8s" repeatCount="indefinite" path="M164,140 L236,140"/></circle>
-<text class="small" x="88" y="224">옛 칸은 지워요</text>
-<text class="alert" x="312" y="224">12MB를 또 써요</text>
+<h3>이름을 바꿔도 동영상은 그대로예요</h3>
+<svg class="dg" viewBox="0 0 400 212" role="img" aria-label="여행.mov를 제주.mov로 이름만 바꾼다. 바꾸기 전과 후의 동영상은 똑같이 12MB다. 이 동영상을 다시 올려야 할까? 크기는 예시다.">
+<rect class="line" x="6" y="6" width="190" height="166" rx="12"/>
+<text class="label center" x="101" y="28">이름을 바꾸기 전</text>
+<rect class="box" x="34" y="46" width="134" height="30" rx="6"/><text class="chip" x="101" y="61">여행.mov</text>
+<circle class="kafka" cx="101" cy="112" r="24"/><use class="ic" href="#i-puzzle" x="85" y="96" width="32" height="32"/>
+<text class="chip" x="101" y="154">12MB</text>
+<rect class="line" x="204" y="6" width="190" height="166" rx="12"/>
+<text class="label center" x="299" y="28">이름을 바꾼 뒤</text>
+<rect class="new" x="232" y="46" width="134" height="30" rx="6"/><text class="chip" x="299" y="61">제주.mov</text>
+<circle class="kafka" cx="299" cy="112" r="24"/><use class="ic" href="#i-puzzle" x="283" y="96" width="32" height="32"/>
+<text class="chip" x="299" y="154">12MB</text>
+<path class="rule" d="M200,12 L200,166"/>
+<path class="rule" d="M12,175 L388,175"/>
+<rect class="line" x="6" y="178" width="388" height="28" rx="12"/>
+<text class="label center" x="200" y="192">12MB를 다시 올려야 할까요?</text>
 </svg>
 <ol class="steps">
-<li>보관하는 곳이 이름으로 칸을 만든다고 해 봐요</li>
-<li>내용이 그대로여도 12MB를 새로 써요 (예시)</li>
-<li>그래서 이름과 내용을 따로 두면 좋아요</li>
+<li>여행.mov를 제주.mov로 바꿨어요</li>
+<li>앱은 동영상을 다시 올리지 않아요</li>
+<li>Dropbox가 이름과 내용을 따로 보관하거든요</li>
 </ol>
-<p class="more">보내는 양을 아끼는 이름표 견주기는 <a href="{{ '/2026/12/16/dropbox-blocks/' | relative_url }}">1편</a>이고 여기는 서버 안에 담는 방법 이야기예요</p>
 </section>
 </div>
 
@@ -122,7 +123,7 @@ summary: "Dropbox는 이름과 조각 순서를 적은 순서표와 조각 내�
 <text class="chip" x="198" y="202">한 줄 = 파일의 한 버전</text>
 </svg>
 <ol class="steps">
-<li>순서표는 조각 이름표(해시)를 적은 차례예요</li>
+<li>조각 이름표(해시)를 순서대로 적은 게 순서표예요</li>
 <li>버전은 그때의 파일 모습 하나예요</li>
 <li>줄 번호가 클수록 나중에 적은 모습이에요</li>
 </ol>
@@ -138,11 +139,11 @@ summary: "Dropbox는 이름과 조각 순서를 적은 순서표와 조각 내�
 <rect class="box" x="22" y="106" width="112" height="100" rx="8"/><use class="ic" href="#i-puzzle" x="58" y="116" width="40" height="40"/><use class="ic" href="#i-tag" x="42" y="171" width="20" height="20"/><text class="chip" x="88" y="182">7f3a</text>
 <rect class="box" x="144" y="106" width="112" height="100" rx="8"/><use class="ic" href="#i-puzzle" x="180" y="116" width="40" height="40"/><use class="ic" href="#i-tag" x="164" y="171" width="20" height="20"/><text class="chip" x="210" y="182">c91e</text>
 <rect class="box" x="266" y="106" width="112" height="100" rx="8"/><use class="ic" href="#i-puzzle" x="302" y="116" width="40" height="40"/><use class="ic" href="#i-tag" x="286" y="171" width="20" height="20"/><text class="chip" x="332" y="182">04bd</text>
-<text class="small" x="200" y="228">파일 이름 칸도 주인 칸도 없어요</text>
+<text class="small" x="200" y="228">파일 이름과 주인은 적지 않아요</text>
 </svg>
 <ol class="steps">
-<li>이름표는 파일 이름이 아니라 내용 계산값이에요</li>
-<li>어느 파일의 조각인지는 순서표에 있어요</li>
+<li>앱은 조각의 내용으로 이름표를 만들어요</li>
+<li>보관소는 이 이름표로 조각을 구별해요</li>
 </ol>
 <p class="more">실제 이름표는 SHA-256 값이라 훨씬 길어요 · 참고: <a href="https://dropbox.tech/infrastructure/streaming-file-synchronization">Streaming File Synchronization (2014)</a> · <a href="https://dropbox.tech/infrastructure/inside-the-magic-pocket">Inside the Magic Pocket (2016)</a></p>
 </section>
@@ -182,32 +183,55 @@ summary: "Dropbox는 이름과 조각 순서를 적은 순서표와 조각 내�
 </section>
 
 <section class="slide">
-<h3>자리표는 조각이 든 통을 알려 줘요</h3>
-<svg class="dg" viewBox="0 0 400 280" role="img" aria-label="왼쪽은 순서표다. 여행.mov의 조각 순서는 7f3a, c91e, 04bd다. 오른쪽 큰 네모는 조각 보관소이고 그 안에 조각 위치 목록인 자리표가 있다. 자리표에는 7f3a는 통 1, c91e는 통 3, 04bd는 통 2라고 적혀 있다. 순서표의 c91e에서 자리표의 c91e로 화살표를 그어 찾는 모습을 보여 준다. 통 번호는 설명용 예시다">
+<h3>자리표를 보면 조각이 든 통을 알아요</h3>
+<svg class="dg" viewBox="0 0 400 244" role="img" aria-label="여행.mov 순서표에서 두 번째 이름표 c91e를 읽는다. 보관소는 자리표에서 c91e를 찾아 통 3에서 그 조각을 꺼낸다. 이름표와 통 번호는 예시다.">
 <defs><marker id="db10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="130" height="268" rx="12"/>
-<circle class="kafka" cx="71" cy="40" r="24"/><use class="ic" href="#i-clipboard-list" x="55" y="24" width="32" height="32"/>
-<text class="big" x="71" y="84">순서표</text><text class="small" x="71" y="108">맞추는 차례</text>
-<rect class="box" x="18" y="148" width="106" height="30" rx="6"/><text class="chip" x="71" y="163">1번 7f3a</text>
-<rect class="kafka" x="18" y="190" width="106" height="30" rx="6"/><text class="chip" x="71" y="205">2번 c91e</text>
-<rect class="box" x="18" y="232" width="106" height="30" rx="6"/><text class="chip" x="71" y="247">3번 04bd</text>
-<rect class="line" x="146" y="6" width="248" height="268" rx="12"/>
-<circle class="box" cx="287" cy="36" r="22"/><use class="ic" href="#i-warehouse" x="272" y="21" width="30" height="30"/>
-<text class="big" x="287" y="76">조각 보관소</text>
-<rect class="line dash" x="190" y="92" width="194" height="176" rx="10"/>
-<text class="big" x="287" y="112">자리표</text><text class="small" x="287" y="132">조각 위치 목록</text>
-<rect class="box" x="202" y="148" width="170" height="30" rx="6"/><text class="chip" x="287" y="163">7f3a → 통 1</text>
-<rect class="kafka" x="202" y="190" width="170" height="30" rx="6"/><text class="chip" x="287" y="205">c91e → 통 3</text>
-<rect class="box" x="202" y="232" width="170" height="30" rx="6"/><text class="chip" x="287" y="247">04bd → 통 2</text>
-<text class="chip" x="163" y="192">찾기</text>
-<path class="line" d="M128,205 L198,205" marker-end="url(#db10)"/>
-<path class="rule" d="M141,12 L141,272"/>
+<rect class="line" x="6" y="6" width="388" height="232" rx="12"/>
+<text class="label center" x="200" y="28">여행.mov 순서표</text>
+<rect class="box" x="30" y="46" width="104" height="30" rx="6"/><text class="chip" x="82" y="61">1번 7f3a</text>
+<rect class="kafka" x="148" y="46" width="104" height="30" rx="6"/><text class="chip" x="200" y="61">2번 c91e</text>
+<rect class="box" x="266" y="46" width="104" height="30" rx="6"/><text class="chip" x="318" y="61">3번 04bd</text>
+<path class="line" d="M200,80 L152,124" marker-end="url(#db10)"/>
+<text class="chip" x="252" y="103">c91e 찾기</text>
+<rect class="box" x="26" y="128" width="154" height="92" rx="8"/>
+<text class="label center" x="103" y="150">보관소의 자리표</text>
+<rect class="kafka" x="38" y="170" width="130" height="32" rx="6"/><text class="chip" x="103" y="186">c91e → 통 3</text>
+<text class="chip" x="226" y="166">꺼내기</text>
+<path class="line" d="M184,186 L268,186" marker-end="url(#db10)"/>
+<rect class="box" x="272" y="128" width="102" height="92" rx="8"/>
+<text class="label center" x="323" y="150">통 3</text>
+<circle class="kafka" cx="301" cy="186" r="18"/><use class="ic" href="#i-puzzle" x="290" y="175" width="22" height="22"/>
+<text class="chip" x="346" y="186">c91e</text>
 </svg>
 <ol class="steps">
-<li>자리표(Block Index)는 조각 보관소 안에 있어요</li>
-<li>예를 들어 c91e를 찾으면 통 3이 나와요</li>
+<li>순서표의 두 번째 이름표는 c91e예요 (예시)</li>
+<li>보관소는 자리표(Block Index)에서 c91e를 찾아요</li>
+<li>보관소는 통 3에서 두 번째 조각을 꺼내요</li>
 </ol>
-<p class="more">실제 자리표에는 더 큰 저장 묶음(cell)과 손상 확인 값(checksum)도 적어요 · 통이 다른 컴퓨터로 옮겨 가도 순서표는 안 고쳐요 · 참고: <a href="https://dropbox.tech/infrastructure/inside-the-magic-pocket">Inside the Magic Pocket (2016)</a></p>
+<p class="more">자리표에는 통이 속한 저장 묶음(cell)과 손상 확인 값(checksum)도 적어요 · 참고: <a href="https://dropbox.tech/infrastructure/inside-the-magic-pocket">Inside the Magic Pocket (2016)</a></p>
+</section>
+
+<section class="slide">
+<h3>조각을 다른 통에 옮기면 자리표만 바꿔요</h3>
+<svg class="dg" viewBox="0 0 400 224" role="img" aria-label="보관소가 조각 c91e를 통 3에서 통 2로 옮긴 예시다. 자리표의 통 번호만 3에서 2로 바뀌고 여행.mov 순서표의 두 번째 이름표는 여전히 c91e다.">
+<rect class="line" x="6" y="6" width="388" height="102" rx="12"/>
+<text class="label center" x="200" y="26">조각을 옮기기 전</text>
+<text class="chip" x="106" y="52">여행.mov 순서표</text><text class="chip" x="296" y="52">자리표</text>
+<rect class="box" x="18" y="66" width="176" height="30" rx="6"/><text class="chip" x="106" y="81">7f3a · c91e · 04bd</text>
+<rect class="box" x="210" y="66" width="172" height="30" rx="6"/><text class="chip" x="296" y="81">c91e → 통 3</text>
+<rect class="line" x="6" y="116" width="388" height="102" rx="12"/>
+<text class="label center" x="200" y="136">조각을 옮긴 뒤</text>
+<text class="chip" x="106" y="162">여행.mov 순서표</text><text class="chip" x="296" y="162">자리표</text>
+<rect class="box" x="18" y="176" width="176" height="30" rx="6"/><text class="chip" x="106" y="191">7f3a · c91e · 04bd</text>
+<rect class="new" x="210" y="176" width="172" height="30" rx="6"/><text class="chip" x="296" y="191">c91e → 통 2</text>
+<path class="rule" d="M12,112 L388,112"/>
+</svg>
+<ol class="steps">
+<li>보관소가 c91e를 통 2로 옮겼어요 (예시)</li>
+<li>자리표에서 c91e의 통 번호를 2로 고쳐요</li>
+<li>여전히 두 번째 조각이니 순서표는 그대로예요</li>
+</ol>
+<p class="more">참고: <a href="https://dropbox.tech/infrastructure/inside-the-magic-pocket">Inside the Magic Pocket (2016)</a></p>
 </section>
 </div>
 
@@ -215,8 +239,8 @@ summary: "Dropbox는 이름과 조각 순서를 적은 순서표와 조각 내�
 <h2 class="slide-group-title">올리기: 조각부터 넣고 순서표를 적어요</h2>
 
 <section class="slide">
-<h3>새 파일은 조각부터 보관소에 넣어요</h3>
-<svg class="dg" viewBox="0 0 400 296" role="img" aria-label="순서 그림. 1 Dropbox 앱이 조각 3개를 접수 서버에 보낸다. 2 접수 서버가 조각 보관소에 넣는다. 3 보관소가 자리표에 자리를 적는다. 4 보관소가 접수 서버에 다 넣었다고 답한다. 5 접수 서버가 앱에 저장됐다고 답한다">
+<h3>앱은 보관소에 없는 조각만 올려요</h3>
+<svg class="dg" viewBox="0 0 400 296" role="img" aria-label="순서 그림. 보관소에 세 조각이 모두 없는 예시다. 1 Dropbox 앱이 조각 3개를 접수 서버에 보낸다. 2 접수 서버가 조각 보관소에 넣는다. 3 보관소가 자리표에 자리를 적는다. 4 보관소가 접수 서버에 다 넣었다고 답한다. 5 접수 서버가 앱에 저장됐다고 답한다">
 <defs><marker id="db3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="284" rx="12"/>
 <circle class="me" cx="56" cy="36" r="24"/><use class="ic" href="#i-laptop" x="40" y="20" width="32" height="32"/>
@@ -226,7 +250,7 @@ summary: "Dropbox는 이름과 조각 순서를 적은 순서표와 조각 내�
 <path class="line dash" d="M56,92 L56,282"/>
 <path class="line dash" d="M196,92 L196,282"/>
 <path class="line dash" d="M336,92 L336,282"/>
-<text class="chip" x="126" y="112">① 조각 3개</text>
+<text class="chip" x="126" y="112">① 없는 조각 3개</text>
 <path class="line" d="M60,126 L190,126" marker-end="url(#db3)"/>
 <text class="chip" x="266" y="150">② 넣어요</text>
 <path class="line" d="M200,164 L330,164" marker-end="url(#db3)"/>
@@ -238,11 +262,11 @@ summary: "Dropbox는 이름과 조각 순서를 적은 순서표와 조각 내�
 <circle class="packet" r="5"><animateMotion dur="4s" repeatCount="indefinite" path="M60,126 L196,126 L196,164 L336,164 L336,236 L196,236 L196,274 L60,274"/></circle>
 </svg>
 <ol class="steps">
-<li>새 파일이라 조각 셋을 다 올려요</li>
+<li>이번엔 세 조각이 다 없어서 전부 올려요 (예시)</li>
 <li>접수 서버(Block Server)가 조각을 받아요</li>
 <li>조각 보관소는 디스크에 다 쓰고 답해요</li>
 </ol>
-<p class="more">올리기 전에 필요한 조각을 먼저 묻는 순서는 <a href="{{ '/2026/12/16/dropbox-blocks/' | relative_url }}">1편</a>에서 봤어요 · 담당은 이미 아는 이름표인지 확인해 알려 줘요 · 접수 서버는 조각을 암호화(남이 못 읽게 바꾸기)해요 · 다른 지역으로 보내는 일은 <a href="{{ '/2026/12/16/dropbox-zones/' | relative_url }}">4편</a> · 참고: <a href="https://dropbox.tech/infrastructure/streaming-file-synchronization">Streaming File Synchronization (2014)</a> · <a href="https://dropbox.tech/infrastructure/inside-the-magic-pocket">Inside the Magic Pocket (2016)</a> · <a href="https://assets.dropbox.com/www/en-us/business/solutions/solutions/dfb_security_whitepaper.pdf">Dropbox 보안 백서</a></p>
+<p class="more">올리기 전에 필요한 조각을 먼저 묻는 순서는 <a href="{{ '/2026/12/16/dropbox-blocks/' | relative_url }}">1편</a>에서 봤어요 · 순서표 담당은 조각이 있는지와 사용 권한을 확인해요 · 접수 서버는 조각을 암호화(남이 못 읽게 바꾸기)해요 · 다른 지역으로 보내는 일은 <a href="{{ '/2026/12/16/dropbox-zones/' | relative_url }}">4편</a> · 참고: <a href="https://dropbox.tech/infrastructure/streaming-file-synchronization">Streaming File Synchronization (2014)</a> · <a href="https://dropbox.tech/infrastructure/inside-the-magic-pocket">Inside the Magic Pocket (2016)</a> · <a href="https://assets.dropbox.com/www/en-us/business/solutions/solutions/dfb_security_whitepaper.pdf">Dropbox 보안 백서</a></p>
 </section>
 
 <section class="slide">
@@ -265,7 +289,7 @@ summary: "Dropbox는 이름과 조각 순서를 적은 순서표와 조각 내�
 </svg>
 <ol class="steps">
 <li>담당은 조각이 다 있을 때 줄을 적어요</li>
-<li>줄이 생겨야 다른 기기에도 새 파일이 돼요</li>
+<li>다른 기기는 새 줄을 보고 파일을 찾아요</li>
 </ol>
 <p class="more">참고: <a href="https://dropbox.tech/infrastructure/streaming-file-synchronization">Streaming File Synchronization (2014)</a></p>
 </section>
@@ -328,7 +352,7 @@ summary: "Dropbox는 이름과 조각 순서를 적은 순서표와 조각 내�
 </svg>
 <ol class="steps">
 <li>앱이 내 컴퓨터에서 바뀐 이름을 알아채요</li>
-<li>담당이 아는 이름표라 앱은 조각을 안 올려요</li>
+<li>세 조각이 다 있어서 다시 올릴 게 없어요</li>
 </ol>
 <p class="more">옛 동기화 앱은 이름 바꾸기를 지움과 더함으로 적었어요(2020년 글) · 지금 컴퓨터 앱은 옮기기를 한 번에 처리해요 · 순서는 2014년 방식에 이어 그렸어요 · 참고: <a href="https://dropbox.tech/infrastructure/streaming-file-synchronization">Streaming File Synchronization (2014)</a> · <a href="https://dropbox.tech/infrastructure/rewriting-the-heart-of-our-sync-engine">Rewriting the heart of our sync engine (2020)</a></p>
 </section>
@@ -370,7 +394,7 @@ summary: "Dropbox는 이름과 조각 순서를 적은 순서표와 조각 내�
 </svg>
 <ol class="steps">
 <li>파일 크기는 그대로 두고 2번 부분을 고쳤어요</li>
-<li>고친 부분은 새 조각 2번(새)이 돼요</li>
+<li>두 번째 이름표가 c91e에서 e5a2로 바뀌어요</li>
 <li>옛 줄이 남아야 예전 모습을 알 수 있어요</li>
 </ol>
 <p class="more">중간에 끼워 넣으면 뒤 조각도 바뀔 수 있어요 (<a href="{{ '/2026/12/16/dropbox-blocks/' | relative_url }}">1편</a>) · 다른 컴퓨터가 새 줄만 받는 법은 <a href="{{ '/2026/12/16/dropbox-sync/' | relative_url }}">3편</a> · 참고: <a href="https://dropbox.tech/infrastructure/streaming-file-synchronization">Streaming File Synchronization (2014)</a></p>
@@ -430,7 +454,7 @@ summary: "Dropbox는 이름과 조각 순서를 적은 순서표와 조각 내�
 <rect class="new" x="60" y="230" width="280" height="38" rx="8"/><text class="chip" x="200" y="249">③ 고치기 전 제주.mov 완성</text>
 </svg>
 <ol class="steps">
-<li>나는 Dropbox 웹사이트(dropbox.com)에서 골라요</li>
+<li>Dropbox 웹에서 복원할 버전을 골라요</li>
 <li>옛 조각이 남아 있어 다시 맞출 수 있어요</li>
 </ol>
 <p class="more">복원할 때 서버 안의 동작은 공개 자료에 없어 순서표 구조로 설명한 그림이에요</p>
@@ -439,20 +463,20 @@ summary: "Dropbox는 이름과 조각 순서를 적은 순서표와 조각 내�
 <div class="slide-with-question">
 <section class="slide">
 <h3>예전 버전은 정해진 기간만 남아요</h3>
-<svg class="dg" viewBox="0 0 400 210" role="img" aria-label="버전 기록 보관 기간 막대. 개인 요금제는 30일, 업무용 요금제는 180일, 업무용 상위 요금제는 365일이다">
+<svg class="dg" viewBox="0 0 400 210" role="img" aria-label="버전 기록 기본 보관 기간은 Basic, Plus, Family 요금제에서 30일, Professional, Essentials, Business, Standard 요금제에서 180일, Business Plus, Advanced, Enterprise 요금제에서 365일이다.">
 <rect class="line" x="6" y="6" width="388" height="198" rx="12"/>
-<text class="chip" x="200" y="28">개인 요금제</text>
+<text class="chip" x="200" y="28">Basic, Plus, Family</text>
 <rect class="box" x="28" y="42" width="22" height="20" rx="4"/><text class="big" x="90" y="52">30일</text>
-<text class="chip" x="200" y="90">업무용 요금제</text>
+<text class="chip" x="200" y="90">Professional, Essentials, Business, Standard</text>
 <rect class="box" x="28" y="104" width="131" height="20" rx="4"/><text class="big" x="200" y="114">180일</text>
-<text class="chip" x="200" y="152">업무용 상위 요금제</text>
+<text class="chip" x="200" y="152">Business Plus, Advanced, Enterprise</text>
 <rect class="box" x="28" y="166" width="266" height="20" rx="4"/><text class="big" x="340" y="176">365일</text>
 </svg>
 <ol class="steps">
 <li>되돌릴 수 있는 기간은 요금제마다 달라요</li>
 <li>일부 요금제는 추가 옵션으로 늘려요</li>
 </ol>
-<p class="more">2026년 12월 16일 확인 · 요금제별 기간: <a href="https://help.dropbox.com/delete-restore/version-history-overview">버전 기록</a> · <a href="https://help.dropbox.com/delete-restore/extended-version-history">추가 옵션</a></p>
+<p class="more">2026년 12월 18일 확인 · 요금제별 기간: <a href="https://help.dropbox.com/delete-restore/version-history-overview">버전 기록</a> · <a href="https://help.dropbox.com/delete-restore/extended-version-history">추가 옵션</a></p>
 </section>
 <aside class="author-questions" aria-label="초보 독자 질문 목록">
 <details class="author-question">
@@ -491,7 +515,7 @@ summary: "Dropbox는 이름과 조각 순서를 적은 순서표와 조각 내�
 <h2 class="slide-group-title">정리: 전체 흐름과 대가</h2>
 
 <section class="slide">
-<h3>처음 여는 폰은 순서표부터 물어요</h3>
+<h3>폰에서 파일을 열면 앱이 순서표를 받아요</h3>
 <svg class="dg" viewBox="0 0 400 232" role="img" aria-label="조각이 하나도 없는 폰이 제주.mov를 처음 여는 순서 그림. 1 폰이 순서표 담당에게 제주.mov의 순서를 묻는다. 2 담당이 순서 7f3a, e5a2, 04bd를 알려 준다">
 <defs><marker id="db8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="220" rx="12"/>
@@ -509,7 +533,7 @@ summary: "Dropbox는 이름과 조각 순서를 적은 순서표와 조각 내�
 </svg>
 <ol class="steps">
 <li>이 폰에는 아직 조각이 하나도 없어요</li>
-<li>담당은 가장 새 104번 줄의 순서를 알려 줘요</li>
+<li>담당은 104번 줄의 순서표를 보내요 (예시)</li>
 </ol>
 <p class="more">폰이 바뀐 걸 아는 방법은 <a href="{{ '/2026/12/16/dropbox-sync/' | relative_url }}">3편</a>에서 봐요 · 참고: <a href="https://dropbox.tech/infrastructure/streaming-file-synchronization">Streaming File Synchronization (2014)</a></p>
 </section>

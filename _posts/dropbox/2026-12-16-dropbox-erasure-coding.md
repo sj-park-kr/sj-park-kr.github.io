@@ -71,7 +71,7 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 </section>
 
 <section class="slide">
-<h3>사본을 줄이면 견디는 고장도 줄어요</h3>
+<h3>사본이 두 벌이면 두 대만 멈춰도 못 읽어요</h3>
 <svg class="dg" viewBox="0 0 400 270" role="img" aria-label="왼쪽 카드는 사본 4벌을 가진 컴퓨터 중 3대가 고장 나도 1대가 남고 오른쪽 카드는 사본 2벌을 가진 컴퓨터 2대가 모두 고장 나 남은 사본이 없는 그림">
 <rect class="line" x="6" y="6" width="188" height="258" rx="12"/>
 <rect class="line" x="206" y="6" width="188" height="258" rx="12"/>
@@ -116,10 +116,43 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 </div>
 
 <div class="slide-group">
-<h2 class="slide-group-title">계산 통: 사본 대신 합을 적어요</h2>
+<h2 class="slide-group-title">계산 통: 잃어버린 값을 어떻게 알아낼까요?</h2>
 
 <section class="slide">
-<h3>통 4개마다 계산 통 하나를 더해요</h3>
+<h3>파일 조각도 0과 1로 이루어져 있어요</h3>
+<svg class="dg" viewBox="0 0 400 234" role="img" aria-label="여행.mov의 조각 2를 통 1에 넣은 예시다. 네 통에서 같은 위치의 네 자리를 보면 0101, 0110, 1000, 0001이다. 각각 숫자 5, 6, 8, 1을 뜻한다.">
+<rect class="line" x="6" y="6" width="388" height="222" rx="12"/>
+<use class="ic" href="#i-puzzle" x="35" y="14" width="30" height="30"/>
+<text class="chip" x="216" y="30">여행.mov · 조각 2(c91e)의 내용</text>
+<text class="big" x="200" y="60">… 1011　0101　1100 …</text>
+<text class="small" x="200" y="93">통마다 같은 위치의 네 자리</text>
+<text class="chip" x="65" y="119">통 1</text>
+<rect class="kafka" x="31" y="136" width="68" height="36" rx="6"/>
+<text class="big" x="65" y="154">0101</text>
+<text class="big" x="65" y="201">5</text>
+<text class="chip" x="155" y="119">통 2</text>
+<rect class="kafka" x="121" y="136" width="68" height="36" rx="6"/>
+<text class="big" x="155" y="154">0110</text>
+<text class="big" x="155" y="201">6</text>
+<text class="chip" x="245" y="119">통 3</text>
+<rect class="kafka" x="211" y="136" width="68" height="36" rx="6"/>
+<text class="big" x="245" y="154">1000</text>
+<text class="big" x="245" y="201">8</text>
+<text class="chip" x="335" y="119">통 4</text>
+<rect class="kafka" x="301" y="136" width="68" height="36" rx="6"/>
+<text class="big" x="335" y="154">0001</text>
+<text class="big" x="335" y="201">1</text>
+</svg>
+<ol class="steps">
+<li>2편과 달리 조각 2를 통 1에 넣어 볼게요 (예시)</li>
+<li>보관소는 각 통에서 같은 위치를 읽어요</li>
+<li>0과 1을 묶어 읽으면 0101은 숫자 5예요</li>
+</ol>
+<p class="more">조각을 통에 담는 방법은 <a href="{{ '/2026/12/16/dropbox-metadata/' | relative_url }}">2편</a>에서 봐요</p>
+</section>
+
+<section class="slide">
+<h3>같은 위치끼리 계산해 한 통에 적어요</h3>
 <svg class="dg" viewBox="0 0 400 256" role="img" aria-label="컴퓨터 1부터 4까지에 통 1부터 통 4까지 하나씩 있고 값은 5, 6, 8, 1이다. 통 1에는 여행.mov 조각 7f3a, c91e, 04bd와 다른 파일의 조각 a90b가 있다. 컴퓨터 5에는 네 값을 더한 20을 적은 계산 통이 있다. 값은 설명용 예시다">
 <rect class="line dash" x="8" y="8" width="72" height="176" rx="10"/>
 <text class="small" x="44" y="24">컴퓨터 1</text>
@@ -167,12 +200,12 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <use class="ic" href="#i-calculator" x="341" y="81" width="30" height="30"/>
 <text class="big" x="356" y="164">20</text>
 <text class="big" x="200" y="208">5 + 6 + 8 + 1 = 20</text>
-<text class="small" x="200" y="238">통 내용을 숫자 하나로 줄인 예시</text>
+<text class="small" x="200" y="238">한 위치의 계산을 덧셈으로 풀어 본 예시</text>
 </svg>
 <ol class="steps">
-<li>작은 조각을 모은 통끼리 계산해요</li>
-<li>다섯째 컴퓨터에는 네 통의 합을 적어요</li>
-<li>계산으로 되살리면 이레이저 코딩이에요</li>
+<li>네 값을 더해 계산 통(패리티)에 적어요 (예시)</li>
+<li>다음 위치도 같은 식으로 계산해 채워요</li>
+<li>이렇게 복구할 값을 남기는 게 이레이저 코딩이에요</li>
 </ol>
 <p class="more">이레이저 코딩(erasure coding)은 지워진(erasure) 것을 계산으로 되살려요 · 계산 통(패리티, parity)은 통 하나와 크기가 같아요 · 통은 <a href="{{ '/2026/12/16/dropbox-metadata/' | relative_url }}">2편</a>의 1GB 통이에요. 4MB 조각은 하나씩 옮기고 계산하기엔 너무 작아 모아요(2016) · 노란 이름표가 여행.mov 조각(7f3a·c91e·04bd)이에요 · 참고: <a href="https://dropbox.tech/infrastructure/inside-the-magic-pocket">Inside the Magic Pocket (2016)</a></p>
 </section>
@@ -226,15 +259,35 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <circle class="packet" r="5"><animateMotion dur="1.8s" repeatCount="indefinite" path="M356,148 L262,192"/></circle>
 </svg>
 <ol class="steps">
-<li>보관소가 남은 네 통을 읽어 빼요</li>
-<li>통 1에 든 c91e(조각 2)도 돌아와요</li>
+<li>보관소가 합 20에서 6과 8과 1을 빼요 (예시)</li>
+<li>다른 자리도 이렇게 찾으면 조각 2가 돌아와요</li>
 <li>계산 통을 잃으면 네 값을 다시 더해요</li>
 </ol>
 </section>
 
 <section class="slide">
-<h3>계산 통이 둘이면 두 통을 잃어도 풀어요</h3>
-<svg class="dg" viewBox="0 0 400 310" role="img" aria-label="통 1과 통 2를 잃어 값을 각각 가와 나로 둔다. 계산 통 A는 네 값을 그냥 더한 20이라 가 더하기 나는 11이다. 계산 통 B는 네 값을 1배, 2배, 3배, 4배 해서 더한 45라 가 더하기 나의 2배는 17이다. 아래 식에서 위 식을 빼면 나는 6이고 가는 5다. 값은 설명용 예시다">
+<h3>두 통을 잃으면 합만으로는 부족해요</h3>
+<svg class="dg" viewBox="0 0 400 194" role="img" aria-label="통 1과 2를 잃었을 때 전체 합 20에서 8과 1을 빼면 11이다. 5와 6도 4와 7도 합이 11인 예시다.">
+<rect class="line" x="6" y="6" width="388" height="182" rx="12"/>
+<text class="label center" x="200" y="30">통 1과 통 2의 합</text>
+<text class="big" x="200" y="62">20 − 8 − 1 = 11</text>
+<rect class="box" x="22" y="90" width="166" height="72" rx="8"/>
+<text class="chip" x="105" y="110">통 1이 5라면</text>
+<text class="big" x="105" y="140">5 + 6 = 11</text>
+<rect class="box" x="212" y="90" width="166" height="72" rx="8"/>
+<text class="chip" x="295" y="110">통 1이 4라면</text>
+<text class="big" x="295" y="140">4 + 7 = 11</text>
+</svg>
+<ol class="steps">
+<li>5와 6도 4와 7도 합은 11이에요 (예시)</li>
+<li>같은 합을 두 번 적어도 둘을 구별할 수 없어요</li>
+<li>그래서 다른 식으로 계산한 값도 미리 적어 둬요</li>
+</ol>
+</section>
+
+<section class="slide">
+<h3>두 식을 빼면 잃어버린 값이 나와요</h3>
+<svg class="dg" viewBox="0 0 400 310" role="img" aria-label="통 1과 통 2를 잃어 값을 각각 ‘가’와 ‘나’로 둔다. 계산 통 A는 네 값을 그냥 더한 20이라 ‘가’ 더하기 ‘나’는 11이다. 계산 통 B는 네 값을 1배, 2배, 3배, 4배 해서 더한 45라 ‘가’ 더하기 ‘나’의 2배는 17이다. 아래 식에서 위 식을 빼면 ‘나’는 6이고 ‘가’는 5다. 값은 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="298" rx="12"/>
 <rect class="bad" x="20" y="18" width="60" height="58" rx="6"/>
 <text class="chip" x="50" y="36">통 1</text>
@@ -259,12 +312,12 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <text class="chip" x="200" y="194">계산 통 B: 1·2·3·4배로 더해 45</text>
 <text class="big" x="200" y="217">가 + 2×나 = 45 − 24 − 4 = 17</text>
 <text class="small" x="200" y="256">아래 식에서 위 식을 빼요</text>
-<text class="big" x="200" y="282">나 = 6 · 가 = 11 − 6 = 5</text>
+<text class="big" x="200" y="282">나 = 17 − 11 = 6 · 가 = 11 − 6 = 5</text>
 </svg>
 <ol class="steps">
-<li>계산 통 하나면 가 + 나 = 11만 알아요</li>
-<li>다른 식이 하나 더 있으면 둘 다 풀려요</li>
-<li>이 원리를 쓰는 대표가 Reed-Solomon이에요</li>
+<li>통 1의 값은 ‘가’, 통 2의 값은 ‘나’예요</li>
+<li>위 식에는 ‘나’가 한 번, 아래 식에는 두 번 들어가요</li>
+<li>두 식의 차이 17 − 11이 ‘나’예요 (예시)</li>
 </ol>
 <p class="more">실제로는 값이 커지지 않는 특별한 계산을 써요 · 참고: <a href="https://www.allthingsdistributed.com/2023/07/building-and-operating-a-pretty-big-storage-system.html">Amazon S3 설명 (2023)</a></p>
 </section>
@@ -389,12 +442,12 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 </section>
 
 <section class="slide">
-<h3>계산 통 3개면 1.5배로 3대를 견뎌요</h3>
+<h3>계산 통 3개로 세 대 고장에 대비해요</h3>
 <svg class="dg" viewBox="0 0 400 316" role="img" aria-label="위 카드는 사본 4벌을 가진 컴퓨터 중 3대가 고장 나도 견디며 자리는 원래의 4배다. 아래 카드는 데이터 통 6개와 계산 통 3개를 둔 컴퓨터 9대 중 3대가 고장 나도 견디며 자리는 원래의 1.5배다">
 <rect class="line" x="6" y="6" width="388" height="148" rx="12"/>
 <rect class="line" x="6" y="162" width="388" height="148" rx="12"/>
 <text class="label center" x="200" y="26">사본 4벌</text>
-<text class="label center" x="200" y="182">데이터 통 6개 + 계산 통 3개</text>
+<text class="label center" x="200" y="182">데이터 6통 + 계산 통 3개 (Reed-Solomon)</text>
 <circle class="bad" cx="50" cy="66" r="17"/>
 <use class="ic" href="#i-x" x="39" y="55" width="22" height="22"/>
 <circle class="bad" cx="92" cy="66" r="17"/>
@@ -430,11 +483,11 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <path class="rule" d="M12,158 L388,158"/>
 </svg>
 <ol class="steps">
-<li>이번에는 통 6개와 계산 통 3개인 예예요</li>
-<li>아홉 통은 서로 다른 컴퓨터에 둬요</li>
-<li>둘 다 아무 3대가 고장 나도 되살려요</li>
+<li>앞의 4+1은 두 대가 고장 나면 복구할 수 없어요</li>
+<li>세 대가 멈춰도 복구하려고 서로 다른 식 세 개를 써요</li>
+<li>여섯 통이 계산 통 셋을 함께 써요 (6+3 예시)</li>
 </ol>
-<p class="more">이 6+3은 2023년 발표가 든 Reed-Solomon 예이고 지금 쓰는 개수는 공개 자료에서 확인하지 못했어요 · 한 지역 안만 비교했어요. 두 지역에 각각 두면 3배예요(예시 계산) · 참고: <a href="https://www.infoq.com/articles/dropbox-magic-pocket-exabyte-storage">Dropbox 발표 정리 (2023)</a></p>
+<p class="more">아홉 통을 서로 다른 컴퓨터에 둬요 · 6+3은 2023년 발표에 나온 Reed-Solomon 예시예요 · 현재 구성은 확인하지 못했어요 · 한 지역 안만 비교했어요. 두 지역에 각각 두면 3배예요(예시 계산) · 참고: <a href="https://www.infoq.com/articles/dropbox-magic-pocket-exabyte-storage">Dropbox 발표 정리 (2023)</a></p>
 </section>
 </div>
 
@@ -526,11 +579,11 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <path class="rule" d="M12,162 L388,162"/>
 </svg>
 <ol class="steps">
-<li>조각 2는 통 1에 통째로 있어 한 대만 읽어요</li>
-<li>멈추면 보관소가 6대를 읽어 계산해요</li>
-<li>읽는 일이 평소의 6배로 늘어요</li>
+<li>평소엔 조각 2가 든 통 1만 읽어요 (예시)</li>
+<li>통 1을 잃으면 보관소가 여섯 통을 읽어요</li>
+<li>각 통에서 조각 2와 같은 위치만 읽어 복구해요</li>
 </ol>
-<p class="more">6대에서 통 전체가 아니라 조각 2와 같은 위치만 읽어요 · 6+3 기준이에요 · 참고: <a href="https://dropbox.tech/infrastructure/inside-the-magic-pocket">Inside the Magic Pocket (2016)</a></p>
+<p class="more">6+3 예시에서 읽는 양은 평소의 6배예요 · 참고: <a href="https://dropbox.tech/infrastructure/inside-the-magic-pocket">Inside the Magic Pocket (2016)</a></p>
 </section>
 
 <section class="slide">
@@ -590,9 +643,9 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <path class="rule" d="M12,138 L388,138"/>
 </svg>
 <ol class="steps">
-<li>흔한 한 대 고장에 6통 읽기는 많아요</li>
-<li>LRC 방식은 같은 묶음만 읽어 되살려요</li>
-<li>Dropbox는 LRC와 비슷한 방식을 써요</li>
+<li>세 통씩 묶어 계산 통을 하나씩 둬요 (LRC 예시)</li>
+<li>계산 통 A에는 통 1부터 3의 계산값만 적어요</li>
+<li>통 2와 통 3, 계산 통 A로 통 1을 복구해요</li>
 </ol>
 <p class="more">LRC(Local Reconstruction Codes) · 전체용 계산 통은 한 묶음에서 여럿을 잃을 때 써요 · Dropbox는 2016년에 LRC와 비슷한 Reed-Solomon 변형이라고만 밝혔고 지금의 통 개수는 확인하지 못했어요. 그림의 6-2-2는 Microsoft 논문의 예예요 · 참고: <a href="https://dropbox.tech/infrastructure/pocket-watch">Dropbox: Pocket watch (2016)</a> · <a href="https://www.usenix.org/system/files/conference/atc12/atc12-final181_0.pdf">Azure 논문 (2012)</a></p>
 </section>
@@ -668,15 +721,44 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <path class="rule" d="M12,140 L388,140"/>
 </svg>
 <ol class="steps">
-<li>지역 안과 달리 지역 사이는 반으로 나눠요</li>
-<li>8MB가 6MB가 되어 25% 줄어요</li>
-<li>드물게 열어 두 지역 답을 기다려도 돼요</li>
+<li>보관소는 자주 읽지 않는 조각을 반으로 나눠요</li>
+<li>두 반쪽과 계산값을 합쳐 6MB면 돼요 (예시)</li>
+<li>공간을 25% 아끼지만 두 지역의 답을 기다려요</li>
 </ol>
 <p class="more">반쪽마다 지역 안에서 또 여분을 둬요 · 읽기가 뜸해진 데이터를 뒤에서 옮겨요 · 참고: <a href="https://dropbox.tech/infrastructure/how-we-optimized-magic-pocket-for-cold-storage">Dropbox: 콜드(뜸하게 읽는) 저장소 (2019)</a></p>
 </section>
 
 <section class="slide">
-<h3>남은 두 곳으로 잃은 반쪽을 계산해요</h3>
+<h3>계산값이 1이면 두 자리가 달라요</h3>
+<svg class="dg" viewBox="0 0 400 218" role="img" aria-label="첫 자리만 본 예시다. 앞 반쪽의 1과 뒤 반쪽의 0이 달라 계산값은 1이다. 앞 자리를 잃어도 계산값이 1이면 뒤의 0과 달라야 하므로 앞은 1이다.">
+<rect class="line" x="6" y="6" width="388" height="206" rx="12"/>
+<text class="label center" x="200" y="28">두 반쪽의 첫 자리</text>
+<text class="chip" x="72" y="58">앞 · 서부</text>
+<text class="chip" x="200" y="58">뒤 · 중부</text>
+<text class="chip" x="328" y="58">계산값 · 동부</text>
+<rect class="box" x="40" y="72" width="64" height="36" rx="6"/>
+<text class="big" x="72" y="90">1</text>
+<rect class="box" x="168" y="72" width="64" height="36" rx="6"/>
+<text class="big" x="200" y="90">0</text>
+<rect class="new" x="296" y="72" width="64" height="36" rx="6"/>
+<text class="big" x="328" y="90">1</text>
+<rect class="bad" x="40" y="124" width="64" height="36" rx="6"/>
+<text class="big" x="72" y="142">?</text>
+<rect class="box" x="168" y="124" width="64" height="36" rx="6"/>
+<text class="big" x="200" y="142">0</text>
+<rect class="new" x="296" y="124" width="64" height="36" rx="6"/>
+<text class="big" x="328" y="142">1</text>
+<text class="big" x="200" y="188">0과 달라야 하니 앞은 1</text>
+</svg>
+<ol class="steps">
+<li>두 자리가 같으면 0, 다르면 1을 적어요 (XOR)</li>
+<li>계산값 1은 두 자리가 다르다는 뜻이에요 (예시)</li>
+<li>뒤가 0이니 잃어버린 앞쪽 첫 자리는 1이에요</li>
+</ol>
+</section>
+
+<section class="slide">
+<h3>한 자리씩 계산하면 앞 반쪽이 돌아와요</h3>
 <svg class="dg" viewBox="0 0 400 328" role="img" aria-label="위 카드는 앞 반쪽 1000과 뒤 반쪽 0110을 칸마다 견줘 다르면 1, 같으면 0을 적어 계산값 1110을 만든다. 아래 카드는 서부 보관소가 멈춰 앞 반쪽이 없을 때 뒤 반쪽 0110과 계산값 1110을 같은 방법으로 견줘 앞 반쪽 1000을 되살린다. 값은 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="154" rx="12"/>
 <rect class="line" x="6" y="168" width="388" height="154" rx="12"/>
@@ -746,8 +828,8 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 <path class="rule" d="M12,164 L388,164"/>
 </svg>
 <ol class="steps">
-<li>다르면 1, 같으면 0인 계산이 XOR이에요</li>
-<li>중부가 멈춰도 같은 식으로 풀어요</li>
+<li>뒤 반쪽 0110과 계산값 1110을 비교해요 (예시)</li>
+<li>첫 자리만 다르니 앞 반쪽은 1000이에요</li>
 <li>동부가 멈추면 두 반쪽을 그대로 읽어요</li>
 </ol>
 <p class="more">반쪽을 0과 1 네 칸으로 줄인 예시예요 · 통의 합처럼 값이 커지지 않아 칸이 넘치지 않아요 · 참고: <a href="https://dropbox.tech/infrastructure/how-we-optimized-magic-pocket-for-cold-storage">Dropbox: 콜드(뜸하게 읽는) 저장소 (2019)</a></p>
@@ -782,7 +864,7 @@ summary: "조각 보관소는 새 조각을 사본 여러 벌로 두었다가 �
 </svg>
 <ol class="steps">
 <li>새 조각은 빨리 읽으려고 자리를 더 써요</li>
-<li>오래 안 여는 조각은 자리를 더 아껴요</li>
+<li>자주 읽지 않는 조각은 보관 공간을 아껴요</li>
 </ol>
 </section>
 

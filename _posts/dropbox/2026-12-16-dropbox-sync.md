@@ -5,7 +5,7 @@ description: "드롭박스(Dropbox) 파일 동기화는 어떻게 동작할까? 
 date: 2026-12-16 08:30:00 +0900
 series: dropbox
 episode: 3
-summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 줄을 받고 없는 조각만 내려받아요. 두 기기가 같은 파일을 따로 고치면 두 파일을 모두 남겨요."
+summary: "Dropbox 앱은 변경 알림을 받으면 순서표에서 어떤 파일이 바뀌었는지 확인하고 없는 조각만 내려받아요. 두 기기가 같은 파일을 따로 고치면 두 파일을 모두 남겨요."
 ---
 
 <div class="lesson lesson-hierarchy storybook">
@@ -51,16 +51,16 @@ summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 �
 <rect class="new" x="152" y="130" width="96" height="26" rx="5"/>
 <text class="chip" x="200" y="143">104번 줄</text>
 <rect class="box" x="274" y="130" width="36" height="26" rx="5"/><text class="chip" x="292" y="143">7f3a</text><rect class="bad" x="312" y="130" width="36" height="26" rx="5"/><text class="chip" x="330" y="143">c91e</text><rect class="box" x="350" y="130" width="36" height="26" rx="5"/><text class="chip" x="368" y="143">04bd</text>
-<text class="small" x="70" y="178">새 모습</text>
+<text class="small" x="70" y="178">수정 후</text>
 <text class="small" x="200" y="178">장부에 적힘</text>
-<text class="alert" x="330" y="178">옛 모습</text>
+<text class="alert" x="330" y="178">수정 전</text>
 <text class="small" x="200" y="210">제주.mov의 1·2·3번 조각 (예시)</text>
 <circle class="packet" r="5"><animateMotion dur="1.6s" repeatCount="indefinite" path="M102,58 L166,58"/></circle>
 </svg>
 <ol class="steps">
 <li>두 곳의 파일을 똑같게 맞추면 동기화예요</li>
 <li>노트북에서 제주.mov 2번 조각을 고쳤어요</li>
-<li>집 컴퓨터는 아직 103번 줄 모습이에요</li>
+<li>집 컴퓨터엔 103번 줄에 적힌 파일이 있어요</li>
 </ol>
 <p class="more">제주.mov는 <a href="{{ '/2026/12/16/dropbox-metadata/' | relative_url }}">2편</a>에서 여행.mov의 이름을 바꾼 파일이에요 · 칸의 글자는 조각 이름표(해시)예요 · <a href="https://help.dropbox.com/sync/access-files-offline">폰 앱은 기본으로 파일을 저장해 두지 않아요</a> 그래서 컴퓨터를 예로 들었어요</p>
 </section>
@@ -102,8 +102,8 @@ summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 �
 <h2 class="slide-group-title">알림: 기다리다가 새 줄만 받아요</h2>
 
 <section class="slide">
-<h3>집 컴퓨터는 연결을 열어 두고 기다려요</h3>
-<svg class="dg" viewBox="0 0 400 330" role="img" aria-label="위아래 비교 그림. 두 경우 모두 노트북은 같은 때에 파일을 고친다. 위의 계속 묻기는 단순한 가정으로, 집 컴퓨터가 서버에 바뀌었어? 하고 세 번 묻는다. 고치기 전 두 번은 아니라는 답을 듣고 고친 뒤 세 번째에야 응이라는 답을 듣는다. 아래의 열어 두고 기다리기는 집 컴퓨터가 알림 담당에게 한 번 연결해 기다리고, 노트북이 고친 뒤에 바뀌었다는 알림을 한 번 받는다. 횟수는 설명용 예시다">
+<h3>집 컴퓨터는 한 번 묻고 답을 기다려요</h3>
+<svg class="dg" viewBox="0 0 400 330" role="img" aria-label="위아래 비교 그림. 두 경우 모두 노트북은 같은 때에 파일을 고친다. 위의 계속 묻기는 단순한 가정으로, 집 컴퓨터가 서버에 바뀌었어? 하고 세 번 묻는다. 고치기 전 두 번은 아니라는 답을 듣고 고친 뒤 세 번째에야 응이라는 답을 듣는다. 아래의 한 번 묻고 기다리기 (롱 폴링)는 집 컴퓨터가 알림 서버에 바뀌었냐고 한 번 묻고 기다리다가, 노트북이 고친 파일을 올리면 서버가 연결을 닫아 변경을 알린다. 횟수는 설명용 예시다">
 <defs><marker id="ds3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="154" rx="12"/>
 <text class="label center" x="200" y="24">계속 묻기 (단순한 가정)</text>
@@ -112,40 +112,43 @@ summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 �
 <path class="line dash" d="M82,64 L384,64"/>
 <path class="line dash" d="M82,104 L384,104"/>
 <path class="line" d="M125,66 L125,102" marker-end="url(#ds3)"/><text class="chip" x="125" y="48">바뀌었어?</text><path class="line" d="M210,66 L210,102" marker-end="url(#ds3)"/><text class="chip" x="210" y="48">바뀌었어?</text><path class="line" d="M350,66 L350,102" marker-end="url(#ds3)"/><text class="chip" x="350" y="48">바뀌었어?</text>
-<text class="alert" x="125" y="120">아니</text>
-<text class="alert" x="210" y="120">아니</text>
-<text class="chip" x="350" y="120">응</text>
+<path class="line" d="M143,102 L143,66" marker-end="url(#ds3)"/>
+<path class="line" d="M228,102 L228,66" marker-end="url(#ds3)"/>
+<path class="line" d="M368,102 L368,66" marker-end="url(#ds3)"/>
+<text class="alert" x="143" y="120">아니</text>
+<text class="alert" x="228" y="120">아니</text>
+<text class="chip" x="368" y="120">응</text>
 <path class="mark" d="M280,120 l-7,11 h14 z"/>
-<text class="chip" x="280" y="144">노트북이 고침</text>
+<text class="chip" x="280" y="144">노트북이 올림</text>
 <path class="rule" d="M12,166 L388,166"/>
 <rect class="line" x="6" y="172" width="388" height="152" rx="12"/>
-<text class="label center" x="200" y="190">열어 두고 기다리기</text>
+<text class="label center" x="200" y="190">한 번 묻고 기다리기 (롱 폴링)</text>
 <text class="chip" x="44" y="230">집 컴퓨터</text>
-<text class="chip" x="44" y="270">알림 담당</text>
+<text class="chip" x="44" y="270">알림 서버</text>
 <path class="line dash" d="M82,230 L384,230"/>
 <path class="line dash" d="M82,270 L384,270"/>
 <path class="line" d="M125,232 L125,268" marker-end="url(#ds3)"/>
-<text class="chip" x="125" y="214">기다릴게요</text>
+<text class="chip" x="125" y="214">바뀌었어?</text>
 <rect class="new" x="140" y="258" width="158" height="24" rx="6"/>
-<text class="chip" x="219" y="270">알림 담당이 답을 미뤄요</text>
+<text class="chip" x="219" y="270">서버가 답을 미뤄요</text>
 <path class="line" d="M330,268 L330,232" marker-end="url(#ds3)"/>
 <text class="chip" x="330" y="214">바뀌었어요</text>
 <path class="mark" d="M280,286 l-7,11 h14 z"/>
-<text class="chip" x="280" y="310">노트북이 고침</text>
+<text class="chip" x="280" y="310">노트북이 올림</text>
 <circle class="packet" r="5"><animateMotion dur="1.8s" repeatCount="indefinite" path="M330,268 L330,232"/></circle>
 </svg>
 <ol class="steps">
-<li>서버는 Dropbox 쪽에 늘 켜 둔 컴퓨터예요</li>
-<li>집 컴퓨터 앱이 인터넷으로 이어 둬요</li>
-<li>알림 담당(알림 서버)은 답을 바로 안 해요</li>
+<li>집 컴퓨터가 “바뀐 파일이 있나요?” 하고 물어요</li>
+<li>변경이 없으면 알림 서버가 답을 미뤄요</li>
+<li>기다리는 동안 파일이 바뀌면 그때 답해요</li>
 </ol>
-<p class="more">답을 미뤄 두는 이 방식을 롱 폴링(long polling)이라 해요 · 외부 앱용 공개 API는 한 번에 30~480초쯤 기다리게 해요(데스크톱 앱 값은 공개 자료에 없어요) · 참고: <a href="https://dropbox.tech/infrastructure/streaming-file-synchronization">Streaming File Synchronization (2014)</a> · <a href="https://assets.dropbox.com/www/en-us/business/solutions/solutions/dfb_security_whitepaper.pdf">Dropbox 보안 백서</a> · <a href="https://github.com/dropbox/dropbox-api-spec/blob/main/files.stone">Dropbox API 명세</a></p>
+<p class="more">참고: <a href="https://www.dropbox.com/business/trust/security/architecture">Dropbox 알림 서비스와 롱 폴링(long polling)</a> · <a href="https://dropbox.tech/infrastructure/streaming-file-synchronization">Streaming File Synchronization (2014)</a> · <a href="https://assets.dropbox.com/www/en-us/business/solutions/solutions/dfb_security_whitepaper.pdf">Dropbox 보안 백서</a></p>
 </section>
 
 <div class="slide-with-question">
 <section class="slide">
-<h3>바뀌면 알림 담당이 연결을 닫아 알려요</h3>
-<svg class="dg" viewBox="0 0 400 400" role="img" aria-label="순서 그림. 1 집 컴퓨터가 알림 담당에게 연결해 기다린다. 2 노트북이 순서표 담당에게 104번 줄을 적는다. 3 바뀐 사실이 알림 담당에게 전해진다. 이 구간은 공개 자료가 없어 점선으로 그린 가정이다. 4 알림 담당이 집 컴퓨터와의 연결을 닫는다. 5 집 컴퓨터가 순서표 담당에게 103번 다음 줄을 묻는다. 6 순서표 담당이 104번 줄을 준다. 7 집 컴퓨터가 알림 담당에게 다시 연결한다">
+<h3>알림을 받은 앱은 변경 내역을 따로 물어요</h3>
+<svg class="dg" viewBox="0 0 400 400" role="img" aria-label="순서 그림. 1 집 컴퓨터가 알림 서버에 바뀐 파일이 있는지 묻고 기다린다. 2 노트북이 순서표 담당에게 104번 줄을 적는다. 3 바뀐 사실이 알림 서버에 전해진다. 이 구간은 공개 자료가 없어 점선으로 그린 가정이다. 4 알림 서버이 집 컴퓨터와의 연결을 닫는다. 5 집 컴퓨터가 순서표 담당에게 103번 다음 줄을 요청한다. 6 순서표 담당이 104번 줄을 준다. 7 집 컴퓨터가 알림 서버에 다시 묻는다">
 <defs><marker id="ds4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="388" rx="12"/>
 <circle class="box" cx="50" cy="34" r="22"/><use class="ic" href="#i-laptop" x="36" y="20" width="28" height="28"/>
@@ -154,36 +157,36 @@ summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 �
 <circle class="box" cx="350" cy="34" r="22"/><use class="ic" href="#i-monitor" x="336" y="20" width="28" height="28"/>
 <text class="chip" x="50" y="72">노트북</text>
 <text class="chip" x="160" y="72">순서표 담당</text>
-<text class="chip" x="260" y="72">알림 담당</text>
+<text class="chip" x="260" y="72">알림 서버</text>
 <text class="chip" x="350" y="72">집 컴퓨터</text>
 <path class="line dash" d="M50,86 L50,388"/><path class="line dash" d="M160,86 L160,388"/><path class="line dash" d="M260,86 L260,388"/><path class="line dash" d="M350,86 L350,388"/>
 <path class="line" d="M350,112 L266,112" marker-end="url(#ds4)"/>
-<text class="chip" x="305" y="99">① 기다릴게요</text>
+<text class="chip" x="305" y="99">① 바뀌었어?</text>
 <path class="line" d="M50,156 L154,156" marker-end="url(#ds4)"/>
 <text class="chip" x="105" y="143">② 104번 줄</text>
 <path class="line dash" d="M160,200 L254,200" marker-end="url(#ds4)"/>
 <text class="chip" x="210" y="187">③ 바뀌었어요</text>
 <path class="line" d="M260,244 L344,244" marker-end="url(#ds4)"/>
-<text class="chip" x="305" y="231">④ 연결 닫기</text>
+<text class="chip" x="305" y="231">④ 변경 알림</text>
 <path class="line" d="M350,288 L166,288" marker-end="url(#ds4)"/>
 <text class="chip" x="210" y="275">⑤ 103번 다음?</text>
 <path class="line" d="M160,332 L344,332" marker-end="url(#ds4)"/>
 <text class="chip" x="210" y="319">⑥ 104번 줄</text>
 <path class="line" d="M350,376 L266,376" marker-end="url(#ds4)"/>
-<text class="chip" x="305" y="363">⑦ 다시 연결</text>
+<text class="chip" x="305" y="363">⑦ 다시 묻기</text>
 <circle class="packet" r="5"><animateMotion dur="1.6s" repeatCount="indefinite" path="M260,244 L344,244"/></circle>
 </svg>
 <ol class="steps">
-<li>알림 담당에겐 파일도 순서표도 없어요</li>
-<li>닫힌 연결은 바뀌었다는 신호일 뿐이에요</li>
-<li>103번은 집 컴퓨터가 받은 마지막 줄이에요</li>
+<li>알림 서버는 연결을 닫아 변경을 알려요</li>
+<li>연결이 끊긴 이유가 인터넷 문제일 수도 있어요</li>
+<li>앱은 순서표 담당에게 새 줄이 있는지 물어요</li>
 </ol>
 <p class="more">점선 ③이 전해지는 방법은 공개 자료에 없어 이렇게 할 수 있다고 그렸어요 · 참고: <a href="https://assets.dropbox.com/www/en-us/business/solutions/solutions/dfb_security_whitepaper.pdf">Dropbox 보안 백서</a></p>
 </section>
 <aside class="author-questions" aria-label="초보 독자 질문 목록">
 <details class="author-question">
 <summary>초보 독자 Q. 인터넷이 끊겨도 연결이 닫히지 않나요?</summary>
-<p>A. 그럴 수 있어요. 앱이 둘을 어떻게 가리는지는 공개 자료에서 못 찾았어요. 다만 다시 이어진 뒤 마지막 번호 다음 줄을 물으면 그 사이에 생긴 줄을 받을 수 있어요.</p>
+<p>A. 맞아요. 연결이 끊겼다는 사실만으로는 파일이 바뀌었는지 알 수 없어요. 인터넷이 돌아오면 앱은 마지막으로 받은 103번 줄 다음에 새 줄이 있는지 확인할 수 있어요.</p>
 </details>
 <details class="author-question">
 <summary>초보 독자 Q. 순서표 담당이 바로 알려 주면 안 돼요?</summary>
@@ -193,8 +196,8 @@ summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 �
 </div>
 
 <section class="slide">
-<h3>집 컴퓨터는 받은 줄 번호를 적어 둬요</h3>
-<svg class="dg" viewBox="0 0 400 290" role="img" aria-label="2편에서 본 순서표 장부. 101번 줄 여행.mov는 7f3a, c91e, 04bd다. 102번 줄은 여행.mov를 지웠다는 줄이다. 103번 줄 제주.mov는 7f3a, c91e, 04bd다. 여기까지가 집 컴퓨터가 받은 곳이라는 표시가 있다. 그 아래 새 104번 줄 제주.mov는 7f3a, e5a2, 04bd다. 번호와 이름표는 설명용 예시다">
+<h3>앱은 마지막으로 받은 줄 번호를 기억해요</h3>
+<svg class="dg" viewBox="0 0 400 290" role="img" aria-label="2편에서 본 순서표 장부. 101번 줄 여행.mov는 7f3a, c91e, 04bd다. 102번 줄은 여행.mov를 지웠다는 줄이다. 103번 줄 제주.mov는 7f3a, c91e, 04bd다. 집 컴퓨터가 마지막으로 받은 줄은 103번이다. 그 아래 새 104번 줄 제주.mov는 7f3a, e5a2, 04bd다. 번호와 이름표는 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="278" rx="12"/>
 <circle class="box" cx="128" cy="34" r="18"/><use class="ic" href="#i-clipboard-list" x="116" y="22" width="24" height="24"/>
 <text class="chip" x="212" y="34">순서표 장부</text>
@@ -210,9 +213,9 @@ summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 �
 <rect class="new" x="16" y="232" width="368" height="36" rx="6"/><text class="chip" x="48" y="250">104</text><text class="chip" x="130" y="250">제주.mov</text><rect class="box" x="238" y="237" width="36" height="26" rx="5"/><text class="chip" x="256" y="250">7f3a</text><rect class="new" x="276" y="237" width="36" height="26" rx="5"/><text class="chip" x="294" y="250">e5a2</text><rect class="box" x="314" y="237" width="36" height="26" rx="5"/><text class="chip" x="332" y="250">04bd</text>
 </svg>
 <ol class="steps">
-<li>받은 곳을 적은 번호를 커서(cursor)라 해요</li>
-<li>103번 다음을 달라면 104번 줄이 와요</li>
-<li>앱을 껐다 켜도 이 번호부터 이어 받아요</li>
+<li>앱은 103번까지 받았다고 표시해요 (예시)</li>
+<li>이 표시를 커서(cursor)라고 해요</li>
+<li>앱을 다시 켜도 104번 줄부터 이어 받아요</li>
 </ol>
 <p class="more">실제 이름은 Server File Journal이고 번호는 폴더 묶음(네임스페이스)마다 따로 세요 · 2014년 글의 방식이고 2020년에 동기화 앱을 새로 만들어 지금은 세부가 다를 수 있어요 · 장부는 <a href="{{ '/2026/12/16/dropbox-metadata/' | relative_url }}">2편</a> · 참고: <a href="https://dropbox.tech/infrastructure/streaming-file-synchronization">Streaming File Synchronization (2014)</a> · <a href="https://dropbox.tech/infrastructure/rewriting-the-heart-of-our-sync-engine">Rewriting the heart of our sync engine (2020)</a></p>
 </section>
@@ -278,7 +281,7 @@ summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 �
 <ol class="steps">
 <li>조각은 파일 이름 말고 이름표로 달라고 해요</li>
 <li>접수 서버는 받아도 되는 사람인지 봐요</li>
-<li>집 컴퓨터의 제주.mov가 104번 모습이 돼요</li>
+<li>두 컴퓨터의 제주.mov가 같아져요</li>
 </ol>
 <p class="more">접수 서버의 실제 이름은 Block Server이고 받아도 되는지를 권한이라 해요 · 조각 보관소는 Magic Pocket이에요 · 참고: <a href="https://dropbox.tech/infrastructure/streaming-file-synchronization">Streaming File Synchronization (2014)</a> · <a href="https://assets.dropbox.com/www/en-us/business/solutions/solutions/dfb_security_whitepaper.pdf">Dropbox 보안 백서</a></p>
 </section>
@@ -313,16 +316,16 @@ summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 �
 <text class="chip" x="200" y="316">순서표 담당</text>
 </svg>
 <ol class="steps">
-<li>집 컴퓨터가 고친 것은 105번 줄이 됐어요</li>
-<li>끊긴 노트북은 고친 것을 못 올려요</li>
-<li>노트북은 105번 줄이 생긴 줄도 몰라요</li>
+<li>집 컴퓨터는 새 순서표를 105번 줄에 올려요</li>
+<li>인터넷이 끊긴 노트북은 파일을 못 올려요</li>
+<li>노트북은 105번 줄도 아직 못 받아요</li>
 </ol>
-<p class="more">새 조각 3d70을 먼저 보관소에 넣는 과정은 <a href="{{ '/2026/12/16/dropbox-metadata/' | relative_url }}">2편</a>처럼이라 줄였어요</p>
+<p class="more">새 조각 3d70을 먼저 보관소에 넣는 과정은 <a href="{{ '/2026/12/16/dropbox-metadata/' | relative_url }}">2편</a>에서 볼 수 있어요</p>
 </section>
 
 <section class="slide">
-<h3>노트북 앱은 같았던 때의 모습을 적어 둬요</h3>
-<svg class="dg" viewBox="0 0 400 268" role="img" aria-label="끊기기 전 노트북의 제주.mov 조각 7f3a, e5a2, 04bd와 순서표 장부 104번 줄의 조각 7f3a, e5a2, 04bd가 똑같다. 노트북의 Dropbox 앱은 이 똑같은 모습을 따로 적어 둔다. 번호와 이름표는 설명용 예시다">
+<h3>앱은 마지막 동기화 기록을 남겨요</h3>
+<svg class="dg" viewBox="0 0 400 268" role="img" aria-label="끊기기 전 노트북의 제주.mov 조각 7f3a, e5a2, 04bd와 순서표 장부 104번 줄의 조각 7f3a, e5a2, 04bd가 똑같다. 노트북의 Dropbox 앱은 104번 줄의 조각 이름표를 마지막 동기화 기록으로 남긴다. 번호와 이름표는 설명용 예시다">
 <defs><marker id="ds10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="256" rx="12"/>
 <circle class="box" cx="80" cy="36" r="22"/><use class="ic" href="#i-laptop" x="66" y="22" width="28" height="28"/>
@@ -334,21 +337,21 @@ summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 �
 <rect class="box" x="264" y="90" width="36" height="26" rx="5"/><text class="chip" x="282" y="103">7f3a</text><rect class="box" x="302" y="90" width="36" height="26" rx="5"/><text class="chip" x="320" y="103">e5a2</text><rect class="box" x="340" y="90" width="36" height="26" rx="5"/><text class="chip" x="358" y="103">04bd</text>
 <path class="line" d="M80,122 L140,172" marker-end="url(#ds10)"/>
 <path class="line" d="M320,122 L260,172" marker-end="url(#ds10)"/>
-<text class="chip" x="200" y="140">똑같을 때 적어요</text>
+<text class="chip" x="200" y="140">동기화 완료</text>
 <rect class="new" x="100" y="174" width="200" height="78" rx="10"/>
-<text class="chip" x="200" y="194">앱이 적어 둔 모습</text>
+<text class="chip" x="200" y="194">마지막 동기화 기록</text>
 <rect class="box" x="144" y="212" width="36" height="26" rx="5"/><text class="chip" x="162" y="225">7f3a</text><rect class="box" x="182" y="212" width="36" height="26" rx="5"/><text class="chip" x="200" y="225">e5a2</text><rect class="box" x="220" y="212" width="36" height="26" rx="5"/><text class="chip" x="238" y="225">04bd</text>
 </svg>
 <ol class="steps">
-<li>104번 줄 때는 두 곳이 똑같았어요</li>
-<li>앱은 그때의 이름표를 따로 적어 둬요</li>
-<li>나중에 누가 바꿨는지 여기에 견줘요</li>
+<li>두 컴퓨터는 104번 줄까지 동기화를 마쳤어요</li>
+<li>노트북 앱은 그때의 조각 이름표를 기록해요</li>
+<li>이 기록이 어느 쪽이 바뀌었는지 가리는 기준이에요</li>
 </ol>
 <p class="more">2020년에 새로 만든 동기화 앱은 이 기록을 Synced Tree라 불러요 · 2014년의 줄 번호와 시기가 다른 자료를 이어 그렸어요 · 참고: <a href="https://dropbox.tech/infrastructure/-testing-our-new-sync-engine">Testing sync at Dropbox (2020)</a></p>
 </section>
 
 <section class="slide">
-<h3>한쪽만 달라졌으면 그 모습을 옮기면 돼요</h3>
+<h3>한쪽만 고쳤다면 다른 쪽에 복사해요</h3>
 <svg class="dg" viewBox="0 0 400 264" role="img" aria-label="위아래 비교 그림. 위는 Dropbox 장부만 바뀌고 노트북은 그대로라서 화살표가 장부에서 노트북으로 가고 노트북이 받는다. 아래는 노트북만 바뀌고 장부는 그대로라서 화살표가 노트북에서 장부로 가고 노트북이 올린다">
 <defs><marker id="ds11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="122" rx="12"/>
@@ -357,7 +360,7 @@ summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 �
 <circle class="box" cx="320" cy="64" r="24"/><use class="ic" href="#i-laptop" x="304" y="48" width="32" height="32"/>
 <path class="line" d="M110,64 L290,64" marker-end="url(#ds11)"/>
 <text class="chip" x="200" y="48">노트북이 받아요</text>
-<text class="small" x="80" y="108">장부: 바뀜</text>
+<text class="small" x="80" y="108">Dropbox: 바뀜</text>
 <text class="small" x="320" y="108">노트북: 그대로</text>
 <path class="rule" d="M12,134 L388,134"/>
 <rect class="line" x="6" y="140" width="388" height="118" rx="12"/>
@@ -366,42 +369,42 @@ summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 �
 <circle class="new" cx="320" cy="196" r="24"/><use class="ic" href="#i-laptop" x="304" y="180" width="32" height="32"/>
 <path class="line" d="M290,196 L110,196" marker-end="url(#ds11)"/>
 <text class="chip" x="200" y="180">노트북이 올려요</text>
-<text class="small" x="80" y="240">장부: 그대로</text>
+<text class="small" x="80" y="240">Dropbox: 그대로</text>
 <text class="small" x="320" y="240">노트북: 바뀜</text>
 </svg>
 <ol class="steps">
-<li>앱은 두 곳을 적어 둔 모습과 각각 견줘요</li>
-<li>그러면 어느 쪽이 바꿨는지 알 수 있어요</li>
-<li>안 바뀐 쪽에 바뀐 모습을 옮겨요</li>
+<li>앱은 마지막 동기화 기록과 현재 파일을 비교해요</li>
+<li>Dropbox만 바뀌었으면 노트북이 내려받아요</li>
+<li>노트북만 바뀌었으면 노트북이 올려요</li>
 </ol>
-<p class="more">우리 이야기와 따로 본 두 경우예요 · 참고: <a href="https://dropbox.tech/infrastructure/-testing-our-new-sync-engine">Testing sync at Dropbox (2020)</a></p>
+<p class="more">참고: <a href="https://dropbox.tech/infrastructure/-testing-our-new-sync-engine">Testing sync at Dropbox (2020)</a></p>
 </section>
 
 <section class="slide">
-<h3>다시 이어진 노트북 앱이 충돌을 알아채요</h3>
-<svg class="dg" viewBox="0 0 400 248" role="img" aria-label="1 다시 이어진 노트북에 순서표 담당이 105번 줄을 준다. 2 앱이 세 줄을 견준다. 같았던 때는 7f3a, e5a2, 04bd, 105번 줄은 3d70, e5a2, 04bd로 1번이 바뀌었고, 노트북은 7f3a, e5a2, 9a62로 3번이 바뀌었다. 두 쪽이 다 바뀌어 충돌이다">
+<h3>양쪽에서 같은 파일을 다르게 고치면 충돌해요</h3>
+<svg class="dg" viewBox="0 0 400 248" role="img" aria-label="1 다시 이어진 노트북에 순서표 담당이 105번 줄을 준다. 2 앱이 세 줄을 견준다. 마지막 동기화 기록은 7f3a, e5a2, 04bd, 105번 줄은 3d70, e5a2, 04bd로 1번이 바뀌었고, 노트북은 7f3a, e5a2, 9a62로 3번이 바뀌었다. 두 쪽이 다 바뀌어 충돌이다">
 <defs><marker id="ds12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="236" rx="12"/>
 <circle class="box" cx="80" cy="40" r="22"/><use class="ic" href="#i-clipboard-list" x="66" y="26" width="28" height="28"/>
 <circle class="box" cx="320" cy="40" r="22"/><use class="ic" href="#i-laptop" x="306" y="26" width="28" height="28"/>
 <path class="line" d="M108,40 L292,40" marker-end="url(#ds12)"/>
-<text class="chip" x="200" y="24">① 105번 줄</text>
-<text class="small" x="200" y="58">② 앱이 견줘요</text>
+<text class="chip" x="200" y="24">① Dropbox의 105번 줄</text>
+<text class="small" x="200" y="58">② 앱이 세 줄을 비교해요</text>
 <text class="small" x="126" y="88">1번</text><text class="small" x="164" y="88">2번</text><text class="small" x="202" y="88">3번</text>
-<text class="chip" x="60" y="113">같았던 때</text><rect class="box" x="108" y="100" width="36" height="26" rx="5"/><text class="chip" x="126" y="113">7f3a</text><rect class="box" x="146" y="100" width="36" height="26" rx="5"/><text class="chip" x="164" y="113">e5a2</text><rect class="box" x="184" y="100" width="36" height="26" rx="5"/><text class="chip" x="202" y="113">04bd</text>
-<text class="chip" x="60" y="147">105번 줄</text><rect class="new" x="108" y="134" width="36" height="26" rx="5"/><text class="chip" x="126" y="147">3d70</text><rect class="box" x="146" y="134" width="36" height="26" rx="5"/><text class="chip" x="164" y="147">e5a2</text><rect class="box" x="184" y="134" width="36" height="26" rx="5"/><text class="chip" x="202" y="147">04bd</text>
-<text class="chip" x="60" y="181">노트북</text><rect class="box" x="108" y="168" width="36" height="26" rx="5"/><text class="chip" x="126" y="181">7f3a</text><rect class="box" x="146" y="168" width="36" height="26" rx="5"/><text class="chip" x="164" y="181">e5a2</text><rect class="new" x="184" y="168" width="36" height="26" rx="5"/><text class="chip" x="202" y="181">9a62</text>
+<text class="chip" x="60" y="113">동기화 기록</text><rect class="box" x="108" y="100" width="36" height="26" rx="5"/><text class="chip" x="126" y="113">7f3a</text><rect class="box" x="146" y="100" width="36" height="26" rx="5"/><text class="chip" x="164" y="113">e5a2</text><rect class="box" x="184" y="100" width="36" height="26" rx="5"/><text class="chip" x="202" y="113">04bd</text>
+<text class="chip" x="60" y="147">Dropbox</text><rect class="new" x="108" y="134" width="36" height="26" rx="5"/><text class="chip" x="126" y="147">3d70</text><rect class="box" x="146" y="134" width="36" height="26" rx="5"/><text class="chip" x="164" y="147">e5a2</text><rect class="box" x="184" y="134" width="36" height="26" rx="5"/><text class="chip" x="202" y="147">04bd</text>
+<text class="chip" x="60" y="181">현재 노트북</text><rect class="box" x="108" y="168" width="36" height="26" rx="5"/><text class="chip" x="126" y="181">7f3a</text><rect class="box" x="146" y="168" width="36" height="26" rx="5"/><text class="chip" x="164" y="181">e5a2</text><rect class="new" x="184" y="168" width="36" height="26" rx="5"/><text class="chip" x="202" y="181">9a62</text>
 <rect class="bad" x="264" y="112" width="116" height="68" rx="8"/>
 <text class="chip" x="322" y="134">둘 다 바뀜</text>
 <text class="chip" x="322" y="158">= 충돌</text>
 <text class="small" x="200" y="220">제주.mov의 조각 (예시)</text>
 </svg>
 <ol class="steps">
-<li>알아채는 때는 105번 줄을 받은 때예요</li>
-<li>1번은 집에서 3번은 노트북에서 바뀌었어요</li>
-<li>두 쪽이 다 바뀐 상태를 충돌이라 해요</li>
+<li>노트북 앱은 마지막 동기화 기록과 양쪽을 비교해요</li>
+<li>Dropbox에서 받은 105번 줄은 1번이 달라요</li>
+<li>노트북은 같은 파일의 3번이 달라요</li>
 </ol>
-<p class="more">충돌을 가리는 코드까지 공개된 것은 아니고 앱이 세 모습을 견준다는 2020년 구조로 설명했어요 · 참고: <a href="https://dropbox.tech/infrastructure/-testing-our-new-sync-engine">Testing sync at Dropbox (2020)</a></p>
+<p class="more">충돌을 가리는 코드까지 공개된 것은 아니고 앱이 마지막 동기화 기록과 현재 노트북·Dropbox의 파일을 비교한다는 2020년 구조로 설명했어요 · 참고: <a href="https://dropbox.tech/infrastructure/-testing-our-new-sync-engine">Testing sync at Dropbox (2020)</a></p>
 </section>
 </div>
 
@@ -409,8 +412,39 @@ summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 �
 <h2 class="slide-group-title">해결: 섞지 않고 둘 다 남겨요</h2>
 
 <section class="slide">
-<h3>두 수정을 섞어서 합치지는 않아요</h3>
-<svg class="dg" viewBox="0 0 400 270" role="img" aria-label="집 컴퓨터의 조각 3d70, e5a2, 04bd와 노트북의 조각 7f3a, e5a2, 9a62에서 고친 조각만 골라 섞으면 3d70, e5a2, 9a62가 된다. 이 파일은 아무도 만든 적 없고 열어 본 적 없는 파일이다. 이름표는 설명용 예시다">
+<h3>한 장면이 여러 조각에 걸칠 수 있어요</h3>
+<svg class="dg" viewBox="0 0 400 204" role="img" aria-label="12MB 동영상에서 바닷가 장면은 3MB부터 9MB까지 이어진다고 가정한다. 4MB와 8MB에서 파일을 자르면 이 장면의 시작은 1번 조각에, 가운데는 2번 조각에, 끝은 3번 조각에 들어간다. 크기와 장면은 예시다.">
+<rect class="line" x="6" y="6" width="388" height="192" rx="12"/>
+<text class="label center" x="200" y="26">제주.mov의 장면</text>
+<rect class="box" x="32" y="44" width="84" height="38" rx="6"/>
+<rect class="new" x="116" y="44" width="168" height="38" rx="6"/>
+<rect class="box" x="284" y="44" width="84" height="38" rx="6"/>
+<text class="chip" x="74" y="63">공항</text>
+<text class="chip" x="200" y="63">바닷가</text>
+<text class="chip" x="326" y="63">숙소</text>
+<path class="line dash" d="M144,38 V110 M256,38 V110"/>
+<rect class="box" x="32" y="110" width="112" height="40" rx="6"/>
+<rect class="box" x="144" y="110" width="112" height="40" rx="6"/>
+<rect class="box" x="256" y="110" width="112" height="40" rx="6"/>
+<text class="chip" x="88" y="130">1번 조각</text>
+<text class="chip" x="200" y="130">2번 조각</text>
+<text class="chip" x="312" y="130">3번 조각</text>
+<text class="small" x="32" y="172">0</text>
+<text class="small" x="144" y="172">4MB</text>
+<text class="small" x="256" y="172">8MB</text>
+<text class="small" x="368" y="172">12MB</text>
+</svg>
+<ol class="steps">
+<li>Dropbox는 파일을 4MB씩 잘라요</li>
+<li>바닷가 장면은 3MB부터 9MB까지예요 (예시)</li>
+<li>한 장면이 1번부터 3번까지 걸쳐 있어요</li>
+</ol>
+<p class="more">조각을 나누는 기준은 <a href="{{ '/2026/12/16/dropbox-blocks/' | relative_url }}">1편</a>에서 봐요</p>
+</section>
+
+<section class="slide">
+<h3>다른 조각을 고쳐도 자동으로 합치지 않아요</h3>
+<svg class="dg" viewBox="0 0 400 270" role="img" aria-label="집 컴퓨터의 조각 3d70, e5a2, 04bd와 노트북의 조각 7f3a, e5a2, 9a62에서 고친 조각만 골라 섞으면 3d70, e5a2, 9a62가 된다. 바닷가 장면의 앞부분과 끝부분이 서로 다른 편집본에서 온다. 이름표는 설명용 예시다">
 <defs><marker id="ds14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="258" rx="12"/>
 <text class="small" x="182" y="26">1번</text><text class="small" x="220" y="26">2번</text><text class="small" x="258" y="26">3번</text>
@@ -424,19 +458,19 @@ summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 �
 <rect class="bad" x="156" y="164" width="128" height="38" rx="8"/>
 <rect class="box" x="164" y="170" width="36" height="26" rx="5"/><text class="chip" x="182" y="183">3d70</text><rect class="box" x="202" y="170" width="36" height="26" rx="5"/><text class="chip" x="220" y="183">e5a2</text><rect class="box" x="240" y="170" width="36" height="26" rx="5"/><text class="chip" x="258" y="183">9a62</text>
 <circle class="bad" cx="328" cy="183" r="18"/><use class="ic" href="#i-x" x="316" y="171" width="24" height="24"/>
-<text class="alert" x="200" y="236">아무도 만든 적 없는 파일이에요</text>
+<text class="alert" x="200" y="236">한 장면에 두 편집본이 섞여요</text>
 </svg>
 <ol class="steps">
-<li>조각은 파일을 4MB씩 자른 덩어리일 뿐이에요</li>
-<li>섞은 동영상은 안 열릴 수도 있어요</li>
-<li>그래서 Dropbox는 섞지 않고 둘 다 남겨요</li>
+<li>집에선 바닷가 장면의 앞부분을 고쳤어요</li>
+<li>노트북에선 같은 장면의 끝부분을 고쳤어요</li>
+<li>두 조각을 섞으면 장면이 어색해질 수 있어요</li>
 </ol>
-<p class="more">Dropbox는 두 수정을 합치지 않는다고 안내해요 · 섞지 않는 까닭 두 줄은 조각 구조로 풀어 본 설명이에요 · 참고: <a href="https://learn.dropbox.com/self-guided-learning/help-desk-course/common-team-member-challenges">Dropbox Learn: 충돌 사본</a></p>
+<p class="more">Dropbox는 두 수정을 합치지 않는다고 안내해요 · 바닷가 장면은 조각을 섞을 때 생길 수 있는 문제를 보여 주는 예시예요 · 참고: <a href="https://learn.dropbox.com/self-guided-learning/help-desk-course/common-team-member-challenges">Dropbox Learn: 충돌 사본</a></p>
 </section>
 
 <section class="slide">
-<h3>내 파일은 새 이름을 받아 올라가요</h3>
-<svg class="dg" viewBox="0 0 400 352" role="img" aria-label="앞 페이지에 이어지는 순서 그림. 3 노트북 앱이 내 파일에 새 이름을 붙인다. 누가 붙이는지는 공개 자료가 없어 점선으로 그린 가정이다. 4 노트북이 접수 서버에 9a62 조각을 보낸다. 5 노트북이 순서표 담당에게 새 이름의 106번 줄을 적는다. 6 접수 서버가 노트북에 3d70 조각을 준다. 7 노트북의 제주.mov는 105번 줄 모습이 된다">
+<h3>노트북에서 고친 파일은 새 이름으로 올라가요</h3>
+<svg class="dg" viewBox="0 0 400 352" role="img" aria-label="앞 페이지에 이어지는 순서 그림. 3 노트북 앱이 내 파일에 새 이름을 붙인다. 누가 붙이는지는 공개 자료가 없어 점선으로 그린 가정이다. 4 노트북이 접수 서버에 9a62 조각을 보낸다. 5 노트북이 순서표 담당에게 새 이름의 106번 줄을 적는다. 6 접수 서버가 노트북에 3d70 조각을 준다. 7 노트북에 집 컴퓨터에서 고친 제주.mov가 저장된다">
 <defs><marker id="ds15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="340" rx="12"/>
 <circle class="box" cx="76" cy="34" r="22"/><use class="ic" href="#i-laptop" x="62" y="20" width="28" height="28"/>
@@ -455,20 +489,20 @@ summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 �
 <path class="line" d="M212,252 L82,252" marker-end="url(#ds15)"/>
 <text class="chip" x="144" y="239">⑥ 3d70 조각</text>
 <rect class="new" x="12" y="282" width="128" height="44" rx="8"/>
-<text class="chip" x="76" y="296">⑦ 제주.mov는</text>
-<text class="chip" x="76" y="314">105번 모습</text>
+<text class="chip" x="76" y="296">⑦ 제주.mov</text>
+<text class="chip" x="76" y="314">105번 줄</text>
 <circle class="packet" r="5"><animateMotion dur="1.8s" repeatCount="indefinite" path="M76,208 L334,208"/></circle>
 </svg>
 <ol class="steps">
 <li>내가 고친 파일은 106번 줄에 따로 남아요</li>
-<li>제주.mov 이름에는 105번 모습이 와요</li>
+<li>집에서 고친 파일은 제주.mov로 남아요</li>
 <li>집 컴퓨터도 알림을 받고 106번 줄을 받아요</li>
 </ol>
 <p class="more">Dropbox가 충돌 사본을 만든다는 것까지가 도움말의 설명이에요 · 앱과 서버 중 누가 이름을 붙이는지는 공개 자료에서 못 찾아 앱으로 그렸어요 · 조각부터 넣는 순서는 <a href="{{ '/2026/12/16/dropbox-metadata/' | relative_url }}">2편</a> · 참고: <a href="https://help.dropbox.com/organize/conflicted-copy">Dropbox 도움말: 충돌 사본</a></p>
 </section>
 
 <section class="slide">
-<h3>두 파일이 모두 남아서 잃는 게 없어요</h3>
+<h3>두 파일을 비교해서 직접 합쳐요</h3>
 <svg class="dg" viewBox="0 0 400 240" role="img" aria-label="왼쪽은 제주.mov라는 이름의 105번 줄 파일로 집 컴퓨터가 고친 3d70, e5a2, 04bd다. 오른쪽은 제주 (나의 conflicted copy).mov라는 한 개의 새 이름을 가진 106번 줄 파일로 노트북이 고친 7f3a, e5a2, 9a62다. 이름과 번호와 이름표는 설명용 예시다">
 <rect class="line" x="6" y="6" width="190" height="228" rx="12"/><circle class="box" cx="101" cy="44" r="28"/><use class="ic" href="#i-puzzle" x="82" y="25" width="38" height="38"/><rect class="new" x="45" y="84" width="36" height="26" rx="5"/><text class="chip" x="63" y="97">3d70</text><rect class="box" x="83" y="84" width="36" height="26" rx="5"/><text class="chip" x="101" y="97">e5a2</text><rect class="box" x="121" y="84" width="36" height="26" rx="5"/><text class="chip" x="139" y="97">04bd</text><rect class="box" x="19" y="124" width="164" height="48" rx="8"/><text class="chip" x="101" y="148">제주.mov</text><text class="small" x="101" y="196">장부 105번 줄</text><text class="small" x="101" y="216">집 컴퓨터가 고친 것</text>
 <path class="rule" d="M200,12 L200,232"/>
@@ -557,7 +591,7 @@ summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 �
 </div>
 
 <div class="slide-group">
-<h2 class="slide-group-title">정리: 전체 흐름과 대가</h2>
+<h2 class="slide-group-title">복습: 노트북에서만 고쳐 충돌이 없었던 104번 줄</h2>
 
 <section class="slide">
 <h3>노트북이 올리면 장부에 104번 줄이 생겨요</h3>
@@ -597,7 +631,7 @@ summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 �
 
 <section class="slide">
 <h3>집 컴퓨터는 알림을 받고 e5a2만 받아요</h3>
-<svg class="dg" viewBox="0 0 400 420" role="img" aria-label="받는 흐름. 7 바뀐 사실이 순서표 담당 쪽에서 알림 담당에게 전해진다. 이 구간은 가정이라 점선이다. 8 알림 담당이 집 컴퓨터와의 연결을 닫는다. 9 집 컴퓨터가 103번 다음을 묻는다. 10 순서표 담당이 104번 줄을 준다. 11 집 컴퓨터가 접수 서버에 e5a2를 달라고 한다. 12 접수 서버가 e5a2 조각을 준다. 13 집 컴퓨터가 조각을 맞춘다">
+<svg class="dg" viewBox="0 0 400 420" role="img" aria-label="받는 흐름. 7 바뀐 사실이 순서표 담당 쪽에서 알림 서버에 전해진다. 이 구간은 가정이라 점선이다. 8 알림 서버이 집 컴퓨터와의 연결을 닫는다. 9 집 컴퓨터가 103번 다음을 묻는다. 10 순서표 담당이 104번 줄을 준다. 11 집 컴퓨터가 접수 서버에 e5a2를 달라고 한다. 12 접수 서버가 e5a2 조각을 준다. 13 집 컴퓨터가 조각을 맞춘다">
 <defs><marker id="ds13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="408" rx="12"/>
 <circle class="box" cx="52" cy="34" r="22"/><use class="ic" href="#i-clipboard-list" x="38" y="20" width="28" height="28"/>
@@ -605,14 +639,14 @@ summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 �
 <circle class="box" cx="250" cy="34" r="22"/><use class="ic" href="#i-monitor" x="236" y="20" width="28" height="28"/>
 <circle class="box" cx="344" cy="34" r="22"/><use class="ic" href="#i-server" x="330" y="20" width="28" height="28"/>
 <text class="chip" x="52" y="72">순서표 담당</text>
-<text class="chip" x="150" y="72">알림 담당</text>
+<text class="chip" x="150" y="72">알림 서버</text>
 <text class="chip" x="250" y="72">집 컴퓨터</text>
 <text class="chip" x="344" y="72">접수 서버</text>
 <path class="line dash" d="M52,86 L52,408"/><path class="line dash" d="M150,86 L150,408"/><path class="line dash" d="M250,86 L250,408"/><path class="line dash" d="M344,86 L344,408"/>
 <path class="line dash" d="M52,112 L144,112" marker-end="url(#ds13)"/>
 <text class="chip" x="101" y="99">⑦ 바뀜</text>
 <path class="line" d="M150,156 L244,156" marker-end="url(#ds13)"/>
-<text class="chip" x="200" y="143">⑧ 닫기</text>
+<text class="chip" x="200" y="143">⑧ 변경 알림</text>
 <path class="line" d="M250,200 L58,200" marker-end="url(#ds13)"/>
 <text class="chip" x="200" y="187">⑨ 103 다음?</text>
 <path class="line" d="M52,244 L244,244" marker-end="url(#ds13)"/>
@@ -626,9 +660,9 @@ summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 �
 <circle class="packet" r="5"><animateMotion dur="1.6s" repeatCount="indefinite" path="M344,332 L256,332"/></circle>
 </svg>
 <ol class="steps">
-<li>알림은 바뀌었다는 것만 알려요</li>
+<li>알림 서버가 연결을 닫아 변경을 알려요</li>
 <li>무엇이 바뀌었는지는 104번 줄에 있어요</li>
-<li>파일 내용은 e5a2 조각만 옮겨 가요</li>
+<li>집 컴퓨터는 e5a2 조각만 내려받아요</li>
 </ol>
 <p class="more">접수 서버가 조각 보관소에서 꺼내는 단계는 줄였어요 · 점선 ⑦은 공개 자료에 없어 가정으로 그렸어요</p>
 </section>
@@ -644,7 +678,7 @@ summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 �
 <circle class="box" cx="250" cy="30" r="18"/><use class="ic" href="#i-monitor" x="238" y="18" width="24" height="24"/>
 <circle class="box" cx="250" cy="57" r="14"/><use class="ic" href="#i-monitor" x="241" y="48" width="18" height="18"/>
 <circle class="box" cx="250" cy="84" r="18"/><use class="ic" href="#i-monitor" x="238" y="72" width="24" height="24"/>
-<text class="small" x="332" y="56">연결 붙잡기</text>
+<text class="small" x="332" y="56">연결 유지</text>
 <path class="rule" d="M12,110 L388,110"/>
 <rect class="line" x="6" y="114" width="388" height="96" rx="12"/>
 <circle class="box" cx="58" cy="162" r="24"/><use class="ic" href="#i-laptop" x="42" y="146" width="32" height="32"/>
@@ -661,7 +695,7 @@ summary: "Dropbox 앱은 연결을 열어 두고 기다리다가 새 순서표 �
 <text class="small" x="332" y="268">열어서 견주기</text>
 </svg>
 <ol class="steps">
-<li>알림 서버는 기기마다 연결을 붙잡고 있어요</li>
+<li>알림 서버는 기기마다 연결을 유지해요</li>
 <li>Dropbox 앱은 이름표를 계산해야 해요</li>
 <li>두 파일이 남으면 내가 확인해야 해요</li>
 </ol>
