@@ -6,6 +6,7 @@ date: 2026-12-03 22:55:00 +0900
 series: uber
 episode: 4
 summary: "Uber는 앱이 계속 묻는 대신 연결을 열어 두고 서버가 먼저 보내는 RAMEN을 만들었어요. 번호를 붙여 빠진 소식을 다시 보내고, 2022년에는 gRPC로 바꿔 도착 확인을 바로 받게 했어요."
+youtube: tfhYE8KwDbw
 ---
 
 <div class="lesson lesson-hierarchy storybook">

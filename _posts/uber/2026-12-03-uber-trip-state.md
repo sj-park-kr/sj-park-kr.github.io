@@ -6,6 +6,7 @@ date: 2026-12-03 23:00:00 +0900
 series: uber
 episode: 5
 summary: "Uber는 2021년 글에서 운행 기록과 기사 상태를 따로 차례로 바꾸던 구조를, Spanner transaction 하나로 함께 바꾸는 구조로 새로 만들었다고 밝혔어요."
+youtube: np8D11H_h24
 ---
 
 <div class="lesson lesson-hierarchy storybook">

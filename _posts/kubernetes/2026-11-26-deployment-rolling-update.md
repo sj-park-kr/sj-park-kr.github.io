@@ -6,6 +6,7 @@ date: 2026-11-26 22:00:00 +0900
 series: kubernetes
 episode: 3
 summary: "Deployment는 항구의 교대 계획표예요. 버전을 고치면 관제실이 새 묶음을 하나씩 띄우고 옛 묶음을 줄여서 서비스를 멈추지 않고 바꿔요."
+youtube: IVJ8jK4Pw2U
 ---
 
 <div class="lesson lesson-hierarchy storybook">

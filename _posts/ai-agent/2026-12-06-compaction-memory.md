@@ -6,6 +6,7 @@ date: 2026-12-06 09:00:00 +0900
 series: ai-agent
 episode: 8
 summary: "책상(context window)이 차면 조수(LLM)가 옛 기록을 요약 쪽지로 줄여요. 요약에서 빠질 일은 책상 밖 메모 파일(memory)에 적어 두고 필요할 때 다시 읽어요."
+youtube: GZETq9h60BY
 ---
 
 <div class="lesson lesson-hierarchy storybook">

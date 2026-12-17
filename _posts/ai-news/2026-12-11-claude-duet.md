@@ -6,6 +6,7 @@ date: 2026-12-11 22:20:00 +0900
 series: ai-news
 episode: 2
 summary: "Anthropic의 클로드 듀엣(Claude Duet)은 말하기 전에 메일과 일정을 살피고 일을 챙기는 AI 비서예요. 공식 화면으로 구경해요."
+youtube: atyyYvv4QOM
 ---
 
 <div class="lesson lesson-hierarchy storybook">

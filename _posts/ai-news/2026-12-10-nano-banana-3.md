@@ -6,6 +6,7 @@ date: 2026-12-10 22:55:00 +0900
 series: ai-news
 episode: 1
 summary: "구글이 2026년 12월 8일 내놓은 이미지 AI 나노 바나나 3는 그림 전체를 다시 만들지 않고 원하는 곳만 고치는 데 힘을 줬어요. 공식 예시로 구경해요."
+youtube: yAF0ZOXc8Uw
 ---
 
 <div class="lesson lesson-hierarchy storybook">

@@ -6,6 +6,7 @@ date: 2026-12-03 22:30:00 +0900
 series: uber
 episode: 3
 summary: "Uber 안내에 따르면 요청이 오자마자 가장 가까운 기사를 붙이는 대신 몇 초 동안 모은 승객과 기사를 함께 짝지어 모두의 기다림을 줄이려 해요. 지역마다 다를 수 있어요."
+youtube: pWWf7baG2KY
 ---
 
 <div class="lesson lesson-hierarchy storybook">

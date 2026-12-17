@@ -6,6 +6,7 @@ date: 2026-12-16 08:10:00 +0900
 series: dropbox
 episode: 1
 summary: "Dropbox 앱은 파일을 퍼즐 조각처럼 4MB씩 잘라 이름표를 붙여요. 이름표를 견줘서 보관소에 없는 조각만 올려요."
+youtube: pyhkh0JjGqA
 ---
 
 <div class="lesson lesson-hierarchy storybook">

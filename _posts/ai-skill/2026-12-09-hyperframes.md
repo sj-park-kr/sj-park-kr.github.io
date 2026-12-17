@@ -6,6 +6,7 @@ date: 2026-12-09 00:30:00 +0900
 series: ai-skill
 episode: 1
 summary: "HyperFrames(하이퍼프레임) 스킬은 조수(AI)에게 건네는 영상 설명서예요. 조수가 설명서대로 웹 페이지(HTML)를 쓰면 HyperFrames 프로그램이 한 장씩 찍어 영상 파일로 만들어요."
+youtube: UhtCNIOQ1Jw
 ---
 
 <div class="lesson lesson-hierarchy storybook">

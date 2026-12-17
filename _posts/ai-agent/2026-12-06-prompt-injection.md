@@ -7,6 +7,7 @@ series: ai-agent
 episode: 9
 design: night
 summary: "prompt injection은 글로 조수(LLM)를 속이는 일이에요. 속이는 사람은 정보·일·답을 노려요. 방어는 대부분 개발자가 정해요. 쓸 도구를 줄이고 열쇠를 작게 주고 위험한 일은 내가 승인하고 실행은 가둬요."
+youtube: AMDHi3-xzzA
 ---
 
 <div class="lesson lesson-hierarchy storybook">

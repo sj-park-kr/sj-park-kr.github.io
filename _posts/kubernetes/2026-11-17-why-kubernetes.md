@@ -6,6 +6,7 @@ date: 2026-11-17 22:40:00 +0900
 series: kubernetes
 episode: 1
 summary: "쿠버네티스는 여러 배를 지켜보는 항구 관제실이에요. 원하는 상태를 계획표에 적어 두면 서버가 멈춰도 그 상태를 스스로 다시 맞춰요."
+youtube: TJ1mnQbdPaM
 ---
 
 <div class="lesson lesson-hierarchy storybook">

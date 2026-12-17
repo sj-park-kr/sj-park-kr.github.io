@@ -6,6 +6,7 @@ date: 2026-12-05 11:25:00 +0900
 series: ai-agent
 episode: 5
 summary: "심부름꾼(에이전트 프로그램)은 조수(LLM)에게 묻고, 부탁을 실행하고, 결과를 책상(context window)에 올려 다시 물어요. 조수가 부탁 없이 답할 때까지 되풀이하는 것이 agent loop예요."
+youtube: 7BQwcmzKH5g
 ---
 
 <div class="lesson lesson-hierarchy storybook">
