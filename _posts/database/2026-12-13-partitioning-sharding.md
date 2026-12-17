@@ -50,8 +50,8 @@ summary: "파티셔닝은 큰 표를 작게 나누는 일이고, 샤딩은 나�
 <circle class="packet" r="5"><animateMotion dur="1.6s" repeatCount="indefinite" path="M208,56 L292,56"/></circle>
 </svg>
 <ol class="steps">
-<li>손님(브라우저) 주문으로 장부가 커져요 (예시)</li>
-<li>점원의 쓰기가 몰리면 장부지기(DBMS)가 늦어져요</li>
+<li>손님이 주문할 때마다 주문 표에 한 줄씩 쌓여요 (예시)</li>
+<li>주문이 몰리면 장부지기(DBMS)가 기록하는 데 오래 걸려요</li>
 <li>더 큰 서버도 디스크와 성능에는 한계가 있어요</li>
 </ol>
 <p class="more">손님·점원·장부지기 이야기는 <a href="{{ '/2026/12/08/why-database/' | relative_url }}">1편 데이터베이스</a>에서 시작해요 · 참고: <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding">Microsoft: 서버 한 대의 한계</a></p>
@@ -82,7 +82,7 @@ summary: "파티셔닝은 큰 표를 작게 나누는 일이고, 샤딩은 나�
 <path class="rule" d="M12,195 L388,195"/>
 </svg>
 <ol class="steps">
-<li>복제는 사본도 모든 주문을 똑같이 적어요</li>
+<li>복제하면 원본과 사본에 같은 주문이 모두 남아요</li>
 <li>샤딩은 갈라 담아 서버마다 몫이 줄어요 (예시)</li>
 <li>샤딩해도 몫마다 사본을 둘 수 있어요</li>
 </ol>
@@ -111,7 +111,7 @@ summary: "파티셔닝은 큰 표를 작게 나누는 일이고, 샤딩은 나�
 <circle class="packet" r="5"><animateMotion dur="1.6s" repeatCount="indefinite" path="M72,166 L134,166"/></circle>
 </svg>
 <ol class="steps">
-<li>연도로 나눈 하나하나가 파티션이에요 (예시)</li>
+<li>연도별로 나눈 주문 묶음 하나가 파티션이에요 (예시)</li>
 <li>점원은 표 하나처럼 읽고 적어요</li>
 <li>같은 서버라 서버 한 대의 한계는 그대로예요</li>
 </ol>
@@ -119,7 +119,7 @@ summary: "파티셔닝은 큰 표를 작게 나누는 일이고, 샤딩은 나�
 </section>
 
 <section class="slide">
-<h3>연도를 넣어 물으면 그 파티션만 읽어요</h3>
+<h3>조회할 연도를 지정하면 그해의 파티션만 읽어요</h3>
 <svg class="dg" viewBox="0 0 400 242" role="img" aria-label="점원이 2026년 주문을 달라고 하면 장부지기는 2024년과 2025년 파티션을 건너뛰고 2026년 파티션만 읽는다. 연도는 설명용 예시다">
 <defs><marker id="sh4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="230" rx="12"/>
@@ -136,7 +136,7 @@ summary: "파티셔닝은 큰 표를 작게 나누는 일이고, 샤딩은 나�
 <ol class="steps">
 <li>개발자가 점원의 조회에 연도를 넣어요 (예시)</li>
 <li>다른 연도를 안 읽는 게 파티션 프루닝이에요</li>
-<li>연도를 빼면 장부지기가 다 살펴봐요</li>
+<li>연도 조건이 없으면 다른 해의 파티션도 살펴봐요</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/ddl-partitioning.html#DDL-PARTITION-PRUNING">PostgreSQL: 파티션 프루닝</a> · <a href="https://www.postgresql.org/docs/current/ddl-partitioning.html#DDL-PARTITIONING-DECLARATIVE-MAINTENANCE">파티션 삭제</a></p>
 </section>
@@ -164,8 +164,8 @@ summary: "파티셔닝은 큰 표를 작게 나누는 일이고, 샤딩은 나�
 <path class="rule" d="M200,12 L200,304"/>
 </svg>
 <ol class="steps">
-<li>수직 분할은 큰 사진을 덜 읽으려 떼요 (예시)</li>
-<li>번호를 양쪽에 둬야 같은 손님을 이어요</li>
+<li>이름만 자주 읽는다면 용량이 큰 사진 칸을 따로 둬요 (예시)</li>
+<li>손님 번호로 이름과 사진을 다시 짝지어요</li>
 <li>반복을 줄이는 2편 정규화와는 목적이 달라요</li>
 </ol>
 <p class="more">번호로 다시 잇는 법은 <a href="{{ '/2026/12/10/table-key-join/' | relative_url }}">2편 테이블과 키</a>에서 봐요 · DB별 차이는 <a href="{{ '/2026/12/13/which-database/' | relative_url }}">DB별 특징 시리즈</a>에서 봐요 · 참고: <a href="https://learn.microsoft.com/en-us/azure/well-architected/design-guides/partition-data">Microsoft: 수평·수직 분할</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/partitioning-overview.html">MySQL 8.4: 지원하는 분할</a></p>
@@ -205,7 +205,7 @@ summary: "파티셔닝은 큰 표를 작게 나누는 일이고, 샤딩은 나�
 <ol class="steps">
 <li>서버마다 맡은 몫을 샤드라고 해요</li>
 <li>손님 정보와 그 손님 주문은 한 샤드에 둬요 (예시)</li>
-<li>둘은 함께 써서 샤드 안을 파티션하기도 해요</li>
+<li>샤드 안에서도 표를 여러 파티션으로 나눌 수 있어요</li>
 </ol>
 <p class="more">DB별 차이는 DB별 특징 시리즈에서 봐요 · 참고: <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding">Microsoft: 샤딩 패턴</a></p>
 </section>
@@ -240,7 +240,7 @@ summary: "파티셔닝은 큰 표를 작게 나누는 일이고, 샤딩은 나�
 </section>
 
 <section class="slide">
-<h3>손님이 몰리는 핫스팟은 해시로 섞어요</h3>
+<h3>해시로 나누면 새 손님의 주문이 한 서버에 덜 몰려요</h3>
 <svg class="dg" viewBox="0 0 400 476" role="img" aria-label="새로 가입한 298번, 299번, 300번 손님을 두 방식으로 비교한다. 위 번호 구간으로 나누기는 손님 201~300번을 맡은 샤드 3 위에 셋이 모두 쌓인다. 아래 해시는 서버가 3대라 번호를 3으로 나눈 나머지에 따라 샤드 1, 2, 3에 하나씩 간다. 번호와 계산은 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="244" rx="12"/>
 <text class="label center" x="200" y="28">번호 구간으로 나누기</text>
@@ -273,9 +273,9 @@ summary: "파티셔닝은 큰 표를 작게 나누는 일이고, 샤딩은 나�
 <path class="rule" d="M12,255 L388,255"/>
 </svg>
 <ol class="steps">
-<li>새 번호는 늘 커서 한 곳만 바빠요 (핫스팟)</li>
-<li>번호를 계산해 자리를 정하는 게 해시예요</li>
-<li>해시는 이어진 번호가 서버마다 흩어져요 (예시)</li>
+<li>번호 구간으로 나누면 새 손님이 마지막 샤드에 몰려요 (핫스팟)</li>
+<li>해시 방식은 손님 번호로 계산한 값에 따라 서버를 골라요</li>
+<li>298~300번 손님의 주문은 서로 다른 서버로 가요 (예시)</li>
 </ol>
 <p class="more">참고: <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding">Microsoft: 범위·해시 나누기</a> · <a href="https://www.mongodb.com/docs/manual/core/sharding-choose-a-shard-key/">MongoDB: 늘기만 하는 샤드 키</a></p>
 </section>
@@ -313,8 +313,8 @@ summary: "파티셔닝은 큰 표를 작게 나누는 일이고, 샤딩은 나�
 <path class="rule" d="M12,161 L388,161"/>
 </svg>
 <ol class="steps">
-<li>조건에 손님 번호가 있으면 한 곳만 물어요</li>
-<li>없으면 점원이나 DB가 모든 답을 모아요</li>
+<li>손님 번호로 주문을 찾을 때는 샤드 하나만 조회해요</li>
+<li>손님 번호가 없으면 모든 샤드에서 찾은 주문을 모아요</li>
 <li>가장 늦은 샤드의 답까지 기다려요</li>
 </ol>
 <p class="more">참고: <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding">Microsoft: 여러 샤드 조회</a> · <a href="https://www.mongodb.com/docs/manual/core/sharding-choose-a-shard-key/">MongoDB: 모든 샤드에 묻는 조회</a></p>
@@ -348,9 +348,9 @@ summary: "파티셔닝은 큰 표를 작게 나누는 일이고, 샤딩은 나�
 <rect class="kafka" x="246" y="270" width="128" height="28" rx="6"/><text class="chip" x="310" y="284">2 · 서버 2</text>
 </svg>
 <ol class="steps">
-<li>서버가 늘면 나누는 수도 바뀌어요 (예시)</li>
-<li>서버 1은 4번이 나가고 5번이 들어와요</li>
-<li>운영자나 DB 도구가 하는 리밸런싱이에요</li>
+<li>서버가 3대에서 4대로 늘면 손님 번호를 4로 나눠요 (예시)</li>
+<li>1번 서버는 이제 4번 대신 5번 손님을 맡아요</li>
+<li>샤드 사이에 데이터를 다시 나누는 작업이 리밸런싱이에요</li>
 </ol>
 <p class="more">참고: <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding">Microsoft: 적게 옮기는 방법(일관 해싱·가상 파티션)</a> · DB별 차이는 DB별 특징 시리즈에서 봐요</p>
 </section>
@@ -410,8 +410,8 @@ summary: "파티셔닝은 큰 표를 작게 나누는 일이고, 샤딩은 나�
 </svg>
 <ol class="steps">
 <li>조회마다 손님 번호를 넣을 수 있는지 봐요</li>
-<li>5편 트랜잭션은 보통 서버 한 대 안의 일이에요</li>
-<li>지역이 키면 이사 때 앱이나 DB가 데이터를 옮겨요</li>
+<li>한 트랜잭션으로 묶을 데이터는 같은 샤드에 둬요</li>
+<li>지역이 키라면 이사할 때 손님 데이터도 옮겨야 해요</li>
 </ol>
 <p class="more">트랜잭션은 <a href="{{ '/2026/12/13/transaction-acid/' | relative_url }}">5편 트랜잭션과 ACID</a>에서 봐요 · DB별 차이는 <a href="{{ '/2026/12/13/which-database/' | relative_url }}">DB별 특징 시리즈</a>에서 봐요 · 참고: <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding">Microsoft: 샤딩에서 고려할 점</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/xa.html">MySQL 8.4: 서버를 넘는 트랜잭션</a></p>
 </section>

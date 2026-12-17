@@ -5,7 +5,7 @@ description: "데이터베이스(DB)란 무엇이고 왜 필요할까? 변수·�
 date: 2026-12-08 22:30:00 +0900
 series: database
 episode: 1
-summary: "데이터베이스(DB)는 정리해 모은 데이터, 비유하면 가게 장부예요. 점원(앱)은 장부지기(DBMS, 데이터베이스 관리 시스템)에게 부탁해 겹친 주문·중간에 멈춤·잘못된 값에 대비해요."
+summary: "데이터베이스(DB)는 주문이나 재고 같은 데이터를 정리해 둔 가게 장부예요. 점원(앱)이 주문을 받으면 장부지기(DBMS, 데이터베이스 관리 시스템)가 주문을 기록하고 재고를 갱신해요."
 youtube: m5Sgk8zg-Ds
 ---
 
@@ -55,13 +55,13 @@ youtube: m5Sgk8zg-Ds
 <path class="rule" d="M12,153 L388,153"/></svg>
 <ol class="steps">
 <li>점원(서버 앱)의 변수는 메모리에만 있어요</li>
-<li>코드를 고치거나 앱이 죽으면 다시 켜게 돼요</li>
+<li>코드를 고쳐 앱을 다시 켜도 변수는 비어요</li>
 <li>그래서 꺼도 남는 곳(디스크)에 적어야 해요</li>
 </ol>
 </section>
 
 <section class="slide">
-<h3>파일 하나를 같이 고치면 서로 덮어써요</h3>
+<h3>같은 파일을 고치면 한 점원의 계산이 덮어써져요</h3>
 <svg class="dg" viewBox="0 0 400 362" role="img" aria-label="우산 재고 5가 적힌 파일 하나를 점원 A와 점원 B가 함께 쓰고, 두 점원이 우산을 1개씩 판다. 1 A가 파일에서 5를 읽고 2 B도 5를 읽고 3 A가 4를 적고 4 B도 4를 적는다. 재고는 3이어야 하는데 파일에는 4가 남는다. 숫자는 설명용 예시다">
 <defs><marker id="db1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="350" rx="12"/>
@@ -80,7 +80,7 @@ youtube: m5Sgk8zg-Ds
 </svg>
 <ol class="steps">
 <li>손님 둘의 주문이 거의 동시에 온 상황이에요</li>
-<li>점원 B는 A가 고치기 전 숫자로 계산해요 (예시)</li>
+<li>두 점원 모두 재고 5개에서 1개를 빼고 4개를 적어요 (예시)</li>
 <li>한 명씩 고치게 하는 코드를 직접 짜야 해요</li>
 </ol>
 </section>
@@ -123,7 +123,7 @@ youtube: m5Sgk8zg-Ds
 </section>
 
 <section class="slide">
-<h3>손님의 주문은 점원을 거쳐 장부에 닿아요</h3>
+<h3>손님이 주문하면 점원이 장부에 기록을 요청해요</h3>
 <svg class="dg" viewBox="0 0 400 352" role="img" aria-label="1 손님의 브라우저가 서버 앱인 점원에게 HTTP로 주문하고 2 점원이 장부지기인 DBMS에게 SQL로 적어 달라고 하고 3 장부지기가 장부인 데이터베이스에 적고 4 장부지기가 점원에게 적었다고 답하고 5 점원이 손님에게 주문 완료를 알려 주는 순서 그림">
 <defs><marker id="db3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="340" rx="12"/>
@@ -143,7 +143,7 @@ youtube: m5Sgk8zg-Ds
 </svg>
 <ol class="steps">
 <li>보통 브라우저는 장부지기에게 직접 말하지 않아요</li>
-<li>점원이 로그인한 손님인지 확인하고 부탁해요</li>
+<li>점원이 손님의 로그인을 확인하고 주문 저장을 요청해요</li>
 </ol>
 <p class="more">브라우저와 서버가 말하는 법은 <a href="{{ '/2026/11/18/http-request-response/' | relative_url }}">네트워크 HTTP 편</a>에서 봐요</p>
 </section>
@@ -171,7 +171,7 @@ youtube: m5Sgk8zg-Ds
 </svg>
 <ol class="steps">
 <li>SQL은 데이터베이스에 부탁하는 언어예요</li>
-<li>찾는 방법은 장부지기가 정해서 5를 줘요 (예시)</li>
+<li>장부지기가 우산을 찾아 재고가 5개라고 알려 줘요 (예시)</li>
 <li>장부 속 데이터는 표(테이블)로 정리해요</li>
 </ol>
 <p class="more">표와 키는 2편, 빨리 찾는 법은 3·4편에서 다뤄요 · 참고: <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/introduction-to-oracle-database.html">Oracle: SQL은 원하는 결과를 말해요</a></p>
@@ -205,9 +205,9 @@ youtube: m5Sgk8zg-Ds
 <rect class="new" x="278" y="274" width="106" height="56" rx="8"/><text class="chip" x="331" y="297">재고 5→4→3</text><text class="chip" x="331" y="319">맞아요</text>
 <path class="rule" d="M12,198 L388,198"/></svg>
 <ol class="steps">
-<li>숫자를 정해 주면 DB를 써도 덮어쓸 수 있어요</li>
-<li>빼 달라면 ①이 끝난 뒤에 ②를 빼요 (예시)</li>
-<li>설정에 따라 ②가 오류를 받아 다시 부탁해요</li>
+<li>두 점원이 모두 4개로 바꿔 달라고 하면 4개가 남아요</li>
+<li>DB가 5개에서 두 번 빼면 3개가 남아요 (예시)</li>
+<li>설정에 따라 두 번째 점원은 오류를 받고 다시 요청해요</li>
 </ol>
 <p class="more">읽은 뒤 계산해야 할 때의 방법은 <a href="{{ '/2026/12/13/isolation-lock/' | relative_url }}">6편</a>에서 다뤄요 · 참고: <a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL: 같은 줄을 함께 고칠 때(기본 격리 수준)</a></p>
 </section>
@@ -241,7 +241,7 @@ youtube: m5Sgk8zg-Ds
 <ol class="steps">
 <li>함께 성공해야 할 일의 묶음이 트랜잭션이에요</li>
 <li>점원이 장부지기에게 시작과 끝을 말해요</li>
-<li>끝을 말하기 전에 점원이 죽으면 취소돼요</li>
+<li>점원 앱이 확정 전에 꺼지면 장부지기가 변경을 취소해요</li>
 </ol>
 <p class="more">자세한 약속(ACID)은 <a href="{{ '/2026/12/13/transaction-acid/' | relative_url }}">5편</a>에서 다뤄요 · 참고: <a href="https://www.postgresql.org/docs/current/tutorial-transactions.html">PostgreSQL: 트랜잭션</a></p>
 </section>
@@ -319,9 +319,9 @@ youtube: m5Sgk8zg-Ds
 <text class="big" x="328" y="274">백업</text><text class="chip" x="328" y="294">주문이 있음</text>
 <path class="rule" d="M12,156 L388,156"/></svg>
 <ol class="steps">
-<li>복제는 서버가 멈출 때를 대비해 따라 적어요</li>
+<li>원본에서 주문을 지우면 사본에서도 그 주문이 지워져요</li>
 <li>백업을 복원하면 지운 주문을 되찾을 수 있어요</li>
-<li>백업 뒤에 적은 주문은 그 백업에 없어요</li>
+<li>백업을 만든 뒤에 들어온 주문은 거기서 복원할 수 없어요</li>
 </ol>
 <p class="more">복제와 장애 복구는 <a href="{{ '/2026/12/13/replication-failover/' | relative_url }}">7편</a>에서 다뤄요 · 참고: <a href="https://www.postgresql.org/docs/current/backup.html">PostgreSQL: 백업과 복원</a></p>
 </section>

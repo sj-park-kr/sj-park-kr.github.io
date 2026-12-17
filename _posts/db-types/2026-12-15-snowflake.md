@@ -5,7 +5,7 @@ description: "클라우드 데이터 웨어하우스 Snowflake(스노우플레�
 date: 2026-12-15 20:00:00 +0900
 series: db-types
 episode: 16
-summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부지기를 빌려 쓰는 분석 장부지기예요. 켜 둔 시간만큼 값을 내서 놀려 두면 비용이 새요."
+summary: "Snowflake(스노우플레이크)는 여러 팀이 같은 장부를 보면서 계산용 컴퓨터는 따로 빌려 쓰는 분석 서비스예요. 계산을 마친 뒤에도 컴퓨터를 켜 두면 요금이 나와요."
 ---
 
 <div class="lesson lesson-hierarchy storybook">
@@ -28,7 +28,7 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 <h2 class="slide-group-title">문제: 합계가 몰리면 서로 기다려요</h2>
 
 <section class="slide">
-<h3>장부지기 하나에 큰 물음이 몰리면 서로 기다려요</h3>
+<h3>여러 팀의 매출 집계가 한 컴퓨터에 몰리면 밀려요</h3>
 <svg class="dg" viewBox="0 0 400 240" role="img" aria-label="영업 점원과 재무 점원이 줄을 서서 기다리고, 맨 앞의 마케팅 점원이 장부지기 하나에게 물음을 보내 답을 받는다. 장부지기 하나가 장부를 읽어 답한다. 줄 선 점원은 차례를 기다린다">
 <defs><marker id="sn1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="228" rx="12"/>
@@ -44,9 +44,9 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 <circle class="new" cx="300" cy="186" r="20"/><use class="ic" href="#i-book-open" x="286" y="172" width="28" height="28"/><text class="chip" x="300" y="224">장부</text>
 </svg>
 <ol class="steps">
-<li>점원(앱)이 SQL(물음 적는 말)로 매출 합계를 물어요</li>
-<li>장부지기(물음에 답하는 컴퓨터) 하나가 다 받아 줄이 길어져요</li>
-<li>월말 결산(한 달 매출 정리) 때문에 마케팅이 늦어져요 (예시)</li>
+<li>점원(앱)이 SQL로 매출 합계를 요청해요</li>
+<li>한 컴퓨터가 모든 요청을 처리하니 대기 시간이 길어져요</li>
+<li>월말 결산이 끝날 때까지 마케팅 팀의 집계가 밀려요 (예시)</li>
 </ol>
 <p class="more">장부와 장부지기가 뭔지는 <a href="{{ '/2026/12/08/why-database/' | relative_url }}">데이터베이스 1편</a>에서 봐요 · 합계와 통계를 내는 일(분석)에 맞춘 장부지기는 <a href="{{ '/2026/12/14/clickhouse/' | relative_url }}">10편</a></p>
 </section>
@@ -92,7 +92,7 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 <h2 class="slide-group-title">구조: 장부는 하나, 장부지기는 빌려 써요</h2>
 
 <section class="slide">
-<h3>Snowflake는 저장·계산을 나눠 안 기다려요</h3>
+<h3>같은 장부를 팀마다 따로 집계할 수 있어요</h3>
 <svg class="dg" viewBox="0 0 400 372" role="img" aria-label="마케팅 점원과 재무 점원이 각자의 장부지기에게 물음을 보내고 답을 받는다. 장부지기 A와 장부지기 B는 각각 컴퓨터 3대를 묶은 가상 웨어하우스이고 계산을 맡는다. 두 장부지기는 Snowflake의 하나뿐인 장부를 각자 읽는다. 장부는 저장을 맡는다">
 <defs><marker id="sn2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="360" rx="12"/>
@@ -118,8 +118,8 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 <image href="{{ '/assets/images/db/snowflake.png' | relative_url }}" x="92" y="337" width="22" height="22" preserveAspectRatio="xMidYMid meet"/><text class="chip" x="240" y="352">Snowflake의 장부(저장)</text>
 </svg>
 <ol class="steps">
-<li>장부지기 = 가상 웨어하우스 = 컴퓨터 묶음이에요</li>
-<li>가상은 사지 않고 켜고 끄는 컴퓨터라는 뜻이에요</li>
+<li>계산을 맡는 컴퓨터 묶음을 가상 웨어하우스라고 해요</li>
+<li>각 팀은 필요할 때 자기 웨어하우스를 켜서 써요</li>
 <li>Snowflake(스노우플레이크)는 클라우드 데이터 웨어하우스예요</li>
 </ol>
 <p class="more">참고: <a href="https://docs.snowflake.com/en/user-guide/intro-key-concepts">Snowflake 핵심 개념: 저장·계산</a> · <a href="https://docs.snowflake.com/en/user-guide/warehouses-overview">가상 웨어하우스 개요</a></p>
@@ -137,9 +137,9 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 <text class="chip" x="54" y="226">Large</text><rect class="kafka" x="100" y="208" width="224" height="26" rx="6"/><text class="chip" x="342" y="226">8</text>
 </svg>
 <ol class="steps">
-<li>크레딧은 Snowflake에 내는 이용 단위예요</li>
-<li>복잡한 물음엔 큰 크기가 맞아요</li>
-<li>작은 물음은 큰 크기여도 별 차이 없어요</li>
+<li>크레딧은 컴퓨터를 얼마나 썼는지 재는 단위예요</li>
+<li>복잡한 계산은 큰 웨어하우스에서 더 빨라질 수 있어요</li>
+<li>간단한 조회는 크기를 키워도 빨라지지 않을 수 있어요</li>
 </ol>
 <p class="more">표는 Gen1 표준 웨어하우스 기준이고 Gen2는 소비량이 달라요 · 2026-12-15 확인 · 참고: <a href="https://docs.snowflake.com/en/user-guide/warehouses-overview">가상 웨어하우스 개요</a> · <a href="https://docs.snowflake.com/en/user-guide/warehouses-considerations">크기 고르기</a></p>
 </section>
@@ -163,7 +163,7 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 <text class="small" x="200" y="208">칸 길이는 설명용 예시예요</text>
 </svg>
 <ol class="steps">
-<li>회사는 켜진 시간만큼 초 단위로 내요 (최소 60초)</li>
+<li>켤 때마다 최소 60초분을 내고 그 뒤에는 초 단위로 내요</li>
 <li>쉬는 시간이 10분(기본)이면 저절로 꺼져요</li>
 <li>장부 보관료는 저장 용량으로 따로 내요</li>
 </ol>
@@ -191,7 +191,7 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 </svg>
 <ol class="steps">
 <li>장부 속 표는 알아서 조각(마이크로 파티션)으로 나뉘어요</li>
-<li>열은 날짜·금액처럼 세로 한 칸, 줄은 가로 한 건이에요</li>
+<li>열은 날짜·금액 같은 항목이고 한 줄은 주문 한 건이에요</li>
 <li>열끼리 모아 두면 필요한 열만 읽어요</li>
 </ol>
 <p class="more">조각 하나는 압축하기 전 50~500MB예요(압축은 파일을 작게 줄이는 일) · 2026-12-15 확인 · 참고: <a href="https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions">마이크로 파티션</a></p>
@@ -216,8 +216,8 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 <text class="chip" x="326" y="238">읽음</text>
 </svg>
 <ol class="steps">
-<li>조각마다 열의 값 범위를 메모(메타데이터)해 둬요</li>
-<li>물음과 안 맞는 조각은 읽지 않아요 (프루닝)</li>
+<li>조각마다 각 열의 최솟값과 최댓값을 기록해요</li>
+<li>조회할 날짜가 범위 밖이면 그 조각은 건너뛰어요 (프루닝)</li>
 <li>조각 3개 중 1개만 읽어요 (예시)</li>
 </ol>
 <p class="more">참고: <a href="https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions">마이크로 파티션: 메타데이터와 프루닝</a></p>
@@ -252,7 +252,7 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 </svg>
 <ol class="steps">
 <li>Time Travel(옛 장부 읽기) 기본 기간은 1일이에요</li>
-<li>관리자는 유료 상위 등급(Enterprise)에서 90일로 늘려요</li>
+<li>Enterprise 등급은 최대 90일까지 보관해요</li>
 <li>UNDROP(되살리기 명령)으로 지운 표를 되살려요</li>
 </ol>
 <p class="more">5분 전은 AT(OFFSET =&gt; -60*5)로 물어요 · 길게 보관할수록 저장 비용이 늘어요 · 2026-12-15 확인 · 참고: <a href="https://docs.snowflake.com/en/user-guide/data-time-travel">Time Travel</a> · <a href="https://docs.snowflake.com/en/user-guide/data-failsafe">Fail-safe</a> · <a href="https://docs.snowflake.com/en/user-guide/intro-editions">에디션(요금 등급)</a></p>
@@ -286,7 +286,7 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 </svg>
 <ol class="steps">
 <li>관리자가 CLONE 명령으로 복사해요 (zero-copy 클론)</li>
-<li>독립이라 복사본을 고쳐도 원본은 그대로예요</li>
+<li>복사본에서 값을 바꿔도 원본에는 반영되지 않아요</li>
 <li>고치기 전엔 저장 공간이 안 늘고 고친 만큼 늘어요</li>
 </ol>
 <p class="more">지난 시점의 장부를 복사할 수도 있어요 · 2026-12-15 확인 · 참고: <a href="https://docs.snowflake.com/en/sql-reference/sql/create-clone">CREATE … CLONE</a></p>
@@ -310,7 +310,7 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 <ol class="steps">
 <li>셋 다 합계와 통계에 맞춘 분석 장부지기예요</li>
 <li>Snowflake는 팀마다 장부지기를 빌려 쓴 만큼 내요</li>
-<li>클라우드(인터넷 위 남의 컴퓨터)에서만 돌아 내 서버엔 못 깔아요</li>
+<li>클라우드 서비스라서 내 서버에 직접 설치할 수 없어요</li>
 </ol>
 <p class="more">ClickHouse에도 저장과 계산을 나눈 클라우드판이 있어요 · ClickHouse는 <a href="{{ '/2026/12/14/clickhouse/' | relative_url }}">10편</a> · DuckDB는 <a href="{{ '/2026/12/14/duckdb/' | relative_url }}">11편</a> · 참고: <a href="https://clickhouse.com/docs/cloud/reference/shared-merge-tree">ClickHouse Cloud: SharedMergeTree</a></p>
 </section>
@@ -334,8 +334,8 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 <path class="rule" d="M12,82 L388,82"/><path class="rule" d="M12,160 L388,160"/>
 </svg>
 <ol class="steps">
-<li>큰 물음 하나는 크기를 올려 풀어요</li>
-<li>서로 밀리면 팀마다 장부지기를 따로 둬요</li>
+<li>집계 하나가 오래 걸리면 웨어하우스 크기를 늘려요</li>
+<li>여러 팀의 요청이 겹치면 팀마다 웨어하우스를 따로 둬요</li>
 <li>다중 클러스터는 같은 크기 장부지기를 더 켜는 기능이에요</li>
 </ol>
 <p class="more">2026-12-15 확인 · 참고: <a href="https://docs.snowflake.com/en/user-guide/warehouses-considerations">웨어하우스 고려사항</a> · <a href="https://docs.snowflake.com/en/user-guide/warehouses-multicluster">다중 클러스터</a></p>
@@ -352,7 +352,7 @@ summary: "Snowflake(스노우플레이크)는 장부는 하나만 두고 장부�
 </svg>
 <ol class="steps">
 <li>리소스 모니터(사용량 감시 기능)로 크레딧 상한을 걸어요</li>
-<li>일반 표는 열끼리 모아 큰 합계에 맞아요</li>
+<li>일반 표는 열별로 저장해서 대량 집계에 맞아요</li>
 <li>한 건씩 읽고 쓰는 표는 하이브리드 표가 따로 있어요</li>
 </ol>
 <p class="more">2026-12-15 확인 · 참고: <a href="https://docs.snowflake.com/en/user-guide/resource-monitors">리소스 모니터</a> · <a href="https://docs.snowflake.com/en/user-guide/tables-hybrid">하이브리드 표</a></p>

@@ -5,7 +5,7 @@ description: "PostgreSQL(포스트그레SQL)이란 무엇이고 어떤 특징이
 date: 2026-12-13 21:00:00 +0900
 series: db-types
 episode: 2
-summary: "PostgreSQL(포스트그레SQL)은 오픈소스 관계형 DB예요. 고칠 때 옛 줄을 남겨 읽는 쪽을 막지 않고, jsonb와 확장으로 표 장부 하나가 하는 일을 넓혀요."
+summary: "PostgreSQL(포스트그레SQL)은 오픈소스 관계형 DB예요. 값을 고칠 때 이전 값도 남겨서 다른 점원이 계속 읽을 수 있어요. jsonb 칸에는 상품별 특징을 담고 확장 기능을 설치하면 위치나 뜻으로 검색할 수 있어요."
 ---
 
 <div class="lesson lesson-hierarchy storybook">
@@ -27,7 +27,7 @@ summary: "PostgreSQL(포스트그레SQL)은 오픈소스 관계형 DB예요. 고
 </svg>
 
 <div class="slide-group">
-<h2 class="slide-group-title">문제: 함께 쓰고 담기가 까다로워요</h2>
+<h2 class="slide-group-title">문제: 장부를 함께 쓰고 상품별 특징을 적으려면?</h2>
 
 <section class="slide">
 <h3>장부를 통째로 잠그면 다들 기다려요</h3>
@@ -45,7 +45,7 @@ summary: "PostgreSQL(포스트그레SQL)은 오픈소스 관계형 DB예요. 고
 <path class="line dash" d="M88,226 L214,182"/><text class="alert" x="224" y="178">✕</text><text class="chip" x="192" y="226">③ 점원 3이 기다려요</text>
 </svg>
 <ol class="steps">
-<li>단순하게 통째로 잠근다고 해 봐요</li>
+<li>점원 한 명이 값을 고치려고 장부 전체를 잠가요</li>
 <li>읽기만 할 점원도 기다려야 해요</li>
 </ol>
 </section>
@@ -70,7 +70,7 @@ summary: "PostgreSQL(포스트그레SQL)은 오픈소스 관계형 DB예요. 고
 </svg>
 <ol class="steps">
 <li>상품마다 적을 것이 달라요 (예시)</li>
-<li>새 종류를 팔 때마다 칸을 또 더해요</li>
+<li>새 상품에 다른 특징이 있으면 칸을 더 만들어야 해요</li>
 </ol>
 </section>
 
@@ -124,7 +124,7 @@ summary: "PostgreSQL(포스트그레SQL)은 오픈소스 관계형 DB예요. 고
 </svg>
 <ol class="steps">
 <li>연결은 앱과 장부지기를 잇는 통로예요</li>
-<li>연결마다 일꾼(프로세스)이 새로 떠요</li>
+<li>앱이 연결할 때마다 일꾼(프로세스)이 하나 생겨요</li>
 <li>일꾼이 많을수록 메모리를 더 써요</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/connect-estab.html">PostgreSQL: 연결이 만들어지는 과정</a></p>
@@ -184,7 +184,7 @@ summary: "PostgreSQL(포스트그레SQL)은 오픈소스 관계형 DB예요. 고
 <ol class="steps">
 <li>읽기만 하는 점원 2는 안 기다려요 (예시)</li>
 <li>확정(COMMIT) 전의 새 값은 안 보여요</li>
-<li>확정 뒤에 물으면 새 값이 보여요</li>
+<li>점원 2가 확정 뒤에 다시 조회하면 새 값이 보여요</li>
 </ol>
 <p class="more">기본 격리 수준(Read Committed) 기준이고 다른 수준은 <a href="{{ '/2026/12/13/isolation-lock/' | relative_url }}">데이터베이스 6편</a>에서 봐요 · 참고: <a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL: 트랜잭션 격리</a></p>
 </section>
@@ -197,7 +197,7 @@ summary: "PostgreSQL(포스트그레SQL)은 오픈소스 관계형 DB예요. 고
 </div>
 
 <section class="slide">
-<h3>아무도 더 안 읽는 옛 줄은 치워요</h3>
+<h3>더는 읽을 사람이 없는 옛 줄은 치워요</h3>
 <svg class="dg" viewBox="0 0 400 268" role="img" aria-label="위아래 비교. 청소 전에는 아무도 더 안 읽는 옛 줄 우산 9,000원과 새 줄 우산 8,000원이 있다. autovacuum이 옛 줄을 치우면 그 자리가 빈자리가 되고 우산 8,000원은 남는다. 다음에 적는 줄이 빈자리를 쓴다. 가격은 설명용 예시다">
 <defs><marker id="pg8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="110" rx="12"/>
@@ -223,10 +223,10 @@ summary: "PostgreSQL(포스트그레SQL)은 오픈소스 관계형 DB예요. 고
 </div>
 
 <div class="slide-group">
-<h2 class="slide-group-title">넓히기: 장부 하나로 더 많이 해요</h2>
+<h2 class="slide-group-title">확장: 상품별 특징을 담고 위치나 뜻으로 찾아요</h2>
 
 <section class="slide">
-<h3>jsonb 칸에는 모양이 달라도 담겨요</h3>
+<h3>jsonb 칸에는 상품마다 다른 특징을 담아요</h3>
 <svg class="dg" viewBox="0 0 400 226" role="img" aria-label="상품 표에 상품, 가격, 추가 정보 칸이 있다. 추가 정보 칸에 우산은 색 파랑, 장화는 크기 250, 컵은 용량 300ml를 담는다. 값은 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="214" rx="12"/>
 <text class="small" x="56" y="32">상품</text><text class="small" x="150" y="32">가격</text><text class="small" x="292" y="32">추가 정보 (jsonb)</text>
@@ -236,7 +236,7 @@ summary: "PostgreSQL(포스트그레SQL)은 오픈소스 관계형 DB예요. 고
 <text class="small" x="200" y="208">빈칸을 만들지 않아요</text>
 </svg>
 <ol class="steps">
-<li>jsonb는 '이름: 값' 글(JSON)을 담는 칸이에요</li>
+<li>jsonb 칸에는 이름과 값을 짝지은 JSON을 담아요</li>
 <li>상품마다 다른 값을 여기에 담아요 (예시)</li>
 <li>칸 안의 값으로도 찾을 수 있어요</li>
 </ol>
@@ -244,7 +244,7 @@ summary: "PostgreSQL(포스트그레SQL)은 오픈소스 관계형 DB예요. 고
 </section>
 
 <section class="slide">
-<h3>확장을 붙이면 새로운 찾기도 해요</h3>
+<h3>확장 기능을 더하면 위치나 뜻으로 찾아요</h3>
 <svg class="dg" viewBox="0 0 400 300" role="img" aria-label="장부지기 PostgreSQL에 확장 두 가지를 붙인다. PostGIS를 붙이면 집에서 가까운 가게를 찾고, pgvector를 붙이면 비를 막는 것이라는 말과 뜻이 비슷한 상품인 우산을 찾는다. 예는 설명용이다">
 <defs><marker id="pg6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="288" rx="12"/>
@@ -283,8 +283,8 @@ summary: "PostgreSQL(포스트그레SQL)은 오픈소스 관계형 DB예요. 고
 <path class="rule" d="M200,12 L200,242"/>
 </svg>
 <ol class="steps">
-<li>보통의 웹 서비스는 첫 장부로 무난해요</li>
-<li>부족한 일이 생기면 다른 장부를 더해요</li>
+<li>웹 서비스의 첫 장부로 PostgreSQL을 쓸 만해요</li>
+<li>처리하기 어려운 일이 생기면 그 일에 맞는 DB를 더해요</li>
 </ol>
 <p class="more">MySQL과의 차이는 다음 편에서 다룰 거예요 · 장부 종류 비교는 <a href="{{ '/2026/12/13/which-database/' | relative_url }}">1편</a>에서 봐요</p>
 </section>

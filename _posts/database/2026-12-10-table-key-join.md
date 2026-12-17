@@ -59,7 +59,7 @@ summary: "장부(데이터베이스)에는 손님·상품·주문을 표로 나�
 <ol class="steps">
 <li>민지가 이사해 점원이 102번 줄만 고쳤어요</li>
 <li>장부지기(DBMS)는 어느 쪽이 맞는지 몰라요</li>
-<li>한 줄이라도 안 고치면 주소가 갈려요</li>
+<li>101번 주문에는 민지의 옛 주소가 남아요</li>
 </ol>
 </section>
 </div>
@@ -84,7 +84,7 @@ summary: "장부(데이터베이스)에는 손님·상품·주문을 표로 나�
 <ol class="steps">
 <li>표(테이블) 하나에는 한 종류만 담아요</li>
 <li>민지의 주소는 이제 한 곳에만 있어요</li>
-<li>이렇게 반복을 줄여 나누는 게 정규화예요</li>
+<li>중복을 줄이려고 표를 나누는 게 정규화예요</li>
 </ol>
 <p class="more">참고: <a href="https://learn.microsoft.com/en-us/previous-versions/troubleshoot/microsoft-365/microsoft-365-apps/access/database-normalization-description">Microsoft: 데이터베이스 정규화</a></p>
 </section>
@@ -113,8 +113,8 @@ summary: "장부(데이터베이스)에는 손님·상품·주문을 표로 나�
 <text class="chip" x="220" y="317">3</text><text class="chip" x="280" y="317">민지</text><text class="chip" x="346" y="317">인천</text>
 <path class="rule" d="M12,172 L388,172"/></svg>
 <ol class="steps">
-<li>줄 하나를 짚는 번호를 기본 키라고 해요</li>
-<li>개발자가 정하면 겹치거나 빈 번호는 거절돼요</li>
+<li>이 표에서는 손님을 한 명씩 구별하는 번호가 기본 키예요</li>
+<li>장부지기는 번호가 없거나 겹치는 손님을 등록하지 않아요</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS">PostgreSQL: 기본 키(primary key)</a></p>
 </section>
@@ -168,8 +168,8 @@ summary: "장부(데이터베이스)에는 손님·상품·주문을 표로 나�
 <path class="rule" d="M12,164 L388,164"/></svg>
 <ol class="steps">
 <li>주문의 손님 번호를 외래 키로 등록했어요</li>
-<li>1번을 쓰는 주문이 있어 지우기를 거절해요</li>
-<li>주문까지 지우게 설정하면 달라져요</li>
+<li>1번 손님의 주문이 남아 있어 손님을 지울 수 없어요</li>
+<li>설정에 따라 손님을 지울 때 주문도 함께 지워져요</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK">PostgreSQL: 지울 때의 동작(ON DELETE)</a></p>
 </section>
@@ -196,7 +196,7 @@ summary: "장부(데이터베이스)에는 손님·상품·주문을 표로 나�
 <text class="small" x="106" y="188">← 가리켜요</text><text class="small" x="294" y="188">가리켜요 →</text><text class="small" x="200" y="206">산 상품 하나가 한 줄</text>
 </svg>
 <ol class="steps">
-<li>새 주문 104는 장화와 우산을 함께 샀어요 (예시)</li>
+<li>104번 주문에는 장화와 우산이 함께 들어 있어요 (예시)</li>
 <li>상품이 늘면 칸이 아니라 줄이 늘어요</li>
 <li>두 표를 잇는 이런 표가 연결 표예요</li>
 </ol>
@@ -229,7 +229,7 @@ summary: "장부(데이터베이스)에는 손님·상품·주문을 표로 나�
 </section>
 
 <section class="slide">
-<h3>짝 없는 손님까지 보려면 LEFT JOIN이에요</h3>
+<h3>LEFT JOIN은 주문 없는 손님까지 보여 줘요</h3>
 <svg class="dg" viewBox="0 0 400 356" role="img" aria-label="손님 민지, 준호, 서아 중 서아는 주문한 적이 없다. 위 JOIN 결과는 민지 101, 민지 102, 준호 103 세 줄이고 서아는 빠진다. 아래 손님 표를 왼쪽에 둔 LEFT JOIN 결과는 같은 세 줄에 서아 줄이 더 있고 주문 칸은 비어 있다. 이름은 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="168" rx="12"/>
 <text class="label center" x="200" y="28">JOIN: 짝이 있는 줄만</text>
@@ -245,7 +245,7 @@ summary: "장부(데이터베이스)에는 손님·상품·주문을 표로 나�
 <ol class="steps">
 <li>손님 표를 먼저 적고 LEFT JOIN을 부탁해요</li>
 <li>먼저 적은 손님 표는 한 줄도 안 빠져요</li>
-<li>짝 없는 주문 칸은 NULL(값 없음)이에요</li>
+<li>주문한 적 없는 서아의 주문 칸에는 NULL(값 없음)이 나와요</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/tutorial-join.html">PostgreSQL: LEFT OUTER JOIN</a></p>
 </section>
@@ -256,12 +256,12 @@ summary: "장부(데이터베이스)에는 손님·상품·주문을 표로 나�
 
 <section class="slide">
 <h3>이럴 때 나눠요, 이럴 땐 한 표에 둬요</h3>
-<svg class="dg" viewBox="0 0 400 220" role="img" aria-label="왼쪽 표를 나누는 경우는 손님 한 명에 주문 여럿, 주문 하나에 상품 여럿, 여러 주문이 산 상품이다. 오른쪽 한 표에 두는 경우는 손님의 이름과 주소, 상품의 이름과 지금 가격, 주문의 날짜와 상태다">
+<svg class="dg" viewBox="0 0 400 220" role="img" aria-label="왼쪽 표를 나누는 경우는 손님 한 명에 주문 여럿, 주문 하나에 상품 여럿, 여러 주문에 담긴 상품이다. 오른쪽 한 표에 두는 경우는 손님의 이름과 주소, 상품의 이름과 지금 가격, 주문의 날짜와 상태다">
 <rect class="line" x="6" y="6" width="190" height="208" rx="12"/>
 <text class="label center" x="101" y="32">표를 나눠요</text>
 <rect class="new" x="18" y="50" width="166" height="42" rx="8"/><text class="chip" x="101" y="76">손님 1명에 주문 여럿</text>
 <rect class="new" x="18" y="102" width="166" height="42" rx="8"/><text class="chip" x="101" y="128">주문 1건에 상품 여럿</text>
-<rect class="new" x="18" y="154" width="166" height="42" rx="8"/><text class="chip" x="101" y="180">여러 주문이 산 상품</text>
+<rect class="new" x="18" y="154" width="166" height="42" rx="8"/><text class="chip" x="101" y="180">여러 주문에 담긴 상품</text>
 <rect class="line" x="204" y="6" width="190" height="208" rx="12"/>
 <text class="label center" x="299" y="32">한 표에 둬요</text>
 <rect class="box" x="216" y="50" width="166" height="42" rx="8"/><text class="chip" x="299" y="76">손님의 이름과 주소</text>
@@ -275,7 +275,7 @@ summary: "장부(데이터베이스)에는 손님·상품·주문을 표로 나�
 </section>
 
 <section class="slide">
-<h3>주문 때 가격은 주문 상품 표에 남겨요</h3>
+<h3>주문 상품 표에는 주문 당시의 가격을 적어요</h3>
 <svg class="dg" viewBox="0 0 400 272" role="img" aria-label="우산을 5000원에 산 주문 101이 있고 나중에 우산 가격이 7000원으로 올랐다. 위 상품 표의 가격만 이어 보면 지난 주문이 7000원으로 보인다. 아래 주문 상품 표에 주문 때 가격 5000원을 적어 두면 지난 주문이 5000원으로 보인다. 금액은 설명용 예시다">
 <defs><marker id="tk6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="126" rx="12"/>
@@ -290,7 +290,7 @@ summary: "장부(데이터베이스)에는 손님·상품·주문을 표로 나�
 <rect class="new" x="248" y="178" width="134" height="74" rx="8"/><text class="chip" x="315" y="202">지난 주문 101</text><text class="big" x="315" y="236">5000원</text>
 <path class="rule" d="M12,136 L388,136"/></svg>
 <ol class="steps">
-<li>상품 값이 올라도 지난 금액은 남아야 해요</li>
+<li>우산값이 올라도 민지가 냈던 금액은 그대로예요</li>
 <li>지금 가격과 그때 가격은 다른 사실이에요</li>
 </ol>
 </section>

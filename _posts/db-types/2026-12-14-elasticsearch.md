@@ -5,7 +5,7 @@ description: "Elasticsearch(엘라스틱서치)란 무엇이고 언제 쓸까요
 date: 2026-12-14 11:20:00 +0900
 series: db-types
 episode: 9
-summary: "Elasticsearch(엘라스틱서치)는 낱말마다 어느 상품에 있는지 적어 두는 검색 장부지기예요. 원본은 표 장부에 두고 찾기를 맡겨요."
+summary: "Elasticsearch(엘라스틱서치)는 상품 설명을 낱말로 나누고, 낱말마다 상품 번호를 적어 두는 검색 엔진이에요. 상품 설명을 전부 읽지 않고도 '장화'가 들어간 상품을 찾을 수 있어요."
 ---
 
 <div class="lesson lesson-hierarchy storybook">
@@ -26,7 +26,7 @@ summary: "Elasticsearch(엘라스틱서치)는 낱말마다 어느 상품에 있
 <h2 class="slide-group-title">문제: 글 속 낱말은 찾기 힘들어요</h2>
 
 <section class="slide">
-<h3>상품 설명 속 낱말은 다 읽어야 찾아요</h3>
+<h3>글자순 색인으로는 설명 중간의 낱말을 찾기 어려워요</h3>
 <svg class="dg" viewBox="0 0 400 300" role="img" aria-label="점원인 앱이 상품 설명에서 장화를 찾는다. 위는 상품이 3개라 설명 3개를 읽는다. 아래는 상품이 30만 개라 설명 30만 개를 읽는다. 개수는 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="140" rx="12"/>
 <text class="label center" x="200" y="28">상품 3개</text>
@@ -43,8 +43,8 @@ summary: "Elasticsearch(엘라스틱서치)는 낱말마다 어느 상품에 있
 <path class="rule" d="M12,150 L388,150"/>
 </svg>
 <ol class="steps">
-<li>표의 찾아보기는 앞글자 순서로 되어 있어요</li>
-<li>그래서 글 중간의 '장화'는 못 찾아요</li>
+<li>일반적인 글자순 색인은 설명의 첫 글자부터 정렬해요</li>
+<li>설명 중간의 '장화'는 이 색인으로 바로 찾기 어려워요</li>
 </ol>
 <p class="more"><a href="{{ '/2026/12/11/database-index/' | relative_url }}">데이터베이스 3편: 찾아보기</a> · 참고: <a href="https://www.postgresql.org/docs/current/indexes-types.html">PostgreSQL 인덱스 종류</a> · <a href="https://www.postgresql.org/docs/current/textsearch-intro.html">PostgreSQL 전문 검색</a></p>
 </section>
@@ -66,7 +66,7 @@ summary: "Elasticsearch(엘라스틱서치)는 낱말마다 어느 상품에 있
 </svg>
 <ol class="steps">
 <li>손님은 낱말 순서를 마음대로 써요</li>
-<li>글자 순서까지 같아야 찾았다고 쳐요</li>
+<li>'장화 방수'는 '방수 장화'와 순서가 달라 빠져요</li>
 </ol>
 </section>
 
@@ -82,7 +82,7 @@ summary: "Elasticsearch(엘라스틱서치)는 낱말마다 어느 상품에 있
 <h2 class="slide-group-title">검색 장부: 낱말마다 번호를 적어요</h2>
 
 <section class="slide">
-<h3>Elasticsearch는 검색 엔진인 장부지기예요</h3>
+<h3>Elasticsearch는 낱말을 찾는 검색 엔진이에요</h3>
 <svg class="dg" viewBox="0 0 400 204" role="img" aria-label="점원인 앱이 장부지기 Elasticsearch에게 HTTP로 부탁하고, 장부지기가 검색 장부를 읽고 쓴다. 상품 한 건이 문서이고 문서 묶음이 인덱스다">
 <defs><marker id="es2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="192" rx="12"/>
@@ -95,7 +95,7 @@ summary: "Elasticsearch(엘라스틱서치)는 낱말마다 어느 상품에 있
 <circle class="packet" r="5"><animateMotion dur="1.6s" repeatCount="indefinite" path="M88,72 L152,72"/></circle>
 </svg>
 <ol class="steps">
-<li>점원은 웹 요청(HTTP)으로 부탁해요</li>
+<li>점원(앱)은 웹 요청(HTTP)으로 상품을 저장하고 검색해요</li>
 <li>여기서 인덱스는 상품(문서) 묶음 이름이에요</li>
 <li>기본 기능은 무료로 쓸 수 있어요</li>
 </ol>
@@ -122,7 +122,7 @@ summary: "Elasticsearch(엘라스틱서치)는 낱말마다 어느 상품에 있
 </svg>
 <ol class="steps">
 <li>글을 낱말로 자르는 일이 텍스트 분석이에요</li>
-<li>낱말로 번호를 찾는 이 목록이 역색인이에요</li>
+<li>낱말마다 상품 번호를 모아 둔 목록을 역색인이라고 해요</li>
 </ol>
 <p class="more">1번부터 3번까지의 상품: <a href="{{ '/2026/12/13/which-database/' | relative_url }}">1편</a> · 참고: <a href="https://www.elastic.co/docs/solutions/search/full-text/how-full-text-works">전문 검색 동작</a></p>
 </section>
@@ -132,7 +132,7 @@ summary: "Elasticsearch(엘라스틱서치)는 낱말마다 어느 상품에 있
 <h2 class="slide-group-title">찾기: 검색어도 낱말로 잘라요</h2>
 
 <section class="slide">
-<h3>낱말이 많이 맞는 상품이 앞에 와요</h3>
+<h3>검색 점수가 높은 상품부터 보여 줘요</h3>
 <svg class="dg" viewBox="0 0 400 370" role="img" aria-label="1 점원이 장화 방수를 장부지기에게 보낸다. 2 장부지기가 장화와 방수로 자른다. 낱말 목록에서 장화는 1번, 방수는 1번, 2번, 4번이다. 3 점수 순서로 두 낱말이 맞는 1번이 먼저 나오고 한 낱말만 맞는 2번과 4번이 뒤에 나온다. 3번은 나오지 않는다">
 <defs><marker id="es4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="358" rx="12"/>
@@ -205,15 +205,15 @@ summary: "Elasticsearch(엘라스틱서치)는 낱말마다 어느 상품에 있
 <path class="line" d="M166,338 L44,338" marker-end="url(#es5)"/><text class="chip" x="105" y="326">⑥ 이제 3·4번</text>
 </svg>
 <ol class="steps">
-<li>새 상품은 모아서 기본 1초마다 올려요(refresh)</li>
-<li>자주 올릴수록 장부지기 일이 늘어요</li>
-<li>30초 넘게 검색이 없으면 다음 검색까지 쉬어요</li>
+<li>기본 설정에서는 1초마다 새 상품을 검색에 반영해요(refresh)</li>
+<li>자주 반영할수록 서버가 할 일이 늘어요</li>
+<li>30초간 검색이 없으면 다음 검색까지 자동 반영을 쉬어요</li>
 </ol>
 <p class="more">참고: <a href="https://www.elastic.co/docs/manage-data/data-store/near-real-time-search">거의 실시간 검색</a> · <a href="https://www.elastic.co/docs/reference/elasticsearch/index-settings/index-modules">refresh_interval(Serverless는 5초)</a> · <a href="https://www.elastic.co/docs/reference/elasticsearch/rest-apis/refresh-parameter">바로 보여야 할 때의 refresh 옵션</a></p>
 </section>
 
 <section class="slide">
-<h3>인덱스는 조각과 사본으로 나눠 담아요</h3>
+<h3>인덱스를 조각으로 나누고 조각마다 사본을 둬요</h3>
 <svg class="dg" viewBox="0 0 400 232" role="img" aria-label="서버마다 장부지기 Elasticsearch가 하나씩 있고, 상품 인덱스를 두 조각으로 나눠 함께 맡는다. 서버 1에는 조각 1의 대표와 조각 2의 사본이 있고 서버 2에는 조각 2의 대표와 조각 1의 사본이 있다. 조각 1에는 1번과 2번, 조각 2에는 3번과 4번 상품이 있다. 배치는 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="220" rx="12"/>
 <rect class="line dash" x="18" y="18" width="176" height="196" rx="10"/>
@@ -227,7 +227,7 @@ summary: "Elasticsearch(엘라스틱서치)는 낱말마다 어느 상품에 있
 </svg>
 <ol class="steps">
 <li>서버 한 대에 벅차면 조각(샤드)으로 나눠요</li>
-<li>저장은 대표가 먼저 받아 사본(레플리카)에 보내요</li>
+<li>대표 조각이 먼저 기록한 뒤 사본(레플리카)에 전해요</li>
 <li>1~4번은 서버 한 대가 꺼져도 남아요 (예시)</li>
 </ol>
 <p class="more">참고: <a href="https://www.elastic.co/docs/deploy-manage/distributed-architecture/clusters-nodes-shards">노드와 샤드</a> · <a href="https://www.elastic.co/docs/troubleshoot/elasticsearch/red-yellow-cluster-status">사본 배치 규칙</a> · <a href="https://www.elastic.co/docs/deploy-manage/distributed-architecture/reading-and-writing-documents">대표가 꺼지면</a></p>
@@ -255,7 +255,7 @@ summary: "Elasticsearch(엘라스틱서치)는 낱말마다 어느 상품에 있
 <ol class="steps">
 <li>옮기는 프로그램은 개발자가 만들거나 골라요</li>
 <li>바뀔 때마다 옮길지 모아 옮길지 정해요</li>
-<li>옮기고 목록에 올리기 전엔 옛 값이 보여요</li>
+<li>바뀐 내용이 검색에 반영되기 전엔 옛 값이 보여요</li>
 </ol>
 <p class="more"><a href="{{ '/2026/12/13/which-database/' | relative_url }}">1편: 두 장부 맞추기</a> · 참고: <a href="https://www.elastic.co/blog/found-elasticsearch-as-nosql">Elastic 블로그: 다른 DB와 함께 쓰기(2013)</a></p>
 </section>
@@ -283,7 +283,7 @@ summary: "Elasticsearch(엘라스틱서치)는 낱말마다 어느 상품에 있
 </section>
 
 <section class="slide">
-<h3>칸의 종류를 안 정하면 첫 값이 정해요</h3>
+<h3>칸 종류를 비워 두면 첫 값에 따라 정해져요</h3>
 <svg class="dg" viewBox="0 0 400 344" role="img" aria-label="칸의 종류를 미리 정하지 않았을 때를 비교한다. 왼쪽은 점원이 처음 가격을 따옴표로 감싼 9000으로 보내 장부지기가 글자 칸으로 정한다. 오른쪽은 따옴표 없는 9000을 보내 장부지기가 숫자 칸으로 정한다. 값은 설명용 예시다">
 <defs><marker id="es7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="190" height="332" rx="12"/>
@@ -331,7 +331,7 @@ summary: "Elasticsearch(엘라스틱서치)는 낱말마다 어느 상품에 있
 <path class="rule" d="M12,128 L388,128"/>
 </svg>
 <ol class="steps">
-<li>지원되는 백업은 장부지기가 뜨는 스냅숏뿐이에요</li>
+<li>Elasticsearch의 공식 백업 방법은 스냅숏이에요</li>
 <li>조각 사본(레플리카)은 백업이 아니에요</li>
 <li>대표에서 지우면 사본에서도 같이 지워져요</li>
 </ol>

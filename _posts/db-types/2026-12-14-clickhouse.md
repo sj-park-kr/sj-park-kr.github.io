@@ -5,7 +5,7 @@ description: "열 저장(컬럼형) 분석(OLAP) DB ClickHouse(클릭하우스)�
 date: 2026-12-14 11:30:00 +0900
 series: db-types
 episode: 10
-summary: "ClickHouse(클릭하우스)는 분석 장부를 맡는 장부지기예요. 열끼리 모아 적어 큰 합계에 강하지만, 한 줄씩 고치거나 자주 적는 일은 서툴러요."
+summary: "ClickHouse(클릭하우스)는 분석 장부를 맡는 장부지기예요. 금액처럼 같은 열의 값을 모아 저장해서 많은 주문의 매출을 빠르게 더해요. 주문을 한 건씩 자주 고치는 일에는 다른 DB가 더 잘 맞아요."
 ---
 
 <div class="lesson lesson-hierarchy storybook">
@@ -24,7 +24,7 @@ summary: "ClickHouse(클릭하우스)는 분석 장부를 맡는 장부지기예
 <h2 class="slide-group-title">문제: 합계를 내려면 장부를 다 넘겨요</h2>
 
 <section class="slide">
-<h3>통계 물음은 많은 줄의 몇 칸만 봐요</h3>
+<h3>통계를 낼 때는 여러 줄에서 필요한 칸만 봐요</h3>
 <svg class="dg" viewBox="0 0 400 360" role="img" aria-label="같은 주문 세 줄을 두고 두 물음을 비교한다. 위 주문 한 건 보기는 준호의 한 줄에서 손님, 상품, 금액 세 칸이 필요하다. 아래 금액 합계는 세 줄 모두에서 금액 칸만 필요하다. 값은 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="170" rx="12"/>
 <text class="label center" x="200" y="28">준호 주문 보여 줘</text>
@@ -43,13 +43,13 @@ summary: "ClickHouse(클릭하우스)는 분석 장부를 맡는 장부지기예
 <ol class="steps">
 <li>주문 한 건은 한 줄만 찾으면 돼요 (예시)</li>
 <li>합계는 모든 줄의 금액을 봐야 해요</li>
-<li>합계·통계 물음을 분석이라고 불러요</li>
+<li>여러 주문을 모아 매출 같은 통계를 내는 일이 분석이에요</li>
 </ol>
 <p class="more">참고: <a href="https://clickhouse.com/docs/get-started/about/intro">ClickHouse 소개: 분석</a></p>
 </section>
 
 <section class="slide">
-<h3>줄로 적은 장부는 안 볼 칸도 읽어요</h3>
+<h3>줄 단위로 저장하면 매출과 관계없는 칸도 읽어요</h3>
 <svg class="dg" viewBox="0 0 400 290" role="img" aria-label="1 점원이 표 장부의 장부지기에게 금액 합계를 묻는다. 장부지기가 주문 세 줄을 통째로 읽어 아홉 칸을 지나간다. 합계에 쓰는 것은 금액 세 칸뿐이다. 2 장부지기가 30,000원이라고 답한다. 값은 설명용 예시다">
 <defs><marker id="ch1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="278" rx="12"/>
@@ -65,7 +65,7 @@ summary: "ClickHouse(클릭하우스)는 분석 장부를 맡는 장부지기예
 <text class="alert" x="200" y="264">빨간 여섯 칸은 합계에 안 써요</text>
 </svg>
 <ol class="steps">
-<li>표 장부(관계형 DB)는 한 줄을 붙여 적어요</li>
+<li>줄 단위 장부는 한 주문의 여러 값을 나란히 저장해요</li>
 <li>주문이 1억 건이면 안 쓸 칸도 2억 개예요 (예시)</li>
 </ol>
 <p class="more">찾아보기(인덱스)로 덜 읽게 하는 방법은 <a href="{{ '/2026/12/11/database-index/' | relative_url }}">데이터베이스 3편</a>에서 봐요 · 참고: <a href="https://clickhouse.com/docs/get-started/about/intro">ClickHouse 소개: 줄 저장과 열 저장</a></p>
@@ -118,7 +118,7 @@ summary: "ClickHouse(클릭하우스)는 분석 장부를 맡는 장부지기예
 </svg>
 <ol class="steps">
 <li>장부지기는 금액 열(세로줄)만 읽어요 (예시)</li>
-<li>한 줄 전체는 여러 열에서 모아야 해 불리해요</li>
+<li>주문 한 건을 통째로 읽으려면 여러 열의 값을 모아야 해요</li>
 </ol>
 <p class="more">참고: <a href="https://clickhouse.com/docs/get-started/about/intro">열 저장</a> · <a href="https://clickhouse.com/docs/engines/table-engines/mergetree-family/mergetree">MergeTree 저장 방식</a></p>
 </section>
@@ -149,7 +149,7 @@ summary: "ClickHouse(클릭하우스)는 분석 장부를 맡는 장부지기예
 </svg>
 <ol class="steps">
 <li>ClickHouse는 이 조각을 파트라고 불러요</li>
-<li>합치기는 장부지기가 알아서 해요 (예시)</li>
+<li>ClickHouse가 작은 조각을 모아 큰 조각으로 합쳐요 (예시)</li>
 <li>조각 하나 안에서도 열끼리 모아 적어요</li>
 </ol>
 <p class="more"><a href="{{ '/2026/12/14/elasticsearch/' | relative_url }}">9편</a>의 조각(샤드)과는 다른 조각이에요 · 참고: <a href="https://clickhouse.com/docs/engines/table-engines/mergetree-family/mergetree">MergeTree</a></p>
@@ -190,7 +190,7 @@ summary: "ClickHouse(클릭하우스)는 분석 장부를 맡는 장부지기예
 </svg>
 <ol class="steps">
 <li>1,000번 나눠 적으면 조각이 쌓여요 (예시)</li>
-<li>너무 쌓이면 Too many parts로 거절돼요</li>
+<li>조각이 너무 많으면 새 기록을 거절해요(Too many parts)</li>
 <li>공식 문서는 1,000줄 이상씩 권해요</li>
 </ol>
 <p class="more">참고: <a href="https://clickhouse.com/docs/optimize/bulk-inserts">한 번에 많이 넣기(1만~10만 줄 권장)</a> · <a href="https://clickhouse.com/docs/tips-and-tricks/too-many-parts">Too many parts</a></p>
@@ -220,8 +220,8 @@ summary: "ClickHouse(클릭하우스)는 분석 장부를 맡는 장부지기예
 </svg>
 <ol class="steps">
 <li>점원이 못 모을 때 장부지기가 대신해요</li>
-<li>적기 전엔 점원이 답을 못 받고 조회에 안 보여요</li>
-<li>26.3 버전부터 기본 설정이에요 (예시 3줄)</li>
+<li>모은 줄을 저장해야 점원이 응답을 받고 조회할 수 있어요</li>
+<li>26.3부터는 기본 설정에서 줄을 모아 저장해요 (예시는 3줄)</li>
 </ol>
 <p class="more">참고: <a href="https://clickhouse.com/blog/clickhouse-release-26-03">26.3 LTS 출시 글</a> · <a href="https://clickhouse.com/docs/optimize/asynchronous-inserts">async_insert 설정</a></p>
 </section>
@@ -258,7 +258,7 @@ summary: "ClickHouse(클릭하우스)는 분석 장부를 맡는 장부지기예
 <ol class="steps">
 <li>ALTER TABLE … UPDATE 명령이에요 (예시)</li>
 <li>남은 작업은 멈춰도 바꾼 값은 못 되돌려요</li>
-<li>끝나기 전 조회엔 옛 값이 섞일 수 있어요</li>
+<li>작업 도중 조회하면 아직 고치지 않은 값도 보여요</li>
 </ol>
 <p class="more">참고: <a href="https://clickhouse.com/docs/sql-reference/statements/alter">뮤테이션</a> · <a href="https://clickhouse.com/docs/sql-reference/statements/kill">KILL MUTATION</a> · <a href="https://clickhouse.com/docs/sql-reference/statements/alter/update">ALTER UPDATE</a> · <a href="https://clickhouse.com/docs/sql-reference/statements/update">가벼운 UPDATE(베타)</a></p>
 </section>
@@ -332,8 +332,8 @@ summary: "ClickHouse(클릭하우스)는 분석 장부를 맡는 장부지기예
 </svg>
 <ol class="steps">
 <li>번호(기본 키)가 같아도 막지 않아요 (예시)</li>
-<li>새 줄로 고칠 표는 ReplacingMergeTree예요</li>
-<li>합치기 전엔 두 줄이라 느려도 FINAL로 읽어요</li>
+<li>ReplacingMergeTree는 새 줄로 값을 고쳐요</li>
+<li>FINAL로 최신 줄만 읽으면 조회가 느려질 수 있어요</li>
 </ol>
 <p class="more">참고: <a href="https://clickhouse.com/docs/engines/table-engines/mergetree-family/mergetree">MergeTree 기본 키</a> · <a href="https://clickhouse.com/docs/engines/table-engines/mergetree-family/replacingmergetree">ReplacingMergeTree</a> · <a href="https://clickhouse.com/docs/sql-reference/statements/select/from">FINAL</a></p>
 </section>
@@ -358,7 +358,7 @@ summary: "ClickHouse(클릭하우스)는 분석 장부를 맡는 장부지기예
 <path class="rule" d="M200,12 L200,242"/>
 </svg>
 <ol class="steps">
-<li>찾아보기가 줄 묶음 단위라 한 건엔 약해요</li>
+<li>인덱스가 묶음을 가리켜 한 건만 찾아도 여러 줄을 읽어요</li>
 <li>여러 표를 묶어 고치기는 아직 시험 기능이에요</li>
 </ol>
 <p class="more">참고: <a href="https://clickhouse.com/docs/guides/developer/transactional">트랜잭션</a> · <a href="https://clickhouse.com/docs/engines/table-engines/mergetree-family/mergetree">MergeTree 찾아보기</a> · <a href="https://clickhouse.com/docs/get-started/about/distinctive-features">특징과 한계</a></p>

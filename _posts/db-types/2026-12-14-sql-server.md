@@ -5,7 +5,7 @@ description: "SQL Server(MSSQL)란 무엇이고 어떤 특징이 있을까요? T
 date: 2026-12-14 00:20:00 +0900
 series: db-types
 episode: 4
-summary: "SQL Server는 Microsoft의 관계형 DB예요. 돌보는 도구를 함께 내놓고, 기본 설정에서는 고치는 중인 줄을 읽으려면 기다려요."
+summary: "SQL Server는 Microsoft의 관계형 DB예요. 관리자가 백업을 예약하고 느린 요청을 찾는 도구도 제공해요. 기본 설정에서는 다른 점원이 고치는 줄을 읽으려면 기다려야 해요."
 ---
 
 <div class="lesson lesson-hierarchy storybook">
@@ -45,7 +45,7 @@ summary: "SQL Server는 Microsoft의 관계형 DB예요. 돌보는 도구를 함
 </svg>
 <ol class="steps">
 <li>장부가 망가지면 사본으로 되살려야 해요</li>
-<li>깨짐 검사 같은 밤 정리는 빠뜨리기 쉬워요</li>
+<li>밤마다 사람이 직접 장부 손상을 검사하면 빠뜨리기 쉬워요</li>
 <li>앱이 보낸 요청이 느리면 이유를 찾아야 해요</li>
 </ol>
 <p class="more">밤 정리에는 통계 갱신과 인덱스 다시 만들기도 있어요 · 참고: <a href="https://learn.microsoft.com/en-us/sql/relational-databases/maintenance-plans/maintenance-plans">유지 관리 계획</a></p>
@@ -101,14 +101,14 @@ summary: "SQL Server는 Microsoft의 관계형 DB예요. 돌보는 도구를 함
 </svg>
 <ol class="steps">
 <li>표 장부(관계형 DB)를 맡는 DBMS예요</li>
-<li>T-SQL은 SQL에 Microsoft 기능을 더한 말이에요</li>
+<li>T-SQL은 Microsoft가 기능을 더한 SQL이에요</li>
 <li>Windows나 Linux 컴퓨터에 설치해요</li>
 </ol>
 <p class="more">장부지기가 DBMS이고 흔히 MSSQL, MS-SQL이라고도 불러요 · 참고: <a href="https://learn.microsoft.com/en-us/sql/sql-server/what-is-sql-server">SQL Server란</a> · <a href="https://learn.microsoft.com/en-us/openspecs/sql_standards/ms-tsqliso14/e9ac017c-b3a5-436e-89e5-3bf6aef8b1d3">T-SQL과 표준 SQL</a></p>
 </section>
 
 <section class="slide">
-<h3>장부를 돌보는 도구도 Microsoft가 내놔요</h3>
+<h3>Microsoft는 장부를 관리하는 도구도 제공해요</h3>
 <svg class="dg" viewBox="0 0 400 214" role="img" aria-label="앞의 세 가지 일에 쓰는 도구. 관리 화면인 SSMS에서 백업과 관리를 하고, 예약 일꾼인 Agent가 예약한 밤 정리를 실행하고, 요청 기록장인 Query Store가 남긴 기록으로 느린 이유를 찾는다">
 <rect class="line" x="6" y="6" width="388" height="202" rx="12"/>
 <rect class="line" x="16" y="18" width="120" height="178" rx="10"/>
@@ -161,7 +161,7 @@ summary: "SQL Server는 Microsoft의 관계형 DB예요. 돌보는 도구를 함
 <h2 class="slide-group-title">잠금: 고치는 중인 줄은 누가 읽나요</h2>
 
 <section class="slide">
-<h3>고치는 중인 줄은 읽는 점원이 기다려요</h3>
+<h3>다른 점원이 고치는 줄을 읽으려면 기다려요</h3>
 <svg class="dg" viewBox="0 0 400 344" role="img" aria-label="1 점원 1이 우산 가격 9,000원을 8,000원으로 고치고 아직 확정하지 않아 장부지기가 우산 줄을 잠근다. 2 점원 2가 우산 가격을 묻지만 기다린다. 3 점원 1이 확정한다. 4 그제야 장부지기가 점원 2에게 8,000원을 답한다. 가격은 설명용 예시다">
 <defs><marker id="ms4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="332" rx="12"/>
@@ -186,11 +186,11 @@ summary: "SQL Server는 Microsoft의 관계형 DB예요. 돌보는 도구를 함
 
 <div class="slide-with-question">
 <section class="slide">
-<h3>설정을 켜면 확정된 옛 값을 바로 읽어요</h3>
-<svg class="dg" viewBox="0 0 400 384" role="img" aria-label="위아래 비교. 위의 설정 꺼짐은 앞 그림을 줄인 것으로 점원 2가 점원 1의 확정까지 기다린 뒤 8,000원을 받는다. 아래 RCSI 켜짐에서는 1 점원 1이 우산 9,000원을 8,000원으로 고치고 아직 확정하지 않아 장부지기가 우산 줄을 잠그고 옛 값 9,000원을 tempdb에 둔다. 2 점원 2가 우산 가격을 묻는다. 3 장부지기가 옛 값 9,000원을 바로 답한다. 4 점원 1은 그 뒤에 확정한다. 가격은 설명용 예시다">
+<h3>RCSI 설정을 켜면 확정된 옛 값을 바로 읽어요</h3>
+<svg class="dg" viewBox="0 0 400 384" role="img" aria-label="위아래 비교. 위의 RCSI 꺼짐은 앞 그림을 줄인 것으로 점원 2가 점원 1의 확정까지 기다린 뒤 8,000원을 받는다. 아래 RCSI 켜짐에서는 1 점원 1이 우산 9,000원을 8,000원으로 고치고 아직 확정하지 않아 장부지기가 우산 줄을 잠그고 옛 값 9,000원을 tempdb에 둔다. 2 점원 2가 우산 가격을 묻는다. 3 장부지기가 옛 값 9,000원을 바로 답한다. 4 점원 1은 그 뒤에 확정한다. 가격은 설명용 예시다">
 <defs><marker id="ms5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="84" rx="12"/>
-<text class="label center" x="200" y="30">설정 꺼짐 (앞 그림)</text>
+<text class="label center" x="200" y="30">RCSI 꺼짐 (앞 그림)</text>
 <text class="chip" x="42" y="67">점원 2</text><rect class="bad" x="76" y="48" width="184" height="28" rx="6"/><text class="chip" x="168" y="67">확정까지 기다려요</text><rect class="box" x="268" y="48" width="114" height="28" rx="6"/><text class="chip" x="325" y="67">뒤에 8,000원</text>
 <rect class="line" x="6" y="100" width="388" height="280" rx="12"/>
 <text class="label center" x="200" y="122">RCSI 켜짐</text>
@@ -207,15 +207,15 @@ summary: "SQL Server는 Microsoft의 관계형 DB예요. 돌보는 도구를 함
 <path class="rule" d="M12,95 L388,95"/>
 </svg>
 <ol class="steps">
-<li>개발자가 RCSI(READ_COMMITTED_SNAPSHOT)를 켜요</li>
-<li>점원 2는 확정된 9,000원을 바로 받아요 (예시)</li>
+<li>개발자가 이전 값을 읽는 설정(RCSI)을 켜요</li>
+<li>점원 2는 마지막으로 확정된 가격 9,000원을 읽어요 (예시)</li>
 <li>옛 값은 임시 작업용 DB(tempdb) 공간을 써요</li>
 </ol>
-<p class="more">Azure SQL Database는 RCSI가 기본으로 켜져 있어요 · DB를 빨리 되살리는 기능(ADR)을 켠 DB는 옛 값을 그 DB 안에 둬요 · 참고: <a href="https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide">잠금과 행 버전 관리 안내</a></p>
+<p class="more">RCSI는 Read Committed Snapshot Isolation(확정된 값의 스냅숏을 읽는 격리 수준)의 줄임말이고 켜는 설정 이름은 READ_COMMITTED_SNAPSHOT이에요 · Azure SQL Database는 RCSI가 기본으로 켜져 있어요 · DB를 빨리 되살리는 기능(ADR)을 켠 DB는 옛 값을 그 DB 안에 둬요 · 참고: <a href="https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide">잠금과 행 버전 관리 안내</a></p>
 </section>
 <aside class="author-questions" aria-label="초보 독자 질문 목록">
 <details class="author-question">
-<summary>초보 독자 Q. 켜면 이제 아무도 안 기다리나요?</summary>
+<summary>초보 독자 Q. RCSI를 켜면 이제 아무도 안 기다리나요?</summary>
 <p>A. 읽기만 하는 점원은 고치는 점원을 안 기다려요. 같은 줄을 두 점원이 함께 고치면 뒤 점원은 앞 점원이 확정하거나 취소할 때까지 기다려요.</p>
 </details>
 </aside>
@@ -239,8 +239,8 @@ summary: "SQL Server는 Microsoft의 관계형 DB예요. 돌보는 도구를 함
 <text class="alert" x="272" y="312">점원 2의 8,000원은</text><text class="alert" x="272" y="334">없던 값이 돼요</text>
 </svg>
 <ol class="steps">
-<li>개발자가 안 기다리려고 NOLOCK을 붙여요</li>
-<li>RCSI를 켰어도 NOLOCK은 8,000원을 읽어요</li>
+<li>개발자가 안 기다리려고 SQL에 NOLOCK을 붙여요</li>
+<li>RCSI는 확정된 값, NOLOCK은 확정 전 값을 읽어요</li>
 <li>손님에게 틀린 가격을 보여 줄 수 있어요</li>
 </ol>
 <p class="more">RCSI를 켜면 NOLOCK 없이도 읽기가 안 기다려요 · NOLOCK은 줄이 두 번 읽히거나 빠질 수도 있어요 · 참고: <a href="https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table">테이블 힌트 NOLOCK</a></p>
@@ -265,7 +265,7 @@ summary: "SQL Server는 Microsoft의 관계형 DB예요. 돌보는 도구를 함
 <path class="rule" d="M12,99 L388,99"/><path class="rule" d="M12,197 L388,197"/>
 </svg>
 <ol class="steps">
-<li>에디션은 SQL Server를 나눠 파는 종류예요</li>
+<li>에디션은 용도와 기능에 따라 나눈 제품 종류예요</li>
 <li>Express는 쓸 수 있는 CPU·메모리도 제한돼요</li>
 <li>Express에는 예약 일꾼(Agent)이 없어요</li>
 </ol>
@@ -312,14 +312,14 @@ summary: "SQL Server는 Microsoft의 관계형 DB예요. 돌보는 도구를 함
 <ol class="steps">
 <li>SQL Server는 읽은 장부를 메모리에 모아 둬요</li>
 <li>서버 담당자가 설치할 때 상한을 정해요 (예시)</li>
-<li>Microsoft는 다른 프로그램이 안 쓰는 몫의 75%를 권해요</li>
+<li>다른 프로그램 몫을 뺀 메모리의 75%가 권장값이에요</li>
 </ol>
 <p class="more">설정 이름은 max server memory이고 기본값 2,147,483,647MB는 사실상 무제한이고 상한은 운영 중에도 바꿀 수 있어요 · 참고: <a href="https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/server-memory-server-configuration-options">서버 메모리 설정</a> · <a href="https://learn.microsoft.com/en-us/sql/relational-databases/memory-management-architecture-guide">메모리 구조</a></p>
 </section>
 
 <section class="slide">
-<h3>로그 백업을 빼먹으면 파일이 계속 커져요</h3>
-<svg class="dg" viewBox="0 0 400 394" role="img" aria-label="전체 복구 방식 DB의 로그 파일을 위아래로 비교한다. 위의 로그 백업 안 함은 월, 화, 수 기록이 쌓여 파일이 계속 커진다. 아래 로그 백업 함은 1 월과 화 기록으로 파일이 가득 차고 2 Agent가 로그를 백업 파일에 복사하고 3 비워진 자리에 수 기록을 다시 써서 파일 크기가 그대로다. 크기는 설명용 예시다">
+<h3>로그를 백업하면 파일 안의 공간을 다시 쓸 수 있어요</h3>
+<svg class="dg" viewBox="0 0 400 430" role="img" aria-label="전체 복구 방식 DB의 로그 파일을 위아래로 비교한다. 위의 로그 백업 안 함은 월, 화, 수 기록이 쌓여 파일이 계속 커진다. 아래 로그 백업 함은 1 로그 파일이 월과 화 기록으로 가득 차고 2 Agent가 월과 화 기록을 별도의 백업 파일에 복사하고 3 비워진 자리에 수 기록을 다시 써서 로그 파일 크기가 그대로다. 크기는 설명용 예시다">
 <defs><marker id="ms7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="146" rx="12"/>
 <text class="label center" x="200" y="28">로그 백업 안 함</text>
@@ -327,19 +327,25 @@ summary: "SQL Server는 Microsoft의 관계형 DB예요. 돌보는 도구를 함
 <text class="small" x="34" y="96">화</text><rect class="bad" x="58" y="78" width="72" height="26" rx="4"/><text class="chip" x="94" y="96">월 기록</text><rect class="bad" x="134" y="78" width="72" height="26" rx="4"/><text class="chip" x="170" y="96">화 기록</text>
 <text class="small" x="34" y="130">수</text><rect class="bad" x="58" y="112" width="72" height="26" rx="4"/><text class="chip" x="94" y="130">월 기록</text><rect class="bad" x="134" y="112" width="72" height="26" rx="4"/><text class="chip" x="170" y="130">화 기록</text><rect class="bad" x="210" y="112" width="72" height="26" rx="4"/><text class="chip" x="246" y="130">수 기록</text>
 <text class="alert" x="338" y="130">계속 커져요</text>
-<rect class="line" x="6" y="162" width="388" height="226" rx="12"/>
+<rect class="line" x="6" y="162" width="388" height="262" rx="12"/>
 <text class="label center" x="200" y="186">로그 백업 함</text>
-<rect class="box" x="30" y="200" width="78" height="32" rx="4"/><text class="chip" x="69" y="221">월 기록</text><rect class="box" x="112" y="200" width="78" height="32" rx="4"/><text class="chip" x="151" y="221">화 기록</text><text class="chip" x="292" y="221">① 파일이 가득 차요</text>
-<path class="line" d="M110,236 L110,260" marker-end="url(#ms7)"/>
-<circle class="new" cx="110" cy="286" r="24"/><use class="ic" href="#i-database-backup" x="95" y="271" width="30" height="30"/><text class="chip" x="272" y="280">② Agent가 로그 백업</text><text class="small" x="272" y="300">백업 파일에 복사해요</text>
-<rect class="kafka" x="30" y="324" width="78" height="32" rx="4"/><text class="chip" x="69" y="345">수 기록</text><rect class="line dash" x="112" y="324" width="78" height="32" rx="4"/><text class="chip" x="151" y="345">빈자리</text><text class="chip" x="292" y="345">③ 자리를 다시 써요</text>
-<text class="small" x="200" y="376">파일 크기는 그대로예요</text>
+<text class="small" x="42" y="203">로그 파일</text>
+<rect class="box" x="30" y="214" width="78" height="32" rx="4"/><text class="chip" x="69" y="235">월 기록</text><rect class="box" x="112" y="214" width="78" height="32" rx="4"/><text class="chip" x="151" y="235">화 기록</text><text class="chip" x="292" y="235">① 로그 파일이 가득 차요</text>
+<path class="line" d="M110,250 L110,270" marker-end="url(#ms7)"/>
+<circle class="new" cx="110" cy="300" r="24"/><use class="ic" href="#i-database-backup" x="95" y="285" width="30" height="30"/>
+<text class="chip" x="192" y="268">② Agent가</text><text class="chip" x="192" y="284">로그를 복사해요</text>
+<path class="line" d="M138,300 L246,300" marker-end="url(#ms7)"/>
+<rect class="new" x="250" y="258" width="134" height="84" rx="10"/><text class="small" x="317" y="274">백업 파일</text>
+<rect class="box" x="258" y="290" width="56" height="26" rx="4"/><text class="chip" x="286" y="308">월 기록</text><rect class="box" x="320" y="290" width="56" height="26" rx="4"/><text class="chip" x="348" y="308">화 기록</text>
+<path class="line" d="M110,328 L110,352" marker-end="url(#ms7)"/>
+<rect class="kafka" x="30" y="356" width="78" height="32" rx="4"/><text class="chip" x="69" y="377">수 기록</text><rect class="line dash" x="112" y="356" width="78" height="32" rx="4"/><text class="chip" x="151" y="377">빈자리</text><text class="chip" x="290" y="377">③ 빈자리에 수 기록을 써요</text>
+<text class="small" x="200" y="406">로그 파일 크기는 그대로예요</text>
 <path class="rule" d="M12,157 L388,157"/>
 </svg>
 <ol class="steps">
-<li>트랜잭션 로그는 바꾼 일을 적는 파일이에요</li>
-<li>전체 복구는 원하는 시점으로 되살리는 방식이에요</li>
-<li>서버 담당자가 Agent에 로그 백업을 예약해요</li>
+<li>전체 복구 모델은 백업 전까지 변경 기록을 보관해요</li>
+<li>담당자가 Agent로 15분마다 로그를 백업해요 (예시)</li>
+<li>백업 파일은 다른 디스크에 두고 오래된 건 지워요</li>
 </ol>
 <p class="more">Standard·Enterprise는 전체 복구가 기본이에요 · Express는 단순 복구가 기본이고 Agent가 없어 백업 예약에는 Windows 작업 스케줄러를 써요 · 참고: <a href="https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/recovery-models-sql-server">복구 모델</a> · <a href="https://learn.microsoft.com/en-us/sql/relational-databases/logs/the-transaction-log-sql-server">트랜잭션 로그</a> · <a href="https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/backup-restore/schedule-automate-backup-database">Express 백업 예약</a></p>
 </section>

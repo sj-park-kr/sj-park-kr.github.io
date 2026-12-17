@@ -5,7 +5,7 @@ description: "트랜잭션 격리 수준과 락(잠금)은 뭘까? dirty read, n
 date: 2026-12-13 00:40:00 +0900
 series: database
 episode: 6
-summary: "여러 점원(앱)이 장부를 함께 읽고 고치면 값이 어긋날 수 있어요. 장부지기(DBMS)에게 격리 수준을 정해 주거나 줄을 잠그거나 버전을 확인해 막아요."
+summary: "여러 점원(앱)이 장부를 함께 읽고 고치면 값이 어긋날 수 있어요. 격리 수준에 따라 다른 점원이 바꾼 값이 보이는 시점이 달라져요. 같은 줄을 덮어쓰는 문제는 잠금이나 버전 확인으로 막을 수 있어요."
 ---
 
 <div class="lesson lesson-hierarchy storybook">
@@ -23,10 +23,10 @@ summary: "여러 점원(앱)이 장부를 함께 읽고 고치면 값이 어긋�
 </svg>
 
 <div class="slide-group">
-<h2 class="slide-group-title">문제: 남의 일이 비쳐 보여요</h2>
+<h2 class="slide-group-title">문제: 다른 점원의 변경이 조회 결과에 영향을 줘요</h2>
 
 <section class="slide">
-<h3>안 가려 주면 확정 안 된 재고를 읽어요</h3>
+<h3>A가 바꾼 재고가 확정 전에도 B에게 보일 수 있어요</h3>
 <svg class="dg" viewBox="0 0 400 392" role="img" aria-label="재고가 5인 장부를 점원(서버 앱) A와 B가 함께 쓰고 장부지기(DBMS)가 맡는다. 1 점원 A가 묶음 안에서 재고를 4로 고쳐 달라고 하고 아직 확정하지 않는다. 2 점원 B가 장부지기에게 재고를 묻고 3 확정 전 값인 4를 받는다. 4 점원 A가 묶음을 취소해 재고는 다시 5가 된다. 점원 B가 본 4는 확정된 적이 없는 값이다. 흔한 기본 설정은 가려 줘서 이 값을 읽지 못한다. 숫자는 설명용 예시다">
 <defs><marker id="iso1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="380" rx="12"/>
@@ -47,7 +47,7 @@ summary: "여러 점원(앱)이 장부를 함께 읽고 고치면 값이 어긋�
 <ol class="steps">
 <li>묶음(트랜잭션)은 확정(COMMIT)해야 남아요</li>
 <li>확정 전 값 읽기가 dirty read(더러운 읽기, 더티 리드)예요</li>
-<li>A가 취소(ROLLBACK)하면 B의 4는 틀려요 (예시)</li>
+<li>A가 취소(ROLLBACK)하면 B가 본 재고 4개는 장부에 남지 않아요 (예시)</li>
 </ol>
 <p class="more">확정(COMMIT)과 취소는 <a href="{{ '/2026/12/13/transaction-acid/' | relative_url }}">5편 트랜잭션과 ACID</a>에서 봐요 · 참고: <a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL: 이상 현상의 정의</a></p>
 </section>
@@ -72,7 +72,7 @@ summary: "여러 점원(앱)이 장부를 함께 읽고 고치면 값이 어긋�
 </svg>
 <ol class="steps">
 <li>B가 받은 4는 확정된 값이에요 (예시)</li>
-<li>한 묶음 안인데 두 번의 답이 달라요</li>
+<li>B는 한 트랜잭션에서 같은 재고를 읽고 다른 값을 받아요</li>
 <li>이게 non-repeatable read(반복 안 되는 읽기)예요</li>
 </ol>
 </section>
@@ -103,7 +103,7 @@ summary: "여러 점원(앱)이 장부를 함께 읽고 고치면 값이 어긋�
 <path class="rule" d="M12,166 L388,166"/></svg>
 <ol class="steps">
 <li>B는 한 묶음에서 같은 조건으로 또 셌어요</li>
-<li>값이 아니라 줄의 개수가 달라요 (예시)</li>
+<li>새 주문이 조건에 맞아서 두 번째 조회에 한 줄 더 나와요 (예시)</li>
 <li>이 현상이 phantom read(유령 읽기, 팬텀 리드)예요</li>
 </ol>
 </section>
@@ -113,7 +113,7 @@ summary: "여러 점원(앱)이 장부를 함께 읽고 고치면 값이 어긋�
 <h2 class="slide-group-title">격리 수준: 얼마나 가릴지 골라요</h2>
 
 <section class="slide">
-<h3>격리 수준은 남의 일을 가리는 네 단계예요</h3>
+<h3>표준 격리 수준은 네 단계예요</h3>
 <svg class="dg" viewBox="0 0 400 276" role="img" aria-label="SQL 표준의 네 격리 수준 표. 세 칸은 확정 전 값 읽기(dirty), 다시 읽을 때 값 바뀜(non-repeatable), 다시 셀 때 줄 늘음(phantom)이다. Read Uncommitted는 확정 전 값 읽기, 다시 읽을 때 값 바뀜, 다시 셀 때 줄 늘음이 모두 생길 수 있다. Read Committed는 확정 전 값 읽기만 막는다. Repeatable Read는 확정 전 값 읽기와 값 바뀜을 막고 줄 늘음은 생길 수 있다. Serializable은 셋 다 막는다. 단계는 개발자가 정할 수 있고 DB 제품은 표준보다 더 막아도 된다">
 <rect class="line" x="6" y="6" width="388" height="264" rx="12"/>
 <text class="small" x="90" y="36">SQL 표준 단계</text><text class="small" x="207" y="28">확정 전 값</text><text class="small" x="279" y="28">값 바뀜</text><text class="small" x="351" y="28">줄 늘음</text><text class="small" x="207" y="43" style="font-size:10px">dirty</text><text class="small" x="279" y="43" style="font-size:10px">non-repeatable</text><text class="small" x="351" y="43" style="font-size:10px">phantom</text>
@@ -130,14 +130,14 @@ summary: "여러 점원(앱)이 장부를 함께 읽고 고치면 값이 어긋�
 </svg>
 <ol class="steps">
 <li>아래쪽 단계일수록 더 많이 막아요</li>
-<li>많이 막으면 기다림이나 다시 하기가 늘어요</li>
+<li>격리를 강화하면 대기나 재시도가 늘 수 있어요</li>
 <li>따로 안 정할 때의 단계는 DB마다 달라요</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL: 표준의 네 단계</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html">MySQL 8.4: 격리 수준</a> · <a href="https://www.microsoft.com/en-us/research/publication/a-critique-of-ansi-sql-isolation-levels/">표준 격리 수준의 빈틈(1995 논문)</a></p>
 </section>
 
 <section class="slide">
-<h3>Serializable은 차례로 한 것처럼 만들어요</h3>
+<h3>Serializable은 차례로 처리한 결과를 보장해요</h3>
 <svg class="dg" viewBox="0 0 400 478" role="img" aria-label="Serializable 단계에서 점원 A와 B가 재고 5를 1개씩 판다. 1 A가 재고를 묻고 2 5개를 받는다. 3 B도 묻고 4 5개를 받는다. 5 A가 4로 확정한다. 6 B가 4로 고치려 하자 7 장부지기가 오류를 돌려주고 B의 묶음을 취소한다. 8 개발자가 짠 B의 코드가 묶음을 처음부터 다시 해 4를 읽고 3을 적는다. 이 순서는 DB에 따라 다른 예시다">
 <defs><marker id="iso3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="466" rx="12"/>
@@ -159,7 +159,7 @@ summary: "여러 점원(앱)이 장부를 함께 읽고 고치면 값이 어긋�
 </svg>
 <ol class="steps">
 <li>차례로 판 것처럼 재고가 3이 돼요 (예시)</li>
-<li>개발자가 짠 코드가 B의 묶음을 다시 해요</li>
+<li>오류를 받은 B의 앱이 처음부터 재고를 다시 읽어요</li>
 <li>오류 대신 기다리게 하는 DB도 있어요</li>
 </ol>
 <p class="more">막는 방식의 차이는 DB별 특징 시리즈에서 봐요 · 참고: <a href="https://www.postgresql.org/docs/current/transaction-iso.html#XACT-SERIALIZABLE">PostgreSQL: Serializable</a></p>
@@ -170,7 +170,7 @@ summary: "여러 점원(앱)이 장부를 함께 읽고 고치면 값이 어긋�
 <h2 class="slide-group-title">잠금: 읽고 고칠 때 차례를 만들어요</h2>
 
 <section class="slide">
-<h3>읽고 계산해 덮어쓰면 1개가 사라져요</h3>
+<h3>두 점원이 같은 재고를 읽고 덮어쓰면 한 번만 줄어요</h3>
 <svg class="dg" viewBox="0 0 400 372" role="img" aria-label="재고 5에서 점원 A와 B가 1개씩 판다. 1 A가 5를 받고 2 B도 5를 받는다. 3 A가 4를 적어 확정하고 4 B도 4를 적어 확정한다. 2개를 팔았으니 3이어야 하는데 재고는 4다. 흔한 Read Committed 단계에서도 생길 수 있다. 숫자는 설명용 예시다">
 <defs><marker id="iso8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="360" rx="12"/>
@@ -189,7 +189,7 @@ summary: "여러 점원(앱)이 장부를 함께 읽고 고치면 값이 어긋�
 <ol class="steps">
 <li>3이어야 하는데 4가 남았어요 (예시)</li>
 <li>B의 저장이 A의 저장을 덮어썼어요</li>
-<li>표의 세 가지에 없는 lost update예요</li>
+<li>먼저 반영한 변경이 사라지는 현상(lost update)이에요</li>
 </ol>
 <p class="more">이 장면은 <a href="{{ '/2026/12/08/why-database/' | relative_url }}">1편 데이터베이스</a>에서 처음 봤어요</p>
 </section>
@@ -239,17 +239,17 @@ summary: "여러 점원(앱)이 장부를 함께 읽고 고치면 값이 어긋�
 <ol class="steps">
 <li>버전은 개발자가 표에 만든 칸이에요</li>
 <li>점원의 UPDATE가 버전 칸도 1 올려요 (예시)</li>
-<li>겹침이 드물다고 보는 낙관적 잠금(낙관적 락)이에요</li>
+<li>충돌이 드물 때 쓰기 좋은 낙관적 잠금(낙관적 락)이에요</li>
 </ol>
 <p class="more">참고: <a href="https://learn.microsoft.com/en-us/ef/core/saving/concurrency">Microsoft: 동시성 충돌 처리</a></p>
 </section>
 </div>
 
 <div class="slide-group">
-<h2 class="slide-group-title">대기: 잠금은 기다림을 만들어요</h2>
+<h2 class="slide-group-title">대기: 같은 줄을 고치는 점원은 기다려요</h2>
 
 <section class="slide">
-<h3>남이 잠근 줄은 확정까지 기다려요</h3>
+<h3>다른 점원이 잠근 줄은 잠금이 풀려야 고칠 수 있어요</h3>
 <svg class="dg" viewBox="0 0 400 318" role="img" aria-label="점원 B가 주문 한 줄을 고치는 시간을 위아래 같은 시간 축으로 비교한다. 위는 아무도 안 잠가서 0.01초 만에 끝난다. 아래는 점원 A가 같은 줄을 고치고 확정하지 않은 채 결제 답을 3초 기다려서 B도 3초를 기다린 뒤에야 0.01초 일한다. 시간은 설명용 예시이고 막대 길이는 실제 비율이 아니다">
 <rect class="line" x="6" y="6" width="388" height="102" rx="12"/>
 <text class="label center" x="200" y="28">아무도 안 잠갔을 때</text>
@@ -266,7 +266,7 @@ summary: "여러 점원(앱)이 장부를 함께 읽고 고치면 값이 어긋�
 <path class="rule" d="M12,112 L388,112"/></svg>
 <ol class="steps">
 <li>A가 고친 줄을 B도 고치려 해요 (예시)</li>
-<li>덜 기다리게 잠근 묶음은 빨리 끝내요</li>
+<li>A가 트랜잭션을 빨리 끝낼수록 B가 덜 기다려요</li>
 <li>실행 계획만 봐선 누구를 기다리는지 몰라요</li>
 </ol>
 <p class="more">실행 계획은 <a href="{{ '/2026/12/11/slow-query-explain/' | relative_url }}">4편</a>에서 봐요 · 참고: <a href="https://www.postgresql.org/docs/current/explicit-locking.html">PostgreSQL: 잠금</a></p>
@@ -305,7 +305,7 @@ summary: "여러 점원(앱)이 장부를 함께 읽고 고치면 값이 어긋�
 <ol class="steps">
 <li>서로 기다리는 게 교착 상태(데드락)예요</li>
 <li>보통 장부지기가 알아채 한쪽을 취소해요</li>
-<li>개발자가 늘 같은 순서로 잠그게 짜요</li>
+<li>두 점원 모두 우산부터 잠그면 서로를 기다리지 않아요</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-DEADLOCKS">PostgreSQL: 교착 상태</a></p>
 </section>
@@ -325,8 +325,8 @@ summary: "여러 점원(앱)이 장부를 함께 읽고 고치면 값이 어긋�
 <text class="small" x="200" y="256">Serializable로 올려서 막을 수도 있어요</text>
 </svg>
 <ol class="steps">
-<li>표의 읽기 현상 셋은 격리 단계로 막아요</li>
-<li>잠금과 버전은 그 위에 필요한 곳만 더해요</li>
+<li>필요한 조회 결과에 맞춰 격리 수준을 정해요</li>
+<li>같은 줄을 덮어쓸 위험이 있으면 잠금이나 버전 확인을 써요</li>
 <li>UPDATE 문장에 '재고 1 이상'도 적어요</li>
 </ol>
 <p class="more">한 문장으로 빼는 그림은 <a href="{{ '/2026/12/08/why-database/' | relative_url }}">1편 데이터베이스</a>에 있어요</p>
@@ -342,7 +342,7 @@ summary: "여러 점원(앱)이 장부를 함께 읽고 고치면 값이 어긋�
 </svg>
 <ol class="steps">
 <li>점원은 읽기와 고치기를 한 묶음에 담아요</li>
-<li>다시 하는 코드는 읽기부터 새로 해요</li>
+<li>취소된 트랜잭션을 다시 시도할 때는 재고부터 다시 읽어요</li>
 <li>내 DB 문서에서 기본 단계를 확인해요</li>
 </ol>
 <p class="more">DB별 동작은 DB별 특징 시리즈에서 봐요</p>

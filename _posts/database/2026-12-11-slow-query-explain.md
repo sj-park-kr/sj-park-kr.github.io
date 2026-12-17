@@ -5,7 +5,7 @@ description: "슬로우 쿼리(느린 쿼리)는 어떻게 찾고 실행 계획�
 date: 2026-12-11 21:40:00 +0900
 series: database
 episode: 4
-summary: "실행 계획은 장부지기(DBMS)가 정한 찾는 방법이에요. 느린 부탁을 골라 EXPLAIN으로 계획을 보면 어디서 일이 많은지 짚을 수 있어요."
+summary: "실행 계획을 보면 장부지기(DBMS)가 주문을 어떻게 찾는지 알 수 있어요. 느린 쿼리에 EXPLAIN을 붙여 어느 단계에서 표를 얼마나 읽을지 살펴봐요."
 ---
 
 <div class="lesson lesson-hierarchy storybook">
@@ -66,7 +66,7 @@ summary: "실행 계획은 장부지기(DBMS)가 정한 찾는 방법이에요. 
 <ol class="steps">
 <li>느린 SQL(슬로우 쿼리)을 기록에서 찾아요</li>
 <li>기준 시간은 개발자가 정해요 (예시)</li>
-<li>DB 제품 PostgreSQL·MySQL은 기본 꺼짐이에요</li>
+<li>PostgreSQL·MySQL은 별도 설정이 필요해요</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/runtime-config-logging.html#GUC-LOG-MIN-DURATION-STATEMENT">PostgreSQL: 느린 문장 기록</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/slow-query-log.html">MySQL 8.4: slow query log</a></p>
 </section>
@@ -110,9 +110,9 @@ summary: "실행 계획은 장부지기(DBMS)가 정한 찾는 방법이에요. 
 <circle class="packet" r="5"><animateMotion dur="1.6s" repeatCount="indefinite" path="M292,172 L292,198"/></circle>
 </svg>
 <ol class="steps">
-<li>장부지기 속 계획 담당(옵티마이저)이 어림해요</li>
-<li>가장 빠를 것 같은 방법을 골라요</li>
-<li>비용은 초가 아니고 작을수록 좋아요 (예시)</li>
+<li>계획 담당(옵티마이저)이 방법마다 비용을 예상해요</li>
+<li>장부지기는 예상 비용이 가장 낮은 방법을 골라요</li>
+<li>비용 8은 8초라는 뜻이 아니에요 (예시)</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/planner-optimizer.html">PostgreSQL: 계획 만들기</a> · <a href="https://www.postgresql.org/docs/current/using-explain.html">비용 읽기</a></p>
 </section>
@@ -134,7 +134,7 @@ summary: "실행 계획은 장부지기(DBMS)가 정한 찾는 방법이에요. 
 </svg>
 <ol class="steps">
 <li>개발자는 느린 SQL 앞에 EXPLAIN을 붙여요</li>
-<li>로그에서 찾은 SQL의 방법을 여기서 봐요</li>
+<li>계획에는 표를 읽는 순서와 방법이 나와요</li>
 <li>출력 모양은 DB마다 달라요</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/sql-explain.html">PostgreSQL: EXPLAIN</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/explain.html">MySQL 8.4: EXPLAIN</a></p>
@@ -160,7 +160,7 @@ summary: "실행 계획은 장부지기(DBMS)가 정한 찾는 방법이에요. 
 <path class="rule" d="M200,12 L200,268"/></svg>
 <ol class="steps">
 <li>찾아보기(인덱스)를 썼는지부터 봐요</li>
-<li>1줄만 필요한데 전부 읽으면 의심해요</li>
+<li>한 줄을 찾으려고 큰 표를 다 읽는지 확인해요</li>
 <li>몇 줄 안 되는 표는 전부 읽어도 괜찮아요</li>
 </ol>
 <p class="more">이름은 PostgreSQL 기준이고 MySQL은 전부 읽기를 type 칸에 ALL로 적어요 · 참고: <a href="https://www.postgresql.org/docs/current/using-explain.html">PostgreSQL: EXPLAIN 읽기</a> · <a href="https://www.postgresql.org/docs/current/indexes-examine.html">인덱스 사용 살펴보기</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/explain-output.html">MySQL 8.4: EXPLAIN 출력</a></p>
@@ -186,13 +186,13 @@ summary: "실행 계획은 장부지기(DBMS)가 정한 찾는 방법이에요. 
 <ol class="steps">
 <li>이번엔 주문 표에 인덱스가 없어요 (예시)</li>
 <li>계획에는 할 일이 여러 개 적혀요</li>
-<li>가장 많이 읽는 일부터 의심해요</li>
+<li>가장 많은 줄을 읽는 단계부터 살펴봐요</li>
 </ol>
 <p class="more">조인은 <a href="{{ '/2026/12/10/table-key-join/' | relative_url }}">2편 테이블과 키</a>에서 봐요 · 참고: <a href="https://www.postgresql.org/docs/current/using-explain.html">PostgreSQL: 계획 단계</a></p>
 </section>
 
 <section class="slide">
-<h3>EXPLAIN ANALYZE는 진짜 실행해 재요</h3>
+<h3>EXPLAIN ANALYZE는 실행 시간을 재요</h3>
 <svg class="dg" viewBox="0 0 400 258" role="img" aria-label="개발자가 받는 답을 위아래로 비교한다. 위의 EXPLAIN은 장부지기가 주문 표를 읽지 않고 예상 줄 수만 답한다. 아래의 EXPLAIN ANALYZE는 장부지기가 주문 표를 실제로 읽고 예상 줄 수, 실제 줄 수, 실제 시간을 답한다. 숫자는 설명용 예시다">
 <defs><marker id="qp7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="116" rx="12"/>
@@ -211,8 +211,8 @@ summary: "실행 계획은 장부지기(DBMS)가 정한 찾는 방법이에요. 
 <rect class="new" x="226" y="162" width="156" height="84" rx="10"/><text class="small" x="304" y="180">개발자가 받는 답</text><text class="chip" x="304" y="202">예상 1줄</text><text class="chip" x="304" y="220">실제 1줄</text><text class="chip" x="304" y="238">실제 0.01초</text>
 <path class="rule" d="M12,126 L388,126"/></svg>
 <ol class="steps">
-<li>EXPLAIN의 숫자는 모두 어림이에요</li>
-<li>ANALYZE를 붙이면 SQL이 정말 실행돼요</li>
+<li>EXPLAIN에 나온 줄 수는 예상치예요</li>
+<li>EXPLAIN ANALYZE로 실제 읽은 줄 수도 확인해요</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/sql-explain.html">PostgreSQL: EXPLAIN ANALYZE</a></p>
 </section>
@@ -238,7 +238,7 @@ summary: "실행 계획은 장부지기(DBMS)가 정한 찾는 방법이에요. 
 </section>
 
 <section class="slide">
-<h3>통계는 많이 바뀌면 새로 모아요</h3>
+<h3>표의 내용이 많이 바뀌면 DB가 통계를 새로 모아요</h3>
 <svg class="dg" viewBox="0 0 400 228" role="img" aria-label="100만 줄짜리 주문 표를 위아래로 비교한다. 새로 모으는 기준은 약 10만 줄이다. 위처럼 5만 줄이 바뀌면 기준에 못 미쳐 통계가 그대로다. 아래처럼 15만 줄이 바뀌면 기준을 넘어 통계를 새로 모은다. 줄 수는 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="104" rx="12"/>
 <text class="label center" x="200" y="28">5만 줄이 바뀜</text>
@@ -252,7 +252,7 @@ summary: "실행 계획은 장부지기(DBMS)가 정한 찾는 방법이에요. 
 </svg>
 <ol class="steps">
 <li>100만 줄 표는 약 10만 줄이 기준이에요 (예시)</li>
-<li>그래서 5만 줄을 넣으면 낡은 채 남아요</li>
+<li>5만 줄만 추가하면 예전 통계가 그대로 남아요</li>
 <li>급하면 개발자가 ANALYZE를 실행해요</li>
 </ol>
 <p class="more">기본 설정 기준이고 MySQL 명령은 ANALYZE TABLE이에요 · 참고: <a href="https://www.postgresql.org/docs/current/routine-vacuuming.html#AUTOVACUUM">PostgreSQL: autovacuum</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-persistent-stats.html">MySQL 8.4: 통계 갱신</a></p>
@@ -279,14 +279,14 @@ summary: "실행 계획은 장부지기(DBMS)가 정한 찾는 방법이에요. 
 </svg>
 <ol class="steps">
 <li>개발자는 SQL 대신 코드로 DB를 다뤄요</li>
-<li>표의 줄을 코드 속 물건(객체)처럼 써요</li>
+<li>표의 한 줄을 코드에서 객체 하나로 다뤄요</li>
 <li>그래서 SQL이 눈에 잘 안 보여요</li>
 </ol>
 <p class="more">ORM은 객체 관계 매핑의 줄임말이고 코드는 설명용 의사 코드예요 · 참고: <a href="https://guides.rubyonrails.org/active_record_basics.html">Rails 가이드: Active Record</a></p>
 </section>
 
 <section class="slide">
-<h3>SQL은 값이 필요한 순간에 나가요</h3>
+<h3>ORM은 주문 목록 조회를 미룰 수 있어요</h3>
 <svg class="dg" viewBox="0 0 400 244" role="img" aria-label="코드 세 줄에서 SQL이 언제 나가는지 위에서 아래로 보여 준다. 1번 결제된 주문 100건이라고 적는 줄에서는 DB에 가지 않는다. 2번 그 주문들을 하나씩 돌기 시작하는 줄에서 주문 SQL이 1번 나간다. 3번 주문의 손님 이름을 출력하는 줄에서 손님 SQL이 1번 더 나간다">
 <defs><marker id="qp12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="232" rx="12"/>
@@ -295,11 +295,11 @@ summary: "실행 계획은 장부지기(DBMS)가 정한 찾는 방법이에요. 
 <rect class="box" x="14" y="168" width="262" height="56" rx="8"/><text class="mono" x="46" y="201" style="text-anchor:start">③ 출력(주문.손님.이름)</text><path class="line" d="M278,196 L290,196" marker-end="url(#qp12)"/><rect class="kafka" x="294" y="168" width="92" height="56" rx="8"/><text class="chip" x="340" y="192">손님 SQL</text><text class="chip" x="340" y="212">1번 더</text>
 </svg>
 <ol class="steps">
-<li>첫 두 줄은 쿼리 지연 실행이에요</li>
-<li>셋째 줄처럼 손님을 미루면 지연 로딩이에요</li>
+<li>목록을 읽을 때 쿼리를 실행해요 (지연 실행)</li>
+<li>이름을 꺼낼 때 손님 정보를 읽어요 (지연 로딩)</li>
 <li>안 쓸 손님 정보는 안 읽으려는 거예요</li>
 </ol>
-<p class="more">Django 기준이고 ORM마다 달라요 · 참고: <a href="https://docs.djangoproject.com/en/stable/topics/db/queries/#querysets-are-lazy">Django: QuerySet은 게으름</a> · <a href="https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html">SQLAlchemy: 연결된 값 불러오기</a></p>
+<p class="more">Django 기준이고 ORM마다 달라요 · 참고: <a href="https://docs.djangoproject.com/en/stable/topics/db/queries/#querysets-are-lazy">Django: QuerySet의 실행 시점</a> · <a href="https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html">SQLAlchemy: 연결된 값 불러오기</a></p>
 </section>
 
 <section class="slide">
@@ -318,14 +318,14 @@ summary: "실행 계획은 장부지기(DBMS)가 정한 찾는 방법이에요. 
 </svg>
 <ol class="steps">
 <li>개발자는 이름을 꺼냈을 뿐이에요</li>
-<li>목록 1번에 N번이 붙어 N+1 문제예요</li>
-<li>하나씩은 짧아 느린 로그에 안 남기 쉬워요</li>
+<li>목록 조회 한 번에 주문별 조회 N번이 더해져 N+1이에요</li>
+<li>조회 한 번은 빨라서 느린 쿼리 로그에 안 남을 수 있어요</li>
 </ol>
 <p class="more">손님이 모두 다르다고 가정한 횟수예요. 손으로 SQL을 써도 반복문에서 부르면 생겨요 · 참고: <a href="https://guides.rubyonrails.org/active_record_querying.html#n-1-queries-problem">Rails 가이드: N+1 queries problem</a></p>
 </section>
 
 <section class="slide">
-<h3>미리 함께 달라고 하면 확 줄어요</h3>
+<h3>손님 정보도 미리 가져오면 조회 횟수가 줄어요</h3>
 <svg class="dg" viewBox="0 0 400 250" role="img" aria-label="손님도 함께 가져오라고 고친 코드는 손님도 쓸 것이라고 ORM에게 미리 알린다. 점원은 장부지기에게 1번 주문 100건을 묻고 2번 그 손님들을 한 번에 묻는다. 101번이던 요청이 2번이 된다. 건수는 설명용 예시다">
 <defs><marker id="qp13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="238" rx="12"/>
@@ -375,7 +375,7 @@ summary: "실행 계획은 장부지기(DBMS)가 정한 찾는 방법이에요. 
 <ol class="steps">
 <li>데이터를 바꾸는 SQL은 EXPLAIN만 먼저 써요</li>
 <li>실제와 비슷한 양의 데이터로 재요</li>
-<li>이렇게 기다리게 하는 잠금도 확인해요</li>
+<li>다른 작업이 잠근 줄을 기다리는지도 확인해요</li>
 </ol>
 <p class="more">PostgreSQL은 BEGIN과 ROLLBACK 사이에서 재면 변경을 되돌려요 · 잠금 때문에 기다리는 일은 <a href="{{ '/2026/12/13/isolation-lock/' | relative_url }}">6편</a>에서 다뤄요 · 참고: <a href="https://www.postgresql.org/docs/current/sql-explain.html">PostgreSQL: EXPLAIN 주의</a> · <a href="https://www.postgresql.org/docs/current/using-explain.html">작은 표의 결과</a></p>
 </section>

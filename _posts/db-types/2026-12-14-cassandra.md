@@ -5,7 +5,7 @@ description: "Apache Cassandra(카산드라)란 무엇이고 언제 쓸까요? �
 date: 2026-12-14 11:10:00 +0900
 series: db-types
 episode: 8
-summary: "Cassandra(카산드라)는 대표 없는 장부지기들이 장부를 나눠 맡는 분산 DB예요. 쓰기를 여러 서버로 나눠 받지만 찾을 질문에 맞춰 장부를 만들어야 해요."
+summary: "Cassandra(카산드라)는 대표 없는 장부지기들이 장부를 나눠 맡는 분산 DB예요. 여러 서버가 주문을 나눠 받아요. 손님별로 찾을지 상품별로 찾을지에 따라 표를 따로 만들어요."
 ---
 
 <div class="lesson lesson-hierarchy storybook">
@@ -26,7 +26,7 @@ summary: "Cassandra(카산드라)는 대표 없는 장부지기들이 장부를 
 <h2 class="slide-group-title">문제: 장부지기 한 명은 벅차요</h2>
 
 <section class="slide">
-<h3>적을 일이 몰리면 장부지기 한 명은 벅차요</h3>
+<h3>주문이 몰리면 장부지기 혼자 다 적기 어려워요</h3>
 <svg class="dg" viewBox="0 0 400 296" role="img" aria-label="점원인 앱 1, 2, 3이 서버 한 대에 있는 장부지기에게 주문을 보낸다. 장부지기 앞에는 아직 못 적은 대기 주문 세 건이 밀려 있고, 장부지기 혼자 장부에 적는다">
 <defs><marker id="cs1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="284" rx="12"/>
@@ -64,7 +64,7 @@ summary: "Cassandra(카산드라)는 대표 없는 장부지기들이 장부를 
 </section>
 
 <section class="slide">
-<h3>장부를 베껴 둬도 적기는 대표만 받아요</h3>
+<h3>사본을 둬도 새 주문은 대표에게 몰려요</h3>
 <svg class="dg" viewBox="0 0 400 330" role="img" aria-label="위아래 비교. 대표와 사본 장부지기를 둔 방식에서 평소에는 점원의 새 주문이 모두 대표에게 몰려 대기 주문이 생기고, 대표가 사본 장부지기에게 복사한다. 대표가 꺼지면 새 대표를 정하는 동안 점원의 새 주문은 적히지 못한다">
 <defs><marker id="cs2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="150" rx="12"/>
@@ -95,7 +95,7 @@ summary: "Cassandra(카산드라)는 대표 없는 장부지기들이 장부를 
 <path class="rule" d="M12,161 L388,161"/>
 </svg>
 <ol class="steps">
-<li>서버를 더 두고 장부를 베낀 사본을 둬 봐요</li>
+<li>다른 서버에도 같은 장부를 복사해 둬요</li>
 <li>사본이 늘어도 주문은 대표만 받아요</li>
 <li>새 대표가 정해지기 전엔 주문을 못 적어요</li>
 </ol>
@@ -143,13 +143,13 @@ summary: "Cassandra(카산드라)는 대표 없는 장부지기들이 장부를 
 <ol class="steps">
 <li>장부지기들이 대표 없이 조각을 나눠 맡아요</li>
 <li>점원은 누구에게 주문을 맡겨도 돼요</li>
-<li>담당이 아니면 받아서 담당에게 전해요</li>
+<li>주문을 받은 서버가 그 주문을 맡은 서버에 전해요</li>
 </ol>
 <p class="more">참고: <a href="https://cassandra.apache.org/_/cassandra-basics.html">Cassandra 기본</a> · <a href="https://cassandra.apache.org/_/download.html">최신 정식판 5.0.9 (2026-12-14 확인)</a> · <a href="https://github.com/apache/cassandra/blob/trunk/LICENSE.txt">무료 오픈소스 Apache License 2.0</a></p>
 </section>
 
 <section class="slide">
-<h3>손님 번호가 담당 장부지기를 정해요</h3>
+<h3>손님 번호로 담당 장부지기를 찾아요</h3>
 <svg class="dg" viewBox="0 0 400 276" role="img" aria-label="장부지기들은 손님별로 장부를 나눠 맡는다. 손님 번호를 계산해 나온 값으로 담당을 정한다. 1번 손님은 값 12라 1부터 25를 맡은 장부지기 1에게, 2번 손님은 38이라 장부지기 2에게, 3번 손님은 64라 장부지기 3에게, 4번 손님은 89라 장부지기 4에게 간다. 값과 구간은 설명용 예시다">
 <defs><marker id="cs4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="264" rx="12"/>
@@ -195,8 +195,8 @@ summary: "Cassandra(카산드라)는 대표 없는 장부지기들이 장부를 
 </svg>
 <ol class="steps">
 <li>손님 번호(파티션 키)로 장부를 나눠 맡아요</li>
-<li>번호를 고르게 섞는 계산(해시)을 해요</li>
-<li>섞은 값의 구간을 맡은 곳이 담당 (예시)</li>
+<li>손님 번호로 해시값을 계산해요</li>
+<li>값이 12면 1~25 구간을 맡은 장부지기가 받아요</li>
 </ol>
 <p class="more">서버를 늘리면 새 장부지기가 구간 일부를 넘겨받아요 · 실제로는 장부지기마다 구간이 여러 개예요 · 참고: <a href="https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html">나눠 담는 법</a> · <a href="https://github.com/apache/cassandra/blob/cassandra-5.0/conf/cassandra.yaml">5.0 기본 설정</a> · <a href="https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_refining.html">파티션 크기</a></p>
 </section>
@@ -235,15 +235,15 @@ summary: "Cassandra(카산드라)는 대표 없는 장부지기들이 장부를 
 <text class="chip" x="214" y="220">주문</text>
 </svg>
 <ol class="steps">
-<li>1번 손님의 값 12는 장부지기 1 구간이에요</li>
-<li>1과 고리의 다음 2·3이 한 벌씩 가져요</li>
+<li>1번 손님의 해시값 12는 장부지기 1의 구간에 들어요</li>
+<li>1번과 고리에서 뒤를 잇는 2·3번이 한 벌씩 보관해요</li>
 <li>셋은 똑같은 사본이고 대표가 없어요</li>
 </ol>
 <p class="more">사본 수 3(RF)은 예시이고 장부를 만들 때 사람이 정해요 · 참고: <a href="https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html">복제 전략</a></p>
 </section>
 
 <section class="slide">
-<h3>두 곳씩 확인하면 새 값을 읽어요</h3>
+<h3>쓸 때도 읽을 때도 세 곳 중 두 곳을 확인해요</h3>
 <svg class="dg" viewBox="0 0 400 410" role="img" aria-label="점원이 우산 가격을 9,000원에서 8,000원으로 고친 뒤 읽는다. 점원의 요청은 받는 장부지기 4를 거친다. 위는 한 곳만 확인한다. 장부지기 1만 적었다고 답했고 장부지기 2와 3에는 새 값이 아직 닿지 않았고, 장부지기 4가 2에게 읽으면 2가 옛 값 9,000원을 답한다. 아래는 과반인 두 곳을 확인한다. 장부지기 1과 2가 적었다고 답했고 장부지기 4가 2와 3에게 읽어 그중 나중에 적은 8,000원을 고른다. 가격은 설명용 예시다">
 <defs><marker id="cs6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="196" rx="12"/>
@@ -301,7 +301,7 @@ summary: "Cassandra(카산드라)는 대표 없는 장부지기들이 장부를 
 </svg>
 <ol class="steps">
 <li>몇 곳의 답을 기다릴지 앱이 요청마다 골라요</li>
-<li>2곳+2곳은 3벌보다 많아 한 곳이 겹쳐요</li>
+<li>두 곳에 썼다면 어느 두 곳에서 읽어도 새 값이 있어요</li>
 <li>셋 다 기다리면 한 대만 꺼져도 실패해요</li>
 </ol>
 <p class="more">한 곳만 확인하는 설정 이름은 LOCAL_ONE이에요 · 참고: <a href="https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html">일관성 수준</a> · <a href="https://github.com/apache/cassandra-java-driver/blob/4.x/core/src/main/resources/reference.conf">Java 드라이버 기본값</a></p>
@@ -344,8 +344,8 @@ summary: "Cassandra(카산드라)는 대표 없는 장부지기들이 장부를 
 </svg>
 <ol class="steps">
 <li>맡아 둔 메모를 힌트(hint)라고 불러요</li>
-<li>꺼진 지 3시간까지만 맡아 둬요 (기본)</li>
-<li>더 오래 꺼지면 사람이 사본을 맞춰요 (repair)</li>
+<li>기본 설정에선 서버가 꺼진 뒤 3시간 동안 힌트를 남겨요</li>
+<li>더 오래 꺼져 있었다면 사본을 맞춰요(repair)</li>
 </ol>
 <p class="more">repair는 5.0.8부터 자동 기능도 있지만 기본은 꺼져 있어요 · 참고: <a href="https://cassandra.apache.org/doc/latest/cassandra/managing/operating/hints.html">힌트</a> · <a href="https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html">repair</a> · <a href="https://cassandra.apache.org/doc/latest/cassandra/managing/operating/auto_repair.html">자동 repair</a></p>
 </section>
@@ -355,7 +355,7 @@ summary: "Cassandra(카산드라)는 대표 없는 장부지기들이 장부를 
 <h2 class="slide-group-title">적는 법: 질문부터 정해요</h2>
 
 <section class="slide">
-<h3>찾을 질문마다 표를 따로 만들어요</h3>
+<h3>손님별 주문과 상품별 주문을 다른 표에 적어요</h3>
 <svg class="dg" viewBox="0 0 400 336" role="img" aria-label="점원이 1번 손님의 우산 주문 하나를 두 표에 함께 적는다. 왼쪽 손님별 주문 표는 손님 번호로 나누고 상품으로 줄을 구분해 1번 손님의 우산 줄과 장갑 줄이 있다. 오른쪽 상품별 주문 표는 상품으로 나누고 손님 번호로 줄을 구분해 우산을 산 1번 손님 줄과 3번 손님 줄이 있다. 색이 다른 두 줄이 방금 적은 주문이다">
 <defs><marker id="cs8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="324" rx="12"/>
@@ -386,14 +386,14 @@ summary: "Cassandra(카산드라)는 대표 없는 장부지기들이 장부를 
 </svg>
 <ol class="steps">
 <li>손님 번호를 모르면 어느 서버인지 몰라요</li>
-<li>Cassandra는 표를 이어 묻는 조인이 없어요</li>
+<li>Cassandra는 두 표를 잇는 조인을 지원하지 않아요</li>
 <li>그래서 앱이 주문 하나를 두 표에 적어요</li>
 </ol>
 <p class="more">모든 줄을 뒤지는 찾기는 기본으로 거절하고 ALLOW FILTERING을 붙여야 해요 · 참고: <a href="https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_rdbms.html">관계형 DB와 다른 점</a> · <a href="https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html">찾기 규칙</a></p>
 </section>
 
 <section class="slide">
-<h3>같은 키면 말없이 덮어써요</h3>
+<h3>같은 키로 다시 쓰면 기존 값이 바뀌어요</h3>
 <svg class="dg" viewBox="0 0 400 312" role="img" aria-label="손님 번호가 키인 손님 표에 1번 민지가 이미 있을 때 점원이 1번 준호를 새로 적어 달라고 한다. 왼쪽 관계형 DB의 장부지기는 번호를 확인하고 겹쳐 거절해 1번 민지가 남는다. 오른쪽 Cassandra의 장부지기는 번호를 확인하지 않고 1번 준호로 덮어쓴다">
 <defs><marker id="cs9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="190" height="300" rx="12"/>
@@ -432,7 +432,7 @@ summary: "Cassandra(카산드라)는 대표 없는 장부지기들이 장부를 
 <path class="rule" d="M200,12 L200,300"/>
 </svg>
 <ol class="steps">
-<li>앞의 우산·장갑은 번호+상품이 키라 다 남아요</li>
+<li>앞의 주문 표는 상품도 키에 넣어 우산과 장갑이 다 남아요</li>
 <li>기본 적기(INSERT)는 먼저 읽어 보지 않아요</li>
 <li>없을 때만 적는 IF NOT EXISTS는 느려요</li>
 </ol>
@@ -440,7 +440,7 @@ summary: "Cassandra(카산드라)는 대표 없는 장부지기들이 장부를 
 </section>
 
 <section class="slide">
-<h3>10일 안에 못 맞추면 지운 주문이 살아나요</h3>
+<h3>지움 표시가 먼저 사라지면 주문이 되살아날 수 있어요</h3>
 <svg class="dg" viewBox="0 0 400 428" role="img" aria-label="첫 칸. 점원이 주문을 지울 때 장부지기 3은 3시간 넘게 꺼져 있어 1과 2에만 지움 표시가 생기고 3에는 주문이 남는다. 둘째 칸. 10일 안에 맞추면 장부지기 3도 지움 표시를 받는다. 셋째 칸. 10일이 지나 1과 2가 지움 표시를 치운 뒤에 맞추면 3에 남은 주문이 1과 2로 복사돼 되살아난다">
 <defs><marker id="cs10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="100" rx="12"/>
@@ -492,9 +492,9 @@ summary: "Cassandra(카산드라)는 대표 없는 장부지기들이 장부를 
 <path class="rule" d="M12,215 L388,215"/>
 </svg>
 <ol class="steps">
-<li>지우기도 지움 표시(툼스톤)를 적는 일이에요</li>
-<li>맞추기(repair)는 사본에 빠진 것을 채워요</li>
-<li>표시를 치운 곳은 빠진 줄 알고 다시 받아요</li>
+<li>주문을 지우면 그 자리에 지움 표시(툼스톤)를 남겨요</li>
+<li>사본을 맞출 때 다른 서버에도 지움 표시가 전해져요</li>
+<li>표시가 사라진 뒤라면 옛 주문이 다른 사본에서 복사돼요</li>
 </ol>
 <p class="more">표시는 기본 10일(gc_grace_seconds)이 지나 파일을 합쳐 정리할 때 치워요 · 참고: <a href="https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/tombstones.html">툼스톤</a> · <a href="https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html">repair</a></p>
 </section>
@@ -532,7 +532,7 @@ summary: "Cassandra(카산드라)는 대표 없는 장부지기들이 장부를 
 <ol class="steps">
 <li>둘 다 파티션 키로 나눠 담는 DB예요</li>
 <li>AWS(아마존 클라우드)가 서버를 돌봐요</li>
-<li>대신 읽고 쓰고 담은 만큼 돈을 내요</li>
+<li>DynamoDB는 읽기·쓰기와 저장 용량에 요금을 매겨요</li>
 </ol>
 <p class="more">DynamoDB는 13편에서 따로 봐요 · 기본 읽기는 옛 값일 수 있어요 · 참고: <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html">DynamoDB란</a> · <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html">읽기 일관성</a> · <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html">파티션</a></p>
 </section>
@@ -559,8 +559,8 @@ summary: "Cassandra(카산드라)는 대표 없는 장부지기들이 장부를 
 <path class="rule" d="M200,12 L200,238"/>
 </svg>
 <ol class="steps">
-<li>대표가 없어 여러 서버가 적기를 나눠 받아요</li>
-<li>위치·활동 기록처럼 쌓이는 일에 맞아요</li>
+<li>대표 없이 여러 서버가 쓰기 요청을 나눠 받아요</li>
+<li>위치나 활동 기록이 끊임없이 쌓일 때 잘 맞아요</li>
 <li>작은 서비스라면 표 장부가 더 간단해요</li>
 </ol>
 <p class="more">참고: <a href="https://cassandra.apache.org/doc/latest/cassandra/architecture/overview.html">지원하지 않는 것</a></p>

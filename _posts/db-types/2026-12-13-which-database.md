@@ -5,7 +5,7 @@ description: "DB 종류와 차이를 그림으로 비교해요. 관계형(Postgr
 date: 2026-12-13 11:30:00 +0900
 series: db-types
 episode: 1
-summary: "데이터베이스(DB)는 장부를 적는 모양에 따라 잘하는 일이 달라요. 보통은 표 장부(관계형 DB)로 시작하고, 일이 생기면 다른 장부를 더해요."
+summary: "데이터베이스(DB)는 데이터를 저장하는 방식에 따라 잘하는 일이 달라요. 보통은 표 장부(관계형 DB)로 시작하고, 검색이나 통계가 느려지면 그 일에 맞는 장부를 더해요."
 ---
 
 <div class="lesson lesson-hierarchy storybook">
@@ -70,14 +70,14 @@ summary: "데이터베이스(DB)는 장부를 적는 모양에 따라 잘하는 
 <path class="rule" d="M12,128 L388,128"/><path class="rule" d="M12,254 L388,254"/>
 </svg>
 <ol class="steps">
-<li>색칠한 칸이 그 일에 쓰거나 읽는 칸이에요</li>
+<li>색칠한 칸은 점원이 주문을 적거나 조회할 때 보는 칸이에요</li>
 <li>찾아보기가 없으면 설명을 다 읽어요</li>
-<li>매출은 금액 칸을 모두 더해요 (예시)</li>
+<li>매출을 구하려면 주문 금액을 모두 더해요 (예시)</li>
 </ol>
 </section>
 
 <section class="slide">
-<h3>DB는 장부를 적는 모양이 서로 달라요</h3>
+<h3>DB마다 장부에 기록을 담는 방식이 달라요</h3>
 <svg class="dg" viewBox="0 0 400 410" role="img" aria-label="데이터베이스를 장부 모양으로 나눈 여섯 칸. 표 장부인 관계형 DB는 PostgreSQL과 SQLite 등, 문서 장부인 문서 DB는 MongoDB, 이름표 장부인 키-값 DB는 Redis, 나눠 담는 장부인 분산 DB는 Cassandra, 검색 장부인 검색 엔진은 Elasticsearch, 분석 장부인 분석 DB는 ClickHouse다">
 <rect class="line" x="6" y="6" width="190" height="130" rx="12"/><image href="{{ '/assets/cursors/postgresql.svg' | relative_url }}" x="54" y="19" width="38" height="38" preserveAspectRatio="xMidYMid meet"/><image href="{{ '/assets/images/db/sqlite.png' | relative_url }}" x="106" y="19" width="58" height="38" preserveAspectRatio="xMidYMid meet"/><text class="big" x="101" y="82">표 장부</text><text class="small" x="101" y="104">관계형 DB</text><text class="small" x="101" y="124">PostgreSQL·SQLite 등</text>
 <rect class="line" x="204" y="6" width="190" height="130" rx="12"/><image href="{{ '/assets/images/db/mongodb.png' | relative_url }}" x="280" y="19" width="38" height="38" preserveAspectRatio="xMidYMid meet"/><text class="big" x="299" y="82">문서 장부</text><text class="small" x="299" y="104">문서 DB</text><text class="small" x="299" y="124">MongoDB</text>
@@ -135,7 +135,7 @@ summary: "데이터베이스(DB)는 장부를 적는 모양에 따라 잘하는 
 <ol class="steps">
 <li>넷 다 부탁하는 말로 SQL을 써요</li>
 <li>PostgreSQL·MySQL 무료판은 오픈소스예요</li>
-<li>SQL Server·Oracle 무료판은 크기 제한이 있어요</li>
+<li>SQL Server·Oracle 무료판은 용량을 제한해요</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/about/licence/">PostgreSQL 라이선스</a> · <a href="https://github.com/mysql/mysql-server/blob/trunk/LICENSE">MySQL 라이선스</a> · <a href="https://learn.microsoft.com/en-us/sql/sql-server/editions-and-components-of-sql-server-2025?view=sql-server-ver17">SQL Server 에디션</a> · <a href="https://www.oracle.com/database/free/">Oracle Free</a></p>
 </section>
@@ -208,7 +208,7 @@ summary: "데이터베이스(DB)는 장부를 적는 모양에 따라 잘하는 
 <path class="rule" d="M12,162 L388,162"/>
 </svg>
 <ol class="steps">
-<li>문서 장부(문서 DB)는 같이 볼 것을 모아요</li>
+<li>문서 장부(문서 DB)는 함께 읽을 정보를 한 장에 모아요</li>
 <li>장마다 칸이 달라도 돼요</li>
 <li>대신 같은 주소가 장마다 겹칠 수 있어요</li>
 </ol>
@@ -257,9 +257,9 @@ summary: "데이터베이스(DB)는 장부를 적는 모양에 따라 잘하는 
 <rect class="box" x="276" y="214" width="112" height="40" rx="8"/><text class="chip" x="332" y="239">3번 손님 주문</text>
 </svg>
 <ol class="steps">
-<li>손님 번호(파티션 키)가 서버를 정해요 (예시)</li>
+<li>손님 번호(파티션 키)에 따라 주문을 담을 서버가 정해져요 (예시)</li>
 <li>서버를 늘리면 주문을 더 나눠 받아요</li>
-<li>표를 못 이어서 같이 볼 것은 함께 적어요</li>
+<li>표끼리 조인할 수 없어 함께 읽을 정보는 한 표에 적어요</li>
 </ol>
 <p class="more">그림에는 사본을 뺐어요. 실제로는 여러 서버에 사본을 둬요 · 참고: <a href="https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/intro.html">Cassandra 데이터 모델링</a></p>
 </section>
@@ -308,7 +308,7 @@ summary: "데이터베이스(DB)는 장부를 적는 모양에 따라 잘하는 
 <rect class="kafka" x="264" y="200" width="112" height="104" rx="8"/><text class="chip" x="320" y="230">15,000</text><text class="chip" x="320" y="258">6,000</text><text class="chip" x="320" y="286">9,000</text>
 <path class="rule" d="M12,162 L388,162"/></svg>
 <ol class="steps">
-<li>금액 합계는 금액 열만 읽어요 (예시)</li>
+<li>매출을 더할 때는 금액 열만 읽어요 (예시)</li>
 <li>이런 분석 장부는 통계를 낼 때 써요</li>
 <li>주문을 한 건씩 고치는 일은 표 장부 몫이에요</li>
 </ol>
@@ -333,7 +333,7 @@ summary: "데이터베이스(DB)는 장부를 적는 모양에 따라 잘하는 
 </svg>
 <ol class="steps">
 <li>보통은 표 장부 하나로 시작해요</li>
-<li>PostgreSQL은 JSON 글과 낱말 검색도 해요</li>
+<li>PostgreSQL로 JSON 저장과 낱말 검색도 해요</li>
 <li>PostgreSQL로 부족하면 다른 장부를 더해요</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/datatype-json.html">PostgreSQL JSON 타입</a> · <a href="https://www.postgresql.org/docs/current/textsearch-intro.html">PostgreSQL 전문 검색</a></p>
@@ -360,7 +360,7 @@ summary: "데이터베이스(DB)는 장부를 적는 모양에 따라 잘하는 
 </svg>
 <ol class="steps">
 <li>원본은 한곳으로 정해 둬요</li>
-<li>옮기기 전에는 옛 값이 보여요 (예시)</li>
+<li>다른 장부에 변경 사항을 옮기기 전에는 옛 값이 보여요 (예시)</li>
 </ol>
 </section>
 </div>

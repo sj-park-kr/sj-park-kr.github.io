@@ -76,7 +76,7 @@ summary: "복제는 사본 서버가 원본의 변경을 따라 적는 일이에
 <ol class="steps">
 <li>디스크에 남긴 장부도 원본이 켜져야 읽어요</li>
 <li>원본을 고치는 동안 점원은 사본을 써요 (예시)</li>
-<li>점원이 쓸 곳은 사람이나 도구가 바꿔요</li>
+<li>운영자나 전환 도구가 앱을 사본 서버에 연결해요</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/warm-standby.html">PostgreSQL: 대기 서버</a></p>
 </section>
@@ -104,7 +104,7 @@ summary: "복제는 사본 서버가 원본의 변경을 따라 적는 일이에
 <ol class="steps">
 <li>쓰기를 받는 원본은 한 대예요</li>
 <li>사본의 장부지기가 같은 순서로 적어요 (예시)</li>
-<li>5편의 일지와 같은지는 DB마다 달라요</li>
+<li>복제할 때 복구용 일지를 그대로 쓰는지는 DB마다 달라요</li>
 </ol>
 <p class="more">일지는 <a href="{{ '/2026/12/13/transaction-acid/' | relative_url }}">5편</a>에서 봐요 · DB별 차이는 DB별 특징 시리즈에서 봐요 · 참고: <a href="https://www.postgresql.org/docs/current/warm-standby.html">PostgreSQL: 스트리밍 복제</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/replication-semisync.html">MySQL 8.4: 복제의 기본 방식</a></p>
 </section>
@@ -135,7 +135,7 @@ summary: "복제는 사본 서버가 원본의 변경을 따라 적는 일이에
 <path class="rule" d="M12,217 L388,217"/></svg>
 <ol class="steps">
 <li>DB를 돌보는 사람(운영자)이 둘 중 골라요</li>
-<li>동기는 주문이 덜 빠지지만 답이 늦어요</li>
+<li>동기 복제는 사본의 응답을 기다린 뒤 저장 완료를 알려요</li>
 <li>동기는 사본이 멈추면 쓰기도 막힐 수 있어요</li>
 </ol>
 <p class="more">DB별 차이는 DB별 특징 시리즈에서 봐요 · 참고: <a href="https://www.postgresql.org/docs/current/warm-standby.html#SYNCHRONOUS-REPLICATION">PostgreSQL: 동기 복제</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/replication-semisync.html">MySQL 8.4: 반동기 복제</a></p>
@@ -172,7 +172,7 @@ summary: "복제는 사본 서버가 원본의 변경을 따라 적는 일이에
 </svg>
 <ol class="steps">
 <li>사본이 읽기를 맡으면 원본이 덜 바빠요</li>
-<li>늦은 만큼 옛 목록이 와요 (사본 지연, replication lag)</li>
+<li>새 주문은 사본에 늦게 보여요 (사본 지연)</li>
 <li>개발자가 방금 주문은 원본에서 읽게 짜요 (예시)</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/hot-standby.html">PostgreSQL: 사본에서 읽기</a></p>
@@ -238,16 +238,16 @@ summary: "복제는 사본 서버가 원본의 변경을 따라 적는 일이에
 <rect class="bad" x="258" y="300" width="124" height="36" rx="8"/><text class="chip" x="320" y="323">105번 없음</text>
 </svg>
 <ol class="steps">
-<li>손님은 완료를 봤는데 새 원본엔 없어요 (예시)</li>
+<li>주문 완료 뒤에도 사본엔 기록이 없을 수 있어요 (예시)</li>
 <li>사본이 새 원본이 되면 105번은 빠져요</li>
-<li>못 잃는 주문이면 동기 복제를 검토해요</li>
+<li>완료한 주문을 잃으면 안 될 때는 동기 복제를 검토해요</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/warm-standby.html#STREAMING-REPLICATION">PostgreSQL: 비동기 복제의 손실</a></p>
 </section>
 
 <div class="slide-with-question">
 <section class="slide">
-<h3>다시 켜진 원본을 안 막으면 장부가 갈려요</h3>
+<h3>옛 원본도 주문을 받으면 두 장부가 달라져요</h3>
 <svg class="dg" viewBox="0 0 400 534" role="img" aria-label="장애 전환 뒤 원본이 다시 켜진 경우를 위아래로 비교한다. 점원 A는 아직 옛 접속 주소를 쓴다. 위 막지 않으면 1 원본이 다시 켜지고 2 A의 주문은 그 원본에, 3 B의 주문은 새 원본에 적혀 장부가 갈린다. 아래 막으면 1 전환 도구가 다시 켜진 원본을 막고 2 A의 주문이 거절되며 3 A가 새 접속 주소로 새 원본에 보내고 4 B의 주문도 새 원본에 적힌다">
 <defs><marker id="rp7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="240" rx="12"/>
@@ -291,9 +291,9 @@ summary: "복제는 사본 서버가 원본의 변경을 따라 적는 일이에
 <path class="rule" d="M12,251 L388,251"/>
 </svg>
 <ol class="steps">
-<li>켜진 원본은 자기가 아직 원본인 줄 알 수 있어요</li>
+<li>옛 주소를 쓰는 점원은 옛 원본에 주문을 보내요</li>
 <li>두 장부로 나뉘면 합치기 어려워요 (예시)</li>
-<li>원본을 끄거나 아니라고 알려 막아요 (펜싱)</li>
+<li>옛 원본의 전원을 끄거나 접속을 차단해요 (펜싱)</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/warm-standby-failover.html">PostgreSQL: 원본 막기(STONITH)</a></p>
 </section>
@@ -307,7 +307,7 @@ summary: "복제는 사본 서버가 원본의 변경을 따라 적는 일이에
 
 <div class="slide-with-question">
 <section class="slide">
-<h3>답이 끊긴 주문은 적혔는지 먼저 확인해요</h3>
+<h3>응답이 끊기면 주문이 저장됐는지 먼저 확인해요</h3>
 <svg class="dg" viewBox="0 0 400 392" role="img" aria-label="1 점원이 주문에 꼬리표 A7을 붙여 원본에 적어 달라고 한다. 2 원본이 답 없이 멈춘다. 3 장애 전환 뒤 점원이 새 원본에 A7이 있는지 묻는다. 4 새 원본이 있어요 또는 없어요로 답한다. 있어요면 다시 보내지 않고 없어요면 A7 주문을 다시 보낸다. 개발자는 표에 같은 표식을 두 번 적지 못하게 정해 둔다">
 <defs><marker id="rp8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="380" rx="12"/>
@@ -338,7 +338,7 @@ summary: "복제는 사본 서버가 원본의 변경을 따라 적는 일이에
 <ol class="steps">
 <li>주문 번호는 답이 와야 알 수 있어요</li>
 <li>점원이 보내기 전에 꼬리표(표식 A7)를 붙여요 (예시)</li>
-<li>개발자가 표에 표식 중복 금지를 정해요</li>
+<li>개발자는 같은 표식의 주문을 두 번 저장할 수 없게 해요</li>
 </ol>
 <p class="more">트랜잭션은 <a href="{{ '/2026/12/13/transaction-acid/' | relative_url }}">5편</a>에서 봐요 · 참고: <a href="https://www.postgresql.org/docs/current/functions-info.html">PostgreSQL: 끊긴 뒤 결과 확인(pg_xact_status)</a></p>
 </section>
@@ -355,7 +355,7 @@ summary: "복제는 사본 서버가 원본의 변경을 따라 적는 일이에
 <h2 class="slide-group-title">백업: 실수로 지운 건 사본도 못 살려요</h2>
 
 <section class="slide">
-<h3>고장엔 사본이고 실수 삭제엔 백업이에요</h3>
+<h3>실수로 지운 주문은 백업에서 복원해요</h3>
 <svg class="dg" viewBox="0 0 400 428" role="img" aria-label="주문 1번부터 100번까지 있는 가게의 두 사고를 위아래로 비교한다. 사고 1은 원본 컴퓨터 고장이다. 원본은 못 쓰지만 사본에는 1번부터 100번이 있어 점원이 사본을 쓴다. 사고 2는 누가 실수로 주문을 모두 지운 것이다. 1 원본의 주문을 지우고 2 사본이 따라 지워 둘 다 0개가 된다. 그래서 백업에서 되살린다. 번호는 설명용 예시다">
 <defs><marker id="rp11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="202" rx="12"/>
@@ -414,15 +414,15 @@ summary: "복제는 사본 서버가 원본의 변경을 따라 적는 일이에
 <text class="small" x="294" y="238">13시 59분까지 적용</text>
 </svg>
 <ol class="steps">
-<li>백업 파일에는 뜬 때까지의 주문만 있어요</li>
+<li>자정에 만든 백업에는 자정까지 받은 주문만 있어요</li>
 <li>기록 보관은 사고 전에 미리 켜요 (예시)</li>
-<li>지우기 뒤의 주문은 이 장부에 없어요</li>
+<li>삭제 직전으로 복원하면 그 뒤에 받은 주문은 빠져요</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/continuous-archiving.html">PostgreSQL: 시점 복구</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/point-in-time-recovery.html">MySQL 8.4: 시점 복구</a></p>
 </section>
 
 <section class="slide">
-<h3>준비한 게 진짜 되는지 확인해요</h3>
+<h3>사본 전환과 백업 복원을 미리 연습해요</h3>
 <svg class="dg" viewBox="0 0 400 338" role="img" aria-label="운영자가 할 일 세 가지. 첫째 원본 자리를 사본으로 바꾸는 전환을 미리 연습한다. 둘째 사본이 늦으면 알림을 받는다. 셋째 백업을 따로 만든 서버에서 되살려 본다. 회사에 맡겨 쓰는 클라우드 DB도 사본과 백업이 켜졌는지 확인한다">
 <defs><marker id="rp10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="326" rx="12"/>
@@ -454,9 +454,9 @@ summary: "복제는 사본 서버가 원본의 변경을 따라 적는 일이에
 <text class="chip" x="200" y="318">사본과 백업이 켜졌나 확인해요</text>
 </svg>
 <ol class="steps">
-<li>연습이 없으면 고장 날 처음 바꾸게 돼요</li>
-<li>사본이 늦을수록 전환 때 더 잃어요</li>
-<li>파일만 있으면 되살아날지 알 수 없어요</li>
+<li>미리 사본으로 전환해 봐야 접속 문제를 찾아낼 수 있어요</li>
+<li>사본이 뒤처질수록 전환할 때 빠질 수 있는 주문이 많아요</li>
+<li>백업을 다른 서버에 복원해 주문을 읽을 수 있는지 확인해요</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/warm-standby-failover.html">PostgreSQL: 전환 연습</a> · 데이터를 여러 대에 나누는 법은 <a href="{{ '/2026/12/13/partitioning-sharding/' | relative_url }}">8편</a>에서 다뤄요</p>
 </section>

@@ -5,7 +5,7 @@ description: "Firestore(파이어스토어)란 무엇이고 언제 쓸까요? �
 date: 2026-12-15 21:00:00 +0900
 series: db-types
 episode: 18
-summary: "Firestore(파이어스토어)는 Google이 서버를 돌봐 주는 문서 장부예요. 손님 앱이 규칙을 거쳐 직접 읽고 바뀐 문서를 바로 받지만, 색인에 맞춰 묻고 읽은 문서 수만큼 요금을 내요."
+summary: "Firestore(파이어스토어)는 Google이 서버를 돌봐 주는 문서 장부예요. 손님 앱이 자기 주문을 지켜보면 상태가 바뀔 때마다 새 내용을 받아요. 앱이 읽은 문서 수도 요금에 들어가요."
 ---
 
 <div class="lesson lesson-hierarchy storybook">
@@ -57,7 +57,7 @@ summary: "Firestore(파이어스토어)는 Google이 서버를 돌봐 주는 문
 </section>
 
 <section class="slide">
-<h3>장부에 닿으려면 점원 서버를 따로 세워요</h3>
+<h3>손님 앱과 장부 사이에 서버를 따로 둬요</h3>
 <svg class="dg" viewBox="0 0 400 268" role="img" aria-label="손님 앱이 점원인 서버 앱에 요청하고 점원이 장부지기 DBMS에게 전달하면 장부지기가 장부에 적는다. 장부 열쇠는 점원이 가진다. 점원과 장부지기와 장부는 우리 팀이 돌보는 서버에 있다. 점원 서버 앱에는 로그인 확인, 권한 검사, 장부에 전달하는 일을 우리 팀이 짜 넣는다">
 <defs><marker id="fs2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="256" rx="12"/>
@@ -77,8 +77,8 @@ summary: "Firestore(파이어스토어)는 Google이 서버를 돌봐 주는 문
 <rect class="bad" x="272" y="216" width="104" height="38" rx="8"/><text class="chip" x="324" y="240">장부에 전달</text>
 </svg>
 <ol class="steps">
-<li>앱에 장부 열쇠를 두면 드러나서 점원이 대신 열어요</li>
-<li>점원(서버 앱)을 우리 팀이 짜고 돌봐요</li>
+<li>손님 앱에 DB 접속 정보를 넣으면 사용자가 볼 수 있어요</li>
+<li>그래서 우리 팀이 서버 앱을 만들어 장부에 대신 접속해요</li>
 <li>장부를 읽고 쓰는 프로그램(DBMS)이 장부지기예요</li>
 </ol>
 </section>
@@ -108,14 +108,14 @@ summary: "Firestore(파이어스토어)는 Google이 서버를 돌봐 주는 문
 </svg>
 <ol class="steps">
 <li>Firebase 도구 모음 중 하나가 Firestore예요</li>
-<li>Realtime Database는 처음 만든 옛 장부예요</li>
+<li>Realtime Database는 먼저 나온 다른 DB예요</li>
 <li>이 글은 에디션(요금·기능 등급) 중 Standard 기준이에요</li>
 </ol>
 <p class="more">Google Cloud 콘솔에서도 같은 Firestore를 써요 · 에디션은 Standard와 Enterprise(MongoDB 호환 API·글자 검색 등)가 있어요 · 참고(2026-12-15 확인): <a href="https://firebase.google.com/docs/database/rtdb-vs-firestore">Realtime Database와 Firestore 비교</a> · <a href="https://docs.cloud.google.com/firestore/docs/editions">에디션 비교</a></p>
 </section>
 
 <section class="slide">
-<h3>컬렉션 안에 문서를 담고 문서에 칸을 적어요</h3>
+<h3>컬렉션에 주문을 문서 한 장씩 담아요</h3>
 <svg class="dg" viewBox="0 0 400 402" role="img" aria-label="들여쓰기로 계층을 보여 준다. 주문 컬렉션 안에 7번 주문 문서와 8번 주문 문서가 있다. 7번 문서에는 주인 민지, 포장 선물 칸이 있고 배송 칸 안에 동네 송파 칸이 있다. 7번 문서 안에는 상품 줄이라는 하위 컬렉션이 있고 우산 문서와 장갑 문서가 들어 있다. 8번 문서에는 주인 지아와 메모 문 앞 칸이 있어 7번과 칸이 다르다. 값은 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="390" rx="12"/>
 <rect class="line dash" x="14" y="14" width="372" height="374" rx="10"/>
@@ -139,15 +139,15 @@ summary: "Firestore(파이어스토어)는 Google이 서버를 돌봐 주는 문
 <li>문서마다 칸이 달라도 돼요</li>
 <li>문서 안에 하위 컬렉션을 두면 계층이 돼요</li>
 </ol>
-<p class="more">문서만 지우면 아래 하위 컬렉션은 고아로 남아요 · 문서 하나는 1MiB까지(Standard) · 참고: <a href="https://firebase.google.com/docs/firestore/data-model">데이터 모델</a> · <a href="https://firebase.google.com/docs/firestore/quotas">한도</a></p>
+<p class="more">주문 문서만 지워도 하위 컬렉션의 문서들은 그대로 남아요 · 문서 하나는 1MiB까지(Standard) · 참고: <a href="https://firebase.google.com/docs/firestore/data-model">데이터 모델</a> · <a href="https://firebase.google.com/docs/firestore/quotas">한도</a></p>
 </section>
 </div>
 
 <div class="slide-group">
-<h2 class="slide-group-title">손님 앱: 직접 닿고 바로 알아요</h2>
+<h2 class="slide-group-title">손님 앱: 내 주문을 읽고 상태가 바뀌면 알려 줘요</h2>
 
 <section class="slide">
-<h3>규칙이 요청마다 문서 주인인지 확인해요</h3>
+<h3>보안 규칙으로 자기 주문만 읽게 할 수 있어요</h3>
 <svg class="dg" viewBox="0 0 400 468" role="img" aria-label="세 장면 비교. 위는 로그인한 민지의 손님 앱이 자기 주문을 읽겠다고 요청하면 장부지기가 보안 규칙을 실행해 문서의 주인 칸이 로그인한 민지인지 확인하고 통과시켜 민지의 주문을 읽는다. 가운데는 같은 요청이 지아의 주문이면 주인 칸이 지아라 규칙이 거절한다. 아래는 민지의 주문과 지아의 주문을 한꺼번에 물으면 지아의 주문이 섞여 있어 규칙이 질문 전체를 거절한다. 이름은 설명용 예시다">
 <defs><marker id="fs5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="148" rx="12"/>
@@ -179,9 +179,9 @@ summary: "Firestore(파이어스토어)는 Google이 서버를 돌봐 주는 문
 <path class="rule" d="M12,157 L388,157"/><path class="rule" d="M12,311 L388,311"/>
 </svg>
 <ol class="steps">
-<li>열쇠 대신 로그인한 사용자를 규칙이 확인해요</li>
-<li>규칙은 Firebase 콘솔에 우리 팀이 한 번 적어요</li>
-<li>장부지기가 요청마다 규칙으로 주인 칸을 견줘요</li>
+<li>손님은 자기 계정으로 로그인해요</li>
+<li>우리 팀은 자기 주문만 읽도록 보안 규칙을 정해요</li>
+<li>요청마다 로그인한 손님과 주문 주인이 같은지 확인해요</li>
 </ol>
 <p class="more">로그인은 Firebase Authentication이 맡아요 · 규칙은 필터가 아니라서 "내 주문만 달라"고 물어야 허락돼요 · 서버용 라이브러리는 규칙을 거치지 않고 서버 권한으로 접근해요 · 참고: <a href="https://firebase.google.com/docs/firestore/security/get-started">보안 규칙 시작하기</a> · <a href="https://firebase.google.com/docs/firestore/security/rules-query">규칙과 쿼리</a></p>
 </section>
@@ -202,7 +202,7 @@ summary: "Firestore(파이어스토어)는 Google이 서버를 돌봐 주는 문
 <path class="line" d="M196,352 L56,352" marker-end="url(#fs6)"/><text class="chip" x="126" y="328">④ 장부지기가 먼저</text><text class="chip" x="126" y="341">바뀐 문서만 알려요</text><text class="small" x="126" y="368">3번: 접수→완료</text>
 </svg>
 <ol class="steps">
-<li>앱이 지켜보기(리스너)를 걸면 연결이 열려 있어요</li>
+<li>리스너를 등록한 앱은 처음엔 주문 목록 전체를 받아요</li>
 <li>문서가 바뀌면 장부지기가 먼저 알려 줘요</li>
 <li>그래서 앱은 계속 물을 필요가 없어요</li>
 </ol>
@@ -210,7 +210,7 @@ summary: "Firestore(파이어스토어)는 Google이 서버를 돌봐 주는 문
 </section>
 
 <section class="slide">
-<h3>인터넷이 끊겨도 앱은 앱 안의 사본으로 움직여요</h3>
+<h3>인터넷이 끊겨도 앱은 기기에 저장한 문서를 보여 줘요</h3>
 <svg class="dg" viewBox="0 0 400 418" role="img" aria-label="위아래 비교. 위는 인터넷이 끊긴 동안이다. 손님 앱 안에 화면과 사본이 있다. 1 앱이 문서를 사본에 적고 2 앱이 사본을 읽어 화면에 보여 준다. 손님 앱의 사본과 장부지기 Firestore 사이는 인터넷이 끊겨 연결되지 않는다. 아래는 인터넷이 돌아온 뒤다. 3 앱이 사본에 쌓인 문서를 자동으로 장부지기에게 보낸다">
 <defs><marker id="fs7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="230" rx="12"/>
@@ -235,10 +235,10 @@ summary: "Firestore(파이어스토어)는 Google이 서버를 돌봐 주는 문
 </svg>
 <ol class="steps">
 <li>끊긴 동안 쓴 문서는 앱 안의 사본에 쌓여요</li>
-<li>인터넷이 돌아오면 앱이 자동으로 보내요</li>
+<li>다시 연결되면 앱이 바뀐 내용을 Firestore에 보내요</li>
 <li>Android·Apple은 기본 켜짐, 웹은 개발자가 켜요</li>
 </ol>
-<p class="more">사본 크기는 기본 100MB 기준이에요 · 같은 문서를 두 곳에서 고쳤으면 마지막 쓰기가 이겨요 (2026-12-15 확인) · 참고: <a href="https://firebase.google.com/docs/firestore/manage-data/enable-offline">오프라인 데이터 사용</a></p>
+<p class="more">사본 크기는 기본 100MB 기준이에요 · 같은 문서를 두 곳에서 고치면 마지막에 기록한 값이 남아요 (2026-12-15 확인) · 참고: <a href="https://firebase.google.com/docs/firestore/manage-data/enable-offline">오프라인 데이터 사용</a></p>
 </section>
 </div>
 
@@ -246,7 +246,7 @@ summary: "Firestore(파이어스토어)는 Google이 서버를 돌봐 주는 문
 <h2 class="slide-group-title">대가: 색인에 맞추고 읽은 만큼 내요</h2>
 
 <section class="slide">
-<h3>색인이 없는 질문은 오류로 돌아와요</h3>
+<h3>검색에 필요한 색인이 없으면 오류가 나요</h3>
 <svg class="dg" viewBox="0 0 400 324" role="img" aria-label="위아래 비교. 위는 칸 하나로 묻기다. 포장이 선물인 주문 찾기 질문에 칸마다 자동으로 생기는 색인이 바로 답한다. 아래는 칸을 합쳐 묻기다. 선물 포장 주문을 주인 이름순으로 묻는 질문에는 합친 색인이 없어서 답하지 못하고 오류가 나며 오류 메시지에 색인 만들기 링크가 있다. 질문은 설명용 예시다">
 <defs><marker id="fs8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="142" rx="12"/>
@@ -268,14 +268,14 @@ summary: "Firestore(파이어스토어)는 Google이 서버를 돌봐 주는 문
 </svg>
 <ol class="steps">
 <li>색인(인덱스)은 칸 값으로 문서를 찾는 찾기표예요</li>
-<li>색인 없는 질문은 느려서 아예 안 받아요</li>
-<li>합친 색인은 개발자가 오류 링크를 눌러 만들어요</li>
+<li>조건에 따라 여러 칸을 묶은 색인이 필요해요</li>
+<li>오류 메시지의 링크에서 필요한 색인을 만들 수 있어요</li>
 </ol>
-<p class="more">모든 질문에 색인을 쓰기 때문에 질문 속도가 문서 전체 수가 아니라 결과 수에 달려요 · 찾기표의 원리는 <a href="{{ '/2026/12/11/database-index/' | relative_url }}">데이터베이스 인덱스 편</a> · Enterprise 에디션은 색인 없이도 질문해요 · OR는 30개까지 같은 한도가 있어요 · 참고: <a href="https://firebase.google.com/docs/firestore/query-data/index-overview">색인 개요</a> · <a href="https://firebase.google.com/docs/firestore/query-data/queries">질문 한도</a></p>
+<p class="more">모든 질문에 색인을 쓰기 때문에 질문 속도가 문서 전체 수가 아니라 결과 수에 달려요 · 찾기표의 원리는 <a href="{{ '/2026/12/11/database-index/' | relative_url }}">데이터베이스 인덱스 편</a> · Enterprise 에디션은 색인 없이도 질문해요 · OR 조건을 펼쳐 만든 조합은 최대 30개까지예요 · 참고: <a href="https://firebase.google.com/docs/firestore/query-data/index-overview">색인 개요</a> · <a href="https://firebase.google.com/docs/firestore/query-data/queries">질문 한도</a></p>
 </section>
 
 <section class="slide">
-<h3>요금은 읽고 쓴 문서 수로 세어요</h3>
+<h3>읽고 쓴 문서 수에 따라 요금이 달라요</h3>
 <svg class="dg" viewBox="0 0 400 300" role="img" aria-label="손님 앱이 장부지기에게 맡긴 일마다 세는 횟수를 보여 주는 영수증이다. 문서 20건 가져오기는 읽기 20번, 문서 1건 적기는 쓰기 1번, 지켜보는 손님 앱 3개가 바뀐 문서 1건씩 받으면 읽기 3번, 지켜보기를 처음 걸어 문서 20건을 받으면 읽기 20번이다. 숫자는 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="288" rx="12"/>
 <text class="label center" x="200" y="28">예시: 손님 앱이 장부지기에게 맡긴 일</text>
@@ -289,9 +289,9 @@ summary: "Firestore(파이어스토어)는 Google이 서버를 돌봐 주는 문
 <rect class="new" x="262" y="230" width="124" height="52" rx="8"/><use class="ic" href="#i-coins" x="270" y="245" width="22" height="22"/><text class="chip" x="340" y="261">읽기 20번</text>
 </svg>
 <ol class="steps">
-<li>읽고 쓰고 지운 문서 한 건마다 요금을 세요</li>
-<li>지켜보는 앱마다 바뀐 문서 1건이 읽기 1번이에요 (예시)</li>
-<li>지켜보기도 처음엔 전부 읽고 그 뒤엔 바뀐 것만 세요</li>
+<li>문서를 읽거나 쓰거나 지울 때마다 한 건씩 계산해요</li>
+<li>앱 세 개가 바뀐 주문을 한 건씩 받으면 읽기 세 번이에요</li>
+<li>처음에는 조건에 맞는 문서 전체를 읽어요</li>
 </ol>
 <p class="more">하루 무료 한도는 읽기 5만·쓰기 2만·삭제 2만이에요 · 질문은 결과가 0건이어도 읽기 1번이에요 · 단가는 Google Cloud 가격표를 봐요 · Enterprise 에디션은 문서 수 대신 읽고 쓴 용량으로 세요 (2026-12-15 확인) · 참고: <a href="https://firebase.google.com/docs/firestore/pricing">Firestore 요금</a></p>
 </section>
@@ -301,7 +301,7 @@ summary: "Firestore(파이어스토어)는 Google이 서버를 돌봐 주는 문
 <h2 class="slide-group-title">판단: Firestore는 언제 쓰고 무엇을 조심해요?</h2>
 
 <section class="slide">
-<h3>세 장부는 닿는 길과 찾는 법이 달라요</h3>
+<h3>세 DB는 앱이 접속하고 주문을 찾는 방식이 달라요</h3>
 <svg class="dg" viewBox="0 0 400 270" role="img" aria-label="MongoDB, DynamoDB, Firestore 세 장부를 두 가지로 비교한다. 닿는 길은 MongoDB와 DynamoDB는 점원 서버 앱을 거치고 Firestore는 손님 앱이 규칙을 거쳐 직접 닿는다. 찾는 법은 MongoDB는 아무 칸이나 묻고 색인이 없으면 전부 훑고, DynamoDB는 키라는 이름표로 한 번에 찾고 모르면 Scan으로 전부 훑고, Firestore는 색인 있는 질문만 답하고 없으면 오류다">
 <rect class="line" x="6" y="6" width="388" height="258" rx="12"/>
 <text class="label center" x="72" y="28">MongoDB</text><text class="label center" x="200" y="28">DynamoDB</text><text class="label center" x="328" y="28">Firestore</text>
@@ -315,7 +315,7 @@ summary: "Firestore(파이어스토어)는 Google이 서버를 돌봐 주는 문
 <rect class="kafka" x="268" y="170" width="120" height="86" rx="8"/><text class="chip" x="328" y="196">색인 있는</text><text class="chip" x="328" y="216">질문만 답해요</text><text class="chip" x="328" y="236">없으면 오류</text>
 </svg>
 <ol class="steps">
-<li>MongoDB·DynamoDB는 점원이 대신 묻는 장부예요</li>
+<li>앞의 두 예시에서는 서버 앱이 대신 주문을 찾아요</li>
 <li>키는 문서의 이름표, Scan은 전부 훑기예요</li>
 <li>Firestore는 점원 없이 손님 앱이 직접 물어요</li>
 </ol>
@@ -338,8 +338,8 @@ summary: "Firestore(파이어스토어)는 Google이 서버를 돌봐 주는 문
 <path class="rule" d="M200,12 L200,238"/>
 </svg>
 <ol class="steps">
-<li>손님 앱이 바로 보고 서버를 안 돌볼 때 써요</li>
-<li>질문 하나는 컬렉션 한 곳만 읽어요</li>
+<li>서버 운영 없이 주문 상태가 바뀌는 대로 보여 줄 때 써요</li>
+<li>한 번에 컬렉션 하나나 이름이 같은 컬렉션들을 조회해요</li>
 <li>그래서 문서를 이어 붙여 묻기(조인)는 못 해요</li>
 </ol>
 <p class="more">조인은 표 DB(관계형 DB)인 <a href="{{ '/2026/12/13/postgresql/' | relative_url }}">2편 PostgreSQL</a> · 글자 검색은 <a href="{{ '/2026/12/14/elasticsearch/' | relative_url }}">9편 Elasticsearch</a> · Enterprise 에디션에는 글자 검색과 MongoDB 호환 API가 있어요 (2026-12-15 확인) · 참고: <a href="https://firebase.google.com/docs/firestore/query-data/get-data">질문과 컬렉션 그룹</a> · <a href="https://firebase.google.com/docs/firestore/solutions/search">글자 검색</a></p>
@@ -362,7 +362,7 @@ summary: "Firestore(파이어스토어)는 Google이 서버를 돌봐 주는 문
 <ol class="steps">
 <li>규칙을 모두 열어 두면 누구나 문서를 덮어써요</li>
 <li>지켜보는 손님 앱이 늘수록 읽기 요금이 늘어요</li>
-<li>합친 질문은 색인을 먼저 만들어요</li>
+<li>여러 칸을 함께 검색할 땐 필요한 색인을 미리 만들어요</li>
 </ol>
 <p class="more">참고: <a href="https://firebase.google.com/docs/firestore/security/get-started">보안 규칙 시작하기</a> · <a href="https://firebase.google.com/docs/firestore/pricing">요금</a> · <a href="https://firebase.google.com/docs/firestore/query-data/index-overview">색인 개요</a></p>
 </section>

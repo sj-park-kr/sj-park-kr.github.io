@@ -5,7 +5,7 @@ description: "트랜잭션과 ACID란 무엇이고 뭘 보장할까? COMMIT(커�
 date: 2026-12-13 00:30:00 +0900
 series: database
 episode: 5
-summary: "트랜잭션은 장부(데이터베이스)의 여러 변경을 하나로 묶은 거예요. COMMIT으로 확정하거나 ROLLBACK(롤백)으로 취소하고 ACID라는 네 가지를 약속해요."
+summary: "트랜잭션은 주문 기록과 재고 차감처럼 함께 처리할 변경을 한데 묶어요. 점원(앱)은 COMMIT으로 확정하거나 ROLLBACK(롤백)으로 취소할 수 있어요. ACID는 트랜잭션의 네 가지 성질이에요."
 ---
 
 <div class="lesson lesson-hierarchy storybook">
@@ -25,10 +25,10 @@ summary: "트랜잭션은 장부(데이터베이스)의 여러 변경을 하나�
 </svg>
 
 <div class="slide-group">
-<h2 class="slide-group-title">문제: 주문 하나가 여러 변경이에요</h2>
+<h2 class="slide-group-title">문제: 주문 한 건에 여러 표가 바뀌어요</h2>
 
 <section class="slide">
-<h3>주문 하나에 장부는 세 곳이 바뀌어요</h3>
+<h3>주문 한 건을 기록하려면 표 세 곳을 고쳐요</h3>
 <svg class="dg" viewBox="0 0 400 236" role="img" aria-label="점원인 서버 앱이 장화 1개 주문을 받아 장부의 세 곳을 바꾼다. 첫째 주문 표에 105번 주문 줄을 더하고, 둘째 주문 상품 표에 장화 1개 줄을 더하고, 셋째 상품 표의 장화 재고를 2에서 1로 바꾼다. 번호와 숫자는 설명용 예시다">
 <defs><marker id="tx1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="224" rx="12"/>
@@ -62,7 +62,7 @@ summary: "트랜잭션은 장부(데이터베이스)의 여러 변경을 하나�
 <text class="alert" x="200" y="254">주문은 남았는데 재고는 못 뺐어요</text>
 </svg>
 <ol class="steps">
-<li>커밋(COMMIT, 확정)은 변경을 최종으로 남겨요</li>
+<li>변경한 내용을 확정하는 게 커밋(COMMIT)이에요</li>
 <li>자동 커밋이 켜져 있으면 문장마다 확정해요</li>
 </ol>
 <p class="more">자동 커밋 기본값은 DB와 도구마다 달라요 · 참고: <a href="https://www.postgresql.org/docs/current/tutorial-transactions.html">PostgreSQL: 문장 하나도 트랜잭션</a> · <a href="https://www.sqlite.org/lang_transaction.html">SQLite: 자동 트랜잭션</a> · <a href="https://peps.python.org/pep-0249/">Python DB 도구 표준: 자동 커밋 끄고 시작</a></p>
@@ -104,7 +104,7 @@ summary: "트랜잭션은 장부(데이터베이스)의 여러 변경을 하나�
 </section>
 
 <section class="slide">
-<h3>ROLLBACK을 말하면 묶음이 통째로 취소돼요</h3>
+<h3>ROLLBACK을 실행하면 묶음 전체가 취소돼요</h3>
 <svg class="dg" viewBox="0 0 400 344" role="img" aria-label="점원과 장부지기의 순서 그림. 1 BEGIN 2 주문 적기 3 주문 상품 적기 4 장화 재고 빼기를 보낸다. 5 재고가 0이라 장부지기가 오류를 돌려주고 6 점원이 ROLLBACK을 보낸다. 그 결과 장부에는 105번 주문도 주문 상품도 남지 않는다. 숫자는 설명용 예시다">
 <defs><marker id="tx4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="332" rx="12"/>
@@ -121,7 +121,7 @@ summary: "트랜잭션은 장부(데이터베이스)의 여러 변경을 하나�
 <rect class="new" x="40" y="292" width="320" height="36" rx="8"/><text class="chip" x="200" y="315">장부에 105번 주문은 안 남아요</text>
 </svg>
 <ol class="steps">
-<li>점원이 오류를 받고 ROLLBACK을 말해요</li>
+<li>점원은 재고 차감에 실패하면 ROLLBACK을 보내요</li>
 <li>먼저 적은 주문과 주문 상품도 없던 일이 돼요</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/tutorial-transactions.html">PostgreSQL: COMMIT 대신 ROLLBACK</a></p>
@@ -149,7 +149,7 @@ summary: "트랜잭션은 장부(데이터베이스)의 여러 변경을 하나�
 <rect class="bad" x="216" y="210" width="166" height="50" rx="8"/><text class="chip" x="299" y="231">그 문장만 취소</text><text class="small" x="299" y="251">성공한 두 줄은 확정</text>
 <path class="rule" d="M200,12 L200,270"/></svg>
 <ol class="steps">
-<li>다른 DB의 COMMIT은 성공한 문장만 확정해요</li>
+<li>DB에 따라 오류 전에 성공한 변경은 확정될 수 있어요</li>
 <li>전부 취소하려면 점원이 ROLLBACK해야 해요</li>
 <li>AI가 짠 코드에 ROLLBACK이 있는지 확인해요</li>
 </ol>
@@ -179,7 +179,7 @@ summary: "트랜잭션은 장부(데이터베이스)의 여러 변경을 하나�
 <text class="small" x="62" y="302">A 확정 전</text><text class="small" x="150" y="302">B는 못 봄</text>
 </svg>
 <ol class="steps">
-<li>ROLLBACK으로 본 것이 원자성이에요</li>
+<li>원자성 덕분에 주문과 재고가 함께 바뀌거나 함께 취소돼요</li>
 <li>나머지 셋은 하나씩 그림으로 봐요</li>
 </ol>
 <p class="more">참고: <a href="https://www.postgresql.org/docs/current/glossary.html">PostgreSQL 용어집: ACID</a></p>
@@ -207,14 +207,14 @@ summary: "트랜잭션은 장부(데이터베이스)의 여러 변경을 하나�
 <path class="rule" d="M12,145 L388,145"/></svg>
 <ol class="steps">
 <li>장부지기는 제약 조건 같은 규칙을 검사해요</li>
-<li>빠뜨린 문장은 원자성도 일관성도 못 막아요</li>
+<li>재고를 빼는 코드를 빠뜨려도 장부지기는 알아차리지 못해요</li>
 <li>무엇을 함께 묶을지는 개발자가 정해요</li>
 </ol>
 <p class="more">제약 조건은 <a href="{{ '/2026/12/08/why-database/' | relative_url }}">1편 데이터베이스</a>에서 봤어요 · 참고: <a href="https://www.postgresql.org/docs/current/glossary.html">PostgreSQL 용어집: Consistency</a></p>
 </section>
 
 <section class="slide">
-<h3>격리성은 확정 전 변경을 남에게서 가려요</h3>
+<h3>A가 확정하기 전에는 B에게 원래 재고가 보여요</h3>
 <svg class="dg" viewBox="0 0 400 356" role="img" aria-label="장화 재고가 2인 상황의 순서 그림. 1 점원 A가 재고를 1로 바꾸고 아직 확정하지 않는다. 2 점원 B가 장부지기에게 재고를 묻고 3 확정 전 값 1이 아니라 2를 받는다. 4 점원 A가 COMMIT한다. 5 점원 B가 새 트랜잭션으로 다시 묻고 6 1을 받는다. 숫자는 설명용 예시다">
 <defs><marker id="tx7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="344" rx="12"/>
@@ -231,14 +231,14 @@ summary: "트랜잭션은 장부(데이터베이스)의 여러 변경을 하나�
 <circle class="packet" r="5"><animateMotion dur="7s" repeatCount="indefinite" path="M64,132 L196,132 M336,172 L204,172 M204,212 L336,212 M64,252 L196,252 M336,292 L204,292 M204,332 L336,332"/></circle>
 </svg>
 <ol class="steps">
-<li>B가 같은 트랜잭션에서 물으면 2일 수도 있어요</li>
-<li>가릴 정도는 격리 수준(가리는 정도 설정)이 정해요</li>
+<li>같은 트랜잭션에서는 계속 2개로 보일 수도 있어요</li>
+<li>변경된 재고가 보이는 시점은 격리 수준에 따라 달라요</li>
 </ol>
 <p class="more">PostgreSQL과 MySQL의 기본 설정 기준이에요. 격리 수준과 락은 <a href="{{ '/2026/12/13/isolation-lock/' | relative_url }}">6편 격리 수준과 락</a>에서 봐요 · 참고: <a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL: 트랜잭션 격리</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html">MySQL 8.4: 격리 수준</a></p>
 </section>
 
 <section class="slide">
-<h3>지속성은 일지를 먼저 남겨 지켜요</h3>
+<h3>DB는 변경 내역을 일지에 먼저 남겨요</h3>
 <svg class="dg" viewBox="0 0 400 296" role="img" aria-label="일지와 장부의 표를 두 시점으로 비교한다. 위 COMMIT에 답하기 전에는 장부지기가 디스크의 일지에 105번 주문을 적고 장부의 표에는 아직 없다. 아래 서버가 꺼졌다 켜진 뒤에는 장부지기가 일지를 보고 표에 105번 주문을 채운다. 번호는 설명용 예시다">
 <defs><marker id="tx8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="138" rx="12"/>
@@ -257,9 +257,9 @@ summary: "트랜잭션은 장부(데이터베이스)의 여러 변경을 하나�
 <circle class="packet" r="5"><animateMotion dur="1.6s" repeatCount="indefinite" path="M230,226 L298,226"/></circle>
 </svg>
 <ol class="steps">
-<li>표는 지금 값이고 일지는 바꾼 내역이에요</li>
+<li>표에는 현재 재고가, 일지에는 재고를 바꾼 내역이 남아요</li>
 <li>표 여러 곳 고치기보다 일지 끝에 쓰기가 빨라요</li>
-<li>그래서 표에 반영은 나중에 해도 돼요</li>
+<li>서버를 다시 켜면 일지를 읽어 표를 복구해요</li>
 </ol>
 <p class="more">PostgreSQL의 WAL(일지) 방식이고 방법과 설정은 DB마다 달라요. 디스크 고장 대비는 <a href="{{ '/2026/12/13/replication-failover/' | relative_url }}">7편 복제와 장애 복구</a>에서 봐요 · 참고: <a href="https://www.postgresql.org/docs/current/wal-intro.html">PostgreSQL: WAL을 먼저 쓰는 이유</a></p>
 </section>
@@ -311,7 +311,7 @@ summary: "트랜잭션은 장부(데이터베이스)의 여러 변경을 하나�
 <ol class="steps">
 <li>ROLLBACK은 DB 안의 변경만 되돌려요</li>
 <li>점원은 COMMIT에 성공한 뒤 메일을 보내요</li>
-<li>빠진 돈은 점원이 결제 취소를 따로 요청해요</li>
+<li>이미 결제했다면 결제 회사에 취소를 요청해요</li>
 </ol>
 <p class="more">참고: <a href="https://jimgray.azurewebsites.net/papers/thetransactionconcept.pdf">Gray 1981: 되돌릴 수 없는 동작</a></p>
 </section>
@@ -326,7 +326,7 @@ summary: "트랜잭션은 장부(데이터베이스)의 여러 변경을 하나�
 </svg>
 <ol class="steps">
 <li>DB 도구(ORM 등)의 트랜잭션 기능은 한 연결을 써요</li>
-<li>점원은 묶음을 열어 둔 채 결제 답을 안 기다려요</li>
+<li>결제 응답을 기다리는 동안에는 트랜잭션을 열어 두지 않아요</li>
 <li>답을 못 받은 점원은 주문이 남았는지 먼저 봐요</li>
 </ol>
 <p class="more">연결은 서버 앱과 DB를 잇는 통로예요. 잠금(락)은 <a href="{{ '/2026/12/13/isolation-lock/' | relative_url }}">6편 격리 수준과 락</a>에서 봐요 · 참고: <a href="https://node-postgres.com/features/transactions">node-postgres: 같은 연결 쓰기</a> · <a href="https://www.postgresql.org/docs/current/explicit-locking.html">PostgreSQL: 잠금</a> · <a href="https://www.postgresql.org/docs/current/functions-info.html">COMMIT 중 끊긴 뒤 확인(pg_xact_status)</a></p>
