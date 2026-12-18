@@ -1,0 +1,119 @@
+﻿<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dev-log · 홈 디자인 비교</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 "Malgun Gothic",sans-serif;word-break:keep-all;letter-spacing:-.035em}
+aside{position:sticky;top:0;z-index:1;display:flex;justify-content:center;gap:4px;padding:8px;background:#e7e8ec}
+button{font:600 clamp(12px,3vw,14px) sans-serif;border:0;background:transparent;color:#444955;padding:9px 2vw;border-radius:5px;cursor:pointer}
+button[aria-pressed=true]{background:#24252a;color:white}
+main{--bg:#faf6eb;--ink:#28271f;--accent:#a83b1a;--line:#c7beab;background:var(--bg);color:var(--ink);min-height:100vh}
+.wrap{width:min(1100px,90%);margin:auto}
+header,nav,footer,h2,.intro,.topics{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header,footer{padding:24px 0;font-size:14px}
+header{border-bottom:2px solid}
+nav,footer{flex-wrap:wrap}
+b{font:900 38px/1 Georgia;letter-spacing:-2px}
+em,small,h2 a,time{color:var(--accent);font-style:normal}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+.intro{padding:60px 0;align-items:end}
+h1,h2,h3,p{margin:0}
+h1{font:700 clamp(38px,5.2vw,70px)/1.22 Batang,serif;letter-spacing:-.075em;margin-top:14px}
+.intro p{max-width:280px;margin-bottom:6px}
+.intro a{display:inline-block;margin-top:18px;border-bottom:1px solid;font-weight:bold}
+section{border-top:1px solid;padding:24px 0 46px}
+h2{font-size:25px;margin:3px 0 18px;letter-spacing:-.055em}
+small,time,h2 a{font:600 13px/1.6 "Malgun Gothic",sans-serif}
+.topics{align-items:stretch;gap:0}
+article{flex:1;padding:6px 24px}
+article+article{border-left:1px solid var(--line)}
+article:first-child{padding-left:0}
+img{width:36px;height:36px;object-fit:contain;float:left;margin:0 14px 9px 0}
+h3{font-size:20px;letter-spacing:-.055em}
+p{clear:both;opacity:.84;font-size:15px}
+.post{border-top:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:23% 1fr;gap:6px}
+.post p{grid-column:2}
+footer{border-top:1px solid}
+.night{--bg:#171c24;--ink:#f2f3f5;--accent:#9fc9ff;--line:#394250}
+.night .wrap{display:grid;grid-template-columns:260px 1fr;gap:0 6%}
+.night header{grid-row:1/4;flex-direction:column;align-items:start;justify-content:start;border:0;border-right:1px solid var(--line);padding:50px 16px 0 0}
+.night nav,.night .topics{flex-direction:column;align-items:stretch}
+.night nav{margin-top:24px}
+.night .intro{display:block;padding:48px 0}
+.night h1,.mint h1{font-family:inherit;font-size:clamp(33px,4vw,56px)}
+.night .intro p{max-width:none;margin-top:16px}
+.night section,.night footer{border-color:var(--line)}
+.night article{border:0;padding:12px 0}
+.night article p{clear:none;margin-left:50px}
+.night footer{grid-column:1/-1}
+.night .post{display:block}
+.mint{--bg:#f9faf6;--ink:#133c33;--accent:#13654e;--line:#c4d5cd}
+.mint header,.mint section{border:0}
+.mint .intro{background:#c0efdb;padding:5%;align-items:center;border-radius:24px;margin:10px 0 20px}
+.mint .topics{gap:15px}
+.mint article{padding:24px;background:#f8e6bd;border:0;border-radius:16px}
+.mint article+article{background:#e0e6fd}
+.mint article:last-child{background:#f6ded6}
+.mint img{float:none}
+.mint .post{grid-template-columns:1fr}
+.mint .post p{grid-column:auto}
+@media(max-width:850px){
+header,.intro,footer{align-items:start;flex-direction:column}
+.night .wrap{display:block}
+.night header{border:0;border-bottom:1px solid var(--line);padding:22px 0}
+.night nav{flex-direction:row;margin:0}
+nav{gap:14px}
+.intro,.night .intro,.mint .intro{padding:32px 0;align-items:start}
+.mint .intro{padding:26px 5%}
+.intro p{max-width:none}
+.topics{flex-direction:column}
+article{padding:16px 0}
+article+article{border:0;border-top:1px solid var(--line)}
+.post{display:block}
+h2{font-size:21px}
+h3{font-size:18px}
+section{padding-bottom:26px}
+}
+@media(max-width:400px){h1,.night h1,.mint h1{font-size:8.2vw}nav{font-size:13px;gap:10px}}
+</style>
+<aside aria-label="홈 디자인 선택">
+<button value="paper" aria-pressed="true">A　종이와 먹색</button>
+<button value="night" aria-pressed="false">B　밤과 파랑</button>
+<button value="mint" aria-pressed="false">C　민트와 살구</button>
+</aside>
+<main class="paper"><div class="wrap">
+<header><div><b>dev-log<em>.</em></b>　바이브 코더를 위한 동화책</div>
+<nav><a href="#series">시리즈</a><a href="#posts">전체 글</a><a href="https://sj-park-kr.github.io/about/">소개</a><a href="https://github.com/sj-park-kr">GitHub</a></nav></header>
+<div class="intro">
+<div><small>작은 비유로 여는 큰 세상</small>
+<h1>어려운 개발 개념을<br><em>초등학생도 알게.</em></h1></div>
+<p>어려운 개발 개념을 누구나 이해할 수 있게 비유로 설명합니다.<br><a href="#series">시리즈 둘러보기 ↗</a></p>
+</div>
+<section id="series">
+<small>하나의 주제로 이어지는 이해</small>
+<h2>차근차근 시리즈 <a href="https://sj-park-kr.github.io/series/">모두 보기 ↗</a></h2>
+<div class="topics">
+<article><img src="../assets/images/series/network.png" alt=""><h3>네트워크</h3><p>컴퓨터끼리 이야기를 나누는 방법을 편지를 주고받듯 알아봐요.</p></article>
+<article><img src="../assets/cursors/postgresql.svg" alt=""><h3>데이터베이스</h3><p>수많은 정보를 차곡차곡 담고 필요한 것을 쏙 찾는 비밀.</p></article>
+<article><img src="../assets/images/series/os.svg" alt=""><h3>운영체제</h3><p>컴퓨터 안의 바쁜 일들을 정리하는 든든한 일꾼을 만나요.</p></article>
+</div></section>
+<section id="posts">
+<small>오늘의 작은 발견</small>
+<h2>새로 쓴 개념 노트 <a href="https://sj-park-kr.github.io/posts/">전체 글 ↗</a></h2>
+<div class="post"><time>2026.12.18 · NOL 티켓 #1</time><h3>NOL 티켓 예매 버튼을 눌렀는데 왜 좌석표 대신 대기열이 뜰까?</h3><p>내 앞에 2,000명이 있어요. 예매창에 3,000명이 더 들어갈 수 있는데도 왜 내 차례는 아직 안 올까요?</p></div>
+<div class="post"><time>2026.12.18 · 틴더 #1</time><h3>반경 2km로 검색했는데 왜 1km 옆 준호가 안 보일까?</h3><p>1.5km 떨어진 민지는 보이는데, 더 가까운 준호는 빠졌어요. 두 사람이 지도에서 어느 칸에 있는지 살펴볼게요.</p></div>
+</section>
+<footer>dev-log · 하나씩 이해하는 개념 노트<span>GitHub · 새 글 구독 · 개인정보처리방침</span></footer>
+</div></main>
+<script>
+const buttons = document.querySelectorAll('button')
+for (const button of buttons) button.onclick = () => {
+  document.querySelector('main').className = button.value
+  for (const item of buttons) item.setAttribute('aria-pressed', item === button)
+  window.scrollTo(0,0)
+}
+</script>
+</html>
