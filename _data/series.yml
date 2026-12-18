@@ -152,6 +152,12 @@
   logo: /assets/cursors/tinder.svg
   color: "#fd267a"
   description: 소개팅 주선소에서 가까운 사람을 찾고 서로의 마음을 확인하는 과정을 설계해 봐요.
+- id: netflix
+  title: 넷플릭스
+  emoji: "🎬"
+  logo: /assets/cursors/netflix.png
+  color: "#e50914"
+  description: 달리는 기차 한 장면으로 화질 조절부터 영상 압축과 전송까지 따라가 봐요.
 - id: nol-ticket
   title: NOL 티켓
   emoji: "🎟️"
