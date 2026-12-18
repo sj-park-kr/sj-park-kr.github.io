@@ -6,6 +6,7 @@
 
 - [ai-skill/](ai-skill/index.md): AI 스킬 글 이미지
 - [db/](db/index.md): DB 로고 이미지
+- [instagram/](instagram/index.md): 탐색 탭 추천 예시 사진
 - [series/](series/index.md): 시리즈 로고
 
 ## 파일

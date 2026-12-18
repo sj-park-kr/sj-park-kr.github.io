@@ -51,6 +51,7 @@
 | Lua | [공식 사이트 로고 PNG](https://www.lua.org/images/lua.png) · 흰 바탕이 있는 로고라 파란 원 부분만 원형으로 잘라 표시(작은 위성 원과 "the programming language" 글자 제외) |
 | Spring | [공식 사이트 SVG](https://spring.io/favicon.svg) |
 | Discord | [공식 브랜드 페이지](https://discord.com/branding)의 [Symbol SVG(Blurple)](https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/66e3d80db9971f10a9757c99_Symbol.svg) · Discord 시리즈 로고로도 씀. 브랜드 페이지는 로고의 수정·색 변경을 금지하며, 커서 용도는 따로 언급하지 않음(2026-11-30 확인) |
+| Instagram | [공식 사이트](https://www.instagram.com/)의 [32×32 WebP 아이콘](https://static.cdninstagram.com/rsrc.php/yr/r/rzWiSjZRxk5.webp)을 SVG에 담음. [Meta 브랜드 가이드](https://about.meta.com/brand/resources/instagram/instagram-brand/)에서 커서 재사용 허가는 확인하지 못함(2026-12-18) |
 | Uber | [공식 사이트 favicon](https://www.uber.com/favicon.ico)(48×48 아이콘을 PNG로 바꿔 SVG에 담음) · Uber 시리즈 로고로도 씀. 상표 사용 조건은 확인하지 못함(2026-12-02) |
 | Tinder | [공식 favicon](https://tinder.com/favicon-32x32.png) · 32×32 PNG를 SVG에 담음. [이용약관](https://tinder.com/terms)에서 커서 재사용 허가는 확인하지 못함(2026-12-18) |
 | Dropbox | [공식 사이트](https://www.dropbox.com/)의 [Dropbox-logo-nav.svg](https://fjord.dropboxstatic.com/warp/conversion/dropbox/warp/icons/Dropbox-logo-nav.svg) · Dropbox 시리즈 로고로도 씀. [브랜딩 가이드](https://www.dropbox.com/branding)의 상표 조건이 있음(2026-12-16) |

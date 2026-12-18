@@ -152,3 +152,9 @@
   logo: /assets/cursors/tinder.svg
   color: "#fd267a"
   description: 소개팅 주선소에서 가까운 사람을 찾고 서로의 마음을 확인하는 과정을 설계해 봐요.
+- id: instagram
+  title: Instagram
+  emoji: "📷"
+  logo: /assets/cursors/instagram.svg
+  color: "#cc3056"
+  description: 내가 저장한 고양이 사진 한 장에서 출발해 탐색 탭의 추천 순서가 정해지기까지 따라가 봐요.

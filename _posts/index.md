@@ -13,6 +13,7 @@
 - [docker/](docker/index.md): Docker 시리즈
 - [dropbox/](dropbox/index.md): Dropbox 시리즈
 - [git/](git/index.md): Git 시리즈
+- [instagram/](instagram/index.md): Instagram 시리즈
 - [kafka/](kafka/index.md): Kafka 시리즈
 - [kubernetes/](kubernetes/index.md): 쿠버네티스 시리즈
 - [network/](network/index.md): 네트워크 시리즈
