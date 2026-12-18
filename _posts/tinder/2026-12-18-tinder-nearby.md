@@ -1,110 +1,115 @@
 ---
 layout: post
-title: "틴더는 내 주변 사람을 어떻게 찾을까? 지오해시로 보는 반경 검색"
-description: "틴더(Tinder)의 거리 설정을 예로 들어 공간 인덱스와 지오해시(Geohash)로 주변 사람을 찾고 지도 경계에서 놓치기 쉬운 이웃까지 실제 거리로 거르는 방법을 그림으로 설명해요."
+title: "틴더 같은 앱에서 반경 2km로 검색했는데 왜 1km 거리의 준호가 빠질까?"
+description: "틴더(Tinder) 같은 소개팅 앱의 반경 검색을 설계하며 지오해시(Geohash)와 공간 인덱스로 후보를 좁히고 지도 경계 너머의 사람까지 찾는 방법을 설명해요."
 date: 2026-12-18 00:50:00 +0900
 series: tinder
 episode: 1
-summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731이라는 주소가 나올까요? 가상의 소개팅 주선소에서 준호의 카드가 어느 서랍에 들어가고 어떻게 다시 나오는지 따라가 봐요."
+summary: "1.5km 떨어진 민지는 보이는데 1km 거리의 준호는 왜 안 보일까요? 서버가 지도에서 내가 있는 칸만 검색하면 경계 너머의 준호를 놓쳐요."
 ---
 
 <div class="lesson lesson-hierarchy storybook">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
-<!-- 틴더 1편용 미니어처와 인물은 직접 그린 SVG. -->
+<!-- 틴더 1편용 지도와 프로필은 직접 그린 SVG. -->
 <radialGradient cx="32%" cy="25%" r="82%" id="td-peach" class="td-peach"><stop/><stop offset="1"/></radialGradient>
 <radialGradient cx="32%" cy="25%" r="82%" id="td-rose" class="td-rose"><stop/><stop offset="1"/></radialGradient>
 <radialGradient cx="32%" cy="25%" r="82%" id="td-leaf" class="td-leaf"><stop/><stop offset="1"/></radialGradient>
-<linearGradient x2="0" y2="1" id="td-oak" class="td-oak"><stop/><stop offset="1"/></linearGradient>
 <linearGradient x2="0" y2="1" id="td-honey" class="td-honey"><stop/><stop offset="1"/></linearGradient>
 <linearGradient x2="0" y2="1" id="td-blue" class="td-blue"><stop/><stop offset="1"/></linearGradient>
 <linearGradient x2="0" y2="1" id="td-hair" class="td-hair"><stop/><stop offset="1"/></linearGradient>
 <linearGradient x2="0" y2="1" id="td-sky" class="td-sky"><stop/><stop offset="1"/></linearGradient>
-<symbol id="td-tree" class="td-art" viewBox="0 0 24 38"><rect class="oak" x="10" y="20" width="4" height="17" rx="5"/><rect class="leaf" x="1" y="1" width="22" height="29" rx="11"/><circle class="glint" cx="7" cy="9" r="3"/></symbol>
-<symbol id="td-house" class="td-art" viewBox="0 0 50 52"><rect class="oak" x="6" y="14" width="38" height="36" rx="5"/><rect class="milk" x="5" y="13" width="34" height="36" rx="5"/><path class="rose" d="M1 24Q0 21 4 17L18 4Q22 0 26 4L47 20Q50 25 46 26H4Q1 26 1 24"/><rect class="blue" x="11" y="31" width="9" height="10" rx="2"/><rect class="oak" x="24" y="31" width="10" height="18" rx="3"/><circle class="milk" cx="27" cy="41" r="1"/></symbol>
-<symbol id="td-tower" class="td-art" viewBox="0 0 40 60"><rect class="oak" x="3" y="6" width="34" height="53" rx="5"/><rect class="honey" x="2" y="4" width="29" height="54" rx="5"/><rect class="milk" x="0" y="1" width="39" height="9" rx="5"/><path class="windows" d="M10 18h4m5 0h4M10 29h4m5 0h4M10 40h4m5 0h4"/></symbol>
-<symbol id="td-min" class="td-art" viewBox="0 0 48 52"><circle class="rose" cx="24" cy="29" r="21"/><rect class="hair" x="4" y="5" width="40" height="38" rx="16"/><rect class="hair" x="7" y="6" width="34" height="36" rx="16"/><path class="peach" d="M8 24C8 13 40 12 40 24V30C40 48 8 48 8 30Z"/><path class="hair" d="M7 26Q5 5 24 5Q43 5 41 26Q31 25 26 15Q21 24 7 26"/><circle class="navy" cx="18" cy="29" r="1.7"/><circle class="navy" cx="30" cy="29" r="1.7"/><circle class="blush" cx="13" cy="33" r="2"/><circle class="blush" cx="35" cy="33" r="2"/><path class="smile" d="M21 35q3 3 6 0"/></symbol>
-<symbol id="td-me" class="td-art" viewBox="0 0 48 52"><circle class="blue" cx="24" cy="29" r="21"/><rect class="hair" x="7" y="6" width="34" height="36" rx="16"/><path class="peach" d="M8 24C8 13 40 12 40 24V30C40 48 8 48 8 30Z"/><path class="hair" d="M7 24Q5 7 24 7Q43 7 41 24Z"/><rect class="blue" x="6" y="5" width="36" height="16" rx="8"/><rect class="navy" x="4" y="15" width="40" height="7" rx="3"/><circle class="navy" cx="18" cy="29" r="1.7"/><circle class="navy" cx="30" cy="29" r="1.7"/><circle class="blush" cx="13" cy="33" r="2"/><circle class="blush" cx="35" cy="33" r="2"/><path class="smile" d="M21 35q3 3 6 0"/></symbol>
-<symbol id="td-jun" class="td-art" viewBox="0 0 48 52"><circle class="leaf" cx="24" cy="29" r="21"/><rect class="hair" x="7" y="6" width="34" height="36" rx="16"/><path class="peach" d="M8 24C8 13 40 12 40 24V30C40 48 8 48 8 30Z"/><path class="hair" d="M7 24Q1 16 11 10Q13 2 23 6Q33 0 38 10Q46 16 40 25L32 18Q29 24 24 20Q18 25 14 20Z"/><circle class="navy" cx="18" cy="29" r="1.7"/><circle class="navy" cx="30" cy="29" r="1.7"/><circle class="blush" cx="13" cy="33" r="2"/><circle class="blush" cx="35" cy="33" r="2"/><path class="smile" d="M21 35q3 3 6 0"/></symbol>
-<symbol id="td-su" class="td-art" viewBox="0 0 48 52"><circle class="honey" cx="24" cy="29" r="21"/><circle class="oak" cx="24" cy="8" r="8"/><rect class="oak" x="7" y="6" width="34" height="36" rx="16"/><path class="peach" d="M8 24C8 13 40 12 40 24V30C40 48 8 48 8 30Z"/><path class="oak" d="M8 26Q3 6 24 6Q44 6 40 26Q25 24 21 15Q18 22 8 26"/><circle class="navy" cx="18" cy="29" r="1.7"/><circle class="navy" cx="30" cy="29" r="1.7"/><circle class="blush" cx="13" cy="33" r="2"/><circle class="blush" cx="35" cy="33" r="2"/><path class="smile" d="M21 35q3 3 6 0"/></symbol>
-<symbol id="td-ji" class="td-art" viewBox="0 0 48 52"><circle class="sky" cx="24" cy="29" r="21"/><rect class="hair" x="7" y="6" width="34" height="36" rx="16"/><path class="peach" d="M8 24C8 13 40 12 40 24V30C40 48 8 48 8 30Z"/><path class="hair" d="M8 22Q6 7 25 7Q42 8 40 24L32 17Q22 24 8 22"/><circle class="navy" cx="18" cy="29" r="1.7"/><circle class="navy" cx="30" cy="29" r="1.7"/><circle class="blush" cx="13" cy="33" r="2"/><circle class="blush" cx="35" cy="33" r="2"/><path class="smile" d="M21 35q3 3 6 0"/><path class="smile" d="M12 27h10v3a5 5 0 0 1-10 0ZM26 27h10v3a5 5 0 0 1-10 0ZM22 28h4"/></symbol>
+<clipPath id="td-crop"><circle cx="24" cy="26" r="23"/></clipPath>
+<symbol id="td-face" class="td-art" viewBox="0 0 48 52">
+<path class="blush" d="M19 28L18 35L24 42L31 35L29 26Z"/>
+<path class="peach" d="M19 31L29 29L30 35L24 40L19 35Z"/>
+<path class="blush" d="M14 19Q12 11 24 10Q36 10 34 22L32 28Q26 34 24 33L17 28L16 25Q12 24 13 20Z"/>
+<path class="peach" d="M16 17L26 9L34 16L33 24L31 28L26 32L21 30L18 26L18 21Z"/>
+<path class="navy" d="M18 19Q20 17 23 19L23 20ZM26 19Q30 17 32 19L26 20ZM19 21H23Q21 24 19 21M27 21H31Q29 24 27 21"/>
+<path class="blush" d="M25 21L27 25H24L26 24Z"/>
+<path class="hair" d="M22 27Q25 28 29 26Q26 30 22 27"/>
+</symbol>
+<symbol id="td-jacket" viewBox="0 0 48 52"><path d="M18 33L12 36L11 40L14 41L12 43L24 49ZM30 33L36 36L37 40L34 41L36 43L24 49Z"/></symbol>
+<symbol id="td-min" class="td-art" viewBox="0 0 48 52"><g clip-path="url(#td-crop)"><circle class="peach" cx="24" cy="26" r="23"/><path class="hair" d="M11 17H37L40 40H8Z"/><path class="navy" d="M0 52Q0 39 18 33H30Q48 39 48 52Z"/><path class="milk" d="M17 35H31L24 49Z"/><use href="#td-face" x="0" y="0" width="48" height="52"/><path class="hair" d="M11 32Q5 5 24 5Q40 5 37 34L32 26L34 20Q28 18 25 11Q21 18 15 20L17 29Z"/><use href="#td-jacket" x="0" y="0" width="48" height="52" class="rose"/></g></symbol>
+<symbol id="td-me" class="td-art" viewBox="0 0 48 52"><g clip-path="url(#td-crop)"><circle class="grass" cx="24" cy="26" r="23"/><path class="navy" d="M0 52Q0 39 18 33H30Q48 39 48 52Z"/><path class="milk" d="M17 35H31L24 49Z"/><use href="#td-face" x="0" y="0" width="48" height="52"/><path class="hair" d="M14 22L10 13L15 14Q12 6 24 7L29 4L28 7Q39 7 34 22L31 14L24 17L26 13L16 17Z"/><use href="#td-jacket" x="0" y="0" width="48" height="52" class="blue"/></g></symbol>
+<symbol id="td-jun" class="td-art" viewBox="0 0 48 52"><g clip-path="url(#td-crop)"><circle class="sky" cx="24" cy="26" r="23"/><circle class="butter" cx="38" cy="14" r="7"/><path class="blue" d="M0 32V23H7V27H11V25H39V22H43V26H48V34Z"/><path class="navy" d="M0 52Q0 39 18 33H30Q48 39 48 52Z"/><path class="milk" d="M17 35H31L24 49Z"/><use href="#td-face" x="0" y="0" width="48" height="52"/><path class="hair" d="M16 24L13 19Q9 15 14 11L11 12Q14 7 18 8L17 6L22 7Q28 3 31 7L31 5Q40 10 34 21L33 16Q30 15 28 11L24 18L25 15L18 19L19 17L17 19Z"/><use href="#td-jacket" x="0" y="0" width="48" height="52" class="navy"/></g></symbol>
+<symbol id="td-su" class="td-art" viewBox="0 0 48 52"><g clip-path="url(#td-crop)"><circle class="sky" cx="24" cy="26" r="23"/><path class="navy" d="M0 52Q0 39 18 33H30Q48 39 48 52Z"/><path class="milk" d="M17 35H31L24 49Z"/><use href="#td-face" x="0" y="0" width="48" height="52"/><path class="hair" d="M10 28Q9 5 23 6Q39 4 38 29L33 31L34 17L29 18L28 14L27 18H16L17 31Z"/><use href="#td-jacket" x="0" y="0" width="48" height="52" class="leaf"/></g></symbol>
+<symbol id="td-ji" class="td-art" viewBox="0 0 48 52"><g clip-path="url(#td-crop)"><circle class="butter" cx="24" cy="26" r="23"/><path class="navy" d="M0 52Q0 39 18 33H30Q48 39 48 52Z"/><path class="milk" d="M17 35H31L24 49Z"/><use href="#td-face" x="0" y="0" width="48" height="52"/><path class="hair" d="M12 21Q8 11 17 7Q31 1 36 13L34 23L32 15Q24 12 18 15L16 22Z"/><use href="#td-jacket" x="0" y="0" width="48" height="52" class="hair"/></g></symbol>
 <symbol id="td-pin" class="td-art" viewBox="0 0 28 36"><path class="rose" d="M14 35C10 30 1 20 1 14A13 13 0 0 1 27 14C27 20 18 30 14 35"/><circle class="milk" cx="14" cy="14" r="6"/></symbol>
-<symbol id="td-clerk" class="td-art" viewBox="0 0 60 70"><path class="blue" d="M3 70Q3 47 30 47T57 70Z"/><path class="milk" d="M18 49L30 64L42 49Z"/><circle class="hair" cx="30" cy="26" r="23"/><rect class="peach" x="10" y="13" width="40" height="38" rx="18"/><path class="hair" d="M8 26Q4 1 29 2T52 26L35 13Q24 23 8 26"/><circle class="navy" cx="22" cy="31" r="2"/><circle class="navy" cx="38" cy="31" r="2"/><path class="smile" d="M15 27h13v5a6.5 6.5 0 0 1-13 0ZM32 27h13v5a6.5 6.5 0 0 1-13 0ZM28 30h4M26 42q4 4 8 0"/></symbol>
 </defs>
 </svg>
 
 <div class="slide-group">
-<h2 class="slide-group-title">거리 설정: 가까운 사람을 찾고 싶어요</h2>
+<h2 class="slide-group-title">거리 설정: 반경 2km 안에 누가 있을까요?</h2>
 
 <section class="slide">
-<h3>틴더에서는 내가 원하는 거리를 정해요</h3>
-<svg class="dg" id="tinder-city" viewBox="0 0 400 318" role="img" aria-label="미니어처 도시에서 나를 중심으로 그린 점선 안에 민지와 준호가 있다. 수빈과 지우는 원 밖에 있다.">
+<h3>틴더에서는 추천받을 최대 거리를 정해요</h3>
+<svg class="dg" id="tinder-city" viewBox="0 0 400 318" role="img" aria-label="반경 2km를 예로 들면 점선 안에는 민지와 준호가 있고 수빈과 지우는 원 밖에 있다.">
 <rect class="line" x="6" y="6" width="388" height="306" rx="12"/>
 <g class="td-art">
-<rect class="grass-edge" x="10" y="20" width="380" height="258" rx="40"/>
-<rect class="grass" x="10" y="13" width="380" height="256" rx="40"/>
+<rect class="blue" x="10" y="20" width="380" height="258" rx="40"/>
+<rect class="sky" x="10" y="13" width="380" height="256" rx="40"/>
 <path class="river" d="M14 209Q64 179 105 218T202 243T306 239T387 198"/>
 <path class="roads" d="M29 114H370M84 30V251M315 33V240M183 30V255M27 192H369"/>
 <path class="lanes" d="M29 114H370M84 30V251M315 33V240M183 30V255M27 192H369"/>
-<g class="lift"><use href="#td-house" x="25" y="38" width="42" height="42"/><use href="#td-house" x="99" y="146" width="34" height="34"/><use href="#td-house" x="335" y="147" width="34" height="34"/><use href="#td-house" x="226" y="212" width="36" height="36"/><use href="#td-tower" x="262" y="33" width="30" height="53"/><use href="#td-tower" x="33" y="139" width="27" height="46"/><use href="#td-tree" x="98" y="34" width="19" height="31"/><use href="#td-tree" x="121" y="51" width="19" height="31"/><use href="#td-tree" x="231" y="35" width="19" height="31"/><use href="#td-tree" x="325" y="38" width="19" height="31"/><use href="#td-tree" x="345" y="54" width="19" height="31"/><use href="#td-tree" x="148" y="203" width="19" height="31"/><use href="#td-tree" x="161" y="222" width="19" height="31"/><use href="#td-tree" x="274" y="213" width="19" height="31"/><use href="#td-tree" x="54" y="216" width="19" height="31"/><use href="#td-tree" x="208" y="154" width="19" height="31"/></g>
 <circle class="radius" cx="183" cy="125" r="99"/>
 <g class="lift"><circle class="milk" cx="113" cy="118" r="23"/><use href="#td-min" x="91" y="91" width="44" height="48"/><rect class="milk" x="92" y="142" width="42" height="21" rx="10"/><text class="chip" x="113" y="153">민지</text>
 <circle class="milk" cx="183" cy="125" r="23"/><use href="#td-me" x="161" y="98" width="44" height="48"/><rect class="navy" x="162" y="149" width="42" height="21" rx="10"/><text class="chip white" x="183" y="160">나</text>
 <circle class="milk" cx="245" cy="98" r="23"/><use href="#td-jun" x="223" y="71" width="44" height="48"/><rect class="milk" x="224" y="122" width="42" height="21" rx="10"/><text class="chip" x="245" y="133">준호</text>
 <circle class="milk" cx="314" cy="148" r="23"/><use href="#td-su" x="292" y="121" width="44" height="48"/><rect class="milk" x="293" y="172" width="42" height="21" rx="10"/><text class="chip" x="314" y="183">수빈</text>
 <circle class="milk" cx="343" cy="74" r="23"/><use href="#td-ji" x="321" y="47" width="44" height="48"/><rect class="milk" x="322" y="98" width="42" height="21" rx="10"/><text class="chip" x="343" y="109">지우</text></g>
-<rect class="navy" x="123" y="278" width="154" height="28" rx="14"/><text class="chip white" x="200" y="292">점선 안이 내가 정한 거리</text>
+<rect class="navy" x="123" y="278" width="154" height="28" rx="14"/><text class="chip white" x="200" y="292">검색 반경 2km</text>
 </g>
 </svg>
 <ol class="steps">
-<li>추천 설정(디스커버리)에서 거리를 정해요</li>
-<li>조금 더 먼 사람도 볼지 내가 골라요</li>
+<li>틴더의 디스커버리 설정에서 거리를 정해요</li>
+<li>설정한 거리 밖의 사람도 볼지 선택할 수 있어요</li>
 </ol>
 <p class="more">참고: <a href="https://www.help.tinder.com/hc/en-us/articles/115003340963-Discovery-Settings">틴더 디스커버리 설정</a></p>
 </section>
 
 <section class="slide">
-<h3>한 명씩 거리를 재면 먼 사람도 다 살펴봐요</h3>
-<svg class="dg" viewBox="0 0 400 242" role="img" aria-label="가상 주선소에서 나와 민지, 준호, 수빈, 지우 사이의 거리를 모두 잰다. 네 명 중 두 명만 2km 이내인 예시다.">
+<h3>모든 회원과 거리를 재면 먼 사람까지 계산해요</h3>
+<svg class="dg" viewBox="0 0 400 242" role="img" aria-label="내 위치에서 민지까지 1.5km, 준호까지 1km, 수빈까지 3km, 지우까지 5km다. 네 명 모두 거리를 계산해 두 명을 찾는 예시다.">
 <rect class="line" x="6" y="6" width="388" height="230" rx="12"/>
 <g class="td-art">
-<text class="chip title" x="200" y="24">소개팅 주선소 · 나와 2km 이내</text>
-<rect class="oak" x="14" y="61" width="372" height="156" rx="12"/><rect class="honey" x="14" y="55" width="372" height="156" rx="12"/>
-<g class="lift"><rect class="grass-edge" x="25" y="49" width="80" height="132" rx="10"/><rect class="milk" x="25" y="45" width="80" height="132" rx="10"/>
+<text class="chip title" x="200" y="24">검색 조건 · 반경 2km 이내</text>
+<rect class="navy" x="14" y="61" width="372" height="156" rx="12"/><rect class="rose" x="14" y="55" width="372" height="156" rx="12"/>
+<g class="lift"><rect class="rose" x="25" y="49" width="80" height="132" rx="10"/><rect class="milk" x="25" y="45" width="80" height="132" rx="10"/>
 <use href="#td-min" x="37" y="51.76" width="56" height="60.480000000000004"/>
 <text class="chip ink title" x="65" y="128">민지</text>
 <rect class="navy" x="32" y="143" width="66" height="26" rx="12"/><text class="chip white" x="65" y="157">1.5km</text></g>
-<g class="lift"><rect class="grass-edge" x="115" y="49" width="80" height="132" rx="10"/><rect class="milk" x="115" y="45" width="80" height="132" rx="10"/>
+<g class="lift"><rect class="rose" x="115" y="49" width="80" height="132" rx="10"/><rect class="milk" x="115" y="45" width="80" height="132" rx="10"/>
 <use href="#td-jun" x="127" y="51.76" width="56" height="60.480000000000004"/>
 <text class="chip ink title" x="155" y="128">준호</text>
 <rect class="navy" x="122" y="143" width="66" height="26" rx="12"/><text class="chip white" x="155" y="157">1km</text></g>
-<g class="lift"><rect class="grass-edge" x="205" y="49" width="80" height="132" rx="10"/><rect class="milk" x="205" y="45" width="80" height="132" rx="10"/>
+<g class="lift"><rect class="rose" x="205" y="49" width="80" height="132" rx="10"/><rect class="milk" x="205" y="45" width="80" height="132" rx="10"/>
 <use href="#td-su" x="217" y="51.76" width="56" height="60.480000000000004"/>
 <text class="chip ink title" x="245" y="128">수빈</text>
-<rect class="grass" x="212" y="143" width="66" height="26" rx="12"/><text class="chip ink" x="245" y="157">3km</text></g>
-<g class="lift"><rect class="grass-edge" x="295" y="49" width="80" height="132" rx="10"/><rect class="milk" x="295" y="45" width="80" height="132" rx="10"/>
+<rect class="sky" x="212" y="143" width="66" height="26" rx="12"/><text class="chip ink" x="245" y="157">3km</text></g>
+<g class="lift"><rect class="rose" x="295" y="49" width="80" height="132" rx="10"/><rect class="milk" x="295" y="45" width="80" height="132" rx="10"/>
 <use href="#td-ji" x="307" y="51.76" width="56" height="60.480000000000004"/>
 <text class="chip ink title" x="335" y="128">지우</text>
-<rect class="grass" x="302" y="143" width="66" height="26" rx="12"/><text class="chip ink" x="335" y="157">5km</text></g>
+<rect class="sky" x="302" y="143" width="66" height="26" rx="12"/><text class="chip ink" x="335" y="157">5km</text></g>
 <path class="measure" d="M31 192h338"/>
-<text class="chip " x="200" y="227">네 명 모두 거리를 재요</text>
+<text class="chip " x="200" y="227">거리 계산 4회 · 조건 충족 2명</text>
 </g>
 </svg>
 <ol class="steps">
-<li>지금부터는 가상 주선소를 설계해 봐요</li>
-<li>나는 2km 안의 사람만 찾아요 (예시)</li>
-<li>다른 회원이 100만 명이면 100만 번 재요</li>
+<li>틴더 같은 앱의 검색 기능을 설계해 볼게요</li>
+<li>여기선 반경 2km 안의 회원만 찾아요 (예시)</li>
+<li>상대가 100만 명이면 거리 계산도 100만 번이에요</li>
 </ol>
 </section>
 </div>
 
 <div class="slide-group">
-<h2 class="slide-group-title">지도 접기: 준호가 있는 쪽을 남겨요</h2>
+<h2 class="slide-group-title">위치 구분: 지도를 반씩 나눠 준호가 있는 칸을 찾아요</h2>
 
 <section class="slide">
-<h3>주선소 직원은 준호의 위치를 받아요</h3>
-<svg class="dg" viewBox="0 0 400 246" role="img" aria-label="준호의 휴대폰이 주선소에 동경 4.6216도와 북위 52.2290도를 보낸다. 예시다.">
+<h3>서버는 회원을 위치별로 미리 묶어 둬요</h3>
+<svg class="dg" viewBox="0 0 400 246" role="img" aria-label="준호의 앱이 서버에 동경 4.6216도와 북위 52.2290도를 보낸다. 좌표는 예시다.">
 <rect class="line" x="6" y="6" width="388" height="234" rx="12"/>
 <g class="td-art">
 <g class="lift"><rect class="navy" x="16" y="29" width="90" height="157" rx="16"/>
@@ -116,28 +121,28 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 <g class="send-pin"><use href="#td-pin" x="134" y="84" width="22" height="28"/></g>
 <text class="chip title" x="194" y="59">동경 4.6216°</text>
 <text class="chip title" x="194" y="154">북위 52.2290°</text>
-<g class="lift"><rect class="honey" x="294" y="38" width="89" height="130" rx="12"/>
-<rect class="milk" x="301" y="48" width="75" height="107" rx="5"/>
-<path class="rose" d="M290 50L303 22H375L388 50Q377 68 363 52Q351 68 339 52Q324 68 314 52Q300 68 290 50"/>
-<use href="#td-clerk" x="306" y="67" width="66" height="77"/>
-<rect class="oak" x="287" y="145" width="102" height="40" rx="12"/><rect class="honey" x="287" y="139" width="102" height="40" rx="12"/>
-<rect class="milk" x="317" y="150" width="43" height="16" rx="5"/>
-<rect class="oak" x="327" y="155" width="23" height="5" rx="5"/></g>
+<g class="lift"><rect class="navy" x="296" y="30" width="84" height="152" rx="14"/>
+<rect class="sky" x="301" y="35" width="74" height="88" rx="10"/>
+<path class="roads" d="M310 93L366 65M346 45L321 114"/>
+<circle class="radius" cx="338" cy="79" r="29"/>
+<use href="#td-pin" x="324" y="45" width="28" height="36"/>
+<rect class="milk" x="302" y="130" width="72" height="20" rx="5"/><circle class="rose" cx="313" cy="140" r="4"/>
+<rect class="milk" x="302" y="155" width="72" height="20" rx="5"/><circle class="rose" cx="313" cy="165" r="4"/></g>
 <text class="chip title" x="61" y="211">준호의 앱</text>
-<text class="chip title" x="337" y="211">주선소 직원</text>
-<text class="chip " x="337" y="232">서버</text>
+<text class="chip title" x="337" y="211">위치 서버</text>
+<text class="chip " x="337" y="232">좌표 수신</text>
 </g>
 </svg>
 <ol class="steps">
-<li>검색할 때 열어 볼 카드부터 줄여 봐요</li>
-<li>직원(서버)은 위치별로 카드를 모아 둬요</li>
-<li>준호의 카드가 들어갈 칸을 찾아봐요 (예시)</li>
+<li>그래야 멀리 있는 회원은 계산에서 뺄 수 있어요</li>
+<li>준호의 앱이 서버에 위치를 보내요 (예시)</li>
+<li>서버는 이 좌표로 지도에서 준호의 칸을 찾아요</li>
 </ol>
 </section>
 
 <section class="slide">
-<h3>세계 지도를 세로로 접어 동쪽을 남겨요</h3>
-<svg class="dg" id="tinder-map" viewBox="0 0 400 312" role="img" aria-label="세계 지도를 경도 0도에서 접는다. 준호는 동경 4.6216도로 동쪽에 있어 첫 자리에 1을 적는다. 예시다.">
+<h3>경도 0°를 기준으로 동서를 나눠요</h3>
+<svg class="dg" id="tinder-map" viewBox="0 0 400 312" role="img" aria-label="세계 지도를 경도 0도에서 둘로 나눈다. 준호는 동경 4.6216도로 동쪽에 있어 첫 자리가 1이다. 좌표는 예시다.">
 <rect class="line" x="6" y="6" width="388" height="300" rx="12"/>
 <g class="td-art">
 <text class="chip title" x="200" y="17">준호의 위치  ·  동경 4.6216°</text>
@@ -149,7 +154,7 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 <g class="lift"><use href="#td-pin" x="191" y="52" width="26" height="35"/><rect class="milk" x="220" y="60" width="46" height="22" rx="11"/><text class="chip" x="243" y="72">준호</text></g>
 <rect class="milk" x="47" y="151" width="97" height="36" rx="18"/><text class="chip title" x="95" y="170">서쪽  0</text>
 <rect class="navy" x="256" y="151" width="97" height="36" rx="18"/><text class="chip white title" x="304" y="170">동쪽  1</text>
-<text class="chip" x="106" y="281">직원의 기록</text>
+<text class="chip" x="106" y="281">누적 값</text>
 <rect class="rose" x="154" y="265" width="30" height="32" rx="8"/>
 <rect class="vacant" x="190" y="265" width="30" height="32" rx="8"/>
 <rect class="vacant" x="226" y="265" width="30" height="32" rx="8"/>
@@ -159,15 +164,15 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 </g>
 </svg>
 <ol class="steps">
-<li>직원은 동서 위치(경도)부터 봐요</li>
-<li>왼쪽은 0, 오른쪽은 1로 적어요</li>
-<li>준호는 0°보다 동쪽이라 1이에요 (예시)</li>
+<li>서버는 동서 위치를 나타내는 경도부터 확인해요</li>
+<li>서쪽이면 0을, 동쪽이면 1을 기록해요</li>
+<li>준호는 동쪽이라 첫 자리가 1이에요 (예시)</li>
 </ol>
 <p class="more">참고: <a href="https://github.com/firebase/geofire-js/blob/master/packages/geofire-common/src/index.ts">Firebase GeoFire의 지오해시 계산과 문자표</a></p>
 </section>
 
 <section class="slide">
-<h3>동쪽 지도를 가로로 접어 북쪽을 남겨요</h3>
+<h3>동쪽 절반을 적도 기준으로 나눠요</h3>
 <svg class="dg" viewBox="0 0 400 312" role="img" aria-label="준호는 북위 52.2290°다. 남위 90°부터 북위 90°까지 0°를 기준으로 나눠 1을 기록한다. 지금까지 11이다. 예시다.">
 <rect class="line" x="6" y="6" width="388" height="300" rx="12"/>
 <g class="td-art">
@@ -178,7 +183,7 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 <g class="lift"><use href="#td-pin" x="87.8" y="56.6" width="26" height="36"/><rect class="milk" x="116.8" y="58.599999999999994" width="46" height="22" rx="11"/><text class="chip ink" x="139.8" y="69.6">준호</text></g>
 <rect class="navy" x="241" y="77" width="96" height="36" rx="18"/><text class="chip white title" x="289" y="96">북쪽  1</text>
 <rect class="milk" x="241" y="177" width="96" height="36" rx="18"/><text class="chip ink title" x="289" y="196">남쪽  0</text>
-<text class="chip" x="106" y="281">직원의 기록</text>
+<text class="chip" x="106" y="281">누적 값</text>
 <rect class="navy" x="154" y="265" width="30" height="32" rx="8"/><text class="chip white title" x="169" y="282">1</text>
 <rect class="rose" x="190" y="265" width="30" height="32" rx="8"/><text class="chip white title" x="205" y="282">1</text>
 <rect class="vacant" x="226" y="265" width="30" height="32" rx="8"/>
@@ -187,14 +192,14 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 </g>
 </svg>
 <ol class="steps">
-<li>이번엔 남북 위치(위도)를 봐요</li>
-<li>아래는 0, 위는 1로 적어요</li>
-<li>준호는 적도 위라 1을 덧붙여요 (예시)</li>
+<li>이번에는 남북 위치를 나타내는 위도를 확인해요</li>
+<li>남쪽이면 0을, 북쪽이면 1을 기록해요</li>
+<li>준호는 적도 북쪽이라 두 번째도 1이에요 (예시)</li>
 </ol>
 </section>
 
 <section class="slide">
-<h3>남은 지도를 세로로 접으니 이번엔 왼쪽이에요</h3>
+<h3>경도를 다시 나누면 기준은 동경 90°예요</h3>
 <svg class="dg" viewBox="0 0 400 312" role="img" aria-label="준호는 동경 4.6216°다. 0°부터 동경 180°까지 동경 90°를 기준으로 나눠 0을 기록한다. 지금까지 110이다. 예시다.">
 <rect class="line" x="6" y="6" width="388" height="300" rx="12"/>
 <g class="td-art">
@@ -205,7 +210,7 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 <g class="lift"><use href="#td-pin" x="21.9" y="85.1" width="26" height="36"/><rect class="milk" x="50.9" y="87.1" width="46" height="22" rx="11"/><text class="chip ink" x="73.9" y="98.1">준호</text></g>
 <rect class="navy" x="62" y="148" width="96" height="36" rx="18"/><text class="chip white title" x="110" y="167">서쪽  0</text>
 <rect class="milk" x="242" y="148" width="96" height="36" rx="18"/><text class="chip ink title" x="290" y="167">동쪽  1</text>
-<text class="chip" x="106" y="281">직원의 기록</text>
+<text class="chip" x="106" y="281">누적 값</text>
 <rect class="navy" x="154" y="265" width="30" height="32" rx="8"/><text class="chip white title" x="169" y="282">1</text>
 <rect class="navy" x="190" y="265" width="30" height="32" rx="8"/><text class="chip white title" x="205" y="282">1</text>
 <rect class="rose" x="226" y="265" width="30" height="32" rx="8"/><text class="chip white title" x="241" y="282">0</text>
@@ -216,12 +221,12 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 <ol class="steps">
 <li>남은 경도는 0°부터 동경 180°예요</li>
 <li>준호는 동경 90°보다 서쪽에 있어요</li>
-<li>직원은 11 뒤에 0을 적어요 (예시)</li>
+<li>세 번째 자리는 0이 돼요 (예시)</li>
 </ol>
 </section>
 
 <section class="slide">
-<h3>가로로 접을 땐 북위 45°가 가운데예요</h3>
+<h3>위도를 다시 나누면 기준은 북위 45°예요</h3>
 <svg class="dg" viewBox="0 0 400 312" role="img" aria-label="준호는 북위 52.2290°다. 0°부터 북위 90°까지 북위 45°를 기준으로 나눠 1을 기록한다. 지금까지 1101이다. 예시다.">
 <rect class="line" x="6" y="6" width="388" height="300" rx="12"/>
 <g class="td-art">
@@ -232,7 +237,7 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 <g class="lift"><use href="#td-pin" x="94.7" y="95.2" width="26" height="36"/><rect class="milk" x="123.7" y="97.19999999999999" width="46" height="22" rx="11"/><text class="chip ink" x="146.7" y="108.19999999999999">준호</text></g>
 <rect class="navy" x="241" y="77" width="96" height="36" rx="18"/><text class="chip white title" x="289" y="96">북쪽  1</text>
 <rect class="milk" x="241" y="177" width="96" height="36" rx="18"/><text class="chip ink title" x="289" y="196">남쪽  0</text>
-<text class="chip" x="106" y="281">직원의 기록</text>
+<text class="chip" x="106" y="281">누적 값</text>
 <rect class="navy" x="154" y="265" width="30" height="32" rx="8"/><text class="chip white title" x="169" y="282">1</text>
 <rect class="navy" x="190" y="265" width="30" height="32" rx="8"/><text class="chip white title" x="205" y="282">1</text>
 <rect class="navy" x="226" y="265" width="30" height="32" rx="8"/><text class="chip white title" x="241" y="282">0</text>
@@ -243,12 +248,12 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 <ol class="steps">
 <li>남은 위도는 적도부터 북위 90°예요</li>
 <li>준호는 북위 45°보다 북쪽에 있어요</li>
-<li>직원은 110 뒤에 1을 적어요 (예시)</li>
+<li>네 번째 자리까지 쓰면 1101이에요 (예시)</li>
 </ol>
 </section>
 
 <section class="slide">
-<h3>다시 세로로 접으면 동경 45°가 가운데예요</h3>
+<h3>다섯 번째는 동경 45°를 기준으로 나눠요</h3>
 <svg class="dg" viewBox="0 0 400 312" role="img" aria-label="준호는 동경 4.6216°다. 0°부터 동경 90°까지 동경 45°를 기준으로 나눠 0을 기록한다. 지금까지 11010이다. 예시다.">
 <rect class="line" x="6" y="6" width="388" height="300" rx="12"/>
 <g class="td-art">
@@ -259,7 +264,7 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 <g class="lift"><use href="#td-pin" x="30.9" y="152.3" width="26" height="36"/><rect class="milk" x="59.9" y="154.3" width="46" height="22" rx="11"/><text class="chip ink" x="82.9" y="165.3">준호</text></g>
 <rect class="navy" x="62" y="62" width="96" height="36" rx="18"/><text class="chip white title" x="110" y="81">서쪽  0</text>
 <rect class="milk" x="242" y="62" width="96" height="36" rx="18"/><text class="chip ink title" x="290" y="81">동쪽  1</text>
-<text class="chip" x="106" y="281">직원의 기록</text>
+<text class="chip" x="106" y="281">누적 값</text>
 <rect class="navy" x="154" y="265" width="30" height="32" rx="8"/><text class="chip white title" x="169" y="282">1</text>
 <rect class="navy" x="190" y="265" width="30" height="32" rx="8"/><text class="chip white title" x="205" y="282">1</text>
 <rect class="navy" x="226" y="265" width="30" height="32" rx="8"/><text class="chip white title" x="241" y="282">0</text>
@@ -270,106 +275,106 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 <ol class="steps">
 <li>경도는 0°부터 동경 90°까지 남았어요</li>
 <li>준호는 동경 45°보다 서쪽에 있어요</li>
-<li>직원이 다섯 번 적은 값은 11010이에요 (예시)</li>
+<li>다섯 자리를 합치면 11010이에요 (예시)</li>
 </ol>
 </section>
 </div>
 
 <div class="slide-group">
-<h2 class="slide-group-title">칸 주소: 다섯 번 접을 때마다 한 글자를 써요</h2>
+<h2 class="slide-group-title">지오해시: 다섯 자리마다 한 글자로 바꿔요</h2>
 
 <section class="slide">
-<h3>11010에서 1이 있는 자리만 더하면 26이에요</h3>
+<h3>이진수 11010은 십진수로 26이에요</h3>
 <svg class="dg" viewBox="0 0 400 234" role="img" aria-label="다섯 자리의 값은 왼쪽부터 16, 8, 4, 2, 1이다. 11010에서는 16과 8과 2를 더한다. 예시다.">
 <rect class="line" x="6" y="6" width="388" height="222" rx="12"/>
 <g class="td-art">
 <text class="chip" x="50" y="61">기록</text><text class="chip" x="50" y="123">자릿값</text>
-<g class="lift"><rect class="cavity" x="83" y="22" width="300" height="141" rx="17"/><rect class="honey" x="83" y="16" width="300" height="141" rx="17"/></g>
-<rect class="oak" x="97" y="33" width="48" height="112" rx="11"/><rect class="milk" x="97" y="30" width="48" height="112" rx="11"/><rect class="navy" x="102" y="40" width="38" height="40" rx="9"/><text class="chip white title" x="121" y="61">1</text><path class="crease" d="M101 89h40v4h-40Z"/><text class="chip ink title" x="121" y="123">16</text>
-<rect class="oak" x="153" y="33" width="48" height="112" rx="11"/><rect class="milk" x="153" y="30" width="48" height="112" rx="11"/><rect class="navy" x="158" y="40" width="38" height="40" rx="9"/><text class="chip white title" x="177" y="61">1</text><path class="crease" d="M157 89h40v4h-40Z"/><text class="chip ink title" x="177" y="123">8</text>
-<rect class="oak" x="209" y="33" width="48" height="112" rx="11"/><rect class="peach" x="209" y="30" width="48" height="112" rx="11"/><rect class="milk" x="214" y="40" width="38" height="40" rx="9"/><text class="chip ink title" x="233" y="61">0</text><path class="crease" d="M213 89h40v4h-40Z"/><text class="chip ink title" x="233" y="123">4</text>
-<rect class="oak" x="265" y="33" width="48" height="112" rx="11"/><rect class="milk" x="265" y="30" width="48" height="112" rx="11"/><rect class="navy" x="270" y="40" width="38" height="40" rx="9"/><text class="chip white title" x="289" y="61">1</text><path class="crease" d="M269 89h40v4h-40Z"/><text class="chip ink title" x="289" y="123">2</text>
-<rect class="oak" x="321" y="33" width="48" height="112" rx="11"/><rect class="peach" x="321" y="30" width="48" height="112" rx="11"/><rect class="milk" x="326" y="40" width="38" height="40" rx="9"/><text class="chip ink title" x="345" y="61">0</text><path class="crease" d="M325 89h40v4h-40Z"/><text class="chip ink title" x="345" y="123">1</text>
+<g class="lift"><rect class="navy" x="83" y="22" width="300" height="141" rx="17"/><rect class="rose" x="83" y="16" width="300" height="141" rx="17"/></g>
+<rect class="blue" x="97" y="33" width="48" height="112" rx="11"/><rect class="milk" x="97" y="30" width="48" height="112" rx="11"/><rect class="navy" x="102" y="40" width="38" height="40" rx="9"/><text class="chip white title" x="121" y="61">1</text><path class="crease" d="M101 89h40v4h-40Z"/><text class="chip ink title" x="121" y="123">16</text>
+<rect class="blue" x="153" y="33" width="48" height="112" rx="11"/><rect class="milk" x="153" y="30" width="48" height="112" rx="11"/><rect class="navy" x="158" y="40" width="38" height="40" rx="9"/><text class="chip white title" x="177" y="61">1</text><path class="crease" d="M157 89h40v4h-40Z"/><text class="chip ink title" x="177" y="123">8</text>
+<rect class="blue" x="209" y="33" width="48" height="112" rx="11"/><rect class="peach" x="209" y="30" width="48" height="112" rx="11"/><rect class="milk" x="214" y="40" width="38" height="40" rx="9"/><text class="chip ink title" x="233" y="61">0</text><path class="crease" d="M213 89h40v4h-40Z"/><text class="chip ink title" x="233" y="123">4</text>
+<rect class="blue" x="265" y="33" width="48" height="112" rx="11"/><rect class="milk" x="265" y="30" width="48" height="112" rx="11"/><rect class="navy" x="270" y="40" width="38" height="40" rx="9"/><text class="chip white title" x="289" y="61">1</text><path class="crease" d="M269 89h40v4h-40Z"/><text class="chip ink title" x="289" y="123">2</text>
+<rect class="blue" x="321" y="33" width="48" height="112" rx="11"/><rect class="peach" x="321" y="30" width="48" height="112" rx="11"/><rect class="milk" x="326" y="40" width="38" height="40" rx="9"/><text class="chip ink title" x="345" y="61">0</text><path class="crease" d="M325 89h40v4h-40Z"/><text class="chip ink title" x="345" y="123">1</text>
 <g class="lift"><rect class="hair" x="126" y="181" width="214" height="39" rx="18"/><rect class="navy" x="126" y="178" width="214" height="39" rx="18"/><text class="chip white title" x="233" y="198">16 + 8 + 2 = 26</text></g>
 </g>
 </svg>
 <ol class="steps">
 <li>0이나 1을 적은 한 자리가 1비트예요</li>
 <li>맨 오른쪽부터 자릿값이 두 배씩 커져요</li>
-<li>직원은 16과 8과 2만 더해요 (예시)</li>
+<li>1인 자리의 값만 더하면 16 + 8 + 2예요 (예시)</li>
 </ol>
 </section>
 
 <section class="slide">
-<h3>직원은 문자표에서 26번 글자 u를 찾아요</h3>
+<h3>지오해시 문자표에서 26번은 u예요</h3>
 <svg class="dg" viewBox="0 0 400 316" role="img" aria-label="지오해시 문자표에는 0번부터 31번까지 글자가 하나씩 있다. 26번 글자는 u다. 예시다.">
 <rect class="line" x="6" y="6" width="388" height="304" rx="12"/>
 <g class="td-art">
 <text class="chip title" x="200" y="22">칸 주소(지오해시) 문자표</text>
-<g class="lift"><rect class="cavity" x="12" y="44" width="376" height="258" rx="16"/><rect class="honey" x="12" y="39" width="376" height="258" rx="16"/></g>
-<rect class="oak" x="23" y="52" width="39" height="53" rx="7"/><rect class="milk" x="23" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="42.5" y="63">0</text><text class="chip ink title" x="42.5" y="86">0</text>
-<rect class="oak" x="68" y="52" width="39" height="53" rx="7"/><rect class="milk" x="68" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="87.5" y="63">1</text><text class="chip ink title" x="87.5" y="86">1</text>
-<rect class="oak" x="113" y="52" width="39" height="53" rx="7"/><rect class="milk" x="113" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="132.5" y="63">2</text><text class="chip ink title" x="132.5" y="86">2</text>
-<rect class="oak" x="158" y="52" width="39" height="53" rx="7"/><rect class="milk" x="158" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="177.5" y="63">3</text><text class="chip ink title" x="177.5" y="86">3</text>
-<rect class="oak" x="203" y="52" width="39" height="53" rx="7"/><rect class="milk" x="203" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="222.5" y="63">4</text><text class="chip ink title" x="222.5" y="86">4</text>
-<rect class="oak" x="248" y="52" width="39" height="53" rx="7"/><rect class="milk" x="248" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="267.5" y="63">5</text><text class="chip ink title" x="267.5" y="86">5</text>
-<rect class="oak" x="293" y="52" width="39" height="53" rx="7"/><rect class="milk" x="293" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="312.5" y="63">6</text><text class="chip ink title" x="312.5" y="86">6</text>
-<rect class="oak" x="338" y="52" width="39" height="53" rx="7"/><rect class="milk" x="338" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="357.5" y="63">7</text><text class="chip ink title" x="357.5" y="86">7</text>
-<rect class="oak" x="23" y="112" width="39" height="53" rx="7"/><rect class="milk" x="23" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="42.5" y="123">8</text><text class="chip ink title" x="42.5" y="146">8</text>
-<rect class="oak" x="68" y="112" width="39" height="53" rx="7"/><rect class="milk" x="68" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="87.5" y="123">9</text><text class="chip ink title" x="87.5" y="146">9</text>
-<rect class="oak" x="113" y="112" width="39" height="53" rx="7"/><rect class="milk" x="113" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="132.5" y="123">10</text><text class="chip ink title" x="132.5" y="146">b</text>
-<rect class="oak" x="158" y="112" width="39" height="53" rx="7"/><rect class="milk" x="158" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="177.5" y="123">11</text><text class="chip ink title" x="177.5" y="146">c</text>
-<rect class="oak" x="203" y="112" width="39" height="53" rx="7"/><rect class="milk" x="203" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="222.5" y="123">12</text><text class="chip ink title" x="222.5" y="146">d</text>
-<rect class="oak" x="248" y="112" width="39" height="53" rx="7"/><rect class="milk" x="248" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="267.5" y="123">13</text><text class="chip ink title" x="267.5" y="146">e</text>
-<rect class="oak" x="293" y="112" width="39" height="53" rx="7"/><rect class="milk" x="293" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="312.5" y="123">14</text><text class="chip ink title" x="312.5" y="146">f</text>
-<rect class="oak" x="338" y="112" width="39" height="53" rx="7"/><rect class="milk" x="338" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="357.5" y="123">15</text><text class="chip ink title" x="357.5" y="146">g</text>
-<rect class="oak" x="23" y="172" width="39" height="53" rx="7"/><rect class="milk" x="23" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="42.5" y="183">16</text><text class="chip ink title" x="42.5" y="206">h</text>
-<rect class="oak" x="68" y="172" width="39" height="53" rx="7"/><rect class="milk" x="68" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="87.5" y="183">17</text><text class="chip ink title" x="87.5" y="206">j</text>
-<rect class="oak" x="113" y="172" width="39" height="53" rx="7"/><rect class="milk" x="113" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="132.5" y="183">18</text><text class="chip ink title" x="132.5" y="206">k</text>
-<rect class="oak" x="158" y="172" width="39" height="53" rx="7"/><rect class="milk" x="158" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="177.5" y="183">19</text><text class="chip ink title" x="177.5" y="206">m</text>
-<rect class="oak" x="203" y="172" width="39" height="53" rx="7"/><rect class="milk" x="203" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="222.5" y="183">20</text><text class="chip ink title" x="222.5" y="206">n</text>
-<rect class="oak" x="248" y="172" width="39" height="53" rx="7"/><rect class="milk" x="248" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="267.5" y="183">21</text><text class="chip ink title" x="267.5" y="206">p</text>
-<rect class="oak" x="293" y="172" width="39" height="53" rx="7"/><rect class="milk" x="293" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="312.5" y="183">22</text><text class="chip ink title" x="312.5" y="206">q</text>
-<rect class="oak" x="338" y="172" width="39" height="53" rx="7"/><rect class="milk" x="338" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="357.5" y="183">23</text><text class="chip ink title" x="357.5" y="206">r</text>
-<rect class="oak" x="23" y="232" width="39" height="53" rx="7"/><rect class="milk" x="23" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="42.5" y="243">24</text><text class="chip ink title" x="42.5" y="266">s</text>
-<rect class="oak" x="68" y="232" width="39" height="53" rx="7"/><rect class="milk" x="68" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="87.5" y="243">25</text><text class="chip ink title" x="87.5" y="266">t</text>
+<g class="lift"><rect class="navy" x="12" y="44" width="376" height="258" rx="16"/><rect class="rose" x="12" y="39" width="376" height="258" rx="16"/></g>
+<rect class="blue" x="23" y="52" width="39" height="53" rx="7"/><rect class="milk" x="23" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="42.5" y="63">0</text><text class="chip ink title" x="42.5" y="86">0</text>
+<rect class="blue" x="68" y="52" width="39" height="53" rx="7"/><rect class="milk" x="68" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="87.5" y="63">1</text><text class="chip ink title" x="87.5" y="86">1</text>
+<rect class="blue" x="113" y="52" width="39" height="53" rx="7"/><rect class="milk" x="113" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="132.5" y="63">2</text><text class="chip ink title" x="132.5" y="86">2</text>
+<rect class="blue" x="158" y="52" width="39" height="53" rx="7"/><rect class="milk" x="158" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="177.5" y="63">3</text><text class="chip ink title" x="177.5" y="86">3</text>
+<rect class="blue" x="203" y="52" width="39" height="53" rx="7"/><rect class="milk" x="203" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="222.5" y="63">4</text><text class="chip ink title" x="222.5" y="86">4</text>
+<rect class="blue" x="248" y="52" width="39" height="53" rx="7"/><rect class="milk" x="248" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="267.5" y="63">5</text><text class="chip ink title" x="267.5" y="86">5</text>
+<rect class="blue" x="293" y="52" width="39" height="53" rx="7"/><rect class="milk" x="293" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="312.5" y="63">6</text><text class="chip ink title" x="312.5" y="86">6</text>
+<rect class="blue" x="338" y="52" width="39" height="53" rx="7"/><rect class="milk" x="338" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="357.5" y="63">7</text><text class="chip ink title" x="357.5" y="86">7</text>
+<rect class="blue" x="23" y="112" width="39" height="53" rx="7"/><rect class="milk" x="23" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="42.5" y="123">8</text><text class="chip ink title" x="42.5" y="146">8</text>
+<rect class="blue" x="68" y="112" width="39" height="53" rx="7"/><rect class="milk" x="68" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="87.5" y="123">9</text><text class="chip ink title" x="87.5" y="146">9</text>
+<rect class="blue" x="113" y="112" width="39" height="53" rx="7"/><rect class="milk" x="113" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="132.5" y="123">10</text><text class="chip ink title" x="132.5" y="146">b</text>
+<rect class="blue" x="158" y="112" width="39" height="53" rx="7"/><rect class="milk" x="158" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="177.5" y="123">11</text><text class="chip ink title" x="177.5" y="146">c</text>
+<rect class="blue" x="203" y="112" width="39" height="53" rx="7"/><rect class="milk" x="203" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="222.5" y="123">12</text><text class="chip ink title" x="222.5" y="146">d</text>
+<rect class="blue" x="248" y="112" width="39" height="53" rx="7"/><rect class="milk" x="248" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="267.5" y="123">13</text><text class="chip ink title" x="267.5" y="146">e</text>
+<rect class="blue" x="293" y="112" width="39" height="53" rx="7"/><rect class="milk" x="293" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="312.5" y="123">14</text><text class="chip ink title" x="312.5" y="146">f</text>
+<rect class="blue" x="338" y="112" width="39" height="53" rx="7"/><rect class="milk" x="338" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="357.5" y="123">15</text><text class="chip ink title" x="357.5" y="146">g</text>
+<rect class="blue" x="23" y="172" width="39" height="53" rx="7"/><rect class="milk" x="23" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="42.5" y="183">16</text><text class="chip ink title" x="42.5" y="206">h</text>
+<rect class="blue" x="68" y="172" width="39" height="53" rx="7"/><rect class="milk" x="68" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="87.5" y="183">17</text><text class="chip ink title" x="87.5" y="206">j</text>
+<rect class="blue" x="113" y="172" width="39" height="53" rx="7"/><rect class="milk" x="113" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="132.5" y="183">18</text><text class="chip ink title" x="132.5" y="206">k</text>
+<rect class="blue" x="158" y="172" width="39" height="53" rx="7"/><rect class="milk" x="158" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="177.5" y="183">19</text><text class="chip ink title" x="177.5" y="206">m</text>
+<rect class="blue" x="203" y="172" width="39" height="53" rx="7"/><rect class="milk" x="203" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="222.5" y="183">20</text><text class="chip ink title" x="222.5" y="206">n</text>
+<rect class="blue" x="248" y="172" width="39" height="53" rx="7"/><rect class="milk" x="248" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="267.5" y="183">21</text><text class="chip ink title" x="267.5" y="206">p</text>
+<rect class="blue" x="293" y="172" width="39" height="53" rx="7"/><rect class="milk" x="293" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="312.5" y="183">22</text><text class="chip ink title" x="312.5" y="206">q</text>
+<rect class="blue" x="338" y="172" width="39" height="53" rx="7"/><rect class="milk" x="338" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="357.5" y="183">23</text><text class="chip ink title" x="357.5" y="206">r</text>
+<rect class="blue" x="23" y="232" width="39" height="53" rx="7"/><rect class="milk" x="23" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="42.5" y="243">24</text><text class="chip ink title" x="42.5" y="266">s</text>
+<rect class="blue" x="68" y="232" width="39" height="53" rx="7"/><rect class="milk" x="68" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="87.5" y="243">25</text><text class="chip ink title" x="87.5" y="266">t</text>
 <rect class="hair" x="113" y="232" width="39" height="53" rx="7"/><rect class="navy" x="113" y="229" width="39" height="53" rx="7"/><text class="chip white" x="132.5" y="243">26</text><text class="chip white title" x="132.5" y="266">u</text>
-<rect class="oak" x="158" y="232" width="39" height="53" rx="7"/><rect class="milk" x="158" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="177.5" y="243">27</text><text class="chip ink title" x="177.5" y="266">v</text>
-<rect class="oak" x="203" y="232" width="39" height="53" rx="7"/><rect class="milk" x="203" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="222.5" y="243">28</text><text class="chip ink title" x="222.5" y="266">w</text>
-<rect class="oak" x="248" y="232" width="39" height="53" rx="7"/><rect class="milk" x="248" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="267.5" y="243">29</text><text class="chip ink title" x="267.5" y="266">x</text>
-<rect class="oak" x="293" y="232" width="39" height="53" rx="7"/><rect class="milk" x="293" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="312.5" y="243">30</text><text class="chip ink title" x="312.5" y="266">y</text>
-<rect class="oak" x="338" y="232" width="39" height="53" rx="7"/><rect class="milk" x="338" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="357.5" y="243">31</text><text class="chip ink title" x="357.5" y="266">z</text>
+<rect class="blue" x="158" y="232" width="39" height="53" rx="7"/><rect class="milk" x="158" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="177.5" y="243">27</text><text class="chip ink title" x="177.5" y="266">v</text>
+<rect class="blue" x="203" y="232" width="39" height="53" rx="7"/><rect class="milk" x="203" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="222.5" y="243">28</text><text class="chip ink title" x="222.5" y="266">w</text>
+<rect class="blue" x="248" y="232" width="39" height="53" rx="7"/><rect class="milk" x="248" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="267.5" y="243">29</text><text class="chip ink title" x="267.5" y="266">x</text>
+<rect class="blue" x="293" y="232" width="39" height="53" rx="7"/><rect class="milk" x="293" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="312.5" y="243">30</text><text class="chip ink title" x="312.5" y="266">y</text>
+<rect class="blue" x="338" y="232" width="39" height="53" rx="7"/><rect class="milk" x="338" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="357.5" y="243">31</text><text class="chip ink title" x="357.5" y="266">z</text>
 </g>
 </svg>
 <ol class="steps">
 <li>다섯 자리로 0부터 31까지 쓸 수 있어요</li>
-<li>직원은 숫자마다 정해진 글자를 써요</li>
+<li>문자표에는 숫자마다 글자 하나가 대응해요</li>
 <li>준호의 칸 주소는 u로 시작해요 (예시)</li>
 </ol>
 <p class="more">참고: <a href="https://github.com/firebase/geofire-js/blob/master/packages/geofire-common/src/index.ts">Firebase GeoFire의 지오해시 계산과 문자표</a></p>
 </section>
 
 <section class="slide">
-<h3>같은 방법으로 준호의 칸 주소 u1731을 만들어요</h3>
-<svg class="dg" viewBox="0 0 400 302" role="img" aria-label="직원이 준호의 위치에 맞춰 25번 접은 기록을 5개씩 묶는다. 각 묶음의 값은 26, 1, 7, 3, 1이다. 예시다.">
+<h3>준호의 좌표를 변환하면 u1731이 돼요</h3>
+<svg class="dg" viewBox="0 0 400 302" role="img" aria-label="서버가 경도와 위도를 번갈아 나눠 얻은 25비트를 5비트씩 묶는다. 각 묶음의 값 26, 1, 7, 3, 1은 u1731에 해당한다. 예시다.">
 <rect class="line" x="6" y="6" width="388" height="290" rx="12"/>
 <g class="td-art">
-<g class="lift"><rect class="cavity" x="16" y="20" width="368" height="267" rx="15"/><rect class="honey" x="16" y="15" width="368" height="267" rx="15"/></g>
-<text class="chip ink" x="75" y="39">접은 순서</text>
+<g class="lift"><rect class="navy" x="16" y="20" width="368" height="267" rx="15"/><rect class="rose" x="16" y="15" width="368" height="267" rx="15"/></g>
+<text class="chip ink" x="75" y="39">분할 순서</text>
 <text class="chip ink" x="177" y="39">기록</text>
 <text class="chip ink" x="267" y="39">번호</text>
 <text class="chip ink" x="339" y="39">글자</text>
-<rect class="oak" x="28" y="57" width="282" height="36" rx="7"/><rect class="milk" x="28" y="54" width="282" height="36" rx="7"/><text class="chip ink" x="75" y="73">1~5번째</text><rect class="navy" x="119" y="59" width="21" height="26" rx="5"/><text class="chip white" x="129.5" y="73">1</text><rect class="navy" x="143" y="59" width="21" height="26" rx="5"/><text class="chip white" x="153.5" y="73">1</text><rect class="peach" x="167" y="59" width="21" height="26" rx="5"/><text class="chip ink" x="177.5" y="73">0</text><rect class="navy" x="191" y="59" width="21" height="26" rx="5"/><text class="chip white" x="201.5" y="73">1</text><rect class="peach" x="215" y="59" width="21" height="26" rx="5"/><text class="chip ink" x="225.5" y="73">0</text><text class="chip ink title" x="267" y="73">26</text><rect class="hair" x="317" y="57" width="45" height="36" rx="7"/><rect class="navy" x="317" y="54" width="45" height="36" rx="7"/><text class="chip white title" x="339" y="73">u</text>
-<rect class="oak" x="28" y="101" width="282" height="36" rx="7"/><rect class="milk" x="28" y="98" width="282" height="36" rx="7"/><text class="chip ink" x="75" y="117">6~10번째</text><rect class="peach" x="119" y="103" width="21" height="26" rx="5"/><text class="chip ink" x="129.5" y="117">0</text><rect class="peach" x="143" y="103" width="21" height="26" rx="5"/><text class="chip ink" x="153.5" y="117">0</text><rect class="peach" x="167" y="103" width="21" height="26" rx="5"/><text class="chip ink" x="177.5" y="117">0</text><rect class="peach" x="191" y="103" width="21" height="26" rx="5"/><text class="chip ink" x="201.5" y="117">0</text><rect class="navy" x="215" y="103" width="21" height="26" rx="5"/><text class="chip white" x="225.5" y="117">1</text><text class="chip ink title" x="267" y="117">1</text><rect class="hair" x="317" y="101" width="45" height="36" rx="7"/><rect class="navy" x="317" y="98" width="45" height="36" rx="7"/><text class="chip white title" x="339" y="117">1</text>
-<rect class="oak" x="28" y="145" width="282" height="36" rx="7"/><rect class="milk" x="28" y="142" width="282" height="36" rx="7"/><text class="chip ink" x="75" y="161">11~15번째</text><rect class="peach" x="119" y="147" width="21" height="26" rx="5"/><text class="chip ink" x="129.5" y="161">0</text><rect class="peach" x="143" y="147" width="21" height="26" rx="5"/><text class="chip ink" x="153.5" y="161">0</text><rect class="navy" x="167" y="147" width="21" height="26" rx="5"/><text class="chip white" x="177.5" y="161">1</text><rect class="navy" x="191" y="147" width="21" height="26" rx="5"/><text class="chip white" x="201.5" y="161">1</text><rect class="navy" x="215" y="147" width="21" height="26" rx="5"/><text class="chip white" x="225.5" y="161">1</text><text class="chip ink title" x="267" y="161">7</text><rect class="hair" x="317" y="145" width="45" height="36" rx="7"/><rect class="navy" x="317" y="142" width="45" height="36" rx="7"/><text class="chip white title" x="339" y="161">7</text>
-<rect class="oak" x="28" y="189" width="282" height="36" rx="7"/><rect class="milk" x="28" y="186" width="282" height="36" rx="7"/><text class="chip ink" x="75" y="205">16~20번째</text><rect class="peach" x="119" y="191" width="21" height="26" rx="5"/><text class="chip ink" x="129.5" y="205">0</text><rect class="peach" x="143" y="191" width="21" height="26" rx="5"/><text class="chip ink" x="153.5" y="205">0</text><rect class="peach" x="167" y="191" width="21" height="26" rx="5"/><text class="chip ink" x="177.5" y="205">0</text><rect class="navy" x="191" y="191" width="21" height="26" rx="5"/><text class="chip white" x="201.5" y="205">1</text><rect class="navy" x="215" y="191" width="21" height="26" rx="5"/><text class="chip white" x="225.5" y="205">1</text><text class="chip ink title" x="267" y="205">3</text><rect class="hair" x="317" y="189" width="45" height="36" rx="7"/><rect class="navy" x="317" y="186" width="45" height="36" rx="7"/><text class="chip white title" x="339" y="205">3</text>
-<rect class="oak" x="28" y="233" width="282" height="36" rx="7"/><rect class="milk" x="28" y="230" width="282" height="36" rx="7"/><text class="chip ink" x="75" y="249">21~25번째</text><rect class="peach" x="119" y="235" width="21" height="26" rx="5"/><text class="chip ink" x="129.5" y="249">0</text><rect class="peach" x="143" y="235" width="21" height="26" rx="5"/><text class="chip ink" x="153.5" y="249">0</text><rect class="peach" x="167" y="235" width="21" height="26" rx="5"/><text class="chip ink" x="177.5" y="249">0</text><rect class="peach" x="191" y="235" width="21" height="26" rx="5"/><text class="chip ink" x="201.5" y="249">0</text><rect class="navy" x="215" y="235" width="21" height="26" rx="5"/><text class="chip white" x="225.5" y="249">1</text><text class="chip ink title" x="267" y="249">1</text><rect class="hair" x="317" y="233" width="45" height="36" rx="7"/><rect class="navy" x="317" y="230" width="45" height="36" rx="7"/><text class="chip white title" x="339" y="249">1</text>
+<rect class="blue" x="28" y="57" width="282" height="36" rx="7"/><rect class="milk" x="28" y="54" width="282" height="36" rx="7"/><text class="chip ink" x="75" y="73">1~5번째</text><rect class="navy" x="119" y="59" width="21" height="26" rx="5"/><text class="chip white" x="129.5" y="73">1</text><rect class="navy" x="143" y="59" width="21" height="26" rx="5"/><text class="chip white" x="153.5" y="73">1</text><rect class="peach" x="167" y="59" width="21" height="26" rx="5"/><text class="chip ink" x="177.5" y="73">0</text><rect class="navy" x="191" y="59" width="21" height="26" rx="5"/><text class="chip white" x="201.5" y="73">1</text><rect class="peach" x="215" y="59" width="21" height="26" rx="5"/><text class="chip ink" x="225.5" y="73">0</text><text class="chip ink title" x="267" y="73">26</text><rect class="hair" x="317" y="57" width="45" height="36" rx="7"/><rect class="navy" x="317" y="54" width="45" height="36" rx="7"/><text class="chip white title" x="339" y="73">u</text>
+<rect class="blue" x="28" y="101" width="282" height="36" rx="7"/><rect class="milk" x="28" y="98" width="282" height="36" rx="7"/><text class="chip ink" x="75" y="117">6~10번째</text><rect class="peach" x="119" y="103" width="21" height="26" rx="5"/><text class="chip ink" x="129.5" y="117">0</text><rect class="peach" x="143" y="103" width="21" height="26" rx="5"/><text class="chip ink" x="153.5" y="117">0</text><rect class="peach" x="167" y="103" width="21" height="26" rx="5"/><text class="chip ink" x="177.5" y="117">0</text><rect class="peach" x="191" y="103" width="21" height="26" rx="5"/><text class="chip ink" x="201.5" y="117">0</text><rect class="navy" x="215" y="103" width="21" height="26" rx="5"/><text class="chip white" x="225.5" y="117">1</text><text class="chip ink title" x="267" y="117">1</text><rect class="hair" x="317" y="101" width="45" height="36" rx="7"/><rect class="navy" x="317" y="98" width="45" height="36" rx="7"/><text class="chip white title" x="339" y="117">1</text>
+<rect class="blue" x="28" y="145" width="282" height="36" rx="7"/><rect class="milk" x="28" y="142" width="282" height="36" rx="7"/><text class="chip ink" x="75" y="161">11~15번째</text><rect class="peach" x="119" y="147" width="21" height="26" rx="5"/><text class="chip ink" x="129.5" y="161">0</text><rect class="peach" x="143" y="147" width="21" height="26" rx="5"/><text class="chip ink" x="153.5" y="161">0</text><rect class="navy" x="167" y="147" width="21" height="26" rx="5"/><text class="chip white" x="177.5" y="161">1</text><rect class="navy" x="191" y="147" width="21" height="26" rx="5"/><text class="chip white" x="201.5" y="161">1</text><rect class="navy" x="215" y="147" width="21" height="26" rx="5"/><text class="chip white" x="225.5" y="161">1</text><text class="chip ink title" x="267" y="161">7</text><rect class="hair" x="317" y="145" width="45" height="36" rx="7"/><rect class="navy" x="317" y="142" width="45" height="36" rx="7"/><text class="chip white title" x="339" y="161">7</text>
+<rect class="blue" x="28" y="189" width="282" height="36" rx="7"/><rect class="milk" x="28" y="186" width="282" height="36" rx="7"/><text class="chip ink" x="75" y="205">16~20번째</text><rect class="peach" x="119" y="191" width="21" height="26" rx="5"/><text class="chip ink" x="129.5" y="205">0</text><rect class="peach" x="143" y="191" width="21" height="26" rx="5"/><text class="chip ink" x="153.5" y="205">0</text><rect class="peach" x="167" y="191" width="21" height="26" rx="5"/><text class="chip ink" x="177.5" y="205">0</text><rect class="navy" x="191" y="191" width="21" height="26" rx="5"/><text class="chip white" x="201.5" y="205">1</text><rect class="navy" x="215" y="191" width="21" height="26" rx="5"/><text class="chip white" x="225.5" y="205">1</text><text class="chip ink title" x="267" y="205">3</text><rect class="hair" x="317" y="189" width="45" height="36" rx="7"/><rect class="navy" x="317" y="186" width="45" height="36" rx="7"/><text class="chip white title" x="339" y="205">3</text>
+<rect class="blue" x="28" y="233" width="282" height="36" rx="7"/><rect class="milk" x="28" y="230" width="282" height="36" rx="7"/><text class="chip ink" x="75" y="249">21~25번째</text><rect class="peach" x="119" y="235" width="21" height="26" rx="5"/><text class="chip ink" x="129.5" y="249">0</text><rect class="peach" x="143" y="235" width="21" height="26" rx="5"/><text class="chip ink" x="153.5" y="249">0</text><rect class="peach" x="167" y="235" width="21" height="26" rx="5"/><text class="chip ink" x="177.5" y="249">0</text><rect class="peach" x="191" y="235" width="21" height="26" rx="5"/><text class="chip ink" x="201.5" y="249">0</text><rect class="navy" x="215" y="235" width="21" height="26" rx="5"/><text class="chip white" x="225.5" y="249">1</text><text class="chip ink title" x="267" y="249">1</text><rect class="hair" x="317" y="233" width="45" height="36" rx="7"/><rect class="navy" x="317" y="230" width="45" height="36" rx="7"/><text class="chip white title" x="339" y="249">1</text>
 </g>
 </svg>
 <ol class="steps">
+<li>여섯 번째는 다시 위도를 나눌 차례예요</li>
+<li>경도와 위도를 번갈아 25번 나누면 다섯 글자예요 (예시)</li>
 <li>이렇게 만든 칸 주소를 지오해시라고 해요</li>
-<li>여섯 번째는 가로로 접어 위도를 봐요</li>
-<li>여기선 25번 접고 다섯 글자를 써요 (예시)</li>
 </ol>
 <p class="more">참고: <a href="https://github.com/firebase/geofire-js/blob/master/packages/geofire-common/src/index.ts">Firebase GeoFire의 지오해시 계산과 문자표</a></p>
 </section>
@@ -379,63 +384,63 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 <svg class="dg" viewBox="0 0 400 274" role="img" aria-label="u173 칸을 가로 8칸 세로 4칸으로 나눈다. 맨 아래 왼쪽에서 둘째 칸이 u1731이다. 예시다.">
 <rect class="line" x="6" y="6" width="388" height="262" rx="12"/>
 <g class="td-art">
-<text class="chip title" x="200" y="22">u173 한 칸을 확대했어요</text>
-<g class="lift"><rect class="grass-edge" x="15" y="46" width="370" height="183" rx="15"/><rect class="grass" x="15" y="39" width="370" height="183" rx="15"/></g>
-<rect class="grass-edge" x="26" y="177" width="40" height="36" rx="8"/><rect class="milk" x="26" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="46" y="193">0</text>
-<rect class="oak" x="70" y="177" width="40" height="36" rx="8"/><rect class="honey" x="70" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="90" y="193">1</text>
-<rect class="grass-edge" x="114" y="177" width="40" height="36" rx="8"/><rect class="milk" x="114" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="134" y="193">4</text>
-<rect class="grass-edge" x="158" y="177" width="40" height="36" rx="8"/><rect class="milk" x="158" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="178" y="193">5</text>
-<rect class="grass-edge" x="202" y="177" width="40" height="36" rx="8"/><rect class="milk" x="202" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="222" y="193">h</text>
-<rect class="grass-edge" x="246" y="177" width="40" height="36" rx="8"/><rect class="milk" x="246" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="266" y="193">j</text>
-<rect class="grass-edge" x="290" y="177" width="40" height="36" rx="8"/><rect class="milk" x="290" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="310" y="193">n</text>
-<rect class="grass-edge" x="334" y="177" width="40" height="36" rx="8"/><rect class="milk" x="334" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="354" y="193">p</text>
-<rect class="grass-edge" x="26" y="135" width="40" height="36" rx="8"/><rect class="milk" x="26" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="46" y="151">2</text>
-<rect class="grass-edge" x="70" y="135" width="40" height="36" rx="8"/><rect class="milk" x="70" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="90" y="151">3</text>
-<rect class="grass-edge" x="114" y="135" width="40" height="36" rx="8"/><rect class="milk" x="114" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="134" y="151">6</text>
-<rect class="grass-edge" x="158" y="135" width="40" height="36" rx="8"/><rect class="milk" x="158" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="178" y="151">7</text>
-<rect class="grass-edge" x="202" y="135" width="40" height="36" rx="8"/><rect class="milk" x="202" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="222" y="151">k</text>
-<rect class="grass-edge" x="246" y="135" width="40" height="36" rx="8"/><rect class="milk" x="246" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="266" y="151">m</text>
-<rect class="grass-edge" x="290" y="135" width="40" height="36" rx="8"/><rect class="milk" x="290" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="310" y="151">q</text>
-<rect class="grass-edge" x="334" y="135" width="40" height="36" rx="8"/><rect class="milk" x="334" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="354" y="151">r</text>
-<rect class="grass-edge" x="26" y="93" width="40" height="36" rx="8"/><rect class="milk" x="26" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="46" y="109">8</text>
-<rect class="grass-edge" x="70" y="93" width="40" height="36" rx="8"/><rect class="milk" x="70" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="90" y="109">9</text>
-<rect class="grass-edge" x="114" y="93" width="40" height="36" rx="8"/><rect class="milk" x="114" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="134" y="109">d</text>
-<rect class="grass-edge" x="158" y="93" width="40" height="36" rx="8"/><rect class="milk" x="158" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="178" y="109">e</text>
-<rect class="grass-edge" x="202" y="93" width="40" height="36" rx="8"/><rect class="milk" x="202" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="222" y="109">s</text>
-<rect class="grass-edge" x="246" y="93" width="40" height="36" rx="8"/><rect class="milk" x="246" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="266" y="109">t</text>
-<rect class="grass-edge" x="290" y="93" width="40" height="36" rx="8"/><rect class="milk" x="290" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="310" y="109">w</text>
-<rect class="grass-edge" x="334" y="93" width="40" height="36" rx="8"/><rect class="milk" x="334" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="354" y="109">x</text>
-<rect class="grass-edge" x="26" y="51" width="40" height="36" rx="8"/><rect class="milk" x="26" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="46" y="67">b</text>
-<rect class="grass-edge" x="70" y="51" width="40" height="36" rx="8"/><rect class="milk" x="70" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="90" y="67">c</text>
-<rect class="grass-edge" x="114" y="51" width="40" height="36" rx="8"/><rect class="milk" x="114" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="134" y="67">f</text>
-<rect class="grass-edge" x="158" y="51" width="40" height="36" rx="8"/><rect class="milk" x="158" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="178" y="67">g</text>
-<rect class="grass-edge" x="202" y="51" width="40" height="36" rx="8"/><rect class="milk" x="202" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="222" y="67">u</text>
-<rect class="grass-edge" x="246" y="51" width="40" height="36" rx="8"/><rect class="milk" x="246" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="266" y="67">v</text>
-<rect class="grass-edge" x="290" y="51" width="40" height="36" rx="8"/><rect class="milk" x="290" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="310" y="67">y</text>
-<rect class="grass-edge" x="334" y="51" width="40" height="36" rx="8"/><rect class="milk" x="334" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="354" y="67">z</text>
+<text class="chip title" x="200" y="22">u173 영역 확대</text>
+<g class="lift"><rect class="blue" x="15" y="46" width="370" height="183" rx="15"/><rect class="sky" x="15" y="39" width="370" height="183" rx="15"/></g>
+<rect class="rose" x="26" y="177" width="40" height="36" rx="8"/><rect class="milk" x="26" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="46" y="193">0</text>
+<rect class="blue" x="70" y="177" width="40" height="36" rx="8"/><rect class="honey" x="70" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="90" y="193">1</text>
+<rect class="rose" x="114" y="177" width="40" height="36" rx="8"/><rect class="milk" x="114" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="134" y="193">4</text>
+<rect class="rose" x="158" y="177" width="40" height="36" rx="8"/><rect class="milk" x="158" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="178" y="193">5</text>
+<rect class="rose" x="202" y="177" width="40" height="36" rx="8"/><rect class="milk" x="202" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="222" y="193">h</text>
+<rect class="rose" x="246" y="177" width="40" height="36" rx="8"/><rect class="milk" x="246" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="266" y="193">j</text>
+<rect class="rose" x="290" y="177" width="40" height="36" rx="8"/><rect class="milk" x="290" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="310" y="193">n</text>
+<rect class="rose" x="334" y="177" width="40" height="36" rx="8"/><rect class="milk" x="334" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="354" y="193">p</text>
+<rect class="rose" x="26" y="135" width="40" height="36" rx="8"/><rect class="milk" x="26" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="46" y="151">2</text>
+<rect class="rose" x="70" y="135" width="40" height="36" rx="8"/><rect class="milk" x="70" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="90" y="151">3</text>
+<rect class="rose" x="114" y="135" width="40" height="36" rx="8"/><rect class="milk" x="114" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="134" y="151">6</text>
+<rect class="rose" x="158" y="135" width="40" height="36" rx="8"/><rect class="milk" x="158" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="178" y="151">7</text>
+<rect class="rose" x="202" y="135" width="40" height="36" rx="8"/><rect class="milk" x="202" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="222" y="151">k</text>
+<rect class="rose" x="246" y="135" width="40" height="36" rx="8"/><rect class="milk" x="246" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="266" y="151">m</text>
+<rect class="rose" x="290" y="135" width="40" height="36" rx="8"/><rect class="milk" x="290" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="310" y="151">q</text>
+<rect class="rose" x="334" y="135" width="40" height="36" rx="8"/><rect class="milk" x="334" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="354" y="151">r</text>
+<rect class="rose" x="26" y="93" width="40" height="36" rx="8"/><rect class="milk" x="26" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="46" y="109">8</text>
+<rect class="rose" x="70" y="93" width="40" height="36" rx="8"/><rect class="milk" x="70" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="90" y="109">9</text>
+<rect class="rose" x="114" y="93" width="40" height="36" rx="8"/><rect class="milk" x="114" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="134" y="109">d</text>
+<rect class="rose" x="158" y="93" width="40" height="36" rx="8"/><rect class="milk" x="158" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="178" y="109">e</text>
+<rect class="rose" x="202" y="93" width="40" height="36" rx="8"/><rect class="milk" x="202" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="222" y="109">s</text>
+<rect class="rose" x="246" y="93" width="40" height="36" rx="8"/><rect class="milk" x="246" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="266" y="109">t</text>
+<rect class="rose" x="290" y="93" width="40" height="36" rx="8"/><rect class="milk" x="290" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="310" y="109">w</text>
+<rect class="rose" x="334" y="93" width="40" height="36" rx="8"/><rect class="milk" x="334" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="354" y="109">x</text>
+<rect class="rose" x="26" y="51" width="40" height="36" rx="8"/><rect class="milk" x="26" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="46" y="67">b</text>
+<rect class="rose" x="70" y="51" width="40" height="36" rx="8"/><rect class="milk" x="70" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="90" y="67">c</text>
+<rect class="rose" x="114" y="51" width="40" height="36" rx="8"/><rect class="milk" x="114" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="134" y="67">f</text>
+<rect class="rose" x="158" y="51" width="40" height="36" rx="8"/><rect class="milk" x="158" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="178" y="67">g</text>
+<rect class="rose" x="202" y="51" width="40" height="36" rx="8"/><rect class="milk" x="202" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="222" y="67">u</text>
+<rect class="rose" x="246" y="51" width="40" height="36" rx="8"/><rect class="milk" x="246" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="266" y="67">v</text>
+<rect class="rose" x="290" y="51" width="40" height="36" rx="8"/><rect class="milk" x="290" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="310" y="67">y</text>
+<rect class="rose" x="334" y="51" width="40" height="36" rx="8"/><rect class="milk" x="334" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="354" y="67">z</text>
 <text class="chip title" x="200" y="251">노란 칸 · u1731</text>
 </g>
 </svg>
 <ol class="steps">
-<li>다섯 번 더 접으면 칸이 32개가 돼요</li>
-<li>각 칸에는 마지막 글자만 적었어요</li>
-<li>준호는 아래에서 왼쪽 두 번째 칸에 있어요 (예시)</li>
+<li>다섯 번 더 나누면 2의 5제곱인 32칸이 돼요</li>
+<li>이 32칸의 주소는 모두 u173으로 시작해요</li>
+<li>맨 아래 줄 두 번째 칸이 준호의 u1731이에요 (예시)</li>
 </ol>
 <p class="more">참고: <a href="https://firebase.google.com/docs/firestore/solutions/geoqueries?hl=ko">Firebase 지역 쿼리</a></p>
 </section>
 </div>
 
 <div class="slide-group">
-<h2 class="slide-group-title">회원 카드: 직원이 칸 주소순으로 서랍을 정리해요</h2>
+<h2 class="slide-group-title">공간 인덱스: 칸 주소로 회원을 찾아요</h2>
 
 <section class="slide">
-<h3>직원은 준호의 카드에 주소표를 붙여요</h3>
-<svg class="dg" viewBox="0 0 400 260" role="img" aria-label="준호의 회원 카드에는 동경 4.6216도와 북위 52.2290도가 남고 위에 칸 주소 u1731이 붙는다. 예시다.">
+<h3>서버는 지오해시와 원래 좌표를 함께 저장해요</h3>
+<svg class="dg" viewBox="0 0 400 260" role="img" aria-label="준호의 위치 정보에는 지오해시 u1731과 원래 좌표인 동경 4.6216도, 북위 52.2290도가 함께 있다. 예시다.">
 <rect class="line" x="6" y="6" width="388" height="248" rx="12"/>
 <g class="td-art">
-<g class="lift"><rect class="oak" x="39" y="63" width="322" height="171" rx="12"/><rect class="honey" x="39" y="57" width="322" height="171" rx="12"/>
+<g class="lift"><rect class="navy" x="39" y="63" width="322" height="171" rx="12"/><rect class="rose" x="39" y="57" width="322" height="171" rx="12"/>
 <rect class="milk" x="48" y="66" width="304" height="151" rx="11"/>
-<rect class="grass" x="62" y="72" width="106" height="126" rx="13"/>
+<rect class="sky" x="62" y="72" width="106" height="126" rx="13"/>
 <use href="#td-jun" x="74" y="75.72" width="82" height="88.56"/>
 <text class="chip ink title" x="115" y="181">준호</text>
 <path class="seam" d="M183 74V198"/>
@@ -447,162 +452,152 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 </g>
 </svg>
 <ol class="steps">
-<li>칸 주소만 보면 칸 안의 어디인지는 몰라요</li>
-<li>직원은 나중에 거리를 잴 좌표도 남겨요</li>
-<li>준호의 주소표에는 u1731을 써요 (예시)</li>
+<li>u1731은 준호가 속한 칸을 가리켜요 (예시)</li>
+<li>칸 안에서 준호가 어디 있는지는 알 수 없어요</li>
+<li>그래서 거리를 계산할 때 쓸 좌표도 남겨요</li>
 </ol>
 </section>
 
 <section class="slide">
-<h3>직원은 같은 주소의 카드를 한 서랍에 모아요</h3>
-<svg class="dg" id="tinder-drawer" viewBox="0 0 400 326" role="img" aria-label="직원이 준호의 주소표 u1731을 보고 수빈과 같은 가운데 서랍에 넣는다. 왼쪽에는 민지와 나, 오른쪽에는 지우가 있다. 예시다.">
+<h3>주소가 같으면 한 번에 조회할 수 있어요</h3>
+<svg class="dg" id="tinder-drawer" viewBox="0 0 400 326" role="img" aria-label="위치별로 묶은 회원 목록이다. u1730에는 민지와 나, u1731에는 준호와 수빈, u1734에는 지우가 있다. 예시다.">
 <rect class="line" x="6" y="6" width="388" height="314" rx="12"/>
 <g class="td-art">
-<g class="lift"><rect class="oak" x="15" y="98" width="370" height="171" rx="15"/><path class="honey" d="M15 109Q15 101 22 95L42 75Q45 72 54 72H346Q355 72 358 75L378 95Q385 101 385 109Z"/><rect class="honey" x="11" y="101" width="378" height="15" rx="7"/></g>
-<rect class="cavity" x="26" y="123" width="112" height="134" rx="9"/><path class="oak" d="M26 133l-6 48v59l6 13ZM138 133l6 48v59l-6 13Z"/>
-<rect class="cavity" x="144" y="123" width="112" height="134" rx="9"/><path class="oak" d="M144 133l-6 48v59l6 13ZM256 133l6 48v59l-6 13Z"/>
-<rect class="cavity" x="262" y="123" width="112" height="134" rx="9"/><path class="oak" d="M262 133l-6 48v59l6 13ZM374 133l6 48v59l-6 13Z"/>
+<g class="lift"><rect class="sky" x="26" y="98" width="112" height="149" rx="12"/>
+<rect class="rose" x="144" y="98" width="112" height="149" rx="12"/>
+<rect class="sky" x="262" y="98" width="112" height="149" rx="12"/></g>
 <g class="lift"><rect class="milk" x="31" y="112" width="48" height="82" rx="5"/><use href="#td-min" x="34" y="113" width="42" height="46"/><text class="chip" x="55" y="169">민지</text></g>
 <g class="lift"><rect class="milk" x="84" y="112" width="48" height="82" rx="5"/><use href="#td-me" x="87" y="113" width="42" height="46"/><text class="chip" x="108" y="169">나</text></g>
 <g class="lift"><rect class="milk" x="204" y="112" width="48" height="82" rx="5"/><use href="#td-su" x="207" y="113" width="42" height="46"/><text class="chip" x="228" y="169">수빈</text></g>
 <g class="lift"><rect class="milk" x="295" y="112" width="48" height="82" rx="5"/><use href="#td-ji" x="298" y="113" width="42" height="46"/><text class="chip" x="319" y="169">지우</text></g>
-<defs><clipPath id="td-slot"><rect x="141" y="0" width="60" height="215"/></clipPath></defs>
-<g clip-path="url(#td-slot)"><g class="drop-card"><g class="lift"><rect class="milk" x="150" y="17" width="48" height="186" rx="6"/><use href="#td-jun" x="152" y="24" width="44" height="47"/><text class="chip" x="174" y="82">준호</text><rect class="navy" x="151" y="96" width="46" height="24" rx="5"/><text class="chip white" x="174" y="109">u1731</text></g></g></g>
-<g class="lift"><rect class="oak" x="26" y="185" width="112" height="73" rx="8"/><rect class="honey" x="26" y="185" width="112" height="66" rx="8"/><rect class="milk" x="41" y="195" width="82" height="29" rx="5"/><text class="chip title" x="82" y="211">u1730</text><rect class="cavity" x="58" y="232" width="48" height="10" rx="5"/><rect class="oak" x="58" y="229" width="48" height="9" rx="5"/></g>
-<g class="lift"><rect class="oak" x="144" y="199" width="112" height="73" rx="8"/><rect class="honey" x="144" y="199" width="112" height="66" rx="8"/><rect class="navy" x="159" y="209" width="82" height="29" rx="5"/><text class="chip white title" x="200" y="225">u1731</text><rect class="cavity" x="176" y="246" width="48" height="10" rx="5"/><rect class="oak" x="176" y="243" width="48" height="9" rx="5"/></g>
-<g class="lift"><rect class="oak" x="262" y="185" width="112" height="73" rx="8"/><rect class="honey" x="262" y="185" width="112" height="66" rx="8"/><rect class="milk" x="277" y="195" width="82" height="29" rx="5"/><text class="chip title" x="318" y="211">u1734</text><rect class="cavity" x="294" y="232" width="48" height="10" rx="5"/><rect class="oak" x="294" y="229" width="48" height="9" rx="5"/></g>
+<defs><clipPath id="td-slot"><rect x="141" y="0" width="60" height="190"/></clipPath></defs>
+<g clip-path="url(#td-slot)"><g class="drop-card"><g class="lift"><rect class="milk" x="150" y="17" width="48" height="107" rx="6"/><use href="#td-jun" x="152" y="24" width="44" height="47"/><text class="chip" x="174" y="82">준호</text><rect class="navy" x="151" y="96" width="46" height="24" rx="5"/><text class="chip white" x="174" y="109">u1731</text></g></g></g>
+<rect class="milk" x="41" y="195" width="82" height="29" rx="5"/><text class="chip title" x="82" y="211">u1730</text>
+<rect class="navy" x="159" y="195" width="82" height="29" rx="5"/><text class="chip white title" x="200" y="211">u1731</text>
+<rect class="milk" x="277" y="195" width="82" height="29" rx="5"/><text class="chip title" x="318" y="211">u1734</text>
 <text class="chip title" x="200" y="305">칸 주소가 같은 준호와 수빈</text>
 </g>
 </svg>
 <ol class="steps">
-<li>직원은 다른 회원의 칸 주소도 구해요</li>
-<li>준호와 수빈의 카드는 같은 서랍에 넣어요 (예시)</li>
-<li>위치로 찾게 정리한 목록이 공간 인덱스예요</li>
+<li>서버는 회원 목록을 지오해시 순으로 정렬해요</li>
+<li>위치로 검색할 수 있게 만든 공간 인덱스예요</li>
+<li>u1731을 조회하면 준호와 수빈이 나와요 (예시)</li>
 </ol>
 <p class="more">참고: <a href="https://firebase.google.com/docs/firestore/solutions/geoqueries?hl=ko">Firebase 지역 쿼리</a></p>
 </section>
 
 <section class="slide">
-<h3>준호가 칸을 건너오면 카드도 옮겨요</h3>
-<svg class="dg" viewBox="0 0 400 334" role="img" aria-label="이동 전에는 u1734에 준호와 지우가 있고 u1731에 수빈만 있다. 이동 후 준호의 카드는 u1731에만 있다. 예시다.">
+<h3>준호가 다른 칸으로 이동하면 인덱스도 바뀌어요</h3>
+<svg class="dg" viewBox="0 0 400 334" role="img" aria-label="준호가 u1734에서 u1731로 이동한 예시다. 이전 칸에는 지우만 남고 새 칸에는 준호와 수빈이 있다.">
 <rect class="line" x="6" y="6" width="388" height="322" rx="12"/>
 <g class="td-art">
-<text class="chip title" x="58" y="86">이동 전</text><g class="lift"><rect class="oak" x="106" y="23" width="274" height="137" rx="12"/><rect class="honey" x="106" y="17" width="274" height="137" rx="12"/>
-<rect class="cavity" x="126" y="23" width="106" height="106" rx="7"/><rect class="milk" x="157" y="28" width="44" height="72" rx="5"/><use href="#td-su" x="161" y="30.56" width="36" height="38.88"/><text class="chip ink" x="179" y="81">수빈</text><rect class="oak" x="124" y="103" width="110" height="45" rx="12"/><rect class="honey" x="124" y="97" width="110" height="45" rx="12"/><rect class="milk" x="140" y="105" width="78" height="26" rx="12"/><text class="chip ink" x="179" y="119">u1731</text>
-<rect class="cavity" x="254" y="23" width="106" height="106" rx="7"/><rect class="milk" x="260.5" y="28" width="44" height="72" rx="5"/><use href="#td-jun" x="264.5" y="30.56" width="36" height="38.88"/><text class="chip ink" x="282.5" y="81">준호</text>
-<rect class="milk" x="309.5" y="28" width="44" height="72" rx="5"/><use href="#td-ji" x="313.5" y="30.56" width="36" height="38.88"/><text class="chip ink" x="331.5" y="81">지우</text><rect class="oak" x="252" y="103" width="110" height="45" rx="12"/><rect class="honey" x="252" y="97" width="110" height="45" rx="12"/><rect class="navy" x="268" y="105" width="78" height="26" rx="12"/><text class="chip white" x="307" y="119">u1734</text></g>
-<text class="chip title" x="58" y="243">이동 후</text><g class="lift"><rect class="oak" x="106" y="180" width="274" height="137" rx="12"/><rect class="honey" x="106" y="174" width="274" height="137" rx="12"/>
-<rect class="cavity" x="126" y="180" width="106" height="106" rx="7"/><rect class="milk" x="132.5" y="185" width="44" height="72" rx="5"/><use href="#td-jun" x="136.5" y="187.56" width="36" height="38.88"/><text class="chip ink" x="154.5" y="238">준호</text>
-<rect class="milk" x="181.5" y="185" width="44" height="72" rx="5"/><use href="#td-su" x="185.5" y="187.56" width="36" height="38.88"/><text class="chip ink" x="203.5" y="238">수빈</text><rect class="oak" x="124" y="260" width="110" height="45" rx="12"/><rect class="honey" x="124" y="254" width="110" height="45" rx="12"/><rect class="navy" x="140" y="262" width="78" height="26" rx="12"/><text class="chip white" x="179" y="276">u1731</text>
-<rect class="cavity" x="254" y="180" width="106" height="106" rx="7"/><rect class="milk" x="285" y="185" width="44" height="72" rx="5"/><use href="#td-ji" x="289" y="187.56" width="36" height="38.88"/><text class="chip ink" x="307" y="238">지우</text><rect class="oak" x="252" y="260" width="110" height="45" rx="12"/><rect class="honey" x="252" y="254" width="110" height="45" rx="12"/><rect class="milk" x="268" y="262" width="78" height="26" rx="12"/><text class="chip ink" x="307" y="276">u1734</text></g>
+<text class="chip title" x="58" y="86">이동 전</text><g class="lift">
+<rect class="sky" x="126" y="23" width="106" height="119" rx="7"/><rect class="milk" x="157" y="28" width="44" height="72" rx="5"/><use href="#td-su" x="161" y="30.56" width="36" height="38.88"/><text class="chip ink" x="179" y="81">수빈</text><rect class="milk" x="140" y="105" width="78" height="26" rx="12"/><text class="chip ink" x="179" y="119">u1731</text>
+<rect class="sky" x="254" y="23" width="106" height="119" rx="7"/><rect class="milk" x="260.5" y="28" width="44" height="72" rx="5"/><use href="#td-jun" x="264.5" y="30.56" width="36" height="38.88"/><text class="chip ink" x="282.5" y="81">준호</text>
+<rect class="milk" x="309.5" y="28" width="44" height="72" rx="5"/><use href="#td-ji" x="313.5" y="30.56" width="36" height="38.88"/><text class="chip ink" x="331.5" y="81">지우</text><rect class="navy" x="268" y="105" width="78" height="26" rx="12"/><text class="chip white" x="307" y="119">u1734</text></g>
+<text class="chip title" x="58" y="243">이동 후</text><g class="lift">
+<rect class="sky" x="126" y="180" width="106" height="119" rx="7"/><rect class="milk" x="132.5" y="185" width="44" height="72" rx="5"/><use href="#td-jun" x="136.5" y="187.56" width="36" height="38.88"/><text class="chip ink" x="154.5" y="238">준호</text>
+<rect class="milk" x="181.5" y="185" width="44" height="72" rx="5"/><use href="#td-su" x="185.5" y="187.56" width="36" height="38.88"/><text class="chip ink" x="203.5" y="238">수빈</text><rect class="navy" x="140" y="262" width="78" height="26" rx="12"/><text class="chip white" x="179" y="276">u1731</text>
+<rect class="sky" x="254" y="180" width="106" height="119" rx="7"/><rect class="milk" x="285" y="185" width="44" height="72" rx="5"/><use href="#td-ji" x="289" y="187.56" width="36" height="38.88"/><text class="chip ink" x="307" y="238">지우</text><rect class="milk" x="268" y="262" width="78" height="26" rx="12"/><text class="chip ink" x="307" y="276">u1734</text></g>
 </g>
 </svg>
 <ol class="steps">
-<li>준호가 옆 칸에서 지금 자리로 왔어요 (예시)</li>
-<li>직원은 새 위치를 받으면 좌표를 고쳐요</li>
-<li>칸이 바뀌면 주소표도 바꿔 새 서랍에 넣어요</li>
+<li>준호는 u1734에서 u1731로 이동했어요 (예시)</li>
+<li>서버는 새 위치를 받으면 좌표를 갱신해요</li>
+<li>칸이 바뀌면 새 주소로 준호를 다시 등록해요</li>
 </ol>
 </section>
 
 <section class="slide">
-<h3>내가 검색하면 직원은 내 칸부터 열어 봐요</h3>
-<svg class="dg" viewBox="0 0 400 280" role="img" aria-label="내 위치에서 찾은 u1730 서랍에는 민지와 내 카드가 있다. 내 카드를 빼면 민지만 남는다. 예시다.">
+<h3>내 칸만 검색하면 민지만 나와요</h3>
+<svg class="dg" viewBox="0 0 400 280" role="img" aria-label="내 좌표의 지오해시는 u1730이다. 이 칸에 있는 민지와 나 중에서 나를 제외하면 민지만 남는다. 예시다.">
 <rect class="line" x="6" y="6" width="388" height="268" rx="12"/>
 <g class="td-art">
 <text class="chip title" x="200" y="26">내 위치 · 동경 4.6069°  북위 52.2290°</text>
-<g class="lift"><rect class="oak" x="14" y="66" width="372" height="149" rx="12"/><rect class="honey" x="14" y="60" width="372" height="149" rx="12"/>
-<rect class="cavity" x="25" y="68" width="106" height="106" rx="7"/><rect class="milk" x="31.5" y="73" width="44" height="72" rx="5"/><use href="#td-min" x="35.5" y="75.56" width="36" height="38.88"/><text class="chip ink" x="53.5" y="126">민지</text>
-<rect class="milk" x="80.5" y="73" width="44" height="72" rx="5"/><use href="#td-me" x="84.5" y="75.56" width="36" height="38.88"/><text class="chip ink" x="102.5" y="126">나</text><rect class="oak" x="23" y="148" width="110" height="45" rx="12"/><rect class="honey" x="23" y="142" width="110" height="45" rx="12"/><rect class="navy" x="39" y="150" width="78" height="26" rx="12"/><text class="chip white" x="78" y="164">u1730</text>
-<rect class="cavity" x="143" y="70" width="114" height="120" rx="8"/><rect class="oak" x="146" y="79" width="108" height="106" rx="12"/><rect class="honey" x="146" y="73" width="108" height="106" rx="12"/><rect class="milk" x="162" y="95" width="76" height="26" rx="12"/><text class="chip ink" x="200" y="109">u1731</text><rect class="oak" x="174" y="141" width="52" height="12" rx="5"/><rect class="cavity" x="174" y="138" width="52" height="9" rx="5"/>
-<rect class="cavity" x="265" y="70" width="114" height="120" rx="8"/><rect class="oak" x="268" y="79" width="108" height="106" rx="12"/><rect class="honey" x="268" y="73" width="108" height="106" rx="12"/><rect class="milk" x="284" y="95" width="76" height="26" rx="12"/><text class="chip ink" x="322" y="109">u1734</text><rect class="oak" x="296" y="141" width="52" height="12" rx="5"/><rect class="cavity" x="296" y="138" width="52" height="9" rx="5"/></g>
+<g class="lift">
+<rect class="rose" x="25" y="68" width="106" height="119" rx="7"/><rect class="milk" x="31.5" y="73" width="44" height="72" rx="5"/><use href="#td-min" x="35.5" y="75.56" width="36" height="38.88"/><text class="chip ink" x="53.5" y="126">민지</text>
+<rect class="milk" x="80.5" y="73" width="44" height="72" rx="5"/><use href="#td-me" x="84.5" y="75.56" width="36" height="38.88"/><text class="chip ink" x="102.5" y="126">나</text><rect class="navy" x="39" y="150" width="78" height="26" rx="12"/><text class="chip white" x="78" y="164">u1730</text>
+<rect class="sky" x="143" y="70" width="114" height="120" rx="8"/><rect class="milk" x="162" y="95" width="76" height="26" rx="12"/><text class="chip ink" x="200" y="109">u1731</text>
+<rect class="sky" x="265" y="70" width="114" height="120" rx="8"/><rect class="milk" x="284" y="95" width="76" height="26" rx="12"/><text class="chip ink" x="322" y="109">u1734</text></g>
 <rect class="navy" x="117" y="234" width="166" height="26" rx="12"/><text class="chip white" x="200" y="248">내 칸의 후보 · 민지</text>
 </g>
 </svg>
 <ol class="steps">
-<li>직원은 내 위치로 칸 주소를 구해요</li>
-<li>주소순으로 정리한 서랍에서 u1730을 찾아요</li>
-<li>내 카드를 빼면 민지만 남아요 (예시)</li>
+<li>서버는 내 좌표도 지오해시로 바꿔요</li>
+<li>u1730에 있는 회원은 나와 민지예요 (예시)</li>
+<li>서버가 나를 제외하면 후보는 민지 한 명이에요</li>
 </ol>
 </section>
 </div>
 
 <div class="slide-group">
-<h2 class="slide-group-title">경계: 옆 칸에도 가까운 사람이 있어요</h2>
+<h2 class="slide-group-title">경계: 검색 반경이 옆 칸까지 걸쳐 있어요</h2>
 
 <section class="slide">
 <h3>내 칸만 보면 1km 옆 준호를 놓쳐요</h3>
 <svg class="dg" viewBox="0 0 400 264" role="img" aria-label="경계 주변을 확대했다. 내 칸만 찾으면 민지만 나오지만 옆 칸까지 찾으면 준호도 나온다.">
 <rect class="line" x="6" y="6" width="388" height="252" rx="12"/>
 <g class="td-art">
-<text class="chip title" x="103" y="26">내 칸만</text><g class="lift"><rect class="grass-edge" x="13" y="54" width="116" height="148" rx="9"/><rect class="butter" x="13" y="48" width="116" height="148" rx="9"/>
-<rect class="grass-edge" x="129" y="54" width="64" height="148" rx="9"/><rect class="grass" x="129" y="48" width="64" height="148" rx="9"/>
-<use href="#td-house" x="22" y="53" width="34" height="35"/>
-<use href="#td-tree" x="162" y="52" width="20" height="32"/>
+<text class="chip title" x="103" y="26">내 칸만</text><g class="lift"><rect class="blue" x="13" y="54" width="116" height="148" rx="9"/><rect class="butter" x="13" y="48" width="116" height="148" rx="9"/>
+<rect class="blue" x="129" y="54" width="64" height="148" rx="9"/><rect class="sky" x="129" y="48" width="64" height="148" rx="9"/>
 <path class="roads" d="M22 112h162"/>
 <path class="lanes" d="M22 112h162"/>
 <path class="seam" d="M129 50v145"/>
 <circle class="milk" cx="38" cy="112" r="19"/><use href="#td-min" x="21" y="93.64" width="34" height="36.72"/><text class="chip ink" x="38" y="143">민지</text>
 <circle class="milk" cx="104" cy="112" r="19"/><use href="#td-me" x="87" y="93.64" width="34" height="36.72"/><text class="chip ink" x="104" y="143">나</text>
-<circle class="milk" cx="148" cy="112" r="19"/><use href="#td-jun" x="131" y="93.64" width="34" height="36.72"/><text class="chip ink" x="148" y="143">준호</text></g><rect class="navy" x="40" y="220" width="126" height="26" rx="12"/><text class="chip white" x="103" y="234">민지만</text>
-<text class="chip title" x="296" y="26">옆 칸까지</text><g class="lift"><rect class="grass-edge" x="206" y="54" width="116" height="148" rx="9"/><rect class="butter" x="206" y="48" width="116" height="148" rx="9"/>
-<rect class="grass-edge" x="322" y="54" width="64" height="148" rx="9"/><rect class="butter" x="322" y="48" width="64" height="148" rx="9"/>
-<use href="#td-house" x="215" y="53" width="34" height="35"/>
-<use href="#td-tree" x="355" y="52" width="20" height="32"/>
+<circle class="milk" cx="148" cy="112" r="19"/><use href="#td-jun" x="131" y="93.64" width="34" height="36.72"/><text class="chip ink" x="148" y="143">준호</text></g><rect class="navy" x="40" y="220" width="126" height="26" rx="12"/><text class="chip white" x="103" y="234">민지</text>
+<text class="chip title" x="296" y="26">옆 칸까지</text><g class="lift"><rect class="blue" x="206" y="54" width="116" height="148" rx="9"/><rect class="butter" x="206" y="48" width="116" height="148" rx="9"/>
+<rect class="blue" x="322" y="54" width="64" height="148" rx="9"/><rect class="butter" x="322" y="48" width="64" height="148" rx="9"/>
 <path class="roads" d="M215 112h162"/>
 <path class="lanes" d="M215 112h162"/>
 <path class="seam" d="M322 50v145"/>
 <circle class="milk" cx="231" cy="112" r="19"/><use href="#td-min" x="214" y="93.64" width="34" height="36.72"/><text class="chip ink" x="231" y="143">민지</text>
 <circle class="milk" cx="297" cy="112" r="19"/><use href="#td-me" x="280" y="93.64" width="34" height="36.72"/><text class="chip ink" x="297" y="143">나</text>
-<circle class="milk" cx="341" cy="112" r="19"/><use href="#td-jun" x="324" y="93.64" width="34" height="36.72"/><text class="chip ink" x="341" y="143">준호</text></g><rect class="navy" x="233" y="220" width="126" height="26" rx="12"/><text class="chip white" x="296" y="234">준호도 찾음</text>
+<circle class="milk" cx="341" cy="112" r="19"/><use href="#td-jun" x="324" y="93.64" width="34" height="36.72"/><text class="chip ink" x="341" y="143">준호</text></g><rect class="navy" x="233" y="220" width="126" height="26" rx="12"/><text class="chip white" x="296" y="234">민지와 준호</text>
 </g>
 </svg>
 <ol class="steps">
-<li>나와 준호 사이의 경계를 확대했어요</li>
-<li>준호는 1km, 민지는 1.5km 거리예요 (예시)</li>
+<li>나와 준호 사이에 칸 경계가 있어요</li>
+<li>같은 칸의 민지는 1.5km로 더 멀어요 (예시)</li>
 </ol>
 </section>
 
 <section class="slide">
-<h3>옆 칸 주소는 한 칸 옮겨서 구해요</h3>
+<h3>옆 칸 주소는 중심 좌표로 다시 계산해요</h3>
 <svg class="dg" viewBox="0 0 400 258" role="img" aria-label="세 칸의 중심을 같은 간격으로 표시했다. 동쪽으로 한 칸씩 움직이면 주소 끝은 0, 1, 4로 바뀐다. 경도는 반올림한 예시다.">
 <rect class="line" x="6" y="6" width="388" height="246" rx="12"/>
 <g class="td-art">
 <text class="chip title" x="200" y="26">동쪽으로 한 칸씩</text>
-<g class="lift"><rect class="grass-edge" x="20" y="52" width="120" height="151" rx="9"/><rect class="grass" x="20" y="46" width="120" height="151" rx="9"/><rect class="milk" x="40" y="57" width="80" height="26" rx="12"/><text class="chip ink" x="80" y="71">u1730</text>
-<rect class="grass-edge" x="140" y="52" width="120" height="151" rx="9"/><rect class="butter" x="140" y="46" width="120" height="151" rx="9"/><rect class="navy" x="160" y="57" width="80" height="26" rx="12"/><text class="chip white" x="200" y="71">u1731</text>
-<rect class="grass-edge" x="260" y="52" width="120" height="151" rx="9"/><rect class="grass" x="260" y="46" width="120" height="151" rx="9"/><rect class="milk" x="280" y="57" width="80" height="26" rx="12"/><text class="chip ink" x="320" y="71">u1734</text>
+<g class="lift"><rect class="blue" x="20" y="52" width="120" height="151" rx="9"/><rect class="sky" x="20" y="46" width="120" height="151" rx="9"/><rect class="milk" x="40" y="57" width="80" height="26" rx="12"/><text class="chip ink" x="80" y="71">u1730</text>
+<rect class="blue" x="140" y="52" width="120" height="151" rx="9"/><rect class="butter" x="140" y="46" width="120" height="151" rx="9"/><rect class="navy" x="160" y="57" width="80" height="26" rx="12"/><text class="chip white" x="200" y="71">u1731</text>
+<rect class="blue" x="260" y="52" width="120" height="151" rx="9"/><rect class="sky" x="260" y="46" width="120" height="151" rx="9"/><rect class="milk" x="280" y="57" width="80" height="26" rx="12"/><text class="chip ink" x="320" y="71">u1734</text>
 <path class="roads" d="M33 130H364"/>
 <path class="lanes" d="M33 130H364"/>
 <path class="navy" d="M137 122l11 8-11 8ZM257 122l11 8-11 8Z"/>
-<use href="#td-tree" x="32" y="90" width="19" height="30"/><use href="#td-pin" x="66" y="94" width="28" height="36"/><text class="chip ink title" x="80" y="171">4.5923°</text>
-<use href="#td-tree" x="152" y="90" width="19" height="30"/><use href="#td-pin" x="186" y="94" width="28" height="36"/><text class="chip ink title" x="200" y="171">4.6362°</text>
-<use href="#td-tree" x="272" y="90" width="19" height="30"/><use href="#td-pin" x="306" y="94" width="28" height="36"/><text class="chip ink title" x="320" y="171">4.6802°</text></g>
+<use href="#td-pin" x="66" y="94" width="28" height="36"/><text class="chip ink title" x="80" y="171">4.5923°</text>
+<use href="#td-pin" x="186" y="94" width="28" height="36"/><text class="chip ink title" x="200" y="171">4.6362°</text>
+<use href="#td-pin" x="306" y="94" width="28" height="36"/><text class="chip ink title" x="320" y="171">4.6802°</text></g>
 <text class="chip " x="200" y="234">칸 중심의 동경 · 한 칸은 약 0.0439°</text>
 </g>
 </svg>
 <ol class="steps">
-<li>직원은 내 칸의 중심에 연필을 놓아요</li>
-<li>칸 너비만큼 동쪽으로 옮겨 주소를 다시 구해요</li>
-<li>끝 글자는 1 다음에 4가 나와요 (예시)</li>
+<li>내 칸의 중심 경도에 칸 너비를 더해요</li>
+<li>그 지점의 지오해시가 옆 칸 주소예요</li>
+<li>끝 글자가 0, 1, 4 순으로 바뀌어요 (예시)</li>
 </ol>
 <p class="more">참고: <a href="https://www.movable-type.co.uk/scripts/geohash.html">지오해시와 이웃 칸</a></p>
 </section>
 
 <section class="slide">
-<h3>주선소는 원에 걸친 칸을 모두 살펴봐요</h3>
+<h3>검색 범위와 겹치는 칸을 모두 조회해요</h3>
 <svg class="dg" viewBox="0 0 400 309" role="img" aria-label="반경 2km 원과 겹치는 두 칸에서 민지, 준호, 수빈을 찾는다. 지우의 칸은 원과 겹치지 않아 건너뛰는 예시다.">
 <rect class="line" x="6" y="6" width="388" height="297" rx="12"/>
 <g class="td-art">
-<g class="lift"><rect class="grass-edge" x="20" y="23" width="120" height="242" rx="9"/><rect class="butter" x="20" y="17" width="120" height="242" rx="9"/><rect class="navy" x="40" y="28" width="80" height="26" rx="12"/><text class="chip white" x="80" y="42">u1730</text>
-<rect class="grass-edge" x="140" y="23" width="120" height="242" rx="9"/><rect class="butter" x="140" y="17" width="120" height="242" rx="9"/><rect class="navy" x="160" y="28" width="80" height="26" rx="12"/><text class="chip white" x="200" y="42">u1731</text>
-<rect class="grass-edge" x="260" y="23" width="120" height="242" rx="9"/><rect class="grass" x="260" y="17" width="120" height="242" rx="9"/><rect class="milk" x="280" y="28" width="80" height="26" rx="12"/><text class="chip ink" x="320" y="42">u1734</text>
+<g class="lift"><rect class="blue" x="20" y="23" width="120" height="242" rx="9"/><rect class="butter" x="20" y="17" width="120" height="242" rx="9"/><rect class="navy" x="40" y="28" width="80" height="26" rx="12"/><text class="chip white" x="80" y="42">u1730</text>
+<rect class="blue" x="140" y="23" width="120" height="242" rx="9"/><rect class="butter" x="140" y="17" width="120" height="242" rx="9"/><rect class="navy" x="160" y="28" width="80" height="26" rx="12"/><text class="chip white" x="200" y="42">u1731</text>
+<rect class="blue" x="260" y="23" width="120" height="242" rx="9"/><rect class="sky" x="260" y="17" width="120" height="242" rx="9"/><rect class="milk" x="280" y="28" width="80" height="26" rx="12"/><text class="chip ink" x="320" y="42">u1734</text>
 <path class="roads" d="M36 154H362M282 67V242M46 221H364"/>
 <path class="lanes" d="M36 154H362M282 67V242M46 221H364"/>
-<use href="#td-house" x="220" y="69" width="42" height="44"/>
-<use href="#td-tower" x="308" y="62" width="34" height="55"/>
-<use href="#td-tree" x="44" y="70" width="18" height="30"/>
-<use href="#td-tree" x="337" y="190" width="17" height="26"/>
-<use href="#td-house" x="184" y="215" width="33" height="34"/>
 <circle class="radius" cx="120" cy="154" r="80"/>
 <circle class="milk" cx="60" cy="154" r="18"/><use href="#td-min" x="44" y="136.72" width="32" height="34.56"/><text class="chip ink" x="60" y="184">민지</text>
 <circle class="milk" cx="120" cy="154" r="18"/><use href="#td-me" x="104" y="136.72" width="32" height="34.56"/><text class="chip ink" x="120" y="184">나</text>
@@ -613,9 +608,9 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 </g>
 </svg>
 <ol class="steps">
-<li>직원은 내 위치를 중심으로 반경 2km 원을 그려요</li>
-<li>대각선 칸도 원이 닿으면 서랍을 열어요</li>
-<li>두 서랍에서 원 밖의 수빈까지 나와요 (예시)</li>
+<li>서버는 내 위치를 중심으로 반경 2km를 잡아요</li>
+<li>대각선에 있는 칸도 원에 닿으면 포함해요</li>
+<li>두 칸을 조회하니 원 밖의 수빈도 나와요 (예시)</li>
 </ol>
 <p class="more">참고: <a href="https://firebase.google.com/docs/firestore/solutions/geoqueries?hl=ko">Firebase 지역 쿼리</a></p>
 </section>
@@ -623,25 +618,25 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 </div>
 
 <div class="slide-group">
-<h2 class="slide-group-title">거리 확인: 카드에 적어 둔 위치를 다시 봐요</h2>
+<h2 class="slide-group-title">거리 계산: 후보의 좌표로 2km 이내인지 확인해요</h2>
 
 <section class="slide">
-<h3>같은 서랍에서도 사람마다 위치가 달라요</h3>
-<svg class="dg" viewBox="0 0 400 264" role="img" aria-label="나와 준호, 수빈의 카드에 같은 위도와 각기 다른 경도가 적혀 있다. 준호와 수빈의 칸 주소는 같다. 좌표는 예시다.">
+<h3>같은 칸에 있어도 나와의 거리는 달라요</h3>
+<svg class="dg" viewBox="0 0 400 264" role="img" aria-label="나와 준호, 수빈은 위도가 같고 경도가 다르다. 준호와 수빈은 둘 다 u1731에 있다. 좌표는 예시다.">
 <rect class="line" x="6" y="6" width="388" height="252" rx="12"/>
 <g class="td-art">
-<text class="chip title" x="200" y="26">회원 카드 · 모두 북위 52.2290°</text>
-<g class="lift"><rect class="grass-edge" x="20" y="57" width="112" height="184" rx="10"/><rect class="milk" x="20" y="53" width="112" height="184" rx="10"/>
+<text class="chip title" x="200" y="26">세 사람의 위도 · 북위 52.2290°</text>
+<g class="lift"><rect class="rose" x="20" y="57" width="112" height="184" rx="10"/><rect class="milk" x="20" y="53" width="112" height="184" rx="10"/>
 <rect class="navy" x="33" y="63" width="86" height="26" rx="12"/><text class="chip white" x="76" y="77">u1730</text>
 <use href="#td-me" x="44" y="95.44" width="64" height="69.12"/>
 <text class="chip ink title" x="76" y="177">나</text>
 <text class="chip ink" x="76" y="211">동경 4.6069°</text></g>
-<g class="lift"><rect class="grass-edge" x="144" y="57" width="112" height="184" rx="10"/><rect class="milk" x="144" y="53" width="112" height="184" rx="10"/>
+<g class="lift"><rect class="rose" x="144" y="57" width="112" height="184" rx="10"/><rect class="milk" x="144" y="53" width="112" height="184" rx="10"/>
 <rect class="navy" x="157" y="63" width="86" height="26" rx="12"/><text class="chip white" x="200" y="77">u1731</text>
 <use href="#td-jun" x="168" y="95.44" width="64" height="69.12"/>
 <text class="chip ink title" x="200" y="177">준호</text>
 <text class="chip ink" x="200" y="211">동경 4.6216°</text></g>
-<g class="lift"><rect class="grass-edge" x="268" y="57" width="112" height="184" rx="10"/><rect class="milk" x="268" y="53" width="112" height="184" rx="10"/>
+<g class="lift"><rect class="rose" x="268" y="57" width="112" height="184" rx="10"/><rect class="milk" x="268" y="53" width="112" height="184" rx="10"/>
 <rect class="navy" x="281" y="63" width="86" height="26" rx="12"/><text class="chip white" x="324" y="77">u1731</text>
 <use href="#td-su" x="292" y="95.44" width="64" height="69.12"/>
 <text class="chip ink title" x="324" y="177">수빈</text>
@@ -649,21 +644,19 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 </g>
 </svg>
 <ol class="steps">
-<li>서랍 주소는 누구를 꺼낼지 알려 줘요</li>
-<li>직원은 카드에 적힌 두 사람의 위치를 읽어요</li>
-<li>여기서는 동서로만 떨어져 있어요 (예시)</li>
+<li>준호와 수빈은 모두 u1731에 있어요 (예시)</li>
+<li>서버는 두 사람의 좌표를 내 좌표와 비교해요</li>
+<li>세 사람은 위도가 같고 경도만 달라요</li>
 </ol>
 </section>
 
 <section class="slide">
-<h3>경도 차이를 거리로 바꿔 봐요</h3>
+<h3>위도가 같으면 경도 차이로 거리를 어림해요</h3>
 <svg class="dg" viewBox="0 0 400 282" role="img" aria-label="북위 52.229도에서는 경도 1도가 약 68.1km다. 나에서 준호까지의 경도 차이는 0.0147도, 수빈까지는 0.0441도다. 짧은 거리의 근삿값이다.">
 <rect class="line" x="6" y="6" width="388" height="270" rx="12"/>
 <g class="td-art">
 <text class="chip title" x="200" y="25">이 위도에서 동서로 1° ≈ 68.1km</text>
-<g class="lift"><rect class="grass-edge" x="16" y="55" width="368" height="115" rx="9"/><rect class="grass" x="16" y="49" width="368" height="115" rx="9"/>
-<use href="#td-house" x="247" y="62" width="44" height="46"/>
-<use href="#td-tree" x="221" y="74" width="22" height="35"/>
+<g class="lift"><rect class="blue" x="16" y="55" width="368" height="115" rx="9"/><rect class="sky" x="16" y="49" width="368" height="115" rx="9"/>
 <path class="roads" d="M30 91H370"/>
 <path class="lanes" d="M30 91H370"/>
 <circle class="milk" cx="50" cy="90" r="22"/><use href="#td-me" x="30" y="68.4" width="40" height="43.2"/><text class="chip ink" x="50" y="124">나</text>
@@ -677,13 +670,13 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 <ol class="steps">
 <li>준호와의 경도 차이는 0.0147°예요 (예시)</li>
 <li>0.0147에 68.1을 곱하면 약 1km예요</li>
-<li>위도가 달라지면 1°의 길이도 달라져요</li>
+<li>위도에 따라 경도 1°의 길이도 달라져요</li>
 </ol>
 <p class="more">참고: <a href="https://www.movable-type.co.uk/scripts/latlong.html">위도와 경도로 거리 구하기</a></p>
 </section>
 
 <section class="slide">
-<h3>방향이 달라도 지구 표면을 따라 재요</h3>
+<h3>위도까지 다르면 지구 표면을 따라 거리를 구해요</h3>
 <svg class="dg" viewBox="0 0 400 298" role="img" aria-label="지구 중심에서 두 사람을 향해 그은 선 사이의 각도가 커질수록 표면을 따라 잰 거리도 길어진다. 지구를 구로 본 그림이다.">
 <rect class="line" x="6" y="6" width="388" height="286" rx="12"/>
 <g class="td-art">
@@ -704,30 +697,30 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 </g>
 </svg>
 <ol class="steps">
-<li>직원은 지구본에 두 사람의 위치를 찍어요</li>
-<li>지구 중심에서 본 두 점의 각도를 구해요 (하버사인 공식)</li>
-<li>한 바퀴의 ¼이면 거리도 둘레의 ¼이에요 (예시)</li>
+<li>지구를 구로 가정하고 두 좌표를 이용해요</li>
+<li>하버사인 공식으로 지구 중심에서 본 각도를 구해요</li>
+<li>각도가 90°면 거리는 지구 둘레의 ¼이에요 (예시)</li>
 </ol>
 <p class="more">참고: <a href="https://www.movable-type.co.uk/scripts/latlong.html">구면 거리와 하버사인 공식</a></p>
 </section>
 
 <section class="slide">
-<h3>실제 거리를 재서 원 밖의 수빈을 빼요</h3>
+<h3>반경 2km 안에는 준호와 민지가 남아요</h3>
 <svg class="dg" viewBox="0 0 400 260" role="img" aria-label="민지는 1.5km, 준호는 1km라서 2km 안에 남는다. 수빈은 3km라서 빠지는 예시다.">
 <rect class="line" x="6" y="6" width="388" height="248" rx="12"/>
 <g class="td-art">
 <text class="chip title" x="200" y="25">나와의 거리 · 최대 2km</text>
-<g class="lift"><rect class="grass-edge" x="21" y="55" width="110" height="181" rx="10"/><rect class="milk" x="21" y="51" width="110" height="181" rx="10"/>
+<g class="lift"><rect class="rose" x="21" y="55" width="110" height="181" rx="10"/><rect class="milk" x="21" y="51" width="110" height="181" rx="10"/>
 <use href="#td-min" x="43" y="60.36" width="66" height="71.28"/>
 <text class="chip ink title" x="76" y="146">민지</text>
 <text class="chip ink title" x="76" y="176">1.5km</text>
 <rect class="navy" x="36" y="196" width="80" height="26" rx="12"/><text class="chip white" x="76" y="210">포함</text></g>
-<g class="lift"><rect class="grass-edge" x="145" y="55" width="110" height="181" rx="10"/><rect class="milk" x="145" y="51" width="110" height="181" rx="10"/>
+<g class="lift"><rect class="rose" x="145" y="55" width="110" height="181" rx="10"/><rect class="milk" x="145" y="51" width="110" height="181" rx="10"/>
 <use href="#td-jun" x="167" y="60.36" width="66" height="71.28"/>
 <text class="chip ink title" x="200" y="146">준호</text>
 <text class="chip ink title" x="200" y="176">1km</text>
 <rect class="navy" x="160" y="196" width="80" height="26" rx="12"/><text class="chip white" x="200" y="210">포함</text></g>
-<g class="lift"><rect class="grass-edge" x="269" y="55" width="110" height="181" rx="10"/><rect class="milk" x="269" y="51" width="110" height="181" rx="10"/>
+<g class="lift"><rect class="rose" x="269" y="55" width="110" height="181" rx="10"/><rect class="milk" x="269" y="51" width="110" height="181" rx="10"/>
 <use href="#td-su" x="291" y="60.36" width="66" height="71.28"/>
 <text class="chip ink title" x="324" y="146">수빈</text>
 <text class="chip ink title" x="324" y="176">3km</text>
@@ -735,9 +728,9 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 </g>
 </svg>
 <ol class="steps">
-<li>주선소는 후보마다 나와의 거리를 계산해요</li>
-<li>지우의 칸은 원 밖이라 거리를 안 재요</li>
-<li>네 명 중 세 명만 거리를 쟀어요 (예시)</li>
+<li>지우는 칸 전체가 원 밖이라 계산을 건너뛰었어요</li>
+<li>수빈은 3km 떨어져 있어 제외해요 (예시)</li>
+<li>서버는 네 명 중 세 명과의 거리만 계산했어요</li>
 </ol>
 <p class="more">참고: <a href="https://firebase.google.com/docs/firestore/solutions/geoqueries?hl=ko">Firebase 지역 쿼리</a></p>
 </section>
@@ -745,20 +738,18 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 </div>
 
 <div class="slide-group">
-<h2 class="slide-group-title">칸 크기: 서랍을 더 나누면 언제 유리할까요?</h2>
+<h2 class="slide-group-title">칸 크기: 조회할 칸 수와 거리 계산 횟수를 비교해요</h2>
 
 <section class="slide">
-<h3>한 곳에 몰리면 꺼낼 카드도 많아요</h3>
+<h3>한 칸에 사람이 몰리면 거리 계산이 늘어요</h3>
 <svg class="dg" viewBox="0 0 400 271" role="img" aria-label="같은 크기의 칸과 같은 반경에 회원 여섯 명을 배치한 예시다. 왼쪽은 한 명만 검색할 칸에 있고 오른쪽은 여섯 명 모두 그 칸에 있다.">
 <rect class="line" x="6" y="6" width="388" height="259" rx="12"/>
 <g class="td-art">
-<text class="chip title" x="104" y="25">흩어진 회원</text><g class="lift"><rect class="grass-edge" x="16" y="55" width="176" height="156" rx="10"/>
-<rect class="grass" x="16" y="49" width="176" height="156" rx="10"/>
+<text class="chip title" x="104" y="25">흩어진 회원</text><g class="lift"><rect class="blue" x="16" y="55" width="176" height="156" rx="10"/>
+<rect class="sky" x="16" y="49" width="176" height="156" rx="10"/>
 <rect class="butter" x="16" y="49" width="88" height="78" rx="9"/>
 <path class="roads" d="M104 57v140M24 127h160"/>
 <path class="lanes" d="M104 57v140M24 127h160"/>
-<use href="#td-house" x="127" y="147" width="40" height="42"/>
-<use href="#td-tree" x="114" y="168" width="16" height="25"/>
 <circle class="radius" cx="60" cy="88" r="27"/>
 <circle class="rose" cx="60" cy="88" r="5"/>
 <circle class="milk" cx="60" cy="66" r="7"/><circle class="blue" cx="60" cy="66" r="5"/>
@@ -766,14 +757,12 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 <circle class="milk" cx="160" cy="104" r="7"/><circle class="blue" cx="160" cy="104" r="5"/>
 <circle class="milk" cx="41" cy="154" r="7"/><circle class="blue" cx="41" cy="154" r="5"/>
 <circle class="milk" cx="74" cy="183" r="7"/><circle class="blue" cx="74" cy="183" r="5"/>
-<circle class="milk" cx="178" cy="172" r="7"/><circle class="blue" cx="178" cy="172" r="5"/></g><rect class="navy" x="47" y="229" width="114" height="26" rx="12"/><text class="chip white" x="104" y="243">카드 1장</text>
-<text class="chip title" x="296" y="25">역 앞에 모인 회원</text><g class="lift"><rect class="grass-edge" x="208" y="55" width="176" height="156" rx="10"/>
-<rect class="grass" x="208" y="49" width="176" height="156" rx="10"/>
+<circle class="milk" cx="178" cy="172" r="7"/><circle class="blue" cx="178" cy="172" r="5"/></g><rect class="navy" x="47" y="229" width="114" height="26" rx="12"/><text class="chip white" x="104" y="243">후보 1명</text>
+<text class="chip title" x="296" y="25">역 앞에 모인 회원</text><g class="lift"><rect class="blue" x="208" y="55" width="176" height="156" rx="10"/>
+<rect class="sky" x="208" y="49" width="176" height="156" rx="10"/>
 <rect class="butter" x="208" y="49" width="88" height="78" rx="9"/>
 <path class="roads" d="M296 57v140M216 127h160"/>
 <path class="lanes" d="M296 57v140M216 127h160"/>
-<use href="#td-house" x="319" y="147" width="40" height="42"/>
-<use href="#td-tree" x="306" y="168" width="16" height="25"/>
 <circle class="radius" cx="252" cy="88" r="27"/>
 <circle class="rose" cx="252" cy="88" r="5"/>
 <circle class="milk" cx="228" cy="66" r="7"/><circle class="blue" cx="228" cy="66" r="5"/>
@@ -781,21 +770,21 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 <circle class="milk" cx="276" cy="66" r="7"/><circle class="blue" cx="276" cy="66" r="5"/>
 <circle class="milk" cx="228" cy="110" r="7"/><circle class="blue" cx="228" cy="110" r="5"/>
 <circle class="milk" cx="252" cy="110" r="7"/><circle class="blue" cx="252" cy="110" r="5"/>
-<circle class="milk" cx="276" cy="110" r="7"/><circle class="blue" cx="276" cy="110" r="5"/></g><rect class="navy" x="239" y="229" width="114" height="26" rx="12"/><text class="chip white" x="296" y="243">카드 6장</text>
+<circle class="milk" cx="276" cy="110" r="7"/><circle class="blue" cx="276" cy="110" r="5"/></g><rect class="navy" x="239" y="229" width="114" height="26" rx="12"/><text class="chip white" x="296" y="243">후보 6명</text>
 </g>
 </svg>
 <ol class="steps">
-<li>점선 안을 찾으려면 노란 칸의 카드를 꺼내요</li>
-<li>모두 그 칸에 있으면 여섯 명을 다 확인해요 (예시)</li>
+<li>서버는 원이 걸친 칸의 회원을 모두 확인해요</li>
+<li>여섯 명이 한 칸에 모이면 계산도 여섯 번이에요 (예시)</li>
 </ol>
 </section>
 
 <section class="slide">
-<h3>칸을 줄이면 열어 볼 서랍이 늘어요</h3>
-<svg class="dg" viewBox="0 0 400 275" role="img" aria-label="같은 영역과 같은 검색 원을 놓고 큰 한 칸과 작은 32칸을 비교했다. 작은 칸에서는 네 칸만 열어 여섯 명 중 두 명의 거리를 잰다. 예시다.">
+<h3>칸을 더 작게 나누면 조회할 칸이 늘어요</h3>
+<svg class="dg" viewBox="0 0 400 275" role="img" aria-label="같은 영역과 같은 검색 반경에서 큰 한 칸과 작은 32칸을 비교했다. 작은 칸은 네 칸을 조회해 여섯 명 중 두 명의 거리만 계산한다. 예시다.">
 <rect class="line" x="6" y="6" width="388" height="263" rx="12"/>
 <g class="td-art">
-<text class="chip title" x="104" y="25">큰 칸 하나</text><g class="lift"><rect class="grass-edge" x="16" y="54" width="176" height="168" rx="8"/>
+<text class="chip title" x="104" y="25">큰 칸 하나</text><g class="lift"><rect class="blue" x="16" y="54" width="176" height="168" rx="8"/>
 <rect class="butter" x="16" y="48" width="176" height="168" rx="8"/>
 <circle class="radius" cx="104" cy="132" r="18"/>
 <circle class="rose" cx="104" cy="132" r="4"/>
@@ -804,9 +793,9 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 <circle class="milk" cx="92" cy="123" r="7"/><circle class="blue" cx="92" cy="123" r="5"/>
 <circle class="milk" cx="135" cy="142" r="7"/><circle class="blue" cx="135" cy="142" r="5"/>
 <circle class="milk" cx="40" cy="183" r="7"/><circle class="blue" cx="40" cy="183" r="5"/>
-<circle class="milk" cx="171" cy="205" r="7"/><circle class="blue" cx="171" cy="205" r="5"/></g><rect class="navy" x="24" y="235" width="160" height="26" rx="12"/><text class="chip white" x="104" y="249">서랍 1개 · 카드 6장</text>
-<text class="chip title" x="296" y="25">주소 한 글자 추가</text><g class="lift"><rect class="grass-edge" x="208" y="54" width="176" height="168" rx="8"/>
-<rect class="grass" x="208" y="48" width="176" height="168" rx="8"/>
+<circle class="milk" cx="171" cy="205" r="7"/><circle class="blue" cx="171" cy="205" r="5"/></g><rect class="navy" x="24" y="235" width="160" height="26" rx="12"/><text class="chip white" x="104" y="249">1칸 · 후보 6명</text>
+<text class="chip title" x="296" y="25">주소 한 글자 추가</text><g class="lift"><rect class="blue" x="208" y="54" width="176" height="168" rx="8"/>
+<rect class="sky" x="208" y="48" width="176" height="168" rx="8"/>
 <rect class="butter" x="252" y="111" width="88" height="42" rx="2"/><path class="blocks" d="M252 48v168M296 48v168M340 48v168M208 69h176M208 90h176M208 111h176M208 132h176M208 153h176M208 174h176M208 195h176"/>
 <circle class="radius" cx="296" cy="132" r="18"/>
 <circle class="rose" cx="296" cy="132" r="4"/>
@@ -815,13 +804,13 @@ summary: "준호의 위치를 받아 지도를 반씩 접으면 어떻게 u1731�
 <circle class="milk" cx="284" cy="123" r="7"/><circle class="blue" cx="284" cy="123" r="5"/>
 <circle class="milk" cx="327" cy="142" r="7"/><circle class="blue" cx="327" cy="142" r="5"/>
 <circle class="milk" cx="232" cy="183" r="7"/><circle class="blue" cx="232" cy="183" r="5"/>
-<circle class="milk" cx="363" cy="205" r="7"/><circle class="blue" cx="363" cy="205" r="5"/></g><rect class="navy" x="216" y="235" width="160" height="26" rx="12"/><text class="chip white" x="296" y="249">서랍 4개 · 카드 2장</text>
+<circle class="milk" cx="363" cy="205" r="7"/><circle class="blue" cx="363" cy="205" r="5"/></g><rect class="navy" x="216" y="235" width="160" height="26" rx="12"/><text class="chip white" x="296" y="249">4칸 · 후보 2명</text>
 </g>
 </svg>
 <ol class="steps">
-<li>작은 칸에선 먼 사람 넷을 건너뛰어요 (예시)</li>
-<li>대신 직원은 서랍 네 개를 열어야 해요</li>
-<li>실제 검색으로 서랍 수와 카드 수를 함께 비교해요</li>
+<li>여섯 명 중 두 명과의 거리만 재면 돼요 (예시)</li>
+<li>대신 서버가 조회할 칸은 하나에서 네 개로 늘어요</li>
+<li>두 작업에 걸리는 시간을 비교해 칸 크기를 정해요</li>
 </ol>
 <p class="more">참고: <a href="https://www.movable-type.co.uk/scripts/geohash.html">한 글자가 더 나누는 32칸</a></p>
 </section>
