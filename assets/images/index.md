@@ -14,3 +14,4 @@
 - [favicon.png](favicon.png): 파비콘
 - [og-default.png](og-default.png): 기본 공유 이미지
 - [tinder-profiles.webp](tinder-profiles.webp): 틴더 1편 가상 프로필 4명
+- [nol-stage.jpg](nol-stage.jpg): NOL 티켓 1편·쇼츠 LUNAR LIVE 공연 사진 ([원본](https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800&q=85&fm=jpg), [Unsplash 라이선스](https://unsplash.com/license))

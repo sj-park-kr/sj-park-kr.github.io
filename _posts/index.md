@@ -18,5 +18,6 @@
 - [kubernetes/](kubernetes/index.md): 쿠버네티스 시리즈
 - [network/](network/index.md): 네트워크 시리즈
 - [redis/](redis/index.md): Redis 시리즈
+- [nol-ticket/](nol-ticket/index.md): NOL 티켓 시리즈
 - [tinder/](tinder/index.md): Tinder 시리즈
 - [uber/](uber/index.md): Uber 시리즈

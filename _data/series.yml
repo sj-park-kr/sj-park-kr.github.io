@@ -152,6 +152,12 @@
   logo: /assets/cursors/tinder.svg
   color: "#fd267a"
   description: 소개팅 주선소에서 가까운 사람을 찾고 서로의 마음을 확인하는 과정을 설계해 봐요.
+- id: nol-ticket
+  title: NOL 티켓
+  emoji: "🎟️"
+  logo: /assets/cursors/nol-ticket.png
+  color: "#2355d8"
+  description: 콘서트 예매 버튼을 누른 순간부터 좌석 선택과 결제까지 따라가 봐요.
 - id: instagram
   title: Instagram
   emoji: "📷"

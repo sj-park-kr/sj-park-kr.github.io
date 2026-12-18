@@ -11,6 +11,7 @@
   --ui-shadow: #17233714;
   --ui-inverse: #252935;
   --ui-selected: #cc3056;
+  --ui-nol: #2355d8;
   --ui-highlight: light-dark(#ffdce4, #603044);
   --ui-water: light-dark(#d6e8f7, #253c50);
   --ui-land: light-dark(#b3d9c6, #375f54);
@@ -92,6 +93,9 @@ body.design-night .product-ui .slide-group .slide svg.dg {
 .product-row b { margin-left: auto; font-variant-numeric: tabular-nums; }
 .product-row strong { padding: .1em .6em; border-radius: var(--ui-radius); background: var(--soft); }
 .product-row .status-no { background: var(--ui-highlight); }
+.nol-queue .product-art .selected { fill: var(--ui-nol); }
+.nol-queue .product-art .highlight { fill: var(--ui-water); }
+.nol-queue .product-row .status-no { background: var(--ui-water); }
 .product-art .surface { fill: var(--bg); }
 .product-art .selected { fill: var(--ui-selected); }
 .product-art .highlight { fill: var(--ui-highlight); }
