@@ -93,7 +93,7 @@
 - 효과음은 Freesound 대신 earshot으로 만든다. video-shotcraft의 `sfx-source.py`는 쓰지 않는다.
 
 ### 폴더
-- `C:\Users\PC001\develop\shorts-lab\<슬러그>\`에 작업 폴더를 만든다. 같은 상위 폴더에서 지정한 Remotion 버전과 호환되는 공용 코드와 검수 문서만 재사용한다.
+- `C:\Users\PC001\develop\shorts-lab\<슬러그>\`에 작업 폴더를 만든다. 새 쇼츠는 같은 상위 폴더에서 지정한 Remotion 버전과 호환되는 공용 코드와 검수 문서만 재사용한다. 롱폼은 [시리즈 진행 순서](02-series-files.md#진행-순서)를 따른다.
 - 복사 대상은 `src/lib/`, `src/fonts.ts`, `src/Subtitles.tsx`, `scripts/tts.mjs`, `scripts/measure_out_offset.py`, `public/fonts/`, `ref/final-review.md`, `ref/aesthetic-rules.md`다. `src/timeline.ts`는 구조만 가져온다. `out/`, `public/audio/`, `node_modules/`는 복사하지 않는다.
 - 장면 카드 문서와 demo TSX는 그 영상에 쓰는 것만 `ref/cards/`, `src/demos/`로 복사한다. demo를 미리보기 Composition으로 등록하거나 still을 뽑지 않는다.
 - 업로드할 파일은 [폴더와 파일](12-youtube-video.md#폴더와-파일)에 맞춰 복사한다.

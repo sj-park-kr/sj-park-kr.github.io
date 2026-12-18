@@ -106,7 +106,7 @@ summary: "내 앞에 2,000명이 있어요. 예매창에 3,000명이 더 들어�
 </svg>
 <ol class="steps">
 <li>저는 2회 공연의 B열 3번을 노렸어요(예시).</li>
-<li>앱은 예매를 맡은 컴퓨터(서버)에 빈자리를 물어요.</li>
+<li>앱이 예매를 맡은 컴퓨터(서버)에 빈자리 목록을 요청해요.</li>
 <li>먼저 들어간 사람의 좌석표엔 B열 3번이 비어 있었어요.</li>
 </ol>
 </section>
@@ -141,9 +141,9 @@ summary: "내 앞에 2,000명이 있어요. 예매창에 3,000명이 더 들어�
 </g>
 </svg>
 <ol class="steps">
-<li>서버가 1분에 좌석 조회 2천 건을 처리해요(예시).</li>
-<li>3천 명이 1분에 1천 명씩 열면 밀리지 않아요.</li>
-<li>첫 1분에 다 열면 1천 명은 아직 답을 기다려요.</li>
+<li>한 사람이 입장할 때 빈자리를 한 번 조회해요(예시).</li>
+<li>매분 1천 건씩 오면 그 안에 다 처리할 수 있어요.</li>
+<li>한꺼번에 3천 건이 오면 1천 건은 다음 분으로 밀려요.</li>
 </ol>
 </section>
 </div>
@@ -171,7 +171,7 @@ summary: "내 앞에 2,000명이 있어요. 예매창에 3,000명이 더 들어�
 </g>
 </svg>
 <ol class="steps">
-<li>이 예시에서 저는 줄(대기열)의 2,001번째예요.</li>
+<li>서버가 줄(대기열)에서 제 순번을 알려 줘요(예시).</li>
 <li>제 차례가 와야 앱이 서버에 빈자리를 물어요.</li>
 <li>사람들이 나눠 들어가면 좌석 조회도 덜 몰려요.</li>
 </ol>
@@ -195,7 +195,7 @@ summary: "내 앞에 2,000명이 있어요. 예매창에 3,000명이 더 들어�
 <ol class="steps">
 <li>예매창을 최대 1만 명이 함께 쓴다고 해 봐요(예시).</li>
 <li>지금 7천 명이 좌석을 고르거나 결제 중이에요.</li>
-<li>이때 저처럼 줄에서 기다리는 사람은 세지 않아요.</li>
+<li>서버는 대기 중인 저를 이용자 수에 넣지 않아요.</li>
 </ol>
 <p class="more">입장 인원은 <a href="https://blog.cloudflare.com/waiting-room-random-queueing-and-custom-web-mobile-apps/">Cloudflare의 대기열 계산 예시</a>를 따랐어요. NOL 티켓의 실제 입장 기준은 확인되지 않았어요.</p>
 </section>
@@ -221,7 +221,7 @@ summary: "내 앞에 2,000명이 있어요. 예매창에 3,000명이 더 들어�
 </svg>
 <ol class="steps">
 <li>3천 명이 한 번씩 조회하면 1분 안에 못 끝내요.</li>
-<li>그래서 1분에 2천 명까지만 새로 받아요(예시).</li>
+<li>그래서 서버는 1분에 2천 명까지만 들여보내요(예시).</li>
 <li>앞사람들이 한도를 다 채워 저는 맨 앞에서 기다려요.</li>
 </ol>
 </section>
@@ -230,7 +230,7 @@ summary: "내 앞에 2,000명이 있어요. 예매창에 3,000명이 더 들어�
 <div class="slide-group">
 <h2 class="slide-group-title">내 차례: 제가 들어갈 때도 B열 3번이 비어 있을까요?</h2>
 <section class="slide">
-<h3>다음 1분엔 저부터 1천 명까지 들어가요</h3>
+<h3>다음 1분엔 제가 맨 먼저 들어가요</h3>
 <svg class="dg" viewBox="0 0 400 262" role="img" aria-label="아무도 나가지 않으면 다음 1분에는 기존 7천 명과 새로 들어온 2천 명이 이용 중이다. 1천 명만 더 들어갈 수 있어 나부터 입장하는 예시다.">
 <g class="product-art">
 <rect class="line" x="0" y="0" width="400" height="262" rx="12"/>
@@ -249,7 +249,7 @@ summary: "내 앞에 2,000명이 있어요. 예매창에 3,000명이 더 들어�
 <ol class="steps">
 <li>아무도 안 나가서 9천 명이 이용 중이에요(예시).</li>
 <li>다시 2천 명을 받으면 1만 1천 명이 돼요.</li>
-<li>그래서 남은 여유와 분당 한도 중 작은 쪽을 따라요.</li>
+<li>분당 한도는 2천 명이지만 1천 명만 더 들어가요.</li>
 </ol>
 </section>
 
@@ -266,7 +266,7 @@ summary: "내 앞에 2,000명이 있어요. 예매창에 3,000명이 더 들어�
 <text class="white big" x="245" y="170"><tspan font-size="23">✓</tspan></text>
 <use href="#nol-pointer" x="255" y="174" width="24" height="29"/>
 <rect class="surface" x="15" y="246" width="212" height="40" rx="8"/>
-<text class="big" x="121" y="267">B열 3번 빈자리 → 판매</text>
+<text class="big" x="121" y="267">B열 3번 빈자리 → 팔림</text>
 <rect class="selected" x="233" y="246" width="152" height="40" rx="8"/>
 <text class="big white" x="309" y="267">B열 4번 선택</text>
 </g>
