@@ -11,7 +11,7 @@
 
 ## 파일
 
-- [favicon.png](favicon.png): 파비콘
+- [favicon.png](favicon.png): 빨간 `d.` 파비콘 96px. [favicon.ico](../../favicon.ico)에도 16·32·48·96px로 반영
 - [home-book.webp](home-book.webp): 홈 동화책과 다리
 - [home-paper.webp](home-paper.webp): 홈 종이 그림 6종 (AI 생성)
 - [og-default.png](og-default.png): 기본 공유 이미지
