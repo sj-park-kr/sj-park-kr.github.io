@@ -11,9 +11,17 @@
 
 ## 전체 대본 한 번에 생성
 
+새 쇼츠는 작업 폴더에 `scripts/tts.mjs`와 `scripts/mux.mjs`를 함께 준비한다. 아래 예시는 전체 대본을 WAV 한 개로 만들고 믹서에 그 파일 경로를 넘기는 방식이다. 기존 프로젝트에서는 각 스크립트의 인수와 출력 파일을 먼저 확인한다. 명령은 해당 편의 작업 폴더에서 실행한다.
+
 1. 같은 장면의 문장은 자연스럽게 이어 쓰고, 호흡이 필요한 문단이나 장면 경계에는 `<short pause>`를 넣는다. 태그는 쉬는 위치를 지정한다. 길이는 반환된 음성에서 잰다. [Gemini TTS 문서](https://aistudio.google.com/docs/speech-generation#pacing-and-pauses)
-2. 원본 WAV를 보관하고, 전사로 문장 누락·반복·잘림을 확인한다. 전사로 문장을 찾고 파형으로 발화 시작·끝을 잰다. 숨과 말끝을 보존하며 쉼 구간만 잘라내거나 무음을 넣어 [말 사이 간격](rules/18-shorts-screen.md#정지와-겹침)에 맞춘다.
-3. 기존 믹서가 `NN.wav`를 받으면 같은 원본에서 구간을 잘라 쓴다. 편집·보완을 끝낸 뒤 [길이를 다시 잰다](#길이-재기).
+2. `scripts/tts.mjs`의 `sentences`에 이번 편의 `full` 한 항목만 넣고 `node scripts/tts.mjs`를 실행한다. `public/audio/vo/full_raw.wav`가 있으면 생성을 건너뛴다. 대본을 바꿨다면 이전 원본을 따로 보관하고 실행한다.
+3. 원본 WAV를 보관하고, 전사로 문장 누락·반복·잘림을 확인한다. 전사로 문장을 찾고 파형으로 발화 시작·끝을 잰다. 숨과 말끝을 보존하며 쉼 구간만 잘라내거나 무음을 넣어 [말 사이 간격](rules/18-shorts-screen.md#정지와-겹침)에 맞춘다.
+4. 기존 믹서가 `NN.wav`를 받으면 같은 원본에서 구간을 잘라 쓴다. 편집·보완을 끝낸 뒤 [길이를 다시 잰다](#길이-재기).
+
+## 편집한 나레이션과 영상 합치기
+
+- 믹서의 타임라인·효과음 목록·BGM 경로와 음량을 이번 편에 맞춘다. 엔딩까지 포함한 무음 영상은 `out/silent.mp4`, 편집한 나레이션은 `public/audio/vo/full.wav`로 준비한다.
+- `node scripts/mux.mjs public/audio/vo/full.wav`를 실행한다. `out/final.mp4`와 `out/no-bgm.mp4`의 [음량과 출력 형식](rules/19-shorts-sound.md#렌더와-음량)을 확인한다.
 
 ## 문장별 생성
 

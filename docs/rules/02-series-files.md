@@ -24,9 +24,9 @@
 ### 시리즈 등록과 글 파일
 
 - 시리즈는 `_data/series.yml`에 등록한다(id, title, emoji, logo, color, description). 새 시리즈라면 여기부터 추가한다.
-- `logo`는 공식 로고 파일 경로(예: `/assets/cursors/docker.svg`)다. 있으면 목록과 글 상단의 시리즈 표시에 emoji 대신 쓰고, 없으면 emoji를 쓴다. 새 시리즈는 `logo`를 함께 넣고 커서 메뉴에서도 고를 수 있게 한다. 커서에는 시리즈 이름이 아니라 실제 도구 이름으로 올리고, 이미 있는 로고는 다시 쓴다. 로고 파일을 새로 넣으면 공식 출처와 라이선스를 [cursor-icons.md](../cursor-icons.md)에 적는다.
+- `logo`는 공식 로고 파일 경로(예: `/assets/cursors/docker.svg`)다. 목록과 기존 시리즈 배지는 로고가 없으면 emoji를 쓴다. [야간 서재](15-night-design.md#형태를-강제하는-곳)의 글 머리글에는 이 대체 규칙을 적용하지 않는다. 새 시리즈는 `logo`를 함께 넣고 커서 메뉴에서도 고를 수 있게 한다. 커서에는 시리즈 이름이 아니라 실제 도구 이름으로 올리고, 이미 있는 로고는 다시 쓴다. 로고 파일을 새로 넣으면 공식 출처와 라이선스를 [cursor-icons.md](../cursor-icons.md)에 적는다.
 - 글 파일은 `_posts/<시리즈id>/YYYY-MM-DD-영문-슬러그.md`에 둔다. 폴더는 정리용일 뿐이고, 어느 시리즈인지는 front matter가 정한다.
-- 새 글은 [작성 틀](../../_drafts/lesson-template.md)의 front matter를 채운다. `product_ui: true`를 유지한다. `episode`는 시리즈 안에서 중복되지 않는 숫자다. `date`는 현재 시각보다 미래로 잡지 않는다.
+- 새 글은 [작성 틀](../../_drafts/lesson-template.md)의 front matter를 채운다. 화면 설정은 [공통 디자인](../../_design/index.md#구현)을 따른다. `episode`는 시리즈 안에서 중복되지 않는 숫자다. `date`는 현재 시각보다 미래로 잡지 않는다.
 - `youtube:`는 [공개와 썸네일 확인](12-youtube-video.md#순서) 뒤 업로드 스크립트가 기록한다.
 - 글 제목은 독자가 물을 질문으로 쓴다. `…달라진 점: …` 같은 설명형이나 `미쳤다`, `ㄷㄷ` 같은 자극적인 말투를 쓰지 않는다. 쇼츠 제목과 썸네일 문구는 [영상 규칙](12-youtube-video.md)을 따로 따른다.
 - 본문에 목차·번호·이전 편/다음 편 링크를 직접 쓰지 않는다. 목차는 h2·h3, 이전 편/다음 편은 전체 글의 발행 시각을 기준으로 자동 생성된다. 번호 표시와 스타일은 [야간 서재 디자인](15-night-design.md)을 따른다.

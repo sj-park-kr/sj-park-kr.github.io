@@ -37,7 +37,7 @@
 
 ### 전체 틀
 
-[작성 틀](../../_drafts/lesson-template.md)의 `product_ui: true`를 유지한다. **묶음 3개 이상, 묶음마다 2장 이상**이다. 설명에 필요한 만큼 늘린다. 분량 상한은 없다.
+**묶음 3개 이상, 묶음마다 2장 이상**이다. 설명에 필요한 만큼 늘린다. 분량 상한은 없다.
 
 ```html
 <div class="lesson lesson-hierarchy storybook">

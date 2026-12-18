@@ -15,7 +15,7 @@
 - video-shotcraft `assets/audio/bgm/`(Mixkit Free License, 표기 불필요) 또는 같은 라이선스의 Mixkit 곡을 쓴다. 앞 영상과 다른 곡을 쓴다.
 - 곡의 조용한 도입부를 쓰지 않는다. 구간별 음량을 재고 에너지가 있는 구간을 고른다.
 - 영상의 가장 큰 충격 프레임에 곡의 드롭(또는 강박)을 맞춘다. librosa로 드롭 시점을 재고 `trimBefore`를 식으로 계산한다.
-- BGM 단독 신호는 −30~−27 LUFS로 맞춘다. [공통 엔딩](16-shorts-style.md#채널-공통-엔딩) 직전 본편 마지막 30f에 걸쳐 0으로 줄인다. 마지막 대사·자막 뒤 27f의 여백도 이 구간에 포함한다. `bgm` 입력 값으로 같은 타임라인에서 BGM 없는 판도 렌더한다.
+- BGM 단독 신호는 −30~−27 LUFS로 맞춘다. [공통 엔딩](16-shorts-style.md#채널-공통-엔딩) 직전 본편 마지막 30f에 걸쳐 0으로 줄인다. 마지막 대사·자막 뒤의 여백도 이 구간에 포함한다. `bgm` 입력 값으로 같은 타임라인에서 BGM 없는 판도 렌더한다.
 - BGM만 남겨 확인한다. `ffmpeg -i <bgm판> -i <무bgm판> -filter_complex "[0:a]aformat=channel_layouts=stereo[a];[1:a]aformat=channel_layouts=stereo,volume=-1[b];[a][b]amix=inputs=2:normalize=0,ebur128" -f null -`. `amix`의 `weights`에 음수를 넣으면 빼기가 되지 않는다.
 
 ### 렌더와 음량
