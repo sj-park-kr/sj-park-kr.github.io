@@ -4,8 +4,8 @@
   {% include head.html %}
   <body{% if night %} class="design-night"{% endif %}>
     <a class="skip-link" href="#main">본문 바로가기</a>
-    {% unless page.layout == "home" %}{% include header.html %}{% endunless %}
-    <main id="main" class="{% if page.layout == 'home' %}home-page{% else %}wrapper{% endif %}" tabindex="-1">{{ content }}</main>
+    {% include header.html %}
+    <main id="main" class="wrapper" tabindex="-1">{{ content }}</main>
     {% include footer.html %}
     {% include cursor-picker.html %}
     {% if site.goatcounter_url and site.goatcounter_url != "" %}
