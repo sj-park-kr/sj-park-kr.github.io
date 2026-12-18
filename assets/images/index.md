@@ -12,3 +12,4 @@
 
 - [favicon.png](favicon.png): 파비콘
 - [og-default.png](og-default.png): 기본 공유 이미지
+- [tinder-profiles.webp](tinder-profiles.webp): 틴더 1편 가상 프로필 4명

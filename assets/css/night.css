@@ -108,8 +108,6 @@ body.design-night .episode-nav strong { font-family: var(--serif); font-weight: 
 .td-art .brace { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
 .td-art .sky ~ .brace { stroke: #192943; }
 .td-art .arc { fill: none; stroke: #df4055; stroke-width: 6; stroke-linecap: round; }
-#tinder-city text:not(.white), #tinder-drawer .lift text:not(.white),
-#tinder-map .lift text, #tinder-map .milk + text { fill: #192943; }
 @media (prefers-reduced-motion: no-preference) {
   .td-art .fold { transform-origin: 200px 133px; animation: td-fold 5s ease-in-out infinite; }
   .td-art .drop-card { animation: td-insert 5s ease-in-out infinite; }
