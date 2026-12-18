@@ -18,6 +18,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: false
+          fetch-depth: 0
+      - name: Check product design before publishing
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: node _design/check.mjs --ci "$BEFORE"
       - uses: actions/jekyll-build-pages@v1
         with:
           source: ./

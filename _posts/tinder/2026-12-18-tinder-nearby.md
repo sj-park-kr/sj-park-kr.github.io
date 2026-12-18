@@ -1,59 +1,45 @@
 ---
 layout: post
-title: "틴더 같은 앱에서 반경 2km로 검색했는데 왜 1km 거리의 준호가 빠질까?"
+product_ui: true
+title: "반경 2km로 검색했는데 왜 1km 옆 준호가 안 보일까?"
 description: "틴더(Tinder) 같은 소개팅 앱의 반경 검색을 설계하며 지오해시(Geohash)와 공간 인덱스로 후보를 좁히고 지도 경계 너머의 사람까지 찾는 방법을 설명해요."
 date: 2026-12-18 00:50:00 +0900
 series: tinder
 episode: 1
-summary: "1.5km 떨어진 민지는 보이는데 1km 거리의 준호는 왜 안 보일까요? 서버가 지도에서 내가 있는 칸만 검색하면 경계 너머의 준호를 놓쳐요."
+summary: "1.5km 떨어진 민지는 보이는데, 더 가까운 준호는 빠졌어요. 두 사람이 지도에서 어느 칸에 있는지 살펴볼게요."
 ---
 
 <div class="lesson lesson-hierarchy storybook">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
-<!-- 틴더 1편용 지도와 프로필은 직접 그린 SVG. -->
-<radialGradient cx="32%" cy="25%" r="82%" id="td-peach" class="td-peach"><stop/><stop offset="1"/></radialGradient>
-<radialGradient cx="32%" cy="25%" r="82%" id="td-rose" class="td-rose"><stop/><stop offset="1"/></radialGradient>
-<radialGradient cx="32%" cy="25%" r="82%" id="td-leaf" class="td-leaf"><stop/><stop offset="1"/></radialGradient>
-<linearGradient x2="0" y2="1" id="td-honey" class="td-honey"><stop/><stop offset="1"/></linearGradient>
-<linearGradient x2="0" y2="1" id="td-blue" class="td-blue"><stop/><stop offset="1"/></linearGradient>
-<linearGradient x2="0" y2="1" id="td-hair" class="td-hair"><stop/><stop offset="1"/></linearGradient>
-<linearGradient x2="0" y2="1" id="td-sky" class="td-sky"><stop/><stop offset="1"/></linearGradient>
+<!-- 프로필은 예시용 AI 생성 이미지. -->
 <clipPath id="td-crop"><circle cx="24" cy="26" r="23"/></clipPath>
-<symbol id="td-face" class="td-art" viewBox="0 0 48 52">
-<path class="blush" d="M19 28L18 35L24 42L31 35L29 26Z"/>
-<path class="peach" d="M19 31L29 29L30 35L24 40L19 35Z"/>
-<path class="blush" d="M14 19Q12 11 24 10Q36 10 34 22L32 28Q26 34 24 33L17 28L16 25Q12 24 13 20Z"/>
-<path class="peach" d="M16 17L26 9L34 16L33 24L31 28L26 32L21 30L18 26L18 21Z"/>
-<path class="navy" d="M18 19Q20 17 23 19L23 20ZM26 19Q30 17 32 19L26 20ZM19 21H23Q21 24 19 21M27 21H31Q29 24 27 21"/>
-<path class="blush" d="M25 21L27 25H24L26 24Z"/>
-<path class="hair" d="M22 27Q25 28 29 26Q26 30 22 27"/>
-</symbol>
-<symbol id="td-jacket" viewBox="0 0 48 52"><path d="M18 33L12 36L11 40L14 41L12 43L24 49ZM30 33L36 36L37 40L34 41L36 43L24 49Z"/></symbol>
-<symbol id="td-min" class="td-art" viewBox="0 0 48 52"><g clip-path="url(#td-crop)"><circle class="peach" cx="24" cy="26" r="23"/><path class="hair" d="M11 17H37L40 40H8Z"/><path class="navy" d="M0 52Q0 39 18 33H30Q48 39 48 52Z"/><path class="milk" d="M17 35H31L24 49Z"/><use href="#td-face" x="0" y="0" width="48" height="52"/><path class="hair" d="M11 32Q5 5 24 5Q40 5 37 34L32 26L34 20Q28 18 25 11Q21 18 15 20L17 29Z"/><use href="#td-jacket" x="0" y="0" width="48" height="52" class="rose"/></g></symbol>
-<symbol id="td-me" class="td-art" viewBox="0 0 48 52"><g clip-path="url(#td-crop)"><circle class="grass" cx="24" cy="26" r="23"/><path class="navy" d="M0 52Q0 39 18 33H30Q48 39 48 52Z"/><path class="milk" d="M17 35H31L24 49Z"/><use href="#td-face" x="0" y="0" width="48" height="52"/><path class="hair" d="M14 22L10 13L15 14Q12 6 24 7L29 4L28 7Q39 7 34 22L31 14L24 17L26 13L16 17Z"/><use href="#td-jacket" x="0" y="0" width="48" height="52" class="blue"/></g></symbol>
-<symbol id="td-jun" class="td-art" viewBox="0 0 48 52"><g clip-path="url(#td-crop)"><circle class="sky" cx="24" cy="26" r="23"/><circle class="butter" cx="38" cy="14" r="7"/><path class="blue" d="M0 32V23H7V27H11V25H39V22H43V26H48V34Z"/><path class="navy" d="M0 52Q0 39 18 33H30Q48 39 48 52Z"/><path class="milk" d="M17 35H31L24 49Z"/><use href="#td-face" x="0" y="0" width="48" height="52"/><path class="hair" d="M16 24L13 19Q9 15 14 11L11 12Q14 7 18 8L17 6L22 7Q28 3 31 7L31 5Q40 10 34 21L33 16Q30 15 28 11L24 18L25 15L18 19L19 17L17 19Z"/><use href="#td-jacket" x="0" y="0" width="48" height="52" class="navy"/></g></symbol>
-<symbol id="td-su" class="td-art" viewBox="0 0 48 52"><g clip-path="url(#td-crop)"><circle class="sky" cx="24" cy="26" r="23"/><path class="navy" d="M0 52Q0 39 18 33H30Q48 39 48 52Z"/><path class="milk" d="M17 35H31L24 49Z"/><use href="#td-face" x="0" y="0" width="48" height="52"/><path class="hair" d="M10 28Q9 5 23 6Q39 4 38 29L33 31L34 17L29 18L28 14L27 18H16L17 31Z"/><use href="#td-jacket" x="0" y="0" width="48" height="52" class="leaf"/></g></symbol>
-<symbol id="td-ji" class="td-art" viewBox="0 0 48 52"><g clip-path="url(#td-crop)"><circle class="butter" cx="24" cy="26" r="23"/><path class="navy" d="M0 52Q0 39 18 33H30Q48 39 48 52Z"/><path class="milk" d="M17 35H31L24 49Z"/><use href="#td-face" x="0" y="0" width="48" height="52"/><path class="hair" d="M12 21Q8 11 17 7Q31 1 36 13L34 23L32 15Q24 12 18 15L16 22Z"/><use href="#td-jacket" x="0" y="0" width="48" height="52" class="hair"/></g></symbol>
-<symbol id="td-pin" class="td-art" viewBox="0 0 28 36"><path class="rose" d="M14 35C10 30 1 20 1 14A13 13 0 0 1 27 14C27 20 18 30 14 35"/><circle class="milk" cx="14" cy="14" r="6"/></symbol>
+<symbol id="td-min" viewBox="0 0 48 52"><g clip-path="url(#td-crop)"><image href="/assets/images/tinder-profiles.webp" x="0" y="2" width="96" height="96"/></g></symbol>
+<symbol id="td-jun" viewBox="0 0 48 52"><g clip-path="url(#td-crop)"><image href="/assets/images/tinder-profiles.webp" x="-48" y="2" width="96" height="96"/></g></symbol>
+<symbol id="td-su" viewBox="0 0 48 52"><g clip-path="url(#td-crop)"><image href="/assets/images/tinder-profiles.webp" x="0" y="-46" width="96" height="96"/></g></symbol>
+<symbol id="td-ji" viewBox="0 0 48 52"><g clip-path="url(#td-crop)"><image href="/assets/images/tinder-profiles.webp" x="-48" y="-46" width="96" height="96"/></g></symbol>
+<symbol id="td-me" viewBox="0 0 48 52"><circle cx="24" cy="26" r="23" class="td-location"/><circle cx="24" cy="26" r="12" class="td-dot"/></symbol>
+<symbol id="td-pin" class="td-art" viewBox="0 0 28 36"><path class="pin-body" d="M14 35C10 30 1 20 1 14A13 13 0 0 1 27 14C27 20 18 30 14 35"/><circle class="pin-core" cx="14" cy="14" r="6"/></symbol>
 </defs>
 </svg>
 
+<figure class="td-pair" style="--photos:url({{ '/assets/images/tinder-profiles.webp' | relative_url }})" aria-label="가상 프로필로 본 추천 결과">
+{% include product-profile.html name="민지 28" detail="1.5km 거리" state="yes" status="추천에 표시" %}
+{% include product-profile.html name="준호 29" detail="1km 거리" state="no" status="추천에서 누락" %}
+</figure>
+
 <div class="slide-group">
-<h2 class="slide-group-title">거리 설정: 반경 2km 안에 누가 있을까요?</h2>
+<h2 class="slide-group-title">거리 설정: 두 사람 모두 2km 안에 있어요</h2>
+<p>틴더 같은 앱을 만든다고 해 볼게요. 이 예시에서는 반경 2km 안에 있는 사람만 추천해요.</p>
+{% include product-setting.html label="최대 거리" value="2km" percent=70 %}
 
 <section class="slide">
-<h3>틴더에서는 추천받을 최대 거리를 정해요</h3>
+<h3>민지와 준호는 모두 원 안에 있어요</h3>
 <svg class="dg" id="tinder-city" viewBox="0 0 400 318" role="img" aria-label="반경 2km를 예로 들면 점선 안에는 민지와 준호가 있고 수빈과 지우는 원 밖에 있다.">
 <rect class="line" x="6" y="6" width="388" height="306" rx="12"/>
 <g class="td-art">
-<rect class="blue" x="10" y="20" width="380" height="258" rx="40"/>
-<rect class="sky" x="10" y="13" width="380" height="256" rx="40"/>
-<path class="river" d="M14 209Q64 179 105 218T202 243T306 239T387 198"/>
-<path class="roads" d="M29 114H370M84 30V251M315 33V240M183 30V255M27 192H369"/>
-<path class="lanes" d="M29 114H370M84 30V251M315 33V240M183 30V255M27 192H369"/>
-<circle class="radius" cx="183" cy="125" r="99"/>
+{% include product-map.html id="nearby" x=183 y=125 radius=99 %}
 <g class="lift"><circle class="milk" cx="113" cy="118" r="23"/><use href="#td-min" x="91" y="91" width="44" height="48"/><rect class="milk" x="92" y="142" width="42" height="21" rx="10"/><text class="chip" x="113" y="153">민지</text>
 <circle class="milk" cx="183" cy="125" r="23"/><use href="#td-me" x="161" y="98" width="44" height="48"/><rect class="navy" x="162" y="149" width="42" height="21" rx="10"/><text class="chip white" x="183" y="160">나</text>
 <circle class="milk" cx="245" cy="98" r="23"/><use href="#td-jun" x="223" y="71" width="44" height="48"/><rect class="milk" x="224" y="122" width="42" height="21" rx="10"/><text class="chip" x="245" y="133">준호</text>
@@ -75,30 +61,28 @@ summary: "1.5km 떨어진 민지는 보이는데 1km 거리의 준호는 왜 안
 <rect class="line" x="6" y="6" width="388" height="230" rx="12"/>
 <g class="td-art">
 <text class="chip title" x="200" y="24">검색 조건 · 반경 2km 이내</text>
-<rect class="navy" x="14" y="61" width="372" height="156" rx="12"/><rect class="rose" x="14" y="55" width="372" height="156" rx="12"/>
-<g class="lift"><rect class="rose" x="25" y="49" width="80" height="132" rx="10"/><rect class="milk" x="25" y="45" width="80" height="132" rx="10"/>
+<g class="lift"><rect class="milk" x="25" y="45" width="80" height="132" rx="10"/>
 <use href="#td-min" x="37" y="51.76" width="56" height="60.480000000000004"/>
 <text class="chip ink title" x="65" y="128">민지</text>
 <rect class="navy" x="32" y="143" width="66" height="26" rx="12"/><text class="chip white" x="65" y="157">1.5km</text></g>
-<g class="lift"><rect class="rose" x="115" y="49" width="80" height="132" rx="10"/><rect class="milk" x="115" y="45" width="80" height="132" rx="10"/>
+<g class="lift"><rect class="milk" x="115" y="45" width="80" height="132" rx="10"/>
 <use href="#td-jun" x="127" y="51.76" width="56" height="60.480000000000004"/>
 <text class="chip ink title" x="155" y="128">준호</text>
 <rect class="navy" x="122" y="143" width="66" height="26" rx="12"/><text class="chip white" x="155" y="157">1km</text></g>
-<g class="lift"><rect class="rose" x="205" y="49" width="80" height="132" rx="10"/><rect class="milk" x="205" y="45" width="80" height="132" rx="10"/>
+<g class="lift"><rect class="milk" x="205" y="45" width="80" height="132" rx="10"/>
 <use href="#td-su" x="217" y="51.76" width="56" height="60.480000000000004"/>
 <text class="chip ink title" x="245" y="128">수빈</text>
 <rect class="sky" x="212" y="143" width="66" height="26" rx="12"/><text class="chip ink" x="245" y="157">3km</text></g>
-<g class="lift"><rect class="rose" x="295" y="49" width="80" height="132" rx="10"/><rect class="milk" x="295" y="45" width="80" height="132" rx="10"/>
+<g class="lift"><rect class="milk" x="295" y="45" width="80" height="132" rx="10"/>
 <use href="#td-ji" x="307" y="51.76" width="56" height="60.480000000000004"/>
 <text class="chip ink title" x="335" y="128">지우</text>
 <rect class="sky" x="302" y="143" width="66" height="26" rx="12"/><text class="chip ink" x="335" y="157">5km</text></g>
-<path class="measure" d="M31 192h338"/>
 <text class="chip " x="200" y="227">거리 계산 4회 · 조건 충족 2명</text>
 </g>
 </svg>
 <ol class="steps">
-<li>틴더 같은 앱의 검색 기능을 설계해 볼게요</li>
-<li>여기선 반경 2km 안의 회원만 찾아요 (예시)</li>
+<li>서버가 내 위치와 각 회원의 위치를 비교해요</li>
+<li>거리가 2km를 넘는 회원은 제외해요</li>
 <li>상대가 100만 명이면 거리 계산도 100만 번이에요</li>
 </ol>
 </section>
@@ -289,13 +273,12 @@ summary: "1.5km 떨어진 민지는 보이는데 1km 거리의 준호는 왜 안
 <rect class="line" x="6" y="6" width="388" height="222" rx="12"/>
 <g class="td-art">
 <text class="chip" x="50" y="61">기록</text><text class="chip" x="50" y="123">자릿값</text>
-<g class="lift"><rect class="navy" x="83" y="22" width="300" height="141" rx="17"/><rect class="rose" x="83" y="16" width="300" height="141" rx="17"/></g>
-<rect class="blue" x="97" y="33" width="48" height="112" rx="11"/><rect class="milk" x="97" y="30" width="48" height="112" rx="11"/><rect class="navy" x="102" y="40" width="38" height="40" rx="9"/><text class="chip white title" x="121" y="61">1</text><path class="crease" d="M101 89h40v4h-40Z"/><text class="chip ink title" x="121" y="123">16</text>
-<rect class="blue" x="153" y="33" width="48" height="112" rx="11"/><rect class="milk" x="153" y="30" width="48" height="112" rx="11"/><rect class="navy" x="158" y="40" width="38" height="40" rx="9"/><text class="chip white title" x="177" y="61">1</text><path class="crease" d="M157 89h40v4h-40Z"/><text class="chip ink title" x="177" y="123">8</text>
-<rect class="blue" x="209" y="33" width="48" height="112" rx="11"/><rect class="peach" x="209" y="30" width="48" height="112" rx="11"/><rect class="milk" x="214" y="40" width="38" height="40" rx="9"/><text class="chip ink title" x="233" y="61">0</text><path class="crease" d="M213 89h40v4h-40Z"/><text class="chip ink title" x="233" y="123">4</text>
-<rect class="blue" x="265" y="33" width="48" height="112" rx="11"/><rect class="milk" x="265" y="30" width="48" height="112" rx="11"/><rect class="navy" x="270" y="40" width="38" height="40" rx="9"/><text class="chip white title" x="289" y="61">1</text><path class="crease" d="M269 89h40v4h-40Z"/><text class="chip ink title" x="289" y="123">2</text>
-<rect class="blue" x="321" y="33" width="48" height="112" rx="11"/><rect class="peach" x="321" y="30" width="48" height="112" rx="11"/><rect class="milk" x="326" y="40" width="38" height="40" rx="9"/><text class="chip ink title" x="345" y="61">0</text><path class="crease" d="M325 89h40v4h-40Z"/><text class="chip ink title" x="345" y="123">1</text>
-<g class="lift"><rect class="hair" x="126" y="181" width="214" height="39" rx="18"/><rect class="navy" x="126" y="178" width="214" height="39" rx="18"/><text class="chip white title" x="233" y="198">16 + 8 + 2 = 26</text></g>
+<rect class="milk" x="97" y="30" width="48" height="112" rx="11"/><rect class="navy" x="102" y="40" width="38" height="40" rx="9"/><text class="chip white title" x="121" y="61">1</text><path class="crease" d="M101 89h40v4h-40Z"/><text class="chip ink title" x="121" y="123">16</text>
+<rect class="milk" x="153" y="30" width="48" height="112" rx="11"/><rect class="navy" x="158" y="40" width="38" height="40" rx="9"/><text class="chip white title" x="177" y="61">1</text><path class="crease" d="M157 89h40v4h-40Z"/><text class="chip ink title" x="177" y="123">8</text>
+<rect class="peach" x="209" y="30" width="48" height="112" rx="11"/><rect class="milk" x="214" y="40" width="38" height="40" rx="9"/><text class="chip ink title" x="233" y="61">0</text><path class="crease" d="M213 89h40v4h-40Z"/><text class="chip ink title" x="233" y="123">4</text>
+<rect class="milk" x="265" y="30" width="48" height="112" rx="11"/><rect class="navy" x="270" y="40" width="38" height="40" rx="9"/><text class="chip white title" x="289" y="61">1</text><path class="crease" d="M269 89h40v4h-40Z"/><text class="chip ink title" x="289" y="123">2</text>
+<rect class="peach" x="321" y="30" width="48" height="112" rx="11"/><rect class="milk" x="326" y="40" width="38" height="40" rx="9"/><text class="chip ink title" x="345" y="61">0</text><path class="crease" d="M325 89h40v4h-40Z"/><text class="chip ink title" x="345" y="123">1</text>
+<g class="lift"><rect class="navy" x="126" y="178" width="214" height="39" rx="18"/><text class="chip white title" x="233" y="198">16 + 8 + 2 = 26</text></g>
 </g>
 </svg>
 <ol class="steps">
@@ -311,39 +294,38 @@ summary: "1.5km 떨어진 민지는 보이는데 1km 거리의 준호는 왜 안
 <rect class="line" x="6" y="6" width="388" height="304" rx="12"/>
 <g class="td-art">
 <text class="chip title" x="200" y="22">칸 주소(지오해시) 문자표</text>
-<g class="lift"><rect class="navy" x="12" y="44" width="376" height="258" rx="16"/><rect class="rose" x="12" y="39" width="376" height="258" rx="16"/></g>
-<rect class="blue" x="23" y="52" width="39" height="53" rx="7"/><rect class="milk" x="23" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="42.5" y="63">0</text><text class="chip ink title" x="42.5" y="86">0</text>
-<rect class="blue" x="68" y="52" width="39" height="53" rx="7"/><rect class="milk" x="68" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="87.5" y="63">1</text><text class="chip ink title" x="87.5" y="86">1</text>
-<rect class="blue" x="113" y="52" width="39" height="53" rx="7"/><rect class="milk" x="113" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="132.5" y="63">2</text><text class="chip ink title" x="132.5" y="86">2</text>
-<rect class="blue" x="158" y="52" width="39" height="53" rx="7"/><rect class="milk" x="158" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="177.5" y="63">3</text><text class="chip ink title" x="177.5" y="86">3</text>
-<rect class="blue" x="203" y="52" width="39" height="53" rx="7"/><rect class="milk" x="203" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="222.5" y="63">4</text><text class="chip ink title" x="222.5" y="86">4</text>
-<rect class="blue" x="248" y="52" width="39" height="53" rx="7"/><rect class="milk" x="248" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="267.5" y="63">5</text><text class="chip ink title" x="267.5" y="86">5</text>
-<rect class="blue" x="293" y="52" width="39" height="53" rx="7"/><rect class="milk" x="293" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="312.5" y="63">6</text><text class="chip ink title" x="312.5" y="86">6</text>
-<rect class="blue" x="338" y="52" width="39" height="53" rx="7"/><rect class="milk" x="338" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="357.5" y="63">7</text><text class="chip ink title" x="357.5" y="86">7</text>
-<rect class="blue" x="23" y="112" width="39" height="53" rx="7"/><rect class="milk" x="23" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="42.5" y="123">8</text><text class="chip ink title" x="42.5" y="146">8</text>
-<rect class="blue" x="68" y="112" width="39" height="53" rx="7"/><rect class="milk" x="68" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="87.5" y="123">9</text><text class="chip ink title" x="87.5" y="146">9</text>
-<rect class="blue" x="113" y="112" width="39" height="53" rx="7"/><rect class="milk" x="113" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="132.5" y="123">10</text><text class="chip ink title" x="132.5" y="146">b</text>
-<rect class="blue" x="158" y="112" width="39" height="53" rx="7"/><rect class="milk" x="158" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="177.5" y="123">11</text><text class="chip ink title" x="177.5" y="146">c</text>
-<rect class="blue" x="203" y="112" width="39" height="53" rx="7"/><rect class="milk" x="203" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="222.5" y="123">12</text><text class="chip ink title" x="222.5" y="146">d</text>
-<rect class="blue" x="248" y="112" width="39" height="53" rx="7"/><rect class="milk" x="248" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="267.5" y="123">13</text><text class="chip ink title" x="267.5" y="146">e</text>
-<rect class="blue" x="293" y="112" width="39" height="53" rx="7"/><rect class="milk" x="293" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="312.5" y="123">14</text><text class="chip ink title" x="312.5" y="146">f</text>
-<rect class="blue" x="338" y="112" width="39" height="53" rx="7"/><rect class="milk" x="338" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="357.5" y="123">15</text><text class="chip ink title" x="357.5" y="146">g</text>
-<rect class="blue" x="23" y="172" width="39" height="53" rx="7"/><rect class="milk" x="23" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="42.5" y="183">16</text><text class="chip ink title" x="42.5" y="206">h</text>
-<rect class="blue" x="68" y="172" width="39" height="53" rx="7"/><rect class="milk" x="68" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="87.5" y="183">17</text><text class="chip ink title" x="87.5" y="206">j</text>
-<rect class="blue" x="113" y="172" width="39" height="53" rx="7"/><rect class="milk" x="113" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="132.5" y="183">18</text><text class="chip ink title" x="132.5" y="206">k</text>
-<rect class="blue" x="158" y="172" width="39" height="53" rx="7"/><rect class="milk" x="158" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="177.5" y="183">19</text><text class="chip ink title" x="177.5" y="206">m</text>
-<rect class="blue" x="203" y="172" width="39" height="53" rx="7"/><rect class="milk" x="203" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="222.5" y="183">20</text><text class="chip ink title" x="222.5" y="206">n</text>
-<rect class="blue" x="248" y="172" width="39" height="53" rx="7"/><rect class="milk" x="248" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="267.5" y="183">21</text><text class="chip ink title" x="267.5" y="206">p</text>
-<rect class="blue" x="293" y="172" width="39" height="53" rx="7"/><rect class="milk" x="293" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="312.5" y="183">22</text><text class="chip ink title" x="312.5" y="206">q</text>
-<rect class="blue" x="338" y="172" width="39" height="53" rx="7"/><rect class="milk" x="338" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="357.5" y="183">23</text><text class="chip ink title" x="357.5" y="206">r</text>
-<rect class="blue" x="23" y="232" width="39" height="53" rx="7"/><rect class="milk" x="23" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="42.5" y="243">24</text><text class="chip ink title" x="42.5" y="266">s</text>
-<rect class="blue" x="68" y="232" width="39" height="53" rx="7"/><rect class="milk" x="68" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="87.5" y="243">25</text><text class="chip ink title" x="87.5" y="266">t</text>
-<rect class="hair" x="113" y="232" width="39" height="53" rx="7"/><rect class="navy" x="113" y="229" width="39" height="53" rx="7"/><text class="chip white" x="132.5" y="243">26</text><text class="chip white title" x="132.5" y="266">u</text>
-<rect class="blue" x="158" y="232" width="39" height="53" rx="7"/><rect class="milk" x="158" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="177.5" y="243">27</text><text class="chip ink title" x="177.5" y="266">v</text>
-<rect class="blue" x="203" y="232" width="39" height="53" rx="7"/><rect class="milk" x="203" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="222.5" y="243">28</text><text class="chip ink title" x="222.5" y="266">w</text>
-<rect class="blue" x="248" y="232" width="39" height="53" rx="7"/><rect class="milk" x="248" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="267.5" y="243">29</text><text class="chip ink title" x="267.5" y="266">x</text>
-<rect class="blue" x="293" y="232" width="39" height="53" rx="7"/><rect class="milk" x="293" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="312.5" y="243">30</text><text class="chip ink title" x="312.5" y="266">y</text>
-<rect class="blue" x="338" y="232" width="39" height="53" rx="7"/><rect class="milk" x="338" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="357.5" y="243">31</text><text class="chip ink title" x="357.5" y="266">z</text>
+<rect class="milk" x="23" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="42.5" y="63">0</text><text class="chip ink title" x="42.5" y="86">0</text>
+<rect class="milk" x="68" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="87.5" y="63">1</text><text class="chip ink title" x="87.5" y="86">1</text>
+<rect class="milk" x="113" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="132.5" y="63">2</text><text class="chip ink title" x="132.5" y="86">2</text>
+<rect class="milk" x="158" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="177.5" y="63">3</text><text class="chip ink title" x="177.5" y="86">3</text>
+<rect class="milk" x="203" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="222.5" y="63">4</text><text class="chip ink title" x="222.5" y="86">4</text>
+<rect class="milk" x="248" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="267.5" y="63">5</text><text class="chip ink title" x="267.5" y="86">5</text>
+<rect class="milk" x="293" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="312.5" y="63">6</text><text class="chip ink title" x="312.5" y="86">6</text>
+<rect class="milk" x="338" y="49" width="39" height="53" rx="7"/><text class="chip ink" x="357.5" y="63">7</text><text class="chip ink title" x="357.5" y="86">7</text>
+<rect class="milk" x="23" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="42.5" y="123">8</text><text class="chip ink title" x="42.5" y="146">8</text>
+<rect class="milk" x="68" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="87.5" y="123">9</text><text class="chip ink title" x="87.5" y="146">9</text>
+<rect class="milk" x="113" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="132.5" y="123">10</text><text class="chip ink title" x="132.5" y="146">b</text>
+<rect class="milk" x="158" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="177.5" y="123">11</text><text class="chip ink title" x="177.5" y="146">c</text>
+<rect class="milk" x="203" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="222.5" y="123">12</text><text class="chip ink title" x="222.5" y="146">d</text>
+<rect class="milk" x="248" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="267.5" y="123">13</text><text class="chip ink title" x="267.5" y="146">e</text>
+<rect class="milk" x="293" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="312.5" y="123">14</text><text class="chip ink title" x="312.5" y="146">f</text>
+<rect class="milk" x="338" y="109" width="39" height="53" rx="7"/><text class="chip ink" x="357.5" y="123">15</text><text class="chip ink title" x="357.5" y="146">g</text>
+<rect class="milk" x="23" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="42.5" y="183">16</text><text class="chip ink title" x="42.5" y="206">h</text>
+<rect class="milk" x="68" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="87.5" y="183">17</text><text class="chip ink title" x="87.5" y="206">j</text>
+<rect class="milk" x="113" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="132.5" y="183">18</text><text class="chip ink title" x="132.5" y="206">k</text>
+<rect class="milk" x="158" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="177.5" y="183">19</text><text class="chip ink title" x="177.5" y="206">m</text>
+<rect class="milk" x="203" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="222.5" y="183">20</text><text class="chip ink title" x="222.5" y="206">n</text>
+<rect class="milk" x="248" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="267.5" y="183">21</text><text class="chip ink title" x="267.5" y="206">p</text>
+<rect class="milk" x="293" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="312.5" y="183">22</text><text class="chip ink title" x="312.5" y="206">q</text>
+<rect class="milk" x="338" y="169" width="39" height="53" rx="7"/><text class="chip ink" x="357.5" y="183">23</text><text class="chip ink title" x="357.5" y="206">r</text>
+<rect class="milk" x="23" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="42.5" y="243">24</text><text class="chip ink title" x="42.5" y="266">s</text>
+<rect class="milk" x="68" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="87.5" y="243">25</text><text class="chip ink title" x="87.5" y="266">t</text>
+<rect class="navy" x="113" y="229" width="39" height="53" rx="7"/><text class="chip white" x="132.5" y="243">26</text><text class="chip white title" x="132.5" y="266">u</text>
+<rect class="milk" x="158" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="177.5" y="243">27</text><text class="chip ink title" x="177.5" y="266">v</text>
+<rect class="milk" x="203" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="222.5" y="243">28</text><text class="chip ink title" x="222.5" y="266">w</text>
+<rect class="milk" x="248" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="267.5" y="243">29</text><text class="chip ink title" x="267.5" y="266">x</text>
+<rect class="milk" x="293" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="312.5" y="243">30</text><text class="chip ink title" x="312.5" y="266">y</text>
+<rect class="milk" x="338" y="229" width="39" height="53" rx="7"/><text class="chip ink" x="357.5" y="243">31</text><text class="chip ink title" x="357.5" y="266">z</text>
 </g>
 </svg>
 <ol class="steps">
@@ -359,16 +341,15 @@ summary: "1.5km 떨어진 민지는 보이는데 1km 거리의 준호는 왜 안
 <svg class="dg" viewBox="0 0 400 302" role="img" aria-label="서버가 경도와 위도를 번갈아 나눠 얻은 25비트를 5비트씩 묶는다. 각 묶음의 값 26, 1, 7, 3, 1은 u1731에 해당한다. 예시다.">
 <rect class="line" x="6" y="6" width="388" height="290" rx="12"/>
 <g class="td-art">
-<g class="lift"><rect class="navy" x="16" y="20" width="368" height="267" rx="15"/><rect class="rose" x="16" y="15" width="368" height="267" rx="15"/></g>
 <text class="chip ink" x="75" y="39">분할 순서</text>
 <text class="chip ink" x="177" y="39">기록</text>
 <text class="chip ink" x="267" y="39">번호</text>
 <text class="chip ink" x="339" y="39">글자</text>
-<rect class="blue" x="28" y="57" width="282" height="36" rx="7"/><rect class="milk" x="28" y="54" width="282" height="36" rx="7"/><text class="chip ink" x="75" y="73">1~5번째</text><rect class="navy" x="119" y="59" width="21" height="26" rx="5"/><text class="chip white" x="129.5" y="73">1</text><rect class="navy" x="143" y="59" width="21" height="26" rx="5"/><text class="chip white" x="153.5" y="73">1</text><rect class="peach" x="167" y="59" width="21" height="26" rx="5"/><text class="chip ink" x="177.5" y="73">0</text><rect class="navy" x="191" y="59" width="21" height="26" rx="5"/><text class="chip white" x="201.5" y="73">1</text><rect class="peach" x="215" y="59" width="21" height="26" rx="5"/><text class="chip ink" x="225.5" y="73">0</text><text class="chip ink title" x="267" y="73">26</text><rect class="hair" x="317" y="57" width="45" height="36" rx="7"/><rect class="navy" x="317" y="54" width="45" height="36" rx="7"/><text class="chip white title" x="339" y="73">u</text>
-<rect class="blue" x="28" y="101" width="282" height="36" rx="7"/><rect class="milk" x="28" y="98" width="282" height="36" rx="7"/><text class="chip ink" x="75" y="117">6~10번째</text><rect class="peach" x="119" y="103" width="21" height="26" rx="5"/><text class="chip ink" x="129.5" y="117">0</text><rect class="peach" x="143" y="103" width="21" height="26" rx="5"/><text class="chip ink" x="153.5" y="117">0</text><rect class="peach" x="167" y="103" width="21" height="26" rx="5"/><text class="chip ink" x="177.5" y="117">0</text><rect class="peach" x="191" y="103" width="21" height="26" rx="5"/><text class="chip ink" x="201.5" y="117">0</text><rect class="navy" x="215" y="103" width="21" height="26" rx="5"/><text class="chip white" x="225.5" y="117">1</text><text class="chip ink title" x="267" y="117">1</text><rect class="hair" x="317" y="101" width="45" height="36" rx="7"/><rect class="navy" x="317" y="98" width="45" height="36" rx="7"/><text class="chip white title" x="339" y="117">1</text>
-<rect class="blue" x="28" y="145" width="282" height="36" rx="7"/><rect class="milk" x="28" y="142" width="282" height="36" rx="7"/><text class="chip ink" x="75" y="161">11~15번째</text><rect class="peach" x="119" y="147" width="21" height="26" rx="5"/><text class="chip ink" x="129.5" y="161">0</text><rect class="peach" x="143" y="147" width="21" height="26" rx="5"/><text class="chip ink" x="153.5" y="161">0</text><rect class="navy" x="167" y="147" width="21" height="26" rx="5"/><text class="chip white" x="177.5" y="161">1</text><rect class="navy" x="191" y="147" width="21" height="26" rx="5"/><text class="chip white" x="201.5" y="161">1</text><rect class="navy" x="215" y="147" width="21" height="26" rx="5"/><text class="chip white" x="225.5" y="161">1</text><text class="chip ink title" x="267" y="161">7</text><rect class="hair" x="317" y="145" width="45" height="36" rx="7"/><rect class="navy" x="317" y="142" width="45" height="36" rx="7"/><text class="chip white title" x="339" y="161">7</text>
-<rect class="blue" x="28" y="189" width="282" height="36" rx="7"/><rect class="milk" x="28" y="186" width="282" height="36" rx="7"/><text class="chip ink" x="75" y="205">16~20번째</text><rect class="peach" x="119" y="191" width="21" height="26" rx="5"/><text class="chip ink" x="129.5" y="205">0</text><rect class="peach" x="143" y="191" width="21" height="26" rx="5"/><text class="chip ink" x="153.5" y="205">0</text><rect class="peach" x="167" y="191" width="21" height="26" rx="5"/><text class="chip ink" x="177.5" y="205">0</text><rect class="navy" x="191" y="191" width="21" height="26" rx="5"/><text class="chip white" x="201.5" y="205">1</text><rect class="navy" x="215" y="191" width="21" height="26" rx="5"/><text class="chip white" x="225.5" y="205">1</text><text class="chip ink title" x="267" y="205">3</text><rect class="hair" x="317" y="189" width="45" height="36" rx="7"/><rect class="navy" x="317" y="186" width="45" height="36" rx="7"/><text class="chip white title" x="339" y="205">3</text>
-<rect class="blue" x="28" y="233" width="282" height="36" rx="7"/><rect class="milk" x="28" y="230" width="282" height="36" rx="7"/><text class="chip ink" x="75" y="249">21~25번째</text><rect class="peach" x="119" y="235" width="21" height="26" rx="5"/><text class="chip ink" x="129.5" y="249">0</text><rect class="peach" x="143" y="235" width="21" height="26" rx="5"/><text class="chip ink" x="153.5" y="249">0</text><rect class="peach" x="167" y="235" width="21" height="26" rx="5"/><text class="chip ink" x="177.5" y="249">0</text><rect class="peach" x="191" y="235" width="21" height="26" rx="5"/><text class="chip ink" x="201.5" y="249">0</text><rect class="navy" x="215" y="235" width="21" height="26" rx="5"/><text class="chip white" x="225.5" y="249">1</text><text class="chip ink title" x="267" y="249">1</text><rect class="hair" x="317" y="233" width="45" height="36" rx="7"/><rect class="navy" x="317" y="230" width="45" height="36" rx="7"/><text class="chip white title" x="339" y="249">1</text>
+<rect class="milk" x="28" y="54" width="282" height="36" rx="7"/><text class="chip ink" x="75" y="73">1~5번째</text><rect class="navy" x="119" y="59" width="21" height="26" rx="5"/><text class="chip white" x="129.5" y="73">1</text><rect class="navy" x="143" y="59" width="21" height="26" rx="5"/><text class="chip white" x="153.5" y="73">1</text><rect class="peach" x="167" y="59" width="21" height="26" rx="5"/><text class="chip ink" x="177.5" y="73">0</text><rect class="navy" x="191" y="59" width="21" height="26" rx="5"/><text class="chip white" x="201.5" y="73">1</text><rect class="peach" x="215" y="59" width="21" height="26" rx="5"/><text class="chip ink" x="225.5" y="73">0</text><text class="chip ink title" x="267" y="73">26</text><rect class="navy" x="317" y="54" width="45" height="36" rx="7"/><text class="chip white title" x="339" y="73">u</text>
+<rect class="milk" x="28" y="98" width="282" height="36" rx="7"/><text class="chip ink" x="75" y="117">6~10번째</text><rect class="peach" x="119" y="103" width="21" height="26" rx="5"/><text class="chip ink" x="129.5" y="117">0</text><rect class="peach" x="143" y="103" width="21" height="26" rx="5"/><text class="chip ink" x="153.5" y="117">0</text><rect class="peach" x="167" y="103" width="21" height="26" rx="5"/><text class="chip ink" x="177.5" y="117">0</text><rect class="peach" x="191" y="103" width="21" height="26" rx="5"/><text class="chip ink" x="201.5" y="117">0</text><rect class="navy" x="215" y="103" width="21" height="26" rx="5"/><text class="chip white" x="225.5" y="117">1</text><text class="chip ink title" x="267" y="117">1</text><rect class="navy" x="317" y="98" width="45" height="36" rx="7"/><text class="chip white title" x="339" y="117">1</text>
+<rect class="milk" x="28" y="142" width="282" height="36" rx="7"/><text class="chip ink" x="75" y="161">11~15번째</text><rect class="peach" x="119" y="147" width="21" height="26" rx="5"/><text class="chip ink" x="129.5" y="161">0</text><rect class="peach" x="143" y="147" width="21" height="26" rx="5"/><text class="chip ink" x="153.5" y="161">0</text><rect class="navy" x="167" y="147" width="21" height="26" rx="5"/><text class="chip white" x="177.5" y="161">1</text><rect class="navy" x="191" y="147" width="21" height="26" rx="5"/><text class="chip white" x="201.5" y="161">1</text><rect class="navy" x="215" y="147" width="21" height="26" rx="5"/><text class="chip white" x="225.5" y="161">1</text><text class="chip ink title" x="267" y="161">7</text><rect class="navy" x="317" y="142" width="45" height="36" rx="7"/><text class="chip white title" x="339" y="161">7</text>
+<rect class="milk" x="28" y="186" width="282" height="36" rx="7"/><text class="chip ink" x="75" y="205">16~20번째</text><rect class="peach" x="119" y="191" width="21" height="26" rx="5"/><text class="chip ink" x="129.5" y="205">0</text><rect class="peach" x="143" y="191" width="21" height="26" rx="5"/><text class="chip ink" x="153.5" y="205">0</text><rect class="peach" x="167" y="191" width="21" height="26" rx="5"/><text class="chip ink" x="177.5" y="205">0</text><rect class="navy" x="191" y="191" width="21" height="26" rx="5"/><text class="chip white" x="201.5" y="205">1</text><rect class="navy" x="215" y="191" width="21" height="26" rx="5"/><text class="chip white" x="225.5" y="205">1</text><text class="chip ink title" x="267" y="205">3</text><rect class="navy" x="317" y="186" width="45" height="36" rx="7"/><text class="chip white title" x="339" y="205">3</text>
+<rect class="milk" x="28" y="230" width="282" height="36" rx="7"/><text class="chip ink" x="75" y="249">21~25번째</text><rect class="peach" x="119" y="235" width="21" height="26" rx="5"/><text class="chip ink" x="129.5" y="249">0</text><rect class="peach" x="143" y="235" width="21" height="26" rx="5"/><text class="chip ink" x="153.5" y="249">0</text><rect class="peach" x="167" y="235" width="21" height="26" rx="5"/><text class="chip ink" x="177.5" y="249">0</text><rect class="peach" x="191" y="235" width="21" height="26" rx="5"/><text class="chip ink" x="201.5" y="249">0</text><rect class="navy" x="215" y="235" width="21" height="26" rx="5"/><text class="chip white" x="225.5" y="249">1</text><text class="chip ink title" x="267" y="249">1</text><rect class="navy" x="317" y="230" width="45" height="36" rx="7"/><text class="chip white title" x="339" y="249">1</text>
 </g>
 </svg>
 <ol class="steps">
@@ -385,39 +366,39 @@ summary: "1.5km 떨어진 민지는 보이는데 1km 거리의 준호는 왜 안
 <rect class="line" x="6" y="6" width="388" height="262" rx="12"/>
 <g class="td-art">
 <text class="chip title" x="200" y="22">u173 영역 확대</text>
-<g class="lift"><rect class="blue" x="15" y="46" width="370" height="183" rx="15"/><rect class="sky" x="15" y="39" width="370" height="183" rx="15"/></g>
-<rect class="rose" x="26" y="177" width="40" height="36" rx="8"/><rect class="milk" x="26" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="46" y="193">0</text>
-<rect class="blue" x="70" y="177" width="40" height="36" rx="8"/><rect class="honey" x="70" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="90" y="193">1</text>
-<rect class="rose" x="114" y="177" width="40" height="36" rx="8"/><rect class="milk" x="114" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="134" y="193">4</text>
-<rect class="rose" x="158" y="177" width="40" height="36" rx="8"/><rect class="milk" x="158" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="178" y="193">5</text>
-<rect class="rose" x="202" y="177" width="40" height="36" rx="8"/><rect class="milk" x="202" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="222" y="193">h</text>
-<rect class="rose" x="246" y="177" width="40" height="36" rx="8"/><rect class="milk" x="246" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="266" y="193">j</text>
-<rect class="rose" x="290" y="177" width="40" height="36" rx="8"/><rect class="milk" x="290" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="310" y="193">n</text>
-<rect class="rose" x="334" y="177" width="40" height="36" rx="8"/><rect class="milk" x="334" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="354" y="193">p</text>
-<rect class="rose" x="26" y="135" width="40" height="36" rx="8"/><rect class="milk" x="26" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="46" y="151">2</text>
-<rect class="rose" x="70" y="135" width="40" height="36" rx="8"/><rect class="milk" x="70" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="90" y="151">3</text>
-<rect class="rose" x="114" y="135" width="40" height="36" rx="8"/><rect class="milk" x="114" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="134" y="151">6</text>
-<rect class="rose" x="158" y="135" width="40" height="36" rx="8"/><rect class="milk" x="158" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="178" y="151">7</text>
-<rect class="rose" x="202" y="135" width="40" height="36" rx="8"/><rect class="milk" x="202" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="222" y="151">k</text>
-<rect class="rose" x="246" y="135" width="40" height="36" rx="8"/><rect class="milk" x="246" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="266" y="151">m</text>
-<rect class="rose" x="290" y="135" width="40" height="36" rx="8"/><rect class="milk" x="290" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="310" y="151">q</text>
-<rect class="rose" x="334" y="135" width="40" height="36" rx="8"/><rect class="milk" x="334" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="354" y="151">r</text>
-<rect class="rose" x="26" y="93" width="40" height="36" rx="8"/><rect class="milk" x="26" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="46" y="109">8</text>
-<rect class="rose" x="70" y="93" width="40" height="36" rx="8"/><rect class="milk" x="70" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="90" y="109">9</text>
-<rect class="rose" x="114" y="93" width="40" height="36" rx="8"/><rect class="milk" x="114" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="134" y="109">d</text>
-<rect class="rose" x="158" y="93" width="40" height="36" rx="8"/><rect class="milk" x="158" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="178" y="109">e</text>
-<rect class="rose" x="202" y="93" width="40" height="36" rx="8"/><rect class="milk" x="202" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="222" y="109">s</text>
-<rect class="rose" x="246" y="93" width="40" height="36" rx="8"/><rect class="milk" x="246" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="266" y="109">t</text>
-<rect class="rose" x="290" y="93" width="40" height="36" rx="8"/><rect class="milk" x="290" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="310" y="109">w</text>
-<rect class="rose" x="334" y="93" width="40" height="36" rx="8"/><rect class="milk" x="334" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="354" y="109">x</text>
-<rect class="rose" x="26" y="51" width="40" height="36" rx="8"/><rect class="milk" x="26" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="46" y="67">b</text>
-<rect class="rose" x="70" y="51" width="40" height="36" rx="8"/><rect class="milk" x="70" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="90" y="67">c</text>
-<rect class="rose" x="114" y="51" width="40" height="36" rx="8"/><rect class="milk" x="114" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="134" y="67">f</text>
-<rect class="rose" x="158" y="51" width="40" height="36" rx="8"/><rect class="milk" x="158" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="178" y="67">g</text>
-<rect class="rose" x="202" y="51" width="40" height="36" rx="8"/><rect class="milk" x="202" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="222" y="67">u</text>
-<rect class="rose" x="246" y="51" width="40" height="36" rx="8"/><rect class="milk" x="246" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="266" y="67">v</text>
-<rect class="rose" x="290" y="51" width="40" height="36" rx="8"/><rect class="milk" x="290" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="310" y="67">y</text>
-<rect class="rose" x="334" y="51" width="40" height="36" rx="8"/><rect class="milk" x="334" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="354" y="67">z</text>
+<g class="lift"><rect class="sky" x="15" y="39" width="370" height="183" rx="15"/></g>
+<rect class="milk" x="26" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="46" y="193">0</text>
+<rect class="honey" x="70" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="90" y="193">1</text>
+<rect class="milk" x="114" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="134" y="193">4</text>
+<rect class="milk" x="158" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="178" y="193">5</text>
+<rect class="milk" x="202" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="222" y="193">h</text>
+<rect class="milk" x="246" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="266" y="193">j</text>
+<rect class="milk" x="290" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="310" y="193">n</text>
+<rect class="milk" x="334" y="174" width="40" height="36" rx="8"/><text class="chip ink title" x="354" y="193">p</text>
+<rect class="milk" x="26" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="46" y="151">2</text>
+<rect class="milk" x="70" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="90" y="151">3</text>
+<rect class="milk" x="114" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="134" y="151">6</text>
+<rect class="milk" x="158" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="178" y="151">7</text>
+<rect class="milk" x="202" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="222" y="151">k</text>
+<rect class="milk" x="246" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="266" y="151">m</text>
+<rect class="milk" x="290" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="310" y="151">q</text>
+<rect class="milk" x="334" y="132" width="40" height="36" rx="8"/><text class="chip ink title" x="354" y="151">r</text>
+<rect class="milk" x="26" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="46" y="109">8</text>
+<rect class="milk" x="70" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="90" y="109">9</text>
+<rect class="milk" x="114" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="134" y="109">d</text>
+<rect class="milk" x="158" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="178" y="109">e</text>
+<rect class="milk" x="202" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="222" y="109">s</text>
+<rect class="milk" x="246" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="266" y="109">t</text>
+<rect class="milk" x="290" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="310" y="109">w</text>
+<rect class="milk" x="334" y="90" width="40" height="36" rx="8"/><text class="chip ink title" x="354" y="109">x</text>
+<rect class="milk" x="26" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="46" y="67">b</text>
+<rect class="milk" x="70" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="90" y="67">c</text>
+<rect class="milk" x="114" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="134" y="67">f</text>
+<rect class="milk" x="158" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="178" y="67">g</text>
+<rect class="milk" x="202" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="222" y="67">u</text>
+<rect class="milk" x="246" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="266" y="67">v</text>
+<rect class="milk" x="290" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="310" y="67">y</text>
+<rect class="milk" x="334" y="48" width="40" height="36" rx="8"/><text class="chip ink title" x="354" y="67">z</text>
 <text class="chip title" x="200" y="251">노란 칸 · u1731</text>
 </g>
 </svg>
@@ -438,7 +419,7 @@ summary: "1.5km 떨어진 민지는 보이는데 1km 거리의 준호는 왜 안
 <svg class="dg" viewBox="0 0 400 260" role="img" aria-label="준호의 위치 정보에는 지오해시 u1731과 원래 좌표인 동경 4.6216도, 북위 52.2290도가 함께 있다. 예시다.">
 <rect class="line" x="6" y="6" width="388" height="248" rx="12"/>
 <g class="td-art">
-<g class="lift"><rect class="navy" x="39" y="63" width="322" height="171" rx="12"/><rect class="rose" x="39" y="57" width="322" height="171" rx="12"/>
+<g class="lift">
 <rect class="milk" x="48" y="66" width="304" height="151" rx="11"/>
 <rect class="sky" x="62" y="72" width="106" height="126" rx="13"/>
 <use href="#td-jun" x="74" y="75.72" width="82" height="88.56"/>
@@ -538,16 +519,16 @@ summary: "1.5km 떨어진 민지는 보이는데 1km 거리의 준호는 왜 안
 <svg class="dg" viewBox="0 0 400 264" role="img" aria-label="경계 주변을 확대했다. 내 칸만 찾으면 민지만 나오지만 옆 칸까지 찾으면 준호도 나온다.">
 <rect class="line" x="6" y="6" width="388" height="252" rx="12"/>
 <g class="td-art">
-<text class="chip title" x="103" y="26">내 칸만</text><g class="lift"><rect class="blue" x="13" y="54" width="116" height="148" rx="9"/><rect class="butter" x="13" y="48" width="116" height="148" rx="9"/>
-<rect class="blue" x="129" y="54" width="64" height="148" rx="9"/><rect class="sky" x="129" y="48" width="64" height="148" rx="9"/>
+<text class="chip title" x="103" y="26">내 칸만</text><g class="lift"><rect class="butter" x="13" y="48" width="116" height="148" rx="9"/>
+<rect class="sky" x="129" y="48" width="64" height="148" rx="9"/>
 <path class="roads" d="M22 112h162"/>
 <path class="lanes" d="M22 112h162"/>
 <path class="seam" d="M129 50v145"/>
 <circle class="milk" cx="38" cy="112" r="19"/><use href="#td-min" x="21" y="93.64" width="34" height="36.72"/><text class="chip ink" x="38" y="143">민지</text>
 <circle class="milk" cx="104" cy="112" r="19"/><use href="#td-me" x="87" y="93.64" width="34" height="36.72"/><text class="chip ink" x="104" y="143">나</text>
 <circle class="milk" cx="148" cy="112" r="19"/><use href="#td-jun" x="131" y="93.64" width="34" height="36.72"/><text class="chip ink" x="148" y="143">준호</text></g><rect class="navy" x="40" y="220" width="126" height="26" rx="12"/><text class="chip white" x="103" y="234">민지</text>
-<text class="chip title" x="296" y="26">옆 칸까지</text><g class="lift"><rect class="blue" x="206" y="54" width="116" height="148" rx="9"/><rect class="butter" x="206" y="48" width="116" height="148" rx="9"/>
-<rect class="blue" x="322" y="54" width="64" height="148" rx="9"/><rect class="butter" x="322" y="48" width="64" height="148" rx="9"/>
+<text class="chip title" x="296" y="26">옆 칸까지</text><g class="lift"><rect class="butter" x="206" y="48" width="116" height="148" rx="9"/>
+<rect class="butter" x="322" y="48" width="64" height="148" rx="9"/>
 <path class="roads" d="M215 112h162"/>
 <path class="lanes" d="M215 112h162"/>
 <path class="seam" d="M322 50v145"/>
@@ -568,9 +549,9 @@ summary: "1.5km 떨어진 민지는 보이는데 1km 거리의 준호는 왜 안
 <rect class="line" x="6" y="6" width="388" height="246" rx="12"/>
 <g class="td-art">
 <text class="chip title" x="200" y="26">동쪽으로 한 칸씩</text>
-<g class="lift"><rect class="blue" x="20" y="52" width="120" height="151" rx="9"/><rect class="sky" x="20" y="46" width="120" height="151" rx="9"/><rect class="milk" x="40" y="57" width="80" height="26" rx="12"/><text class="chip ink" x="80" y="71">u1730</text>
-<rect class="blue" x="140" y="52" width="120" height="151" rx="9"/><rect class="butter" x="140" y="46" width="120" height="151" rx="9"/><rect class="navy" x="160" y="57" width="80" height="26" rx="12"/><text class="chip white" x="200" y="71">u1731</text>
-<rect class="blue" x="260" y="52" width="120" height="151" rx="9"/><rect class="sky" x="260" y="46" width="120" height="151" rx="9"/><rect class="milk" x="280" y="57" width="80" height="26" rx="12"/><text class="chip ink" x="320" y="71">u1734</text>
+<g class="lift"><rect class="sky" x="20" y="46" width="120" height="151" rx="9"/><rect class="milk" x="40" y="57" width="80" height="26" rx="12"/><text class="chip ink" x="80" y="71">u1730</text>
+<rect class="butter" x="140" y="46" width="120" height="151" rx="9"/><rect class="navy" x="160" y="57" width="80" height="26" rx="12"/><text class="chip white" x="200" y="71">u1731</text>
+<rect class="sky" x="260" y="46" width="120" height="151" rx="9"/><rect class="milk" x="280" y="57" width="80" height="26" rx="12"/><text class="chip ink" x="320" y="71">u1734</text>
 <path class="roads" d="M33 130H364"/>
 <path class="lanes" d="M33 130H364"/>
 <path class="navy" d="M137 122l11 8-11 8ZM257 122l11 8-11 8Z"/>
@@ -593,9 +574,9 @@ summary: "1.5km 떨어진 민지는 보이는데 1km 거리의 준호는 왜 안
 <svg class="dg" viewBox="0 0 400 309" role="img" aria-label="반경 2km 원과 겹치는 두 칸에서 민지, 준호, 수빈을 찾는다. 지우의 칸은 원과 겹치지 않아 건너뛰는 예시다.">
 <rect class="line" x="6" y="6" width="388" height="297" rx="12"/>
 <g class="td-art">
-<g class="lift"><rect class="blue" x="20" y="23" width="120" height="242" rx="9"/><rect class="butter" x="20" y="17" width="120" height="242" rx="9"/><rect class="navy" x="40" y="28" width="80" height="26" rx="12"/><text class="chip white" x="80" y="42">u1730</text>
-<rect class="blue" x="140" y="23" width="120" height="242" rx="9"/><rect class="butter" x="140" y="17" width="120" height="242" rx="9"/><rect class="navy" x="160" y="28" width="80" height="26" rx="12"/><text class="chip white" x="200" y="42">u1731</text>
-<rect class="blue" x="260" y="23" width="120" height="242" rx="9"/><rect class="sky" x="260" y="17" width="120" height="242" rx="9"/><rect class="milk" x="280" y="28" width="80" height="26" rx="12"/><text class="chip ink" x="320" y="42">u1734</text>
+<g class="lift"><rect class="butter" x="20" y="17" width="120" height="242" rx="9"/><rect class="navy" x="40" y="28" width="80" height="26" rx="12"/><text class="chip white" x="80" y="42">u1730</text>
+<rect class="butter" x="140" y="17" width="120" height="242" rx="9"/><rect class="navy" x="160" y="28" width="80" height="26" rx="12"/><text class="chip white" x="200" y="42">u1731</text>
+<rect class="sky" x="260" y="17" width="120" height="242" rx="9"/><rect class="milk" x="280" y="28" width="80" height="26" rx="12"/><text class="chip ink" x="320" y="42">u1734</text>
 <path class="roads" d="M36 154H362M282 67V242M46 221H364"/>
 <path class="lanes" d="M36 154H362M282 67V242M46 221H364"/>
 <circle class="radius" cx="120" cy="154" r="80"/>
@@ -626,17 +607,17 @@ summary: "1.5km 떨어진 민지는 보이는데 1km 거리의 준호는 왜 안
 <rect class="line" x="6" y="6" width="388" height="252" rx="12"/>
 <g class="td-art">
 <text class="chip title" x="200" y="26">세 사람의 위도 · 북위 52.2290°</text>
-<g class="lift"><rect class="rose" x="20" y="57" width="112" height="184" rx="10"/><rect class="milk" x="20" y="53" width="112" height="184" rx="10"/>
+<g class="lift"><rect class="milk" x="20" y="53" width="112" height="184" rx="10"/>
 <rect class="navy" x="33" y="63" width="86" height="26" rx="12"/><text class="chip white" x="76" y="77">u1730</text>
 <use href="#td-me" x="44" y="95.44" width="64" height="69.12"/>
 <text class="chip ink title" x="76" y="177">나</text>
 <text class="chip ink" x="76" y="211">동경 4.6069°</text></g>
-<g class="lift"><rect class="rose" x="144" y="57" width="112" height="184" rx="10"/><rect class="milk" x="144" y="53" width="112" height="184" rx="10"/>
+<g class="lift"><rect class="milk" x="144" y="53" width="112" height="184" rx="10"/>
 <rect class="navy" x="157" y="63" width="86" height="26" rx="12"/><text class="chip white" x="200" y="77">u1731</text>
 <use href="#td-jun" x="168" y="95.44" width="64" height="69.12"/>
 <text class="chip ink title" x="200" y="177">준호</text>
 <text class="chip ink" x="200" y="211">동경 4.6216°</text></g>
-<g class="lift"><rect class="rose" x="268" y="57" width="112" height="184" rx="10"/><rect class="milk" x="268" y="53" width="112" height="184" rx="10"/>
+<g class="lift"><rect class="milk" x="268" y="53" width="112" height="184" rx="10"/>
 <rect class="navy" x="281" y="63" width="86" height="26" rx="12"/><text class="chip white" x="324" y="77">u1731</text>
 <use href="#td-su" x="292" y="95.44" width="64" height="69.12"/>
 <text class="chip ink title" x="324" y="177">수빈</text>
@@ -656,7 +637,7 @@ summary: "1.5km 떨어진 민지는 보이는데 1km 거리의 준호는 왜 안
 <rect class="line" x="6" y="6" width="388" height="270" rx="12"/>
 <g class="td-art">
 <text class="chip title" x="200" y="25">이 위도에서 동서로 1° ≈ 68.1km</text>
-<g class="lift"><rect class="blue" x="16" y="55" width="368" height="115" rx="9"/><rect class="sky" x="16" y="49" width="368" height="115" rx="9"/>
+<g class="lift"><rect class="sky" x="16" y="49" width="368" height="115" rx="9"/>
 <path class="roads" d="M30 91H370"/>
 <path class="lanes" d="M30 91H370"/>
 <circle class="milk" cx="50" cy="90" r="22"/><use href="#td-me" x="30" y="68.4" width="40" height="43.2"/><text class="chip ink" x="50" y="124">나</text>
@@ -710,17 +691,17 @@ summary: "1.5km 떨어진 민지는 보이는데 1km 거리의 준호는 왜 안
 <rect class="line" x="6" y="6" width="388" height="248" rx="12"/>
 <g class="td-art">
 <text class="chip title" x="200" y="25">나와의 거리 · 최대 2km</text>
-<g class="lift"><rect class="rose" x="21" y="55" width="110" height="181" rx="10"/><rect class="milk" x="21" y="51" width="110" height="181" rx="10"/>
+<g class="lift"><rect class="milk" x="21" y="51" width="110" height="181" rx="10"/>
 <use href="#td-min" x="43" y="60.36" width="66" height="71.28"/>
 <text class="chip ink title" x="76" y="146">민지</text>
 <text class="chip ink title" x="76" y="176">1.5km</text>
 <rect class="navy" x="36" y="196" width="80" height="26" rx="12"/><text class="chip white" x="76" y="210">포함</text></g>
-<g class="lift"><rect class="rose" x="145" y="55" width="110" height="181" rx="10"/><rect class="milk" x="145" y="51" width="110" height="181" rx="10"/>
+<g class="lift"><rect class="milk" x="145" y="51" width="110" height="181" rx="10"/>
 <use href="#td-jun" x="167" y="60.36" width="66" height="71.28"/>
 <text class="chip ink title" x="200" y="146">준호</text>
 <text class="chip ink title" x="200" y="176">1km</text>
 <rect class="navy" x="160" y="196" width="80" height="26" rx="12"/><text class="chip white" x="200" y="210">포함</text></g>
-<g class="lift"><rect class="rose" x="269" y="55" width="110" height="181" rx="10"/><rect class="milk" x="269" y="51" width="110" height="181" rx="10"/>
+<g class="lift"><rect class="milk" x="269" y="51" width="110" height="181" rx="10"/>
 <use href="#td-su" x="291" y="60.36" width="66" height="71.28"/>
 <text class="chip ink title" x="324" y="146">수빈</text>
 <text class="chip ink title" x="324" y="176">3km</text>
@@ -745,8 +726,7 @@ summary: "1.5km 떨어진 민지는 보이는데 1km 거리의 준호는 왜 안
 <svg class="dg" viewBox="0 0 400 271" role="img" aria-label="같은 크기의 칸과 같은 반경에 회원 여섯 명을 배치한 예시다. 왼쪽은 한 명만 검색할 칸에 있고 오른쪽은 여섯 명 모두 그 칸에 있다.">
 <rect class="line" x="6" y="6" width="388" height="259" rx="12"/>
 <g class="td-art">
-<text class="chip title" x="104" y="25">흩어진 회원</text><g class="lift"><rect class="blue" x="16" y="55" width="176" height="156" rx="10"/>
-<rect class="sky" x="16" y="49" width="176" height="156" rx="10"/>
+<text class="chip title" x="104" y="25">흩어진 회원</text><g class="lift"><rect class="sky" x="16" y="49" width="176" height="156" rx="10"/>
 <rect class="butter" x="16" y="49" width="88" height="78" rx="9"/>
 <path class="roads" d="M104 57v140M24 127h160"/>
 <path class="lanes" d="M104 57v140M24 127h160"/>
@@ -758,8 +738,7 @@ summary: "1.5km 떨어진 민지는 보이는데 1km 거리의 준호는 왜 안
 <circle class="milk" cx="41" cy="154" r="7"/><circle class="blue" cx="41" cy="154" r="5"/>
 <circle class="milk" cx="74" cy="183" r="7"/><circle class="blue" cx="74" cy="183" r="5"/>
 <circle class="milk" cx="178" cy="172" r="7"/><circle class="blue" cx="178" cy="172" r="5"/></g><rect class="navy" x="47" y="229" width="114" height="26" rx="12"/><text class="chip white" x="104" y="243">후보 1명</text>
-<text class="chip title" x="296" y="25">역 앞에 모인 회원</text><g class="lift"><rect class="blue" x="208" y="55" width="176" height="156" rx="10"/>
-<rect class="sky" x="208" y="49" width="176" height="156" rx="10"/>
+<text class="chip title" x="296" y="25">역 앞에 모인 회원</text><g class="lift"><rect class="sky" x="208" y="49" width="176" height="156" rx="10"/>
 <rect class="butter" x="208" y="49" width="88" height="78" rx="9"/>
 <path class="roads" d="M296 57v140M216 127h160"/>
 <path class="lanes" d="M296 57v140M216 127h160"/>
@@ -784,8 +763,7 @@ summary: "1.5km 떨어진 민지는 보이는데 1km 거리의 준호는 왜 안
 <svg class="dg" viewBox="0 0 400 275" role="img" aria-label="같은 영역과 같은 검색 반경에서 큰 한 칸과 작은 32칸을 비교했다. 작은 칸은 네 칸을 조회해 여섯 명 중 두 명의 거리만 계산한다. 예시다.">
 <rect class="line" x="6" y="6" width="388" height="263" rx="12"/>
 <g class="td-art">
-<text class="chip title" x="104" y="25">큰 칸 하나</text><g class="lift"><rect class="blue" x="16" y="54" width="176" height="168" rx="8"/>
-<rect class="butter" x="16" y="48" width="176" height="168" rx="8"/>
+<text class="chip title" x="104" y="25">큰 칸 하나</text><g class="lift"><rect class="butter" x="16" y="48" width="176" height="168" rx="8"/>
 <circle class="radius" cx="104" cy="132" r="18"/>
 <circle class="rose" cx="104" cy="132" r="4"/>
 <circle class="milk" cx="38" cy="60" r="7"/><circle class="blue" cx="38" cy="60" r="5"/>
@@ -794,8 +772,7 @@ summary: "1.5km 떨어진 민지는 보이는데 1km 거리의 준호는 왜 안
 <circle class="milk" cx="135" cy="142" r="7"/><circle class="blue" cx="135" cy="142" r="5"/>
 <circle class="milk" cx="40" cy="183" r="7"/><circle class="blue" cx="40" cy="183" r="5"/>
 <circle class="milk" cx="171" cy="205" r="7"/><circle class="blue" cx="171" cy="205" r="5"/></g><rect class="navy" x="24" y="235" width="160" height="26" rx="12"/><text class="chip white" x="104" y="249">1칸 · 후보 6명</text>
-<text class="chip title" x="296" y="25">주소 한 글자 추가</text><g class="lift"><rect class="blue" x="208" y="54" width="176" height="168" rx="8"/>
-<rect class="sky" x="208" y="48" width="176" height="168" rx="8"/>
+<text class="chip title" x="296" y="25">주소 한 글자 추가</text><g class="lift"><rect class="sky" x="208" y="48" width="176" height="168" rx="8"/>
 <rect class="butter" x="252" y="111" width="88" height="42" rx="2"/><path class="blocks" d="M252 48v168M296 48v168M340 48v168M208 69h176M208 90h176M208 111h176M208 132h176M208 153h176M208 174h176M208 195h176"/>
 <circle class="radius" cx="296" cy="132" r="18"/>
 <circle class="rose" cx="296" cy="132" r="4"/>

@@ -1,0 +1,9 @@
+<clipPath id="city-{{ include.id | escape }}"><rect x="4" y="4" width="392" height="264" rx="10"/></clipPath>
+<g clip-path="url(#city-{{ include.id | escape }})">
+<rect class="district" width="400" height="270"/>
+<path class="park" d="M0 0H87L63 67L0 81ZM282 176L345 163L400 204V270H305Z"/>
+<path class="streets" d="M-8 44L188 73L403 20M0 84L122 102L400 40M0 155L176 187L410 126M-5 184L149 216L399 154M45 0L6 206M80 0L42 208M132 0L93 209M172 0L134 222M204 0L267 270M254 0L316 270M316 0L376 269M371 0L409 156"/>
+<path class="river" d="M-8 213C85 166 144 273 247 230S355 239 410 187"/>
+<path class="roads" d="M-5 107L147 133L407 72M102 -8L49 278M280 -8L347 280M180 -8L154 132L187 277"/>
+</g>
+<circle class="radius" cx="{{ include.x | plus: 0 }}" cy="{{ include.y | plus: 0 }}" r="{{ include.radius | plus: 0 }}"/>

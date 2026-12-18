@@ -6,7 +6,7 @@ layout: default
 {% if page.series and site.data.series %}
   {% assign post_series = site.data.series | where: 'id', page.series | first %}
 {% endif %}
-<article class="post"{% if post_series %} style="--series-color: {{ post_series.color | escape }}"{% endif %}>
+<article class="post{% if page.product_ui %} product-ui{% endif %}"{% if post_series %} style="--series-color: {{ post_series.color | escape }}{% if page.product_ui and post_series.logo %}; --service-logo:url({{ post_series.logo | relative_url }}){% endif %}"{% endif %}>
   {% if night %}
   <header class="post-heading">
     <h1>{{ page.title | escape }}</h1>
