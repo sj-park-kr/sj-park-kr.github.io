@@ -1,4 +1,4 @@
-# 새 글과 쇼츠의 공통 디자인
+# 글·쇼츠·롱폼 공통 디자인
 
 화면 디자인을 기획·구현·검수할 때 [먼저 볼 기준](../docs/rules/index.md#먼저-볼-기준)과 이 문서를 읽는다. 자동 작성과 디자인 작업 위임 프롬프트에 이 경로를 넣는다. 초보자·SEO 검토는 [검토 규칙](../docs/rules/08-review.md)에 지정된 자료만 준다.
 
@@ -31,7 +31,7 @@
 
 ## 구현
 
-- 새 글은 [템플릿](../_drafts/lesson-template.md)의 `product_ui: true` 유지. [product.css](../assets/css/product.css)가 글과 쇼츠 색상·글꼴·간격·반경의 원본이다. 새 서비스의 강조색은 여기에 이름을 붙여 한 번 정의한다. 서비스 로고는 시리즈 메타데이터를 쓴다.
+- 새 글은 [템플릿](../_drafts/lesson-template.md)의 `product_ui: true` 유지. [product.css](../assets/css/product.css)가 글꼴과 공통 색상·간격·반경의 원본이다. 영상용 토큰은 [영상 글꼴](#영상-글꼴)을 쓴다. 새 서비스의 강조색은 여기에 이름을 붙여 한 번 정의한다. 서비스 로고는 시리즈 메타데이터를 쓴다.
 - 공통 부품은 한 번 정의하고 글에서는 값만 넘긴다. 기존 부품의 복제, 인라인 색상, 이중 외곽선, 입체 받침, 강한 그림자, 장식용 그라데이션은 금지한다. 사진 위 가독성 처리와 슬라이더는 공통 CSS에서 담당한다.
 - 아래 예시는 주제에 맞는 부품만 골라 쓴다. HTML 부품 `product-row`·`product-setting`·`product-profile`은 `section.slide` 밖에 둔다. 첫 묶음 앞이나 묶음 제목 아래에 놓을 수 있다. 페이지 안의 그림은 [페이지 한 장](../docs/rules/03-article-structure.md#페이지-한-장)을 따른다.
 - [데이터 행](../_includes/product-row.html)과 상태 비교 예시
@@ -45,11 +45,19 @@
 - [도시 지도](../_includes/product-map.html)는 400 너비 SVG의 product-art 그룹 안에서 `{% include product-map.html id="search" x=183 y=125 radius=99 %}`로 부른다. id는 그림마다 다르게 준다. 마커는 데이터 위치에 따로 올린다.
 - 일반 SVG는 product-art 안에서 surface, highlight, selected, white를 쓴다. 틴더 전용 td-art 클래스는 기존 그림 호환용이다. 중간 계산과 마지막 비교에도 같은 배경·획·여백을 유지한다.
 
-## 쇼츠
+## 쇼츠·롱폼
 
 - 모든 담당자는 [쇼츠 제작 규칙](../docs/rules/16-shorts-style.md#역할-나누기)의 모델 배정을 따른다. 기획자는 장면별 시작 상태·변화·다음 장면에 남을 물체를 `SPEC.md`에 쓴다. 계산이 있으면 바뀐 값도 적는다.
-- `node _design/check.mjs --tokens <쇼츠프로젝트>` 실행 후 TSX에서 `import {ui} from './product-tokens'`로 가져와 `ui.light.canvas`, `ui.light.text`, `ui.light.font` 등을 쓴다. 토큰 수정 후 다시 생성하고 렌더한다.
+- `node _design/check.mjs --tokens <영상프로젝트>` 실행 후 TSX에서 `import {ui} from './product-tokens'`로 가져와 `ui.light.canvas`, `ui.light.text`, `ui.light.font` 등을 쓴다. 토큰 수정 후 다시 생성하고 렌더한다.
+- 같은 장면은 [공통 모션 그래픽](../docs/rules/20-shorts-motion.md)을 적용한다. 세로는 [쇼츠 화면](../docs/rules/18-shorts-screen.md), 가로는 [롱폼](../docs/rules/21-longform.md)을 따른다.
 - 블로그와 예시 값·사진·상태 의미를 공유한다. 9:16 화면에서는 클릭·이동·저장·재시도 같은 동작으로 설명한다. 블로그 문단을 그대로 읽거나 페이지를 넘기는 연출을 피한다. [장면 전환](../docs/rules/18-shorts-screen.md#장면-전환)과 [썸네일](../docs/rules/17-thumbnail.md)은 해당 규칙을 따른다.
+
+### 영상 글꼴
+
+- 쇼츠와 롱폼 본편의 기본 서체는 **[LINE Seed Sans KR](https://seed.line.me/index_kr.html)**. 한글·영문·숫자·단위에 같은 서체를 쓴다. 채널 엔딩의 명령어와 채널명은 기존 JetBrains Mono·Neo둥근모를 유지한다.
+- **Regular 400**은 그림 속 설명·이름표·일반 수치·비활성 챕터에 쓴다. **Bold 700**은 제목·현재 발화 자막·핵심 변화·현재 챕터에 쓴다. 자간은 기본값에서 시작한다. 한 줄에 맞추려고 글자를 누르거나 모든 글자를 굵게 만들지 않는다.
+- [채널 자료](../_motion/channel/index.md)의 `LINESeedKR-Rg.woff2`, `LINESeedKR-Bd.woff2`를 영상 프로젝트 `public/fonts/`에 둔다. 파일이 없으면 공식 배포본의 `Web/woff2`에서 가져온다. `src/fonts.ts`에서 두 굵기를 같은 이름으로 등록하고 로딩 완료 후 렌더한다. 장면·자막·SVG·챕터의 서체는 `ui.light.font`를 상속한다.
+- 재사용한 장면과 신규 장면에서 같은 역할의 글자를 나란히 확인한다. 실제 적용 서체와 굵기, 긴 자막의 줄바꿈, 숫자 폭, 이동 중 잘림을 가로·세로 각 출력 크기와 휴대폰 크기에서 확인한다. 대체 서체나 합성 굵기가 보이면 로더와 개별 스타일을 먼저 고친다.
 
 ## 검수와 차단
 

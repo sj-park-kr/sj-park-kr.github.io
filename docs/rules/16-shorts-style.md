@@ -38,7 +38,7 @@
    - 장소가 중요한 장면은 그 공간의 풍경과 사물을 배경에 쓴다. 공항이라면 하늘·구름·관제탑으로 장소와 깊이를 보여 준다. 장식용 점·격자·네온을 여러 장면에 반복하지 않는다.
 3. **변화와 동작.** [사건과 동작](#사건과-동작)에 따라 원리를 보여 줄 이동·누적·분리·상태 변화를 정한다. [장면별 기획](20-shorts-motion.md#장면별-기획)에 따라 카메라와 전환 방식을 고른다. 구현 전에 첫 동작의 전·중·후에 무엇을 이해해야 할지 적는다.
 4. **장면 카드(镜头卡) 선택.** `references/shots/*/`의 frontmatter를 훑고 장면마다 카드 이름과 변형, demo 파일 경로를 적는다. 같은 기법은 한 장면에서만 주된 연출로 쓴다.
-5. **세팅과 TTS(서브, 동시).** 프로젝트를 만들고 글꼴·로고를 넣는다. 나레이션 생성·간격 편집은 [나레이션 TTS](../tts.md)를 따른다.
+5. **세팅과 TTS(서브, 동시).** 프로젝트에 [영상 글꼴](../../_design/index.md#영상-글꼴)과 로고를 넣는다. 나레이션 생성·간격 편집은 [나레이션 TTS](../tts.md)를 따른다.
 6. **타임라인 확정.** 기획자는 실제 발화 시작·끝으로 `SHOTS`·`VO`·`SUBS`를 프레임 단위로 정해 [장면별 모션 수치](20-shorts-motion.md#장면별-기획)와 함께 `SPEC.md` §4에 적는다. [정지와 겹침](18-shorts-screen.md#정지와-겹침)과 [공통 엔딩](#채널-공통-엔딩) 시간을 포함한다.
 7. **장면 구현과 효과음 후보 생성(병행).**
    - 구현자는 장면마다 카드 문서와 demo TSX를 순서대로 끝까지 읽고 코드를 조정한다. 카드의 命门·已知坑 값은 낮추지 않는다. `src/`에 공통 레이아웃, 색과 글꼴, 주요 사물의 배치를 잡고 [상태와 동작](#상태와-동작-연결)을 연결한다.
@@ -94,7 +94,7 @@
 
 ### 폴더
 - `C:\Users\PC001\develop\shorts-lab\<슬러그>\`에 작업 폴더를 만든다. 새 쇼츠는 같은 상위 폴더에서 지정한 Remotion 버전과 호환되는 공용 코드와 검수 문서만 재사용한다. 롱폼은 [시리즈 진행 순서](02-series-files.md#진행-순서)를 따른다.
-- 복사 대상은 `src/lib/`, `src/fonts.ts`, `src/Subtitles.tsx`, `scripts/tts.mjs`, `scripts/measure_out_offset.py`, `public/fonts/`, `ref/final-review.md`, `ref/aesthetic-rules.md`다. `src/timeline.ts`는 구조만 가져온다. `out/`, `public/audio/`, `node_modules/`는 복사하지 않는다.
+- 복사 대상은 `src/lib/`, `src/fonts.ts`, `src/Subtitles.tsx`, `scripts/tts.mjs`, `scripts/measure_out_offset.py`, `public/fonts/`, `ref/final-review.md`, `ref/aesthetic-rules.md`다. 복사한 글꼴 로더·자막·장면의 서체와 굵기를 [공통 기준](../../_design/index.md#영상-글꼴)에 맞춘다. `src/timeline.ts`는 구조만 가져온다. `out/`, `public/audio/`, `node_modules/`는 복사하지 않는다.
 - 장면 카드 문서와 demo TSX는 그 영상에 쓰는 것만 `ref/cards/`, `src/demos/`로 복사한다. demo를 미리보기 Composition으로 등록하거나 still을 뽑지 않는다.
 - 업로드할 파일은 [폴더와 파일](12-youtube-video.md#폴더와-파일)에 맞춰 복사한다.
 
