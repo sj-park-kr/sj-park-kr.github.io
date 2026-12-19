@@ -4,7 +4,7 @@
 
 ## 기획자가 먼저 정할 것
 
-[글 구성](../docs/rules/03-article-structure.md)과 [쇼츠 주제](../docs/rules/16-shorts-style.md#주제별-확인)에 맞춰 첫눈에 보일 대상, 끝까지 추적할 변화, 재사용할 부품과 새로 그릴 부분을 정한다. 글 기획 메모와 쇼츠 `SPEC.md`에 남긴다. 매번 사용자에게 디자인 선택을 되묻지 않는다.
+[글 구성](../docs/rules/03-article-structure.md)과 [쇼츠 주제](../docs/rules/16-shorts-planning.md#주제별-확인)에 맞춰 첫눈에 보일 대상, 끝까지 추적할 변화, 재사용할 부품과 새로 그릴 부분을 정한다. 글 기획 메모와 쇼츠 `SPEC.md`에 남긴다. 매번 사용자에게 디자인 선택을 되묻지 않는다.
 
 - **서비스**는 사용자의 조작과 예상 밖 결과를 함께 보여 준다. 공식 화면에서 대표 동작과 강조색의 용도를 확인한다. 같은 식별자로 입력과 처리 과정, 화면 결과를 잇는다.
 - **개념**은 도구가 없어 불편한 상황부터 그린다. 같은 문제를 두 방식으로 풀어 언제 어느 쪽이 나은지 보여 준다.
@@ -47,7 +47,7 @@
 
 ## 쇼츠·롱폼
 
-- 새 쇼츠의 숫자·기록·상태 설명은 [쇼츠 설명 장면](../docs/video-templates/index.md#쇼츠-설명-장면)의 구도·동작·검사를 따른다. 실제 앱과 실물 장면은 해당 서비스의 형태를 유지한다.
+- 직접 만드는 상황과 비유에는 [예시 일러스트](../docs/rules/18-shorts-screen.md#예시-일러스트)를 적용한다. 숫자·기록·상태만 설명하는 쇼츠는 [쇼츠 설명 장면](../docs/video-templates/index.md#쇼츠-설명-장면)의 구도·동작·검사를 따른다. 실제 앱과 실물 장면은 해당 서비스의 형태를 유지한다.
 - 모든 담당자는 [쇼츠 제작 규칙](../docs/rules/16-shorts-style.md#역할-나누기)의 모델 배정을 따른다. 기획자는 장면별 시작 상태·변화·다음 장면에 남을 물체를 `SPEC.md`에 쓴다. 계산이 있으면 바뀐 값도 적는다.
 - `node _design/check.mjs --tokens <영상프로젝트>` 실행 후 TSX에서 `import {ui} from './product-tokens'`로 가져와 `ui.light.canvas`, `ui.light.text`, `ui.light.font` 등을 쓴다. 토큰 수정 후 다시 생성하고 렌더한다.
 - 같은 장면은 [공통 모션 그래픽](../docs/rules/20-shorts-motion.md)을 적용한다. 세로는 [쇼츠 화면](../docs/rules/18-shorts-screen.md), 가로는 [롱폼](../docs/rules/21-longform.md)을 따른다.

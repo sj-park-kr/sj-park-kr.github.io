@@ -1,5 +1,57 @@
 # Remotion 공통 영상 템플릿
 
+## 예시 일러스트
+
+공통 템플릿은 [MintScene.tsx](MintScene.tsx)와 [illustration.ts](illustration.ts) 두 파일이다. Remotion 4 프로젝트의 `src/templates/`에 복사한다. [설치와 검사](#설치와-검사) 2~4단계에 따라 글꼴과 토큰을 준비하고 부모에서 `ui.light.font`를 적용한다.
+
+### 새 장면 만들기
+
+- [그림체 기준](../rules/18-shorts-screen.md#예시-일러스트)에 맞춰 장소를 알려 줄 소품, 움직일 대상, 결과 표시를 고른다. 새 소품은 중심을 (0, 0)에 놓은 SVG 그룹으로 만든다. 큰 실루엣을 먼저 그리고 같은 계열의 어두운 면과 밝은 면으로 부피를 준다. 글자는 그림과 분리한다.
+- `MintScene`이 민트 배경과 가운데 제목을 그린다. 1080×1920은 x=540, 그림 하단 y=1244, 1920×1080은 x=960, 그림 하단 y=780이다. 구도와 이동 방향은 소재에 맞춰 정한다.
+- `Person`은 160×200 비율의 인물이다. `step`은 한 걸음 주기 0~1이며 멈추면 0이다. 필요한 소품만 `held`로 손에 넣는다. `phase`는 일정한 속도, `motion`은 출발과 도착이 부드러운 진행률을 반환한다. `Transfer`는 임의의 SVG 그룹을 두 좌표 사이로 옮긴다. `lift`는 들어 올리는 높이다.
+
+아래처럼 새 장면 파일에서 필요한 요소를 조합한다. 예시는 편지를 전달하는 세로 장면이다.
+
+```tsx
+import {useCurrentFrame} from 'remotion';
+import {MintScene, Person, Transfer, motion} from './templates/MintScene';
+import {ink} from './templates/illustration';
+
+export function Letter() {
+  const t = motion(useCurrentFrame(), 15, 45);
+  return <MintScene title="편지 전달 예시">
+    <svg x={200} y={650} width={240} height={300}><Person/></svg>
+    <g transform="translate(1080 0) scale(-1 1)">
+      <svg x={200} y={650} width={240} height={300}><Person/></svg>
+    </g>
+    <Transfer from={[409, 732]} to={[671, 732]} progress={t} lift={60}>
+      <rect x={-45} y={-30} width={90} height={60} rx={4} fill={ink.cream}/>
+      <path d="M-44 -28L0 5L44 -28" fill="none" stroke={ink.brown} strokeWidth={4}/>
+    </Transfer>
+  </MintScene>;
+}
+```
+
+### 창고 사용 예시
+
+- 창고 동작을 재현할 때만 공통 두 파일 옆에 [창고 소품과 장면](Warehouse.tsx), [6초 무음 실행 예시](WarehouseDemo.tsx)를 추가한다.
+- 본편에서 `import {Warehouse} from './templates/Warehouse'` 후 `<Sequence from={0} durationInFrames={180}><Warehouse/></Sequence>`로 호출한다. 부모에서 `loadFonts()`를 한 번 실행하고 `ui.light.font`를 상속한다. `registerRoot`가 있는 실행 예시는 별도 진입점으로만 쓴다.
+- 새 장면은 같은 파일의 SVG 부품만 골라 쓴다. `<Rack><Carton/></Rack>`은 상자가 있는 선반, `<Rack/>`은 짧은 선반이다. 같은 `<Oil/>`을 두 위치에 놓고 `<Salt/>`는 건너편에 놓는다. `<Picker step={step}/>`은 0에서 멈추고 0~1이 한 걸음 주기다. 이동 중에만 16프레임마다 한 주기를 반복한다. `Route` 끝과 작업자 중심은 같은 y를 받는다. `Distance`의 `pick`은 상품 이동률과 맞춰 집는 동안 글자를 숨긴다.
+- 예시 좌표는 1080×1920, 30fps, 중앙 x=540, 선반 바깥 여백 양쪽 56px, y=1000−52×거리(m)다. 위쪽이 앞이다. 자막은 y=1260~1440을 비워 두고 별도로 얹는다. 소재를 바꾸면 배치와 시점을 실제 설명에 맞춘다.
+
+영상 프로젝트에서 PowerShell로 실행한다.
+
+```powershell
+npx tsc --noEmit
+npx remotion still src/templates/WarehouseDemo.tsx Warehouse warehouse-start.png --frame=0
+npx remotion render src/templates/WarehouseDemo.tsx Warehouse warehouse.mp4 --muted --image-format=png
+$video = ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_frames -of json warehouse.mp4 | ConvertFrom-Json
+$v = $video.streams[0]
+if ($v.width -ne 1080 -or $v.height -ne 1920 -or $v.r_frame_rate -ne '30/1' -or $v.nb_frames -ne 180) { throw '렌더 규격 오류' }
+```
+
+180프레임을 무음으로 확인한다. 0f에 양쪽 선반과 출발점이 보이고, 15~79f에 8m 전진한다. 79~95f에 앞쪽 병만 집고 95~127f에 병을 들고 2m 더 간다. 127~143f에 소금을 담는다. 뒤쪽 병은 끝까지 제자리에 있고, 143~179f에 두 상품과 합계 10m가 정지해 있어야 한다.
+
 ## 쇼츠 설명 장면
 
 **한 화면에서 한 가지 변화만 추적한다.** 맨 위에 상황을 작게 쓰고 왼쪽 두 줄 제목에서 바뀌는 말만 강조한다. 아래에는 이름을 왼쪽, 숫자를 오른쪽에 맞춘다. 판정 뒤에도 기준이 된 값은 제자리에 남기고 결과를 한 줄로 보여 준다.

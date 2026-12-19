@@ -30,9 +30,10 @@
 | 그림, 비교, 순서 그림, 색, 아이콘 | [05 SVG 규칙](rules/05-svg.md) |
 | 움직이는 점, 속도 | [06 애니메이션](rules/06-animation.md) |
 | "이해가 안 돼" | [13 독자가 막힌 이유](rules/13-reader-pitfalls.md#이해가-안-된다는-말을-들었을-때) |
-| 업로드, 글 연결 | [12 유튜브 업로드](rules/12-youtube-video.md) |
+| 업로드, 글 연결 | [12 유튜브 업로드](rules/12-youtube-upload.md) |
 | 썸네일, 채널 그림 | [17 썸네일](rules/17-thumbnail.md) |
-| 쇼츠 순서, 역할, 대본, 기획 | [16 쇼츠 제작](rules/16-shorts-style.md) |
+| 쇼츠 기획과 대본 검수 | [기획 단계](rules/16-shorts-planning.md#기획-단계) |
+| 쇼츠 순서, 역할 | [16 쇼츠 제작](rules/16-shorts-style.md) |
 | 쇼츠 화면, 타이밍, 자막 | [18 쇼츠 화면](rules/18-shorts-screen.md) |
 | 나레이션 생성, 발화 간격 편집 | [나레이션 TTS](tts.md) |
 | 효과음, BGM, 렌더 | [19 쇼츠 소리](rules/19-shorts-sound.md) |
