@@ -41,6 +41,7 @@
 - [기획 단계와 작성 틀](16-shorts-planning.md#기획-단계) · [예시 일러스트 기준](18-shorts-screen.md#예시-일러스트) · [그림 템플릿](../video-templates/index.md#예시-일러스트)
 - 쇼츠 요청을 받으면 [쇼츠 필수 기준](16-shorts-style.md#쇼츠-필수-기준)부터 읽고 [제작 순서](16-shorts-style.md#순서)와 [담당 배정](16-shorts-style.md#역할-나누기)을 따른다. [대본 검수](16-shorts-planning.md#대본-독립-검수), [완성본 검수](16-shorts-style.md#독립-검수), [수정본 재검](16-shorts-style.md#쇼츠-재검-범위)을 구분한다.
 - [영상 제작과 공개 승인](12-youtube-video.md) · [유튜브 업로드·예약과 글 연결](12-youtube-upload.md)
+- [인스타그램·Threads 업로드와 인스타그램 캡션](12-social-upload.md)
 - 쇼츠 썸네일·채널 배너를 만들거나 고칠 때: [썸네일](17-thumbnail.md)
 - 쇼츠 타임라인·장면 구현·검수(화면 규격, 정지와 겹침, 자막): [쇼츠 화면](18-shorts-screen.md)
 - 쇼츠 효과음·BGM·렌더·음량: [쇼츠 소리](19-shorts-sound.md)

@@ -31,6 +31,7 @@
 | 움직이는 점, 속도 | [06 애니메이션](rules/06-animation.md) |
 | "이해가 안 돼" | [13 독자가 막힌 이유](rules/13-reader-pitfalls.md#이해가-안-된다는-말을-들었을-때) |
 | 업로드, 글 연결 | [12 유튜브 업로드](rules/12-youtube-upload.md) |
+| 인스타그램 캡션·Threads 게시 | [인스타그램과 Threads 업로드](rules/12-social-upload.md) |
 | 썸네일, 채널 그림 | [17 썸네일](rules/17-thumbnail.md) |
 | 쇼츠 기획과 대본 검수 | [기획 단계](rules/16-shorts-planning.md#기획-단계) |
 | 쇼츠 순서, 역할 | [16 쇼츠 제작](rules/16-shorts-style.md) |
