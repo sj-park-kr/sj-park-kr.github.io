@@ -7,11 +7,14 @@
 - [ai-skill/](ai-skill/index.md): AI 스킬 글 이미지
 - [db/](db/index.md): DB 로고 이미지
 - [instagram/](instagram/index.md): 탐색 탭 추천 예시 사진
+- [instagram-pinned/](instagram-pinned/index.md): dev-log 인스타그램 프로필 고정 게시물 3장
 - [series/](series/index.md): 시리즈 로고와 홈 대표 이미지
 
 ## 파일
 
 - [favicon.png](favicon.png): 빨간 `d.` 파비콘 96px. [favicon.ico](../../favicon.ico)에도 16·32·48·96px로 반영
+- [instagram-logo-post-tall.png](instagram-logo-post-tall.png): d 세로획을 위로 120px 늘린 게시물용 로고 (1080×1440)
+- [instagram-logo-post-stem.png](instagram-logo-post-stem.png): d의 세로획만 남긴 이미지 (획 194×800, 이미지 1080×1440)
 - [home-book.webp](home-book.webp): 홈 동화책과 다리
 - [home-paper.webp](home-paper.webp): 홈 종이 그림 6종 (AI 생성)
 - [og-default.png](og-default.png): 기본 공유 이미지
