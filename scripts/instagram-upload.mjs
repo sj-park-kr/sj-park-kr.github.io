@@ -100,9 +100,9 @@ if (aiLabel) {
   }
   await waitFor(() => dialogControls().includes(aiLabel + ' [checked=true'), 'AI 레이블');
 }
-const publishThread = withThreads ? await prepareThreads(dir, threadsOptions) : undefined;
 const share = await dialogControl('button "공유하기"');
 if (!publish) {
+  if (withThreads) await prepareThreads(dir, threadsOptions);
   console.log('릴스 준비 완료. Orca에서 커버와 캡션을 확인할 수 있습니다.');
   process.exit(0);
 }
@@ -118,4 +118,7 @@ try {
 } catch (error) {
   throw new Error('공유 결과를 프로필에서 확인하세요. 중복 방지를 위해 기록을 남겼습니다. ' + error.message);
 }
-await publishThread?.();
+if (withThreads) {
+  const publishThread = await prepareThreads(dir, threadsOptions);
+  await publishThread?.();
+}
