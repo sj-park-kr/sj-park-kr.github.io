@@ -1,5 +1,18 @@
 import assert from 'node:assert/strict';
-import {cameraAt, captionAt, cardAt, formatOf, pairAt} from './layout.ts';
+import {cameraAt, captionAt, cardAt, editorialAt, formatOf, pairAt} from './layout.ts';
+
+for (const [enter, decide] of [[5, 43], [12, 72]]) {
+  const state = f => editorialAt(f, enter, decide);
+  assert.equal(state(enter).second, 0);
+  assert.equal(state(enter + 10).second, 1);
+  assert.equal(state(decide - 1).after, false);
+  assert.equal(state(decide).after, true);
+  assert.equal(state(decide + 2).fold, 1);
+  assert.equal(state(decide + 3).reveal, 0);
+  assert.equal(state(decide + 14).reveal, 1);
+  assert.deepEqual(state(decide + 14), state(decide + 40));
+}
+assert.throws(() => editorialAt(15, 25));
 
 assert.equal(cardAt(29, 30).showNextLabel, false);
 for (const [f, opacity, oldY, newY] of [[30, 0, 0, 14], [35, 0.5, -5, 7], [40, 1, -10, 0]]) {

@@ -1,23 +1,44 @@
 # Remotion 공통 영상 템플릿
 
-장면에 필요한 컴포넌트를 골라 영상 프로젝트에 복사한다.
+## 쇼츠 설명 장면
+
+**한 화면에서 한 가지 변화만 추적한다.** 맨 위에 상황을 작게 쓰고 왼쪽 두 줄 제목에서 바뀌는 말만 강조한다. 아래에는 이름을 왼쪽, 숫자를 오른쪽에 맞춘다. 판정 뒤에도 기준이 된 값은 제자리에 남기고 결과를 한 줄로 보여 준다.
+
+- 새 쇼츠의 수치·기록·상태 설명은 [Editorial.tsx](Editorial.tsx)를 쓴다. 사진·지도·제품·공식 앱 화면은 원래 구도와 조작을 살린다. 휴대폰 틀과 실제 앱의 버튼·카드는 허용한다. 원리 설명을 앱 안에 새 UI로 그려 넣지 않는다. 공간이나 경로 자체가 원리인 장면은 위치 관계를 유지하고 아래 색·정렬·동작 기준을 적용한다.
+- 흰 바탕, 먹색 본문, 서비스 강조색 한 가지. [공통 토큰](../../assets/css/product.css)과 [영상 글꼴](../../_design/index.md#영상-글꼴)을 쓴다. 강조색은 바뀐 값과 결과에 쓴다. 색을 빼도 문구와 위치로 판정이 읽혀야 한다. 설명용 카드·배지·색면·둥근 테두리·그림자·발광·그라데이션은 쓰지 않는다. 행은 가는 가로선과 여백으로 구분한다.
+- 1080×1920, 30fps. x=118~930, 상단 y=300부터 시작한다. 맥락 46px, 행 이름 50px, 제목 112px, 숫자 116~152px. 자막 영역 y=1260~1440을 비운다. 무음 시안에서만 `silent`로 제목 144px, 숫자 최대 202px까지 키운다. 긴 문구는 뜻 단위로 나눈다. 글자 폭을 누르거나 임의로 축소하지 않는다.
+- 고정 카메라에서 변하는 값만 진입·교체·강조한다. [editorialAt](layout.ts)은 장면 안의 `enter`(진입 시작, 기본 5f)와 `decide`(판정, 기본 43f)를 받는다. 두 시점은 실제 발화에 맞춘다. 진입 10f, 중복 행 접기 12f, 판정 3f 뒤 결과 등장 11f, 이후 정지. 판정 전후 문구는 한 프레임에 교체한다. 곡선은 cubic-bezier(.62, 0, .17, 1). 무관한 흔들림·회전은 넣지 않는다.
+- 검수할 때 진입 전·두 값이 보일 때·판정 직전과 직후·정착 후를 휴대폰 크기에서 무음으로 본다. 중복과 서로 다른 값을 구별할 수 있는지, 숫자가 포개지거나 결과가 먼저 뜨지 않는지, 자막과 겹치지 않는지 확인한다. 실패하면 원인과 시점을 적고 수정한다.
+
+### 장면 선택
+
+[호출 예시](Examples.tsx)를 보고 `src/explain/*.tsx`에서 `import {Editorial} from '../templates/Editorial'`로 직접 호출한다. 시각 속성은 공통 파일에서 관리한다. `context`는 상황, `before`와 `after`는 제목 두 줄, `result`는 결과 이름과 값이다. `accent`에 등록된 이름을 쓴다. 새 서비스는 공통 색 토큰과 허용 이름에 함께 추가한다.
+
+- `merge` · 같은 요청이 두 번 온 경우에만 쓴다. `row` 한 쌍을 두 번 보여 주고 두 번째 행을 접는다. 서로 다른 요청을 합치지 않는다.
+- `compare` · `rows` 두 쌍을 남겨 차이를 읽게 한다. 결과는 아래 한 줄에 표시한다.
+- `change` · `label` 위치를 고정하고 `values`의 이전 값을 다음 값으로 바꾼다.
+
+자막은 `cues` 또는 외부 자막 중 한 곳에서만 그린다. 흰 설명 화면에서는 먹색 자막을 쓴다. `Editorial`은 자동 적용하고 외부 자막은 `<Subtitles cues={SUBS} ink/>`로 지정한다. 장면을 `Sequence`로 감싸서 상대 프레임 0부터 시작한다. 예시 90f는 시안 길이다. 본편은 [발화와 정지](../rules/18-shorts-screen.md#정지와-겹침)에 맞춰 결과를 읽을 시간을 둔다.
 
 ## 설치와 검사
 
-1. Remotion 4 프로젝트의 `src/templates/`에 [Scene.tsx](Scene.tsx), [layout.ts](layout.ts)를 복사한다. [테스트](layout.test.mjs)와 [무음 예시](Demo.tsx)도 같은 경로에 둔다.
+1. Remotion 4 프로젝트의 `src/templates/`에 [Scene.tsx](Scene.tsx), [layout.ts](layout.ts), [Editorial.tsx](Editorial.tsx), [테스트](layout.test.mjs)를 복사한다. 갤러리를 실행하려면 [Demo.tsx](Demo.tsx)도 같은 경로에 두고 [Examples.tsx](Examples.tsx)는 `src/explain/`에 둔다.
 2. [영상 글꼴 기준](../../_design/index.md#영상-글꼴)에 따라 `LINESeedKR-Rg.woff2`와 `LINESeedKR-Bd.woff2`를 `public/fonts/`에 넣는다. `src/fonts.ts`에 400·700을 등록하고 로딩을 기다리는 `loadFonts()`가 없으면 [fonts.ts](fonts.ts)를 참고한다. 새 프로젝트에서는 이 파일을 `src/fonts.ts`로 복사한다.
-3. dev-log 루트에서 `node _design/check.mjs --tokens <프로젝트 경로>`로 프로젝트 루트의 `product-tokens.ts`를 생성한다. 아래 명령은 영상 프로젝트 루트에서 실행한다. 검사 환경은 Node 26, TypeScript 6, Remotion 4.0.484다.
+3. dev-log 루트에서 `node _design/check.mjs --tokens <프로젝트 경로>`로 프로젝트 루트의 `product-tokens.ts`를 생성한다.
+4. 첫 장면과 최종본 렌더 전 dev-log 루트에서 `node _design/check.mjs --check-shorts <프로젝트 경로>`를 실행한다. 실패하면 수정 후 렌더한다. `--review-video`도 같은 검사를 한다. 전체 TSX의 직접 색상·장식, `src/explain/` 하위 TSX의 직접 호출·스타일 우회·공통 파일 일치를 검사한다. 폴더 밖 장면의 용도와 동적 생성 코드는 자동으로 판별하지 못하므로 검수자가 확인한다.
+5. 아래 명령은 영상 프로젝트 루트에서 실행한다. 검사 환경은 Node 26(ES 모듈), TypeScript 6, Remotion 4.0.484다.
 
 ```sh
 npx tsc --noEmit
 node src/templates/layout.test.mjs
+npx remotion render src/templates/Demo.tsx EditorialGallery gallery.mp4 --muted
 npx remotion render src/templates/Demo.tsx PairShort PairShort.mp4 --muted
 npx remotion render src/templates/Demo.tsx PairLong PairLong.mp4 --muted
 ```
 
 ## 장면에서 호출
 
-[실행 예시](Demo.tsx)는 외부 사진 없이 두 카드에 같은 배치 함수를 쓴다. 사진을 쓸 때는 `public/left.jpg`와 `public/right.jpg`를 준비하고 `src/`의 장면에서 아래처럼 호출한다. `Sequence` 안의 시각은 장면 첫 프레임을 0으로 센다.
+[실행 예시](Demo.tsx)의 갤러리는 중복·비교·변경을 3초씩 보여 준다. PairShort·PairLong은 두 대상의 배치와 카메라 이동 확인용이다. 사진을 쓸 때는 `public/left.jpg`와 `public/right.jpg`를 준비하고 `src/`의 장면에서 아래처럼 호출한다.
 
 ```tsx
 import {staticFile} from 'remotion';

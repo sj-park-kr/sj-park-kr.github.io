@@ -7,7 +7,7 @@ import {cameraAt, captionAt, cardAt, formatOf, pairAt, type Cue, type Focus, typ
 loadFonts();
 const theme = ui.light;
 
-export function Subtitles({cues}: {cues: readonly Cue[]}) {
+export function Subtitles({cues, ink = false}: {cues: readonly Cue[]; ink?: boolean}) {
   const format = formatOf(useVideoConfig());
   const box = captionAt(format, useCurrentFrame(), cues);
   const ref = useRef<HTMLDivElement>(null);
@@ -25,13 +25,13 @@ export function Subtitles({cues}: {cues: readonly Cue[]}) {
     return () => observer.disconnect();
   }, [box?.lines, box?.maxWidth]);
   if (!box) return null;
-  const short = format === 'short';
+  const white = format === 'short' && !ink;
   return <div ref={ref} style={{
     position: 'absolute', left: box.x, top: box.top, transform: 'translateX(-50%)',
     width: 'max-content', whiteSpace: 'pre', textAlign: 'center',
     fontFamily: theme.font, fontSize: box.fontSize, lineHeight: box.lineHeight + 'px', fontWeight: 700,
-    color: short ? theme.canvas : theme.text, paintOrder: 'stroke fill',
-    WebkitTextStroke: box.strokeWidth + 'px ' + (short ? theme.text : theme.canvas),
+    color: white ? theme.canvas : theme.text, paintOrder: 'stroke fill',
+    WebkitTextStroke: box.strokeWidth + 'px ' + (white ? theme.text : theme.canvas),
   }}>{box.lines.join('\n')}</div>;
 }
 
@@ -81,8 +81,8 @@ export function Chapters({items, end}: {
   </svg>;
 }
 
-export function Scene({move, children, cues, overlay}: {
-  move?: Move; children: React.ReactNode; cues?: readonly Cue[]; overlay?: React.ReactNode;
+export function Scene({move, children, cues, overlay, inkCaptions}: {
+  move?: Move; children: React.ReactNode; cues?: readonly Cue[]; overlay?: React.ReactNode; inkCaptions?: boolean;
 }) {
   const {tx, ty, scale} = cameraAt(formatOf(useVideoConfig()), useCurrentFrame(), move);
   return <AbsoluteFill style={{backgroundColor: theme.canvas, fontFamily: theme.font, overflow: 'hidden'}}>
@@ -90,6 +90,6 @@ export function Scene({move, children, cues, overlay}: {
       {children}
     </AbsoluteFill>
     {overlay}
-    {cues && <Subtitles cues={cues}/>}
+    {cues && <Subtitles cues={cues} ink={inkCaptions}/>}
   </AbsoluteFill>;
 }

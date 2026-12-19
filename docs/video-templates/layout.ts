@@ -38,6 +38,21 @@ const arrange = Easing.bezier(0.45, 0, 0.25, 1);
 const travel = Easing.bezier(0.33, 0, 0.12, 1);
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
+const kinetic = Easing.bezier(.62, 0, .17, 1);
+export function editorialAt(frame: number, enter = 5, decide = 43) {
+  if (!Number.isInteger(enter) || !Number.isInteger(decide) || enter < 0 || decide < enter + 20)
+    throw new Error('두 번째 값의 진입과 판정 사이에 최소 20프레임이 필요합니다.');
+  const t = frame - decide;
+  const move = (start: number, duration: number) => kinetic(clamp((t - start) / duration));
+  return {
+    second: kinetic(clamp((frame - enter) / 10)),
+    fold: move(-10, 12), label: 1 - move(-11, 6),
+    after: t >= 0, impact: move(-2, 5) - move(3, 9),
+    titleY: t < 0 ? -14 * move(-5, 5) : 10 * (1 - move(0, 7)),
+    reveal: move(3, 11),
+  };
+}
+
 export function cardAt(frame: number, from: number) {
   const p = clamp((frame - from) / 10);
   return {
