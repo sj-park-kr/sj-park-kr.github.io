@@ -12,7 +12,7 @@
 
 ## 파일
 
-- [favicon.png](favicon.png): 빨간 `d.` 파비콘 96px. [favicon.ico](../../favicon.ico)에도 16·32·48·96px로 반영
+- [favicon.png](favicon.png): 인스타그램 프로필의 빨간 `d.`를 96px로 줄인 파비콘. [favicon.ico](../../favicon.ico)는 16·32·48·96px 지원
 - [instagram-logo-post-tall.png](instagram-logo-post-tall.png): d 세로획을 위로 120px 늘린 게시물용 로고 (1080×1440)
 - [instagram-logo-post-stem.png](instagram-logo-post-stem.png): d의 세로획만 남긴 이미지 (획 194×800, 이미지 1080×1440)
 - [home-book.webp](home-book.webp): 홈 동화책과 다리
