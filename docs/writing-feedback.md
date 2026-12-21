@@ -30,6 +30,7 @@
 | 그림, 비교, 순서 그림, 색, 아이콘 | [05 SVG 규칙](rules/05-svg.md) |
 | 움직이는 점, 속도 | [06 애니메이션](rules/06-animation.md) |
 | "이해가 안 돼" | [13 독자가 막힌 이유](rules/13-reader-pitfalls.md#이해가-안-된다는-말을-들었을-때) |
+| 언어별 노래, Suno 입력, 전곡 뮤비와 하이라이트 | [22 IF CODE WAS HUMAN](rules/22-language-song.md) |
 | 업로드, 글 연결 | [12 유튜브 업로드](rules/12-youtube-upload.md) |
 | 인스타그램 캡션·Threads 게시 | [인스타그램과 Threads 업로드](rules/12-social-upload.md) |
 | 썸네일, 채널 그림 | [17 썸네일](rules/17-thumbnail.md) |

@@ -114,6 +114,13 @@ test('다른 세션에서 재개하면 이전 목차 대신 재검토 사유를 
   for (const file of files) assert.ok(existsSync(join(planning, file)));
 });
 
+test('본편 하이라이트 부분만 요청한 쇼츠도 단편 기획과 검수를 거친다', t => {
+  const { ok, fail, blocked } = fixture(t);
+  fail('flow', '--single', '1', '하이라이트 쇼츠 시리즈로 만들어줘');
+  ok('flow', '--single', '1', '하이라이트 부분만 쇼츠로 만들어줘.');
+  blocked();
+});
+
 test('알 수 없는 명령과 잘못된 회차는 거절한다', t => {
   const { fail } = fixture(t);
   fail('unknown');

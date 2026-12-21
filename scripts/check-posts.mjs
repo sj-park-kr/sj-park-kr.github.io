@@ -2,6 +2,7 @@
 // 사용:
 //   node scripts/check-posts.mjs                       모든 글
 //   node scripts/check-posts.mjs <글 경로> [...]        지정한 글
+//   node scripts/check-posts.mjs --song _songs/<곡>/02-song.md   안별 Suno Styles 길이
 //   node scripts/check-posts.mjs --video _motion/<슬러그> [--standalone]   영상·youtube.md (ffprobe 필요)
 //   node scripts/check-posts.mjs --self-test
 // "오류"는 규칙 위반이라 종료 코드 1, "주의"는 "25자 안팎"처럼 사람이 판단할 곳이다.
@@ -172,6 +173,20 @@ export function checkPost(path, source, { seriesIds, posts, nightFrom, now = new
   return { errors, warns };
 }
 
+// 22 곡 문서의 text 블록. 입력문 내부의 공백과 줄바꿈도 센다.
+export function songLengths(source, heading) {
+  const sections = source.split(new RegExp('^### ' + heading + '[ \\t]*$', 'm')).slice(1);
+  return sections.map(section => {
+    const body = section.match(/^\s*```text\n((?:(?!```)[\s\S])*)\n```[ \t]*(?:\n|$)/)?.[1];
+    return body?.trim() ? body.length : 0;
+  });
+}
+
+export function checkSong(source) {
+  const lengths = songLengths(source, 'Styles');
+  return { lengths, ok: lengths.length > 0 && lengths.every(n => n > 0 && n <= 1000) };
+}
+
 // 12 영상 규격과 업로드 문안
 export function checkVideo({ info, markdown, postUrl, longForm = false }) {
   const errors = [];
@@ -291,12 +306,24 @@ function selfTest() {
   if (badVideo.length !== 10) failures.push(`잘못된 영상 검사 수가 다름: ${badVideo.length}`);
   if (thumbnailError(Buffer.alloc(1024))) failures.push('정상 크기 썸네일이 걸림');
   if (!thumbnailError(Buffer.alloc(2 * 1024 * 1024))) failures.push('못 잡음: 2MB 이상 썸네일');
+  const style = n => '### Styles\n\n```text\nA \n' + 'B'.repeat(n - 3) + '\n```\n';
+  if (!checkSong(style(1000)).ok || checkSong(style(999) + style(1001)).ok || checkSong('### Exclude Styles').ok
+    || checkSong('### Styles\n### Lyrics\n```text\n가사\n```').ok
+    || checkSong('### Styles\n```text\n```\n### Lyrics\n```text\n가사\n```').ok)
+    failures.push('Suno Styles 누락 또는 1,000자 경계 검사 실패');
   console.log(failures.length ? `self-test 실패:\n${failures.join('\n')}` : 'self-test 통과');
   return failures.length ? 1 : 0;
 }
 
 function main(args) {
   if (args.includes('--self-test')) return selfTest();
+  if (args[0] === '--song') {
+    if (!args[1]) { console.error('곡 문서를 지정하세요: --song _songs/<곡>/02-song.md'); return 2; }
+    const { lengths, ok } = checkSong(read(args[1]));
+    lengths.forEach((n, i) => console.log(`Styles ${i + 1}: ${n}/1000자`));
+    if (!ok) console.error('각 ### Styles 바로 아래에 1~1000자의 text 코드블록이 필요합니다.');
+    return ok ? 0 : 1;
+  }
   const postFiles = readdirSync(join(root, '_posts'), { recursive: true }).filter(f => f.endsWith('.md') && basename(f) !== 'index.md').map(f => join(root, '_posts', f));
   const posts = postFiles.map(f => basename(f));
 
@@ -352,4 +379,6 @@ function main(args) {
   return errorCount ? 1 : 0;
 }
 
-process.exitCode = main(process.argv.slice(2));
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  process.exitCode = main(process.argv.slice(2));
+}

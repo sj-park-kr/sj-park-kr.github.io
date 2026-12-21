@@ -117,7 +117,7 @@ function main(slug, action, ...args) {
     const [series, number, single] = args;
     assert(!existsSync(path), '기획이 이미 있습니다. status로 확인하세요');
     assert(series?.trim() && /^[1-9]\d*$/.test(number), '시리즈명과 회차가 필요합니다');
-    if (series === '--single') assert(number === '1' && /단편|단독|한 편만|한편만|1편만/.test(single || ''), '단편을 명시한 사용자 요청 원문 필요');
+    if (series === '--single') assert(number === '1' && /단편|단독|한 편만|한편만|1편만|하이라이트\s*부분만\s*쇼츠로/.test(single || ''), '단편을 명시한 사용자 요청 원문 필요');
     else assert(args.length === 2, '시리즈명과 회차만 지정하세요');
     return save({series, episode:Number(number), single, stage:1}, single || series + ' · ' + number + '편');
   }

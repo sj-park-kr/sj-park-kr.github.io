@@ -1,0 +1,138 @@
+// node --test scripts/language-song.test.mjs
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+
+const steps = ['01-concept','02-song','03-audio','04-video','05-review','06-release'];
+const hash = text => createHash('sha256').update(text).digest('hex');
+const block = (key, text) => '### ' + key + '\n\n```text\n' + text + '\n```\n';
+const draft = '### Title\nRust\n' + block('Lyrics','너와 나') + block('Styles','rock') + block('Exclude Styles','jazz');
+const audio = '_motion/rust/final.mp3';
+const video = '_motion/rust/final.mp4';
+
+function fixture(t) {
+  const cwd = mkdtempSync(join(tmpdir(), 'song-'));
+  t.after(() => rmSync(cwd, { recursive:true, force:true }));
+  const put = (path, text) => writeFileSync(join(cwd, path), text);
+  const dir = '_songs/rust/';
+  const doc = (n, text) => put(dir + steps[n-1] + '.md', text);
+  for (const path of ['scripts', '_songs', '_motion/rust', 'docs/rules/language-song']) mkdirSync(join(cwd, path), {recursive:true});
+  for (const file of ['language-song','check-posts','check-thumbnail','shorts-plan']) {
+    cpSync(new URL(file + '.mjs', import.meta.url), join(cwd, 'scripts', file + '.mjs'));
+  }
+  for (const key of steps) put('docs/rules/language-song/' + key + '.md', key);
+  put('_songs/index.md', '# 곡 목록\n');
+  const run = (pass, action, ...args) => {
+    const r = spawnSync(process.execPath, ['scripts/language-song.mjs', action, 'rust', ...args], {cwd,encoding:'utf8'});
+    assert.equal(r.status, pass ? 0 : 1, [action,...args,r.stderr,r.stdout].join(' '));
+    return pass ? r.stdout : r.stderr;
+  };
+  const ok = run.bind(null, true);
+  const fail = run.bind(null, false);
+  const state = () => JSON.parse(readFileSync(join(cwd,dir,'language-song.json'),'utf8'));
+  function start() {
+    assert.match(ok('flow','숨은 의도'), /01-concept/);
+    doc(1, '콘셉트');
+    ok('handoff','01','A');
+    doc(2,draft);
+  }
+  function render() {
+    start();
+    ok('handoff','02','B');
+    ok('resume','03','다운로드 음원');
+    put(audio,'audio');
+    doc(3,hash('audio'));
+    ok('handoff','03','C',audio);
+    ok('resume','04','뮤비');
+    put(video,'video');
+    doc(4,'제작자 메모');
+    fail('handoff','04','D',video);
+    ok('approve','04','이 장면으로 제작');
+    ok('handoff','04','D',video);
+    doc(5,hash('video') + '\n판정: 통과');
+  }
+  return {ok,fail,doc,start,render,state,put};
+}
+
+test('시작·재개, 순서와 세션 중복, 안별 가사·Styles·제외 항목', t => {
+  const {start,ok,fail,doc,put} = fixture(t);
+  start();
+  assert.match(ok('flow'), /02-song/);
+  fail('flow','다른 요청');
+  fail('handoff','03','C',audio);
+  fail('handoff','02','A');
+  for (const bad of [draft.replace('rock','A'.repeat(1001)), draft.replace('너와 나',' '), draft.replace('Exclude Styles','제외')]) {
+    doc(2, draft + bad);
+    fail('handoff','02','B');
+  }
+  doc(2,draft.replace('rock','a'.repeat(1000)));
+  ok('handoff','02','B');
+  assert.match(ok('resume'),/요청 대기/);
+  fail('handoff','03','C',audio);
+  ok('resume','03','선택');
+  doc(3,hash('audio'));
+  fail('handoff','03','C','_motion/../final.mp3');
+  fail('handoff','03','C',audio);
+  put(audio,'audio');
+  doc(3,hash('old'));
+  fail('handoff','03','C',audio);
+  doc(1,'변경');
+  assert.match(fail('status'),/reopen rust 01/);
+  fail('reopen','02','기획부터 변경');
+  ok('reopen','01','콘셉트 수정');
+  assert.match(ok('resume'),/콘셉트 수정/);
+});
+
+test('독립 검수에는 MP4만 넘기고 게시 승인은 제작 승인과 구분', t => {
+  const {render,ok,fail,doc,state} = fixture(t);
+  render();
+  const brief = ok('resume');
+  assert.match(brief,/final.mp4/);
+  assert.doesNotMatch(brief,/숨은 의도|04-video|제작자|03-audio|뮤비/);
+  fail('handoff','05','D','pass');
+  ok('handoff','05','E','pass');
+  fail('handoff','06','F','prepare');
+  ok('resume','06','표지');
+  doc(6,'표지 완료');
+  fail('run','06',process.execPath,'-e','process.exit(0)');
+  fail('handoff','06','F','publish');
+  ok('handoff','06','F','prepare');
+  assert.match(ok('status'),/6\/6/);
+  ok('reopen','06','예약 요청');
+  ok('resume','06','예약');
+  ok('approve','06','내일 7시 올려줘');
+  fail('run','06',process.execPath,'-e','process.exit(1)');
+  ok('run','06',process.execPath,'-e','process.exit(0)');
+  doc(6,'예약 확인');
+  ok('handoff','06','G','publish');
+  assert.equal(state().history[0].previous[0].text,'표지 완료');
+  assert.match(ok('flow'),/6\/6/);
+});
+
+test('반려 후 04 재진입, 검수본·원음 변경 및 재검 차단', t => {
+  const {render,ok,fail,doc,state,put} = fixture(t);
+  render();
+  doc(5,hash('other') + '\n판정: 통과');
+  fail('handoff','05','E','pass');
+  doc(5,hash('video') + '\n판정: 반려');
+  fail('handoff','05','E','pass');
+  ok('handoff','05','E','reject');
+  assert.match(ok('status'),/다음 단계 04/);
+  assert.equal(state().history[0].previous.length,2);
+  ok('resume','04','수정');
+  fail('handoff','04','F',video);
+  ok('approve','04','수정 승인');
+  fail('handoff','04','D',video);
+  ok('handoff','04','F',video);
+  doc(5,hash('video') + '\n판정: 통과');
+  fail('handoff','05','E','pass');
+  ok('handoff','05','G','pass');
+  put(video,'changed');
+  assert.match(fail('resume','06','표지'),/reopen rust 04/);
+  put(audio,'changed');
+  assert.match(fail('status'),/reopen rust 03/);
+});

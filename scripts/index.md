@@ -8,8 +8,9 @@
 
 ## 검사
 
-- [check-posts.mjs](check-posts.mjs): 글·영상 규칙 검사
+- [check-posts.mjs](check-posts.mjs): 글·영상 규칙 검사. `--song _songs/<곡>/02-song.md`로 [Suno Styles 길이](../docs/rules/language-song/02-song.md)를 안별로 검사한다.
 - [shorts-plan.mjs](shorts-plan.mjs) · [회귀 테스트](shorts-plan.test.mjs) · [쇼츠 기획 실행 순서](../docs/rules/02-series-files.md#쇼츠-기획-실행)
+- [language-song.mjs](language-song.mjs) · [회귀 테스트](language-song.test.mjs) · [언어별 노래 6단계 실행과 인계](../docs/rules/22-language-song.md#실행과-인계). `node scripts/language-song.mjs flow <곡> "요청 원문"`으로 시작한다. 기존 곡은 `status <곡>`으로 확인한다.
 - [check-diagrams.mjs](check-diagrams.mjs): 글 그림의 선·글자 배치 검사
 - [check-thumbnail.mjs](check-thumbnail.mjs): 썸네일 용량 검사
 - [check-thumbnail-center.py](check-thumbnail-center.py): 썸네일 제목 가운데 정렬 검사
