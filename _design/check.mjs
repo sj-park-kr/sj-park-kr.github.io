@@ -123,6 +123,11 @@ if(mode==='--install') {
   checkShorts(args[0]);
 } else if(forVideo) {
   const [movie,dir,reviewer]=args;
+  const folder = dirname(resolve(movie));
+  if (dirname(folder) === resolve('_motion') && !basename(folder).endsWith('-long')) {
+    const {requirePlan} = await import('../scripts/shorts-plan.mjs');
+    requirePlan(folder);
+  }
   if(mode==='--review-video') {
     assert(reviewer,'쇼츠 검수자·장면 기록 필요');
     checkShorts(dir);

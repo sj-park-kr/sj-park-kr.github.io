@@ -4,6 +4,15 @@
 
 공통 템플릿은 [MintScene.tsx](MintScene.tsx)와 [illustration.ts](illustration.ts) 두 파일이다. Remotion 4 프로젝트의 `src/templates/`에 복사한다. [설치와 검사](#설치와-검사) 2~4단계에 따라 글꼴과 토큰을 준비하고 부모에서 `ui.light.font`를 적용한다.
 
+### 공통 컴포넌트 목록
+
+기본 두 파일과 필요한 소품 파일만 같은 폴더에 둔다. [설계·재사용·검수·등록 순서](../rules/18-shorts-screen.md#예시-일러스트)를 따른다.
+
+- 인물·이동 [MintScene.tsx](MintScene.tsx) — 사람 `<Person step={step}/>`, 물건 이동 `<Transfer from={[0,0]} to={[100,0]} progress={t}><Oil/></Transfer>`
+- 창고 [Warehouse.tsx](Warehouse.tsx) — 작업자 `<Picker step={step}/>`, 선반·상자 `<Rack><Carton/></Rack>`, 통로 `<Route y={800}/>`, 거리 `<Distance name="식용유" meters={8}/>`
+- 식용유·소금 [Warehouse.tsx](Warehouse.tsx) — `<Oil/>`, `<Salt/>`
+- 김·라면·참치캔·과자·생수 [Foods.tsx](Foods.tsx) — `<Food kind="라면"/>`의 kind에 앞 네 이름 중 하나를 넣는다. 생수는 `<WaterBottle/>`을 쓴다.
+
 ### 새 장면 만들기
 
 - [그림체 기준](../rules/18-shorts-screen.md#예시-일러스트)에 맞춰 장소를 알려 줄 소품, 움직일 대상, 결과 표시를 고른다. 새 소품은 중심을 (0, 0)에 놓은 SVG 그룹으로 만든다. 큰 실루엣을 먼저 그리고 같은 계열의 어두운 면과 밝은 면으로 부피를 준다. 글자는 그림과 분리한다.

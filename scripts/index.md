@@ -1,0 +1,30 @@
+# scripts: 검사·생성·업로드 스크립트
+
+사용법은 각 파일 첫 주석에 있다.
+
+## 하위 폴더
+
+- [shorts-style/](shorts-style/index.md): 쇼츠 렌더러
+
+## 검사
+
+- [check-posts.mjs](check-posts.mjs): 글·영상 규칙 검사
+- [shorts-plan.mjs](shorts-plan.mjs) · [회귀 테스트](shorts-plan.test.mjs) · [쇼츠 기획 실행 순서](../docs/rules/02-series-files.md#쇼츠-기획-실행)
+- [check-diagrams.mjs](check-diagrams.mjs): 글 그림의 선·글자 배치 검사
+- [check-thumbnail.mjs](check-thumbnail.mjs): 썸네일 용량 검사
+- [check-thumbnail-center.py](check-thumbnail-center.py): 썸네일 제목 가운데 정렬 검사
+
+## 생성
+
+- [gemini-image.mjs](gemini-image.mjs): Gemini API 이미지 생성 (유료)
+- [series-logo.mjs](series-logo.mjs): 시리즈 로고를 PNG로 추출
+
+## 게시
+
+- [instagram-upload.mjs](instagram-upload.mjs): Orca의 `@dev.byte.kr` 탭에서 `_motion/<슬러그>`의 MP4·커버·`youtube.md` 문안으로 릴스 준비. `--threads`는 같은 영상의 Threads 게시물도 준비한다. 공개는 `--publish`, AI 표시는 `--ai-label`, 해시태그 교체는 `"--hashtags=#클로드 #클로드사용법"`. 공개 시도는 `instagram-upload.json`에 기록.
+- [threads-upload.mjs](threads-upload.mjs): Threads의 `@dev.byte.kr` 프로필 탭에서 MP4와 `youtube.md`로 게시물 준비. 기본 주제는 첫 해시태그이며 `"--topic=클로드"`로 바꿀 수 있다. 공개는 `--publish`, AI 표시는 `--ai-label`. 공개 시도는 `threads-upload.json`에 기록.
+- [social-upload.mjs](social-upload.mjs): Instagram·Threads의 영상 폴더 검사와 Orca 호출 공통 코드.
+- [youtube-upload.mjs](youtube-upload.mjs): 유튜브 업로드·예약·글 연결
+- [youtube-analytics.mjs](youtube-analytics.mjs): 채널·영상별 실적과 일별 유입 조회. `node scripts/youtube-analytics.mjs YYYY-MM-DD YYYY-MM-DD` (미국 태평양 시간)
+- [publish-slot.mjs](publish-slot.mjs): 쇼츠 예약 시각 계산
+- [gscRequestIndex.js](gscRequestIndex.js): Search Console 색인 생성 요청
