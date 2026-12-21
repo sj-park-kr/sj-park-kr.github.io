@@ -21,9 +21,9 @@ function fixture(t) {
   const dir = '_songs/rust/';
   const doc = (n, text) => put(dir + steps[n-1] + '.md', text);
   for (const path of ['scripts', '_songs', '_motion/rust', 'docs/rules/language-song']) mkdirSync(join(cwd, path), {recursive:true});
-  for (const file of ['language-song','check-posts','check-thumbnail','shorts-plan']) {
-    cpSync(new URL(file + '.mjs', import.meta.url), join(cwd, 'scripts', file + '.mjs'));
-  }
+  cpSync(new URL('./language-song.mjs', import.meta.url), join(cwd, 'scripts/language-song.mjs'));
+  // 곡 폴더만 격리하고 공용 검사기는 실제 의존성과 함께 불러온다.
+  put('scripts/check-posts.mjs', `export * from ${JSON.stringify(new URL('./check-posts.mjs', import.meta.url).href)};`);
   for (const key of steps) put('docs/rules/language-song/' + key + '.md', key);
   put('_songs/index.md', '# 곡 목록\n');
   const run = (pass, action, ...args) => {
