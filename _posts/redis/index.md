@@ -5,7 +5,7 @@
 ## 파일
 
 - [2026-11-16-data-types.md](2026-11-16-data-types.md): Redis 값에는 왜 모양이 있을까? 책상 위 정리 도구로 이해하는 Redis 자료형
-- [2026-11-16-why-cache.md](2026-11-16-why-cache.md): 캐시는 왜 필요할까? 도서관 책상으로 이해하는 Redis
+- [2026-11-16-why-cache.md](2026-11-16-why-cache.md): 캐시란? Redis는 왜 빠를까? 도서관 책상으로 이해하기
 - [2026-11-25-redis-persistence.md](2026-11-25-redis-persistence.md): Redis는 재시작 뒤 어디까지 기억할까? 도서관 책상으로 보는 RDB와 AOF
 - [2026-11-29-redis-cluster.md](2026-11-29-redis-cluster.md): Redis 값이 한 대에 안 담기면? 번호 서랍으로 보는 Redis Cluster
 - [2026-11-29-redis-replication.md](2026-11-29-redis-replication.md): Redis 서버가 멈추면 어떻게 될까? 복사 책상으로 보는 복제와 Sentinel

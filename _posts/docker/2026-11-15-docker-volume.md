@@ -53,7 +53,7 @@ youtube: 8XFdJ9sP7Es
 <li>남은 음식(주문 기록)을 조리대(컨테이너)에만 뒀어요</li>
 <li>조리대를 지우면 그 위의 주문 기록도 사라져요</li>
 </ol>
-<p class="more">참고: <a href="https://docs.docker.com/engine/storage/">Docker 저장소 개요</a></p>
+<p class="more">조리대(컨테이너)가 무엇인지는 <a href="{{ '/2026/11/15/why-container/' | relative_url }}">1편</a>에서 봐요 · 참고: <a href="https://docs.docker.com/engine/storage/">Docker 저장소 개요</a></p>
 </section>
 
 <section class="slide">

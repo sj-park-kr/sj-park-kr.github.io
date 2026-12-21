@@ -120,7 +120,7 @@ youtube: UhtCNIOQ1Jw
 <li>조수(예: Claude Code)는 이름과 소개부터 봐요</li>
 <li>부탁이 소개와 맞으면 전체를 읽어요</li>
 </ol>
-<p class="more">설치는 <a href="https://hyperframes.heygen.com/quickstart">HyperFrames 공식 시작 안내</a> · 참고: <a href="https://agentskills.io">Agent Skills 형식</a></p>
+<p class="more">설치는 <a href="https://hyperframes.heygen.com/quickstart">HyperFrames 공식 시작 안내</a> · 참고: <a href="https://agentskills.io">Agent Skills 형식</a> · 다른 스킬은 <a href="{{ '/2026/12/10/graphify/' | relative_url }}">3편 Graphify</a>에서 봐요</p>
 </section>
 
 <section class="slide">

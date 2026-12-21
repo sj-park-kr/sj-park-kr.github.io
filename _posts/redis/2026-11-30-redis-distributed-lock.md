@@ -243,7 +243,7 @@ youtube: mwa6IV7naFM
 <li>Redis는 확인과 삭제를 한 번에 이어서 해요</li>
 <li>Redis 8.4부터는 DELEX 명령으로 할 수 있어요</li>
 </ol>
-<p class="more"><code>DELEX lock:mail IFEQ x7k2</code> · 8.4 전에는 Lua 스크립트(Redis 안에서 도는 짧은 코드)를 써요 · 참고: <a href="https://redis.io/docs/latest/commands/delex/">DELEX</a> · <a href="https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/">분산 락</a></p>
+<p class="more"><code>DELEX lock:mail IFEQ x7k2</code> · 8.4 전에는 <a href="{{ '/2026/11/30/redis-transaction-lua-pipeline/' | relative_url }}">Lua 스크립트</a>(Redis 안에서 도는 짧은 코드)를 써요 · 참고: <a href="https://redis.io/docs/latest/commands/delex/">DELEX</a> · <a href="https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/">분산 락</a></p>
 </section>
 </div>
 

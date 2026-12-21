@@ -113,7 +113,7 @@ youtube: DdN-0ZGBhII
 <li>밀키트 상자(이미지)는 지시서(Dockerfile)대로 채워요</li>
 <li>트레이(레이어)를 포개면 앱이 읽을 파일이 모두 모여요</li>
 </ol>
-<p class="more">참고: <a href="https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/">Docker의 이미지 레이어</a></p>
+<p class="more">포장 지시서(Dockerfile)가 무엇인지는 <a href="{{ '/2026/11/15/why-container/' | relative_url }}">1편</a>에서 봐요 · 참고: <a href="https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/">Docker의 이미지 레이어</a></p>
 </section>
 
 <div class="slide-with-question">
