@@ -43,6 +43,7 @@
 - [설정](../_includes/product-setting.html) 예시 `{% include product-setting.html label="저장 공간" value="7GB / 10GB" percent=70 %}`. 표시값에 맞게 진행률을 정한다.
 - [프로필](../_includes/product-profile.html)은 두 사람을 나란히 놓는 `.td-pair` 안에 두 번 호출한다. 이름·상세·상태와 사진 경로를 교체한다. 현재 사진 형식은 2×2 시트의 윗줄 두 장이다.
 - [도시 지도](../_includes/product-map.html)는 400 너비 SVG의 product-art 그룹 안에서 `{% include product-map.html id="search" x=183 y=125 radius=99 %}`로 부른다. id는 그림마다 다르게 준다. 마커는 데이터 위치에 따로 올린다.
+- 시리즈에서 반복되는 소품(예: Kafka의 상자·작업자·건물)은 직접 그린 SVG 심벌로 `_includes/<시리즈>-art.html`에 한 번 두고 스프라이트 `defs` 안에서 include한다. 색 클래스는 `product.css`에 조상 선택자 없이 정의한다(`use` 안쪽에는 조상 선택자가 닿지 않는다). 예: [kafka-art.html](../_includes/kafka-art.html).
 - 일반 SVG는 product-art 안에서 surface, highlight, selected, white를 쓴다. 틴더 전용 td-art 클래스는 기존 그림 호환용이다. 중간 계산과 마지막 비교에도 같은 배경·획·여백을 유지한다.
 
 ## 쇼츠·롱폼

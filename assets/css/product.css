@@ -24,6 +24,18 @@
   --ui-boundary: light-dark(#495769, #dfe5eb);
   --ui-grid: light-dark(#67778b55, #ffffff55);
   --ui-pin: #ff475f;
+  --ui-kafka: #c2410c;
+  --ui-kafkaSoft: light-dark(#ffe4d1, #5a2a10);
+  --ui-cardboard: light-dark(#d9a468, #a46c36);
+  --ui-cardboardSide: light-dark(#b97f42, #7a4f25);
+  --ui-tape: light-dark(#f2d3a2, #c99a5a);
+  --ui-paper: light-dark(#ffffff, #2a2b30);
+  --ui-receipt: light-dark(#ffffff, #ebe6da);
+  --ui-wall: light-dark(#ebe4d8, #4a4f59);
+  --ui-roof: light-dark(#4b5563, #687080);
+  --ui-door: light-dark(#cdd3db, #2c3037);
+  --ui-metal: light-dark(#7d8999, #5f6a7a);
+  --ui-skin: light-dark(#e9c29f, #c99b75);
   --ui-radius: 12px;
   --ui-font: "Noto Sans KR", sans-serif;
   --ui-space: 16px;
@@ -102,3 +114,20 @@ body.design-night .product-ui .slide-group .slide svg.dg {
 .product-art text.white { fill: white; }
 .td-art .pin-body { fill: var(--ui-pin); }
 .td-art .pin-core { fill: white; }
+/* Kafka 시리즈: 택배 물류센터 소품. 심벌은 _includes/kafka-art.html. use 안쪽에도 먹도록 조상 없이 쓴다 */
+.kafka-art .product-art .selected { fill: var(--ui-kafka); }
+.kafka-art .product-art .highlight { fill: var(--ui-kafkaSoft); }
+.kf-box { fill: var(--ui-cardboard); }
+.kf-side { fill: var(--ui-cardboardSide); }
+.kf-tape { fill: var(--ui-tape); }
+.kf-paper { fill: var(--ui-paper); }
+.kf-receipt { fill: var(--ui-receipt); }
+.kf-wall { fill: var(--ui-wall); }
+.kf-roof { fill: var(--ui-roof); }
+.kf-door { fill: var(--ui-door); }
+.kf-metal { fill: var(--ui-metal); }
+.kf-skin { fill: var(--ui-skin); }
+.kf-orange { fill: var(--ui-kafka); }
+.kf-led { fill: var(--ui-positive); }
+.kf-slat { fill: none; stroke: var(--ui-metal); stroke-width: 1.2; stroke-linecap: round; }
+.kf-check { fill: none; stroke: var(--ui-kafka); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
