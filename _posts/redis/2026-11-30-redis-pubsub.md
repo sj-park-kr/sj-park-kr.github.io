@@ -1,5 +1,7 @@
 ---
 layout: post
+design: night
+product_ui: true
 title: "서버가 두 대면 채팅이 왜 안 갈까? 안내 방송으로 보는 Redis Pub/Sub"
 description: "Redis Pub/Sub이 무엇이고 왜 필요한지, 웹소켓 채팅 서버 여러 대를 잇는 흐름, 메시지가 저장되지 않아 사라지는 경우, Redis Streams와 다른 점, 언제 쓰고 무엇을 조심하는지를 그림으로 설명합니다."
 date: 2026-11-30 21:00:00 +0900
@@ -13,12 +15,11 @@ youtube: iOCYm_ey7GQ
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
-<!-- 아이콘 원본: https://cdn.jsdelivr.net/npm/lucide-static@1.25.0/icons/ (ISC). 라이선스: assets/icons/LICENSE-lucide.txt. i-desk=lamp-desk, i-stack=library-big, i-phone=smartphone, i-outage=zap-off -->
-<symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
-<symbol id="i-desk" viewBox="0 0 24 24"><path d="M10.293 2.293a1 1 0 0 1 1.414 0l2.5 2.5 5.994 1.227a1 1 0 0 1 .506 1.687l-7 7a1 1 0 0 1-1.687-.506l-1.227-5.994-2.5-2.5a1 1 0 0 1 0-1.414z"/><path d="m14.207 4.793-3.414 3.414"/><path d="M3 20a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="m9.086 6.5-4.793 4.793a1 1 0 0 0-.18 1.17L7 18"/></symbol>
-<symbol id="i-stack" viewBox="0 0 24 24"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></symbol>
-<symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
-<symbol id="i-outage" viewBox="0 0 24 24"><path d="M10.513 4.856 13.12 2.17a.5.5 0 0 1 .86.46l-1.377 4.317"/><path d="M15.656 10H20a1 1 0 0 1 .78 1.63l-1.72 1.773"/><path d="M16.273 16.273 10.88 21.83a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14H4a1 1 0 0 1-.78-1.63l4.507-4.643"/><path d="m2 2 20 20"/></symbol>
+{% include redis-art.html %}
+<marker id="ps-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker>
+<symbol id="ps-bubble" viewBox="0 0 110 42" preserveAspectRatio="none">
+<path class="rd-red" d="M14 0H96Q110 0 110 14V22Q110 36 96 36H25L12 42V36Q0 35 0 22V14Q0 0 14 0Z"/>
+</symbol>
 </defs>
 </svg>
 
@@ -26,27 +27,32 @@ youtube: iOCYm_ey7GQ
 <h2 class="slide-group-title">문제: 소식이 옆 서버에 못 가요</h2>
 
 <section class="slide">
-<h3>서버가 두 대면 채팅이 옆 서버에 못 가요</h3>
-<svg class="dg" viewBox="0 0 400 290" role="img" aria-label="민지의 화면은 채팅 서버인 앱 A에, 준호의 화면은 다른 채팅 서버인 앱 B에 웹소켓으로 연결돼 있다. 민지가 보낸 안녕은 앱 A까지 가지만 앱 A에서 앱 B로 가는 길이 없어 중간에서 끊기고 준호는 받지 못한다. 이름은 설명용 예시다">
-<defs><marker id="ps1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<h3>서버끼리 전할 길이 없으면 채팅이 안 가요</h3>
+<svg class="dg" viewBox="0 0 400 290" role="img" aria-label="민지는 방1에 1번 안녕을 보냈어요. 앱 A에서 앱 B로 전할 길이 없어 준호 화면은 비어 있어요. 이름과 번호는 예시예요.">
+<g class="product-art">
 <rect class="line" x="4" y="4" width="392" height="282" rx="12"/>
-<path class="line" d="M80,98 L80,172" marker-end="url(#ps1)"/>
-<text class="chip" x="92" y="136" style="text-anchor:start">“안녕”</text>
-<path class="line" d="M320,98 L320,176"/>
-<text class="chip" x="308" y="136" style="text-anchor:end">웹소켓 연결</text>
-<path class="line dash" d="M112,208 L184,208"/>
-<path class="line" d="M192,200 L208,216 M208,200 L192,216"/>
-<circle class="box" cx="80" cy="50" r="24"/><use class="ic" href="#i-phone" x="64" y="34" width="32" height="32"/>
-<circle class="box" cx="320" cy="50" r="24"/><use class="ic" href="#i-phone" x="304" y="34" width="32" height="32"/>
-<text class="chip" x="80" y="86">민지 화면</text><text class="chip" x="320" y="86">준호 화면</text>
-<circle class="box" cx="80" cy="208" r="30"/><use class="ic" href="#i-user" x="60" y="188" width="40" height="40"/>
-<circle class="box" cx="320" cy="208" r="30"/><use class="ic" href="#i-user" x="300" y="188" width="40" height="40"/>
-<text class="big" x="80" y="256">앱 A</text><text class="small" x="80" y="274">채팅 서버</text>
-<text class="big" x="320" y="256">앱 B</text><text class="small" x="320" y="274">채팅 서버</text>
-<text class="alert" x="200" y="182">못 넘어가요</text>
+<text class="big" x="86" y="30">민지 · 방1</text>
+<text class="big" x="314" y="30">준호 · 방1</text>
+<use href="#ps-bubble" x="31" y="58" width="110" height="42"/>
+<text class="big white" x="86" y="76">1번 안녕</text>
+<rect class="line dash" x="259" y="58" width="110" height="36" rx="12"/>
+<text class="chip" x="314" y="76">새 채팅 없음</text>
+<path class="line" d="M86,106 L86,174" marker-end="url(#ps-arrow)"/>
+<path class="line" d="M314,106 L314,174"/>
+<text class="chip" x="126" y="140">웹소켓</text>
+<text class="chip" x="274" y="140">웹소켓</text>
+<use href="#rd-server" x="56" y="180" width="60" height="60"/>
+<text class="big" x="86" y="257">앱 A</text>
+<use href="#rd-server" x="284" y="180" width="60" height="60"/>
+<text class="big" x="314" y="257">앱 B</text>
+<path class="line dash" d="M122,209 L188,209"/>
+<use href="#rd-stop" x="186" y="195" width="28" height="28"/>
+<text class="chip" x="200" y="183">1번</text>
+<text class="alert" x="200" y="239">전달 실패</text>
+</g>
 </svg>
 <ol class="steps">
-<li>웹소켓 연결은 서버 한 대와 이어져요</li>
+<li>각 채팅 화면은 서버 한 대와 웹소켓으로 연결돼요</li>
 <li>앱 A에는 준호에게 가는 연결이 없어요</li>
 </ol>
 <p class="more">화면과 서버를 잇는 웹소켓은 <a href="{{ '/2026/11/23/websocket/' | relative_url }}">네트워크 6편</a>에서 봐요</p>
@@ -54,27 +60,27 @@ youtube: iOCYm_ey7GQ
 
 <section class="slide">
 <h3>서버끼리 직접 알리면 관리할 선이 늘어요</h3>
-<svg class="dg" viewBox="0 0 400 380" role="img" aria-label="위아래 비교 그림. 위는 채팅 서버가 두 대라 서버끼리 잇는 선이 하나다. 아래는 서버가 네 대라 모든 서버를 서로 이으면 선이 여섯 개가 된다">
-<rect class="line" x="4" y="4" width="392" height="128" rx="12"/>
-<text class="label center" x="200" y="28">서버 2대: 선 1개</text>
-<path class="line" d="M108,80 L292,80"/>
-<circle class="box" cx="80" cy="80" r="24"/><use class="ic" href="#i-user" x="64" y="64" width="32" height="32"/>
-<circle class="box" cx="320" cy="80" r="24"/><use class="ic" href="#i-user" x="304" y="64" width="32" height="32"/>
-<text class="chip" x="80" y="118">앱 A</text><text class="chip" x="320" y="118">앱 B</text>
-<rect class="line" x="4" y="142" width="392" height="234" rx="12"/>
-<text class="label center" x="200" y="166">서버 4대: 선 6개</text>
-<path class="line" d="M108,206 L292,206"/>
-<path class="line" d="M108,314 L292,314"/>
-<path class="line" d="M80,234 L80,286"/>
-<path class="line" d="M320,234 L320,286"/>
-<path class="line" d="M102,224 L298,296"/>
-<path class="line" d="M298,224 L102,296"/>
-<circle class="box" cx="80" cy="206" r="24"/><use class="ic" href="#i-user" x="64" y="190" width="32" height="32"/>
-<circle class="box" cx="320" cy="206" r="24"/><use class="ic" href="#i-user" x="304" y="190" width="32" height="32"/>
-<circle class="new" cx="80" cy="314" r="24"/><use class="ic" href="#i-user" x="64" y="298" width="32" height="32"/>
-<circle class="new" cx="320" cy="314" r="24"/><use class="ic" href="#i-user" x="304" y="298" width="32" height="32"/>
-<text class="chip" x="40" y="206">앱 A</text><text class="chip" x="360" y="206">앱 B</text>
-<text class="chip" x="80" y="356">앱 C</text><text class="chip" x="320" y="356">앱 D</text>
+<svg class="dg" viewBox="0 0 400 380" role="img" aria-label="서버 두 대를 직접 이으면 선이 하나예요. 네 대를 모두 이으면 여섯 개예요.">
+<g class="product-art">
+<rect class="line" x="4" y="4" width="392" height="372" rx="12"/>
+<text class="big" x="200" y="26">서버 2대 · 연결 1개</text>
+<use href="#rd-server" x="58" y="45" width="44" height="44"/>
+<text class="big" x="80" y="106">앱 A</text>
+<use href="#rd-server" x="298" y="45" width="44" height="44"/>
+<text class="big" x="320" y="106">앱 B</text>
+<path class="line" d="M106,67 L294,67"/>
+<path class="rule" d="M12,135 L388,135"/>
+<text class="big" x="200" y="163">서버 4대 · 연결 6개</text>
+<use href="#rd-server" x="58" y="184" width="44" height="44"/>
+<text class="big" x="80" y="245">앱 A</text>
+<use href="#rd-server" x="58" y="297" width="44" height="44"/>
+<text class="big" x="80" y="358">앱 C</text>
+<use href="#rd-server" x="298" y="184" width="44" height="44"/>
+<text class="big" x="320" y="245">앱 B</text>
+<use href="#rd-server" x="298" y="297" width="44" height="44"/>
+<text class="big" x="320" y="358">앱 D</text>
+<path class="line" d="M106,206 L294,206 M106,319 L294,319 M80,260 L80,294 M320,260 L320,294 M106,217 L294,308 M106,308 L294,217"/>
+</g>
 </svg>
 <ol class="steps">
 <li>앱은 다른 앱의 주소를 모두 알아야 해요</li>
@@ -88,22 +94,29 @@ youtube: iOCYm_ey7GQ
 
 <section class="slide">
 <h3>Pub/Sub은 책상의 안내 방송이에요</h3>
-<svg class="dg" viewBox="0 0 400 300" role="img" aria-label="알리는 쪽인 앱 A가 공용 책상 Redis의 방1 채널에 안녕을 보내면, 방1을 구독해 둔 앱 B와 앱 C에 Redis가 같은 안녕을 보낸다. 채널 이름은 설명용 예시다">
-<defs><marker id="ps3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="4" y="4" width="392" height="292" rx="12"/>
-<path class="line" d="M92,140 L154,140" marker-end="url(#ps3)"/>
-<text class="chip" x="123" y="122">“안녕”</text>
-<path class="line" d="M240,118 L308,76" marker-end="url(#ps3)"/>
-<path class="line" d="M240,162 L308,206" marker-end="url(#ps3)"/>
-<text class="chip" x="290" y="140">같은 “안녕”</text>
-<circle class="box" cx="58" cy="140" r="30"/><use class="ic" href="#i-user" x="38" y="120" width="40" height="40"/>
-<text class="big" x="58" y="196">앱 A</text><text class="small" x="58" y="216">발행</text>
-<circle class="kafka" cx="200" cy="140" r="44"/><use class="ic" href="#i-desk" x="174" y="114" width="52" height="52"/>
-<text class="big" x="200" y="210">공용 책상</text><text class="small" x="200" y="230">Redis</text><text class="chip" x="200" y="256">방1 채널</text>
-<circle class="new" cx="338" cy="58" r="30"/><use class="ic" href="#i-user" x="318" y="38" width="40" height="40"/>
-<text class="big" x="338" y="106">앱 B</text><text class="small" x="338" y="124">구독</text>
-<circle class="new" cx="338" cy="224" r="30"/><use class="ic" href="#i-user" x="318" y="204" width="40" height="40"/>
-<text class="big" x="338" y="270">앱 C</text><text class="small" x="338" y="288">구독</text>
+<svg class="dg" viewBox="0 0 400 285" role="img" aria-label="앱 A가 방1에 발행한 1번 안녕을 Redis가 방1 구독자인 앱 B와 C에 보내요.">
+<g class="product-art">
+<rect class="line" x="4" y="4" width="392" height="277" rx="12"/>
+<use href="#rd-server" x="22" y="95" width="46" height="46"/>
+<text class="big" x="45" y="158">앱 A</text>
+<text class="chip" x="102" y="100">방1 발행</text>
+<path class="line" d="M72,119 L132,119" marker-end="url(#ps-arrow)"/>
+<use href="#ps-bubble" x="138" y="88" width="100" height="42"/>
+<text class="big white" x="188" y="106">1번 안녕</text>
+<use href="#rd-desk" x="136" y="130" width="104" height="32"/>
+<text class="big" x="188" y="183">Redis</text>
+<text class="chip" x="188" y="207">공용 책상</text>
+<text class="big" x="325" y="30">앱 B</text>
+<text class="chip" x="325" y="54">방1만 구독</text>
+<path class="line" d="M240,105 L265,87" marker-end="url(#ps-arrow)"/>
+<use href="#ps-bubble" x="270" y="70" width="110" height="42"/>
+<text class="big white" x="325" y="88">1번 안녕</text>
+<path class="line" d="M239,145 L265,175" marker-end="url(#ps-arrow)"/>
+<use href="#ps-bubble" x="270" y="166" width="110" height="42"/>
+<text class="big white" x="325" y="184">1번 안녕</text>
+<text class="big" x="325" y="228">앱 C</text>
+<text class="chip" x="325" y="253">방1·방2 구독</text>
+</g>
 </svg>
 <ol class="steps">
 <li>듣는 앱은 방송 이름(채널)을 구독해요 (SUBSCRIBE)</li>
@@ -115,22 +128,28 @@ youtube: iOCYm_ey7GQ
 
 <section class="slide">
 <h3>구독한 채널의 소식만 받아요</h3>
-<svg class="dg" viewBox="0 0 400 320" role="img" aria-label="앱 B는 방1 채널만, 앱 C는 방1과 방2 채널을 구독해 뒀다. 앱 A가 Redis의 방2 채널에 보낸 소식은 앱 C에게만 가고 앱 B에게는 가지 않는다. 채널 이름은 설명용 예시다">
-<defs><marker id="ps4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="4" y="4" width="392" height="312" rx="12"/>
-<path class="line" d="M200,78 L200,118" marker-end="url(#ps4)"/>
-<text class="chip" x="212" y="98" style="text-anchor:start">방2에 보내요</text>
-<path class="line" d="M236,188 L306,224" marker-end="url(#ps4)"/>
-<text class="chip" x="326" y="188">방2 소식</text>
-<circle class="box" cx="200" cy="46" r="28"/><use class="ic" href="#i-user" x="182" y="28" width="36" height="36"/>
-<text class="big" x="262" y="46">앱 A</text>
-<circle class="kafka" cx="200" cy="164" r="40"/><use class="ic" href="#i-desk" x="176" y="140" width="48" height="48"/>
-<text class="big" x="200" y="228">Redis</text>
-<circle class="box" cx="68" cy="236" r="26"/><use class="ic" href="#i-user" x="52" y="220" width="32" height="32"/>
-<text class="big" x="68" y="278">앱 B</text><text class="chip" x="68" y="300">방1만 구독</text>
-<text class="small" x="68" y="194">안 받아요</text>
-<circle class="new" cx="332" cy="236" r="26"/><use class="ic" href="#i-user" x="316" y="220" width="32" height="32"/>
-<text class="big" x="332" y="278">앱 C</text><text class="chip" x="326" y="300">방1·방2 구독</text>
+<svg class="dg" viewBox="0 0 400 285" role="img" aria-label="앱 A가 방2에 발행한 1번 출발을 방1과 방2를 구독한 앱 C만 받아요. 앱 B는 방1만 구독해요.">
+<g class="product-art">
+<rect class="line" x="4" y="4" width="392" height="277" rx="12"/>
+<use href="#rd-server" x="22" y="95" width="46" height="46"/>
+<text class="big" x="45" y="158">앱 A</text>
+<text class="chip" x="102" y="100">방2 발행</text>
+<path class="line" d="M72,119 L132,119" marker-end="url(#ps-arrow)"/>
+<use href="#ps-bubble" x="138" y="88" width="100" height="42"/>
+<text class="big white" x="188" y="106">1번 출발!</text>
+<use href="#rd-desk" x="136" y="130" width="104" height="32"/>
+<text class="big" x="188" y="183">Redis</text>
+<text class="chip" x="188" y="207">공용 책상</text>
+<text class="big" x="325" y="30">앱 B</text>
+<text class="chip" x="325" y="54">방1만 구독</text>
+<rect class="line dash" x="270" y="70" width="110" height="36" rx="12"/>
+<text class="chip" x="325" y="88">수신 없음</text>
+<path class="line" d="M239,145 L265,175" marker-end="url(#ps-arrow)"/>
+<use href="#ps-bubble" x="270" y="166" width="110" height="42"/>
+<text class="big white" x="325" y="184">1번 출발!</text>
+<text class="big" x="325" y="228">앱 C</text>
+<text class="chip" x="325" y="253">방1·방2 구독</text>
+</g>
 </svg>
 <ol class="steps">
 <li>채널은 소식을 나누는 방송 이름이에요</li>
@@ -142,28 +161,32 @@ youtube: iOCYm_ey7GQ
 <div class="slide-with-question">
 <section class="slide">
 <h3>웹소켓과 Pub/Sub은 맡는 길이 달라요</h3>
-<svg class="dg" viewBox="0 0 400 480" role="img" aria-label="앱 B가 방1 채널을 미리 구독해 둔 상태의 순서 그림. 1 민지 화면이 앱 A에 안녕을 보낸다. 이 구간은 웹소켓이다. 2 앱 A가 Redis의 방1 채널에 안녕을 보낸다. 3 Redis가 방1을 구독한 앱 B에 안녕을 보낸다. 2와 3은 Pub/Sub 구간이다. 4 앱 B가 준호 화면에 안녕을 보낸다. 이 구간은 웹소켓이다">
-<defs><marker id="ps5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="4" y="4" width="392" height="472" rx="12"/>
-<path class="line" d="M60,74 L60,126" marker-end="url(#ps5)"/>
-<path class="line" d="M60,182 L60,228" marker-end="url(#ps5)"/>
-<path class="line" d="M60,292 L60,338" marker-end="url(#ps5)"/>
-<path class="line" d="M60,394 L60,414" marker-end="url(#ps5)"/>
-<circle class="box" cx="60" cy="46" r="26"/><use class="ic" href="#i-phone" x="44" y="30" width="32" height="32"/>
-<circle class="box" cx="60" cy="154" r="26"/><use class="ic" href="#i-user" x="44" y="138" width="32" height="32"/>
-<circle class="kafka" cx="60" cy="260" r="30"/><use class="ic" href="#i-desk" x="40" y="240" width="40" height="40"/>
-<circle class="new" cx="60" cy="366" r="26"/><use class="ic" href="#i-user" x="44" y="350" width="32" height="32"/>
-<circle class="box" cx="60" cy="442" r="24"/><use class="ic" href="#i-phone" x="44" y="426" width="32" height="32"/>
-<text class="big" x="104" y="46" style="text-anchor:start">민지 화면</text>
-<text class="chip" x="104" y="102" style="text-anchor:start">① 민지 화면이 앱 A에 보내요 (웹소켓)</text>
-<text class="big" x="104" y="154" style="text-anchor:start">앱 A</text>
-<text class="chip" x="104" y="206" style="text-anchor:start">② 앱 A가 방1에 발행해요 (Pub/Sub)</text>
-<text class="big" x="104" y="260" style="text-anchor:start">Redis</text>
-<text class="chip" x="104" y="316" style="text-anchor:start">③ Redis가 앱 B에 보내요 (Pub/Sub)</text>
-<text class="big" x="104" y="356" style="text-anchor:start">앱 B</text><text class="small" x="104" y="378" style="text-anchor:start">방1을 미리 구독해 뒀어요</text>
-<text class="chip" x="104" y="410" style="text-anchor:start">④ 앱 B가 준호 화면에 보내요 (웹소켓)</text>
-<text class="big" x="104" y="450" style="text-anchor:start">준호 화면</text>
-<circle class="packet" r="5"><animateMotion dur="3.2s" repeatCount="indefinite" path="M60,74 L60,414"/></circle>
+<svg class="dg" viewBox="0 0 400 446" role="img" aria-label="민지가 방1에 보낸 1번 안녕이 웹소켓으로 앱 A에 가요. 앱 A가 발행하면 Redis가 구독 중인 앱 B에 보내고 앱 B가 웹소켓으로 준호에게 전해요.">
+<g class="product-art">
+<rect class="line" x="4" y="4" width="392" height="438" rx="12"/>
+<use href="#ps-bubble" x="22" y="24" width="110" height="42"/>
+<text class="big white" x="77" y="42">1번 안녕</text>
+<text class="big" x="196" y="42">민지 · 방1</text>
+<use href="#rd-server" x="57" y="116" width="40" height="40"/>
+<text class="big" x="182" y="136">앱 A</text>
+<use href="#rd-desk" x="29" y="207" width="96" height="29"/>
+<text class="big" x="190" y="220">Redis</text>
+<use href="#rd-server" x="57" y="286" width="40" height="40"/>
+<text class="big" x="182" y="306">앱 B</text>
+<text class="chip" x="296" y="306">방1 구독 중</text>
+<use href="#ps-bubble" x="22" y="381" width="110" height="42"/>
+<text class="big white" x="77" y="399">1번 안녕</text>
+<text class="big" x="196" y="399">준호 · 방1</text>
+<path class="line" d="M77,70 L77,111" marker-end="url(#ps-arrow)"/>
+<text class="chip" x="235" y="90">① 민지가 보내요 · 웹소켓</text>
+<path class="line" d="M77,161 L77,202" marker-end="url(#ps-arrow)"/>
+<text class="chip" x="235" y="182">② 앱 A가 방1에 발행해요 · Pub/Sub</text>
+<path class="line" d="M77,240 L77,281" marker-end="url(#ps-arrow)"/>
+<text class="chip" x="235" y="260">③ Redis가 전해요 · Pub/Sub</text>
+<path class="line" d="M77,331 L77,372" marker-end="url(#ps-arrow)"/>
+<text class="chip" x="235" y="352">④ 앱 B가 화면에 보내요 · 웹소켓</text>
+<circle class="packet" r="5"><animateMotion dur="4s" repeatCount="indefinite" path="M77,70 L77,111 M77,161 L77,202 M77,240 L77,281 M77,331 L77,372"/></circle>
+</g>
 </svg>
 <ol class="steps">
 <li>Pub/Sub은 서버 사이를 이어 줘요</li>
@@ -184,23 +207,34 @@ youtube: iOCYm_ey7GQ
 
 <section class="slide">
 <h3>연결이 끊긴 동안의 소식은 다시 안 와요</h3>
-<svg class="dg" viewBox="0 0 400 470" role="img" aria-label="방1을 구독한 앱 B와 Redis의 순서 그림. 1 앱 A가 발행한 소식 1을 Redis가 앱 B에 전한다. 2 앱 B의 연결이 끊긴다. 3 앱 A가 발행한 소식 2는 앱 B에 가지 못하고 Redis에 보관되지도 않는다. 4 앱 B가 다시 연결한다. 5 앱 B가 방1을 다시 구독한다. 6 Redis는 앱 A가 새로 발행한 소식 3만 전한다. 소식 번호는 설명용 예시다">
-<defs><marker id="ps6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="4" y="4" width="392" height="462" rx="12"/>
-<path class="line dash" d="M50,96 L50,452"/>
-<path class="line dash" d="M350,96 L350,452"/>
-<circle class="kafka" cx="50" cy="42" r="24"/><use class="ic" href="#i-desk" x="34" y="26" width="32" height="32"/>
-<circle class="box" cx="350" cy="42" r="24"/><use class="ic" href="#i-user" x="334" y="26" width="32" height="32"/>
-<text class="big" x="50" y="82">Redis</text><text class="big" x="350" y="82">앱 B</text>
-<path class="line" d="M54,132 L344,132" marker-end="url(#ps6)"/><text class="chip" x="200" y="116">① 앱 A의 소식 1을 Redis가 전해요</text>
-<rect class="bad" x="90" y="160" width="220" height="32" rx="6"/><text class="chip" x="200" y="176">② 앱 B의 연결이 끊겨요</text>
-<text class="chip" x="200" y="222">③ 앱 A의 소식 2는 못 가요</text>
-<path class="line dash" d="M54,240 L270,240"/>
-<path class="line" d="M278,232 L294,248 M294,232 L278,248"/>
-<text class="alert" x="200" y="262">Redis는 소식 2를 남기지 않아요</text>
-<rect class="box" x="90" y="288" width="220" height="32" rx="6"/><text class="chip" x="200" y="304">④ 앱 B가 다시 연결해요</text>
-<path class="line" d="M346,372 L56,372" marker-end="url(#ps6)"/><text class="chip" x="200" y="356">⑤ 앱 B가 방1을 다시 구독해요</text>
-<path class="line" d="M54,432 L344,432" marker-end="url(#ps6)"/><text class="chip" x="200" y="416">⑥ Redis는 새 소식 3만 전해요</text>
+<svg class="dg" viewBox="0 0 400 339" role="img" aria-label="방1의 1번 안녕은 준호에게 도착했어요. 앱 B가 끊긴 동안 2번 어디야?는 사라져요. 다시 구독하면 새로 온 3번 나 왔어만 받아요. 번호는 예시예요.">
+<g class="product-art">
+<rect class="line" x="4" y="4" width="392" height="331" rx="12"/>
+<text class="big" x="74" y="30">Redis · 민지 발행</text>
+<text class="big" x="326" y="30">앱 B · 준호 수신</text>
+<use href="#ps-bubble" x="16" y="68" width="116" height="42"/>
+<text class="big white" x="74" y="86">1번 안녕</text>
+<text class="chip" x="200" y="70">앱 B 구독 중</text>
+<path class="line" d="M138,93 L262,93" marker-end="url(#ps-arrow)"/>
+<use href="#ps-bubble" x="268" y="68" width="116" height="42"/>
+<text class="big white" x="326" y="86">1번 안녕</text>
+<use href="#ps-bubble" x="16" y="164" width="116" height="42"/>
+<text class="big white" x="74" y="182">2번 어디야?</text>
+<text class="chip" x="200" y="166">구독 연결 끊김</text>
+<path class="line dash" d="M138,189 L188,189"/>
+<use href="#rd-stop" x="187" y="176" width="26" height="26"/>
+<rect class="line dash" x="268" y="164" width="116" height="36" rx="12"/>
+<text class="chip" x="326" y="182">2번 누락</text>
+<use href="#ps-bubble" x="16" y="260" width="116" height="42"/>
+<text class="big white" x="74" y="278">3번 나 왔어</text>
+<text class="chip" x="200" y="262">앱 B 재구독</text>
+<path class="line" d="M138,285 L262,285" marker-end="url(#ps-arrow)"/>
+<use href="#ps-bubble" x="268" y="260" width="116" height="42"/>
+<text class="big white" x="326" y="278">3번 나 왔어</text>
+<path class="rule" d="M12,134 L388,134"/>
+<path class="rule" d="M12,230 L388,230"/>
+<text class="chip" x="200" y="319">Redis에 2번은 남지 않아요</text>
+</g>
 </svg>
 <ol class="steps">
 <li>끊긴 동안의 소식은 다시 구독해도 안 와요</li>
@@ -210,26 +244,35 @@ youtube: iOCYm_ey7GQ
 
 <section class="slide">
 <h3>답이 1이어도 처리됐다는 뜻은 아니에요</h3>
-<svg class="dg" viewBox="0 0 400 340" role="img" aria-label="위아래 비교 그림. 위는 구독한 앱이 없을 때다. 1 앱 A가 Redis에 발행하면 2 Redis는 0이라고 답하고 그 소식은 아무에게도 가지 않는다. 아래는 앱 B가 구독한 때다. 1 앱 A가 발행하면 2 Redis가 앱 B에 소식을 보내고 3 앱 A에 1이라고 답한다. 4 앱 B가 처리에 실패해도 앱 A는 알 수 없다">
-<defs><marker id="ps7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="4" y="4" width="392" height="144" rx="12"/>
-<text class="label center" x="200" y="26">구독한 앱이 없을 때</text>
-<path class="line" d="M86,72 L174,72" marker-end="url(#ps7)"/><text class="chip" x="130" y="56">① 발행</text>
-<path class="line" d="M174,92 L86,92" marker-end="url(#ps7)"/><text class="chip" x="130" y="110">② 답: 0</text>
-<circle class="box" cx="56" cy="82" r="24"/><use class="ic" href="#i-user" x="40" y="66" width="32" height="32"/>
-<circle class="kafka" cx="204" cy="82" r="24"/><use class="ic" href="#i-desk" x="188" y="66" width="32" height="32"/>
-<text class="chip" x="56" y="128">앱 A</text><text class="chip" x="204" y="128">Redis</text>
-<text class="small" x="318" y="82">보낼 곳이 없어요</text>
-<rect class="line" x="4" y="158" width="392" height="178" rx="12"/>
-<text class="label center" x="200" y="180">앱 B가 구독했을 때</text>
-<path class="line" d="M86,230 L174,230" marker-end="url(#ps7)"/><text class="chip" x="130" y="214">① 발행</text>
-<path class="line" d="M232,238 L312,238" marker-end="url(#ps7)"/><text class="chip" x="272" y="220">② 소식</text>
-<path class="line" d="M174,250 L86,250" marker-end="url(#ps7)"/><text class="chip" x="130" y="268">③ 답: 1</text>
-<circle class="box" cx="56" cy="240" r="24"/><use class="ic" href="#i-user" x="40" y="224" width="32" height="32"/>
-<circle class="kafka" cx="204" cy="240" r="24"/><use class="ic" href="#i-desk" x="188" y="224" width="32" height="32"/>
-<circle class="bad" cx="342" cy="240" r="24"/><use class="ic" href="#i-outage" x="326" y="224" width="32" height="32"/>
-<text class="chip" x="56" y="294">앱 A</text><text class="chip" x="204" y="294">Redis</text><text class="chip" x="342" y="294">앱 B</text>
-<text class="alert" x="300" y="320">④ 앱 B가 처리에 실패해요</text>
+<svg class="dg" viewBox="0 0 400 360" role="img" aria-label="앱 A가 방1에 1번 안녕을 발행해요. 구독자가 없으면 Redis는 0을 답해요. 앱 B에 보내면 1을 답하지만 앱 B가 처리에 실패할 수 있어요.">
+<g class="product-art">
+<rect class="line" x="4" y="4" width="392" height="352" rx="12"/>
+<text class="big" x="200" y="26">방1 구독자 없음</text>
+<use href="#rd-server" x="26" y="72" width="42" height="42"/>
+<text class="big" x="47" y="131">앱 A</text>
+<use href="#rd-desk" x="155" y="94" width="90" height="28"/>
+<text class="big" x="200" y="139">Redis</text>
+<text class="chip" x="112" y="63">1번 발행</text>
+<path class="line" d="M73,82 L151,82" marker-end="url(#ps-arrow)"/>
+<path class="line" d="M151,108 L73,108" marker-end="url(#ps-arrow)"/>
+<text class="big" x="112" y="134">응답 0</text>
+<text class="chip" x="317" y="98">전달할 곳 없음</text>
+<text class="big" x="200" y="202">방1 구독자 · 앱 B</text>
+<use href="#rd-server" x="26" y="248" width="42" height="42"/>
+<text class="big" x="47" y="307">앱 A</text>
+<use href="#rd-desk" x="155" y="270" width="90" height="28"/>
+<text class="big" x="200" y="315">Redis</text>
+<text class="chip" x="112" y="239">1번 발행</text>
+<path class="line" d="M73,258 L151,258" marker-end="url(#ps-arrow)"/>
+<path class="line" d="M151,284 L73,284" marker-end="url(#ps-arrow)"/>
+<text class="big" x="112" y="310">응답 1</text>
+<path class="line" d="M249,270 L328,270" marker-end="url(#ps-arrow)"/>
+<text class="chip" x="288" y="251">1번 전달</text>
+<use href="#rd-server" x="332" y="248" width="42" height="42"/>
+<text class="big" x="353" y="307">앱 B</text>
+<text class="alert" x="321" y="338">앱 B 처리 실패</text>
+<path class="rule" d="M12,176 L388,176"/>
+</g>
 </svg>
 <ol class="steps">
 <li>답 숫자는 Redis가 소식을 보낸 연결 수예요</li>
@@ -245,27 +288,27 @@ youtube: iOCYm_ey7GQ
 
 <section class="slide">
 <h3>Pub/Sub과 달리 Streams는 기록을 남겨요</h3>
-<svg class="dg" viewBox="0 0 400 390" role="img" aria-label="위아래 비교 그림. 둘 다 소식 2가 올 때 앱 B가 끊겨 있었다. 위 Pub/Sub은 Redis에 남은 소식이 없어 돌아온 앱 B가 소식 2를 받지 못한다. 아래 Streams는 Redis의 키에 소식 1, 2, 3이 번호순으로 남아 있다. 돌아온 앱 B가 1번 다음을 달라고 요청하면 Redis가 소식 2와 3을 준다. 번호는 설명용 예시다">
-<defs><marker id="ps8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="4" y="4" width="392" height="150" rx="12"/>
-<text class="label center" x="200" y="28">Pub/Sub: 흘려보내요</text>
-<rect class="line dash" x="30" y="52" width="210" height="46" rx="8"/><text class="small" x="135" y="75">Redis에 남은 소식이 없어요</text>
-<circle class="bad" cx="336" cy="75" r="24"/><use class="ic" href="#i-user" x="320" y="59" width="32" height="32"/>
-<text class="chip" x="336" y="116">돌아온 앱 B</text>
-<text class="alert" x="200" y="138">앱 B는 소식 2를 못 받아요</text>
-<rect class="line" x="4" y="164" width="392" height="222" rx="12"/>
-<text class="label center" x="200" y="188">Streams: Redis 키에 남아요</text>
-<rect class="line" x="20" y="206" width="206" height="90" rx="10"/>
-<rect class="new" x="30" y="220" width="56" height="42" rx="8"/><text class="chip" x="58" y="241">소식 1</text>
-<rect class="new" x="95" y="220" width="56" height="42" rx="8"/><text class="chip" x="123" y="241">소식 2</text>
-<rect class="new" x="160" y="220" width="56" height="42" rx="8"/><text class="chip" x="188" y="241">소식 3</text>
-<text class="small" x="123" y="280">Redis · 앱 A가 적어요</text>
-<path class="line" d="M306,230 L232,230" marker-end="url(#ps8)"/><text class="chip" x="270" y="214">요청</text>
-<path class="line" d="M232,258 L306,258" marker-end="url(#ps8)"/><text class="chip" x="270" y="278">소식 2·3</text>
-<circle class="box" cx="336" cy="244" r="24"/><use class="ic" href="#i-user" x="320" y="228" width="32" height="32"/>
-<text class="chip" x="336" y="306">돌아온 앱 B</text>
-<text class="chip" x="200" y="338">① 앱 B가 1번 다음을 달라고 해요</text>
-<text class="chip" x="200" y="364">② Redis가 소식 2와 3을 줘요</text>
+<svg class="dg" viewBox="0 0 400 329" role="img" aria-label="앱 B가 돌아와 방1의 1번 다음 기록을 찾아요. Pub/Sub에는 기록이 없고 Streams에는 1번부터 3번까지 남아 있어 2번과 3번을 읽을 수 있어요. 번호는 예시예요.">
+<g class="product-art">
+<rect class="line" x="4" y="4" width="392" height="321" rx="12"/>
+<text class="big" x="200" y="27">Pub/Sub · 방1</text>
+<rect class="line dash" x="17" y="50" width="366" height="38" rx="12"/>
+<text class="chip" x="200" y="69">Redis에 남은 기록 없음</text>
+<text class="chip" x="200" y="117">돌아온 앱 B는 2번을 못 받아요</text>
+<path class="rule" d="M12,142 L388,142"/>
+<text class="big" x="200" y="172">Streams · 방1 키에 남은 기록</text>
+<rect class="surface" x="17" y="191" width="118" height="38" rx="12"/>
+<text class="chip" x="76" y="210">1번 안녕</text>
+<rect class="highlight" x="141" y="191" width="118" height="38" rx="12"/>
+<text class="chip" x="200" y="210">2번 어디야?</text>
+<rect class="surface" x="265" y="191" width="118" height="38" rx="12"/>
+<text class="chip" x="324" y="210">3번 나 왔어</text>
+<text class="chip" x="200" y="257">앱 B가 1번 다음을 요청해요</text>
+<use href="#ps-bubble" x="76" y="275" width="118" height="42"/>
+<text class="big white" x="135" y="293">2번 어디야?</text>
+<use href="#ps-bubble" x="206" y="275" width="118" height="42"/>
+<text class="big white" x="265" y="293">3번 나 왔어</text>
+</g>
 </svg>
 <ol class="steps">
 <li>Streams는 기록을 쌓는 Redis 자료형이에요</li>
@@ -276,25 +319,38 @@ youtube: iOCYm_ey7GQ
 
 <section class="slide">
 <h3>Streams의 컨슈머 그룹은 처리 확인을 받아요</h3>
-<svg class="dg" viewBox="0 0 400 470" role="img" aria-label="컨슈머 그룹으로 읽는 일하는 앱과 Redis의 순서 그림. 1 앱이 Redis에 새 일을 요청한다. 2 Redis가 건넬 기록을 대기 목록에 올린다. 3 Redis가 앱에 기록을 준다. 4 앱이 일을 처리한다. 5 앱이 Redis에 처리 확인을 보낸다. 6 Redis가 대기 목록에서 뺀다. Streams의 기록은 지워지지 않는다">
-<defs><marker id="ps9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="4" y="4" width="392" height="462" rx="12"/>
-<path class="line dash" d="M50,96 L50,452"/>
-<path class="line dash" d="M350,96 L350,452"/>
-<circle class="kafka" cx="50" cy="42" r="24"/><use class="ic" href="#i-desk" x="34" y="26" width="32" height="32"/>
-<circle class="box" cx="350" cy="42" r="24"/><use class="ic" href="#i-user" x="334" y="26" width="32" height="32"/>
-<text class="big" x="50" y="82">Redis</text><text class="big" x="350" y="82">일하는 앱</text>
-<path class="line" d="M346,132 L56,132" marker-end="url(#ps9)"/><text class="chip" x="200" y="116">① 앱이 새 일을 달라고 해요</text>
-<rect class="new" x="80" y="156" width="240" height="32" rx="6"/><text class="chip" x="200" y="172">② Redis가 대기 목록에 올려요</text>
-<path class="line" d="M54,236 L344,236" marker-end="url(#ps9)"/><text class="chip" x="200" y="220">③ Redis가 앱에 기록을 줘요</text>
-<rect class="box" x="80" y="260" width="240" height="32" rx="6"/><text class="chip" x="200" y="276">④ 앱이 일을 처리해요</text>
-<path class="line" d="M346,344 L56,344" marker-end="url(#ps9)"/><text class="chip" x="200" y="328">⑤ 앱이 확인을 보내요 (XACK)</text>
-<rect class="new" x="80" y="368" width="240" height="32" rx="6"/><text class="chip" x="200" y="384">⑥ Redis가 대기 목록에서 빼요</text>
-<text class="small" x="200" y="428">Streams의 기록은 그대로예요</text>
+<svg class="dg" viewBox="0 0 400 344" role="img" aria-label="앱이 요청한 2번을 Redis가 확인 대기 목록에 올리고 건네요. 처리한 앱이 XACK로 확인하면 대기 목록에서만 2번이 빠져요. Streams의 원본 1번, 2번, 3번은 모두 남아요.">
+<g class="product-art">
+<rect class="line" x="4" y="4" width="392" height="336" rx="12"/>
+<text class="big" x="200" y="26">앱 B가 요청한 2번을 Redis가 건네요</text>
+<text class="chip" x="200" y="55">Streams · 방1 원본</text>
+<rect class="surface" x="17" y="69" width="118" height="38" rx="12"/>
+<text class="chip" x="76" y="88">1번 안녕</text>
+<rect class="highlight" x="141" y="69" width="118" height="38" rx="12"/>
+<text class="chip" x="200" y="88">2번 어디야?</text>
+<rect class="surface" x="265" y="69" width="118" height="38" rx="12"/>
+<text class="chip" x="324" y="88">3번 나 왔어</text>
+<text class="chip" x="117" y="137">그룹의 확인 대기 목록</text>
+<use href="#ps-bubble" x="215" y="119" width="118" height="42"/>
+<text class="big white" x="274" y="137">2번 어디야?</text>
+<text class="big" x="200" y="198">앱 B가 2번 처리 후 확인해요 (XACK)</text>
+<text class="chip" x="200" y="227">Streams · 방1 원본</text>
+<rect class="surface" x="17" y="241" width="118" height="38" rx="12"/>
+<text class="chip" x="76" y="260">1번 안녕</text>
+<rect class="highlight" x="141" y="241" width="118" height="38" rx="12"/>
+<text class="chip" x="200" y="260">2번 어디야?</text>
+<rect class="surface" x="265" y="241" width="118" height="38" rx="12"/>
+<text class="chip" x="324" y="260">3번 나 왔어</text>
+<text class="chip" x="117" y="309">그룹의 확인 대기 목록</text>
+<rect class="line dash" x="215" y="291" width="118" height="36" rx="12"/>
+<text class="chip" x="274" y="309">비었어요</text>
+<use href="#rd-ok" x="344" y="297" width="24" height="24"/>
+<path class="rule" d="M12,172 L388,172"/>
+</g>
 </svg>
 <ol class="steps">
 <li>묶인 앱들(컨슈머 그룹)은 새 일을 나눠 받아요</li>
-<li>확인 안 한 일은 앱이 다시 가져올 때까지 남아요</li>
+<li>다시 읽어도 처리 확인(XACK) 전까지 남아요</li>
 <li>이미 처리했던 일이면 두 번 하게 돼요</li>
 </ol>
 <p class="more">두 번 처리되는 문제는 <a href="{{ '/2026/11/15/delivery-semantics/' | relative_url }}">Kafka 7편 전달 보장</a>과 같은 고민이에요 · 참고: <a href="https://redis.io/docs/latest/develop/data-types/streams/#consumer-groups">Redis 공식 문서: 컨슈머 그룹</a></p>
@@ -306,17 +362,25 @@ youtube: iOCYm_ey7GQ
 
 <section class="slide">
 <h3>이럴 때 써요, 이럴 땐 안 써요</h3>
-<svg class="dg" viewBox="0 0 400 220" role="img" aria-label="왼쪽 이럴 때 써요 카드에는 접속 중인 화면에 알림, 채팅을 옆 서버에 전달, 놓쳐도 괜찮은 소식이 있고 오른쪽 이럴 땐 안 써요 카드에는 결제나 주문 처리, 나중에 켜도 받아야 함, 한 앱만 일해야 함이 있다">
-<rect class="line" x="6" y="6" width="190" height="208" rx="12"/>
-<text class="label center" x="101" y="40">이럴 때 써요</text>
-<rect class="kafka" x="20" y="66" width="162" height="34" rx="8"/><text class="chip" x="101" y="83">지금 화면에 알려요</text>
-<rect class="kafka" x="20" y="112" width="162" height="34" rx="8"/><text class="chip" x="101" y="129">옆 서버로 넘겨요</text>
-<rect class="kafka" x="20" y="158" width="162" height="34" rx="8"/><text class="chip" x="101" y="175">놓쳐도 괜찮아요</text>
-<rect class="line" x="204" y="6" width="190" height="208" rx="12"/>
-<text class="label center" x="299" y="40">이럴 땐 안 써요</text>
-<rect class="bad" x="218" y="66" width="162" height="34" rx="8"/><text class="chip" x="299" y="83">결제를 처리해요</text>
-<rect class="bad" x="218" y="112" width="162" height="34" rx="8"/><text class="chip" x="299" y="129">나중에도 받아야 해요</text>
-<rect class="bad" x="218" y="158" width="162" height="34" rx="8"/><text class="chip" x="299" y="175">한 앱만 일해야 해요</text>
+<svg class="dg" viewBox="0 0 400 300" role="img" aria-label="방1의 2번 어디야?를 접속 중인 준호에게 바로 전할 때는 Pub/Sub을 써요. 준호가 나중에 돌아와도 받아야 하거나 결제처럼 한 앱만 처리해야 한다면 방송만으로 부족해요.">
+<g class="product-art">
+<rect class="line" x="4" y="4" width="392" height="292" rx="12"/>
+<text class="big" x="200" y="26">민지 · 방1</text>
+<use href="#ps-bubble" x="141" y="47" width="118" height="42"/>
+<text class="big white" x="200" y="65">2번 어디야?</text>
+<path class="rule" d="M12,103 L388,103"/>
+<path class="rule" d="M200,112 L200,290"/>
+<text class="big" x="100" y="133">준호 접속 중</text>
+<text class="big" x="300" y="133">준호 재접속</text>
+<use href="#ps-bubble" x="41" y="159" width="118" height="42"/>
+<text class="big white" x="100" y="177">2번 어디야?</text>
+<rect class="line dash" x="241" y="159" width="118" height="36" rx="12"/>
+<text class="chip" x="300" y="177">2번 누락</text>
+<text class="chip" x="100" y="227">옆 서버로 바로 전송</text>
+<text class="chip" x="300" y="227">지난 채팅 복구 불가</text>
+<text class="chip" x="100" y="263">실시간 알림에 적합</text>
+<text class="chip" x="300" y="263">별도 저장 필요</text>
+</g>
 </svg>
 <ol class="steps">
 <li>같은 채널을 구독하면 모두 같은 걸 받아요</li>
@@ -327,27 +391,38 @@ youtube: iOCYm_ey7GQ
 
 <section class="slide">
 <h3>놓치면 안 되는 채팅은 먼저 저장해요</h3>
-<svg class="dg" viewBox="0 0 400 440" role="img" aria-label="순서 그림. 1 앱 A가 채팅을 원본 보관소인 DB 서고에 먼저 저장한다. 2 저장한 뒤 앱 A가 Redis에 발행한다. 3 앱 B가 접속 중이면 Redis가 바로 전한다. 4 앱 B가 끊겼다가 돌아오면 다시 구독한 뒤 Redis가 아니라 DB에 빠진 채팅을 요청한다. 5 DB가 빠진 채팅을 앱 B에 준다">
-<defs><marker id="ps11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="4" y="4" width="392" height="432" rx="12"/>
-<path class="line" d="M70,126 L70,236" marker-end="url(#ps11)"/>
-<text class="chip" x="82" y="180" style="text-anchor:start">① 앱 A가 저장해요</text>
-<path class="line" d="M104,90 L294,90" marker-end="url(#ps11)"/>
-<text class="chip" x="200" y="72">② 앱 A가 발행해요</text>
-<path class="line" d="M330,126 L330,236" marker-end="url(#ps11)"/>
-<text class="chip" x="318" y="180" style="text-anchor:end">③ Redis가 전해요</text>
-<path class="line dash" d="M294,258 L108,258" marker-end="url(#ps11)"/><text class="chip" x="200" y="242">④ 다시 구독 후 요청</text>
-<path class="line" d="M108,284 L294,284" marker-end="url(#ps11)"/><text class="chip" x="200" y="304">⑤ 빠진 채팅</text>
-<text class="big" x="70" y="34">앱 A</text>
-<circle class="box" cx="70" cy="90" r="24"/><use class="ic" href="#i-user" x="54" y="74" width="32" height="32"/>
-<text class="big" x="330" y="34">Redis</text>
-<circle class="kafka" cx="330" cy="90" r="24"/><use class="ic" href="#i-desk" x="314" y="74" width="32" height="32"/>
-<circle class="new" cx="70" cy="270" r="30"/><use class="ic" href="#i-stack" x="50" y="250" width="40" height="40"/>
-<text class="big" x="70" y="324">서고</text><text class="small" x="70" y="346">DB (원본)</text>
-<circle class="box" cx="330" cy="270" r="30"/><use class="ic" href="#i-user" x="310" y="250" width="40" height="40"/>
-<text class="big" x="330" y="324">앱 B</text>
-<text class="chip" x="200" y="378">③은 앱 B가 접속 중일 때예요</text>
-<text class="chip" x="200" y="408">④⑤는 앱 B가 끊겼다 돌아왔을 때예요</text>
+<svg class="dg" viewBox="0 0 400 412" role="img" aria-label="설계 예시예요. 앱 A가 방1의 2번 어디야?를 먼저 DB에 저장한 뒤 발행해요. 앱 B가 접속 중이면 Redis로 받고 재접속하면 다시 구독한 뒤 DB에서 1번 이후를 읽어요. 준호 화면에는 같은 번호가 한 번만 떠요.">
+<g class="product-art">
+<rect class="line" x="4" y="4" width="392" height="404" rx="12"/>
+<text class="big" x="200" y="27">앱 A가 방1의 2번을 먼저 저장해요</text>
+<use href="#rd-shelf" x="24" y="52" width="110" height="95"/>
+<text class="chip" x="79" y="167">서고 · DB</text>
+<use href="#ps-bubble" x="141" y="59" width="118" height="42"/>
+<text class="big white" x="200" y="77">2번 어디야?</text>
+<text class="big" x="200" y="114">앱 A</text>
+<path class="line" d="M175,114 L138,117" marker-end="url(#ps-arrow)"/>
+<text class="chip" x="165" y="139">① 저장</text>
+<use href="#rd-desk" x="265" y="110" width="112" height="34"/>
+<text class="chip" x="321" y="167">Redis</text>
+<text class="chip" x="234" y="139">② 발행</text>
+<path class="line" d="M225,114 L262,117" marker-end="url(#ps-arrow)"/>
+<path class="rule" d="M12,188 L388,188"/>
+<path class="rule" d="M200,198 L200,400"/>
+<text class="big" x="100" y="219">앱 B 접속 중</text>
+<text class="chip" x="100" y="253">방1 구독 중</text>
+<text class="chip" x="100" y="278">Redis에서 즉시 수신</text>
+<path class="line" d="M100,292 L100,317" marker-end="url(#ps-arrow)"/>
+<use href="#ps-bubble" x="41" y="326" width="118" height="42"/>
+<text class="big white" x="100" y="344">2번 어디야?</text>
+<text class="chip" x="100" y="388">준호 · 방1</text>
+<text class="big" x="300" y="219">앱 B 재접속</text>
+<text class="chip" x="300" y="253">방1 다시 구독</text>
+<text class="chip" x="300" y="278">DB에서 1번 이후 조회</text>
+<path class="line" d="M300,292 L300,317" marker-end="url(#ps-arrow)"/>
+<use href="#ps-bubble" x="241" y="326" width="118" height="42"/>
+<text class="big white" x="300" y="344">2번 어디야?</text>
+<text class="chip" x="300" y="388">준호 · 방1</text>
+</g>
 </svg>
 <ol class="steps">
 <li>채팅마다 번호를 붙여 DB에 저장해요 (설계 예)</li>
@@ -358,19 +433,33 @@ youtube: iOCYm_ey7GQ
 
 <section class="slide">
 <h3>느리게 받는 앱은 연결이 끊길 수 있어요</h3>
-<svg class="dg" viewBox="0 0 400 220" role="img" aria-label="앱 A는 소식을 빠르게 발행하는데 앱 B는 천천히 받는다. 아직 못 보낸 소식이 Redis의 앱 B 연결 몫 메모리에 쌓이고, 정한 한도를 넘으면 Redis가 앱 B의 연결을 끊는다">
-<defs><marker id="ps12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="4" y="4" width="392" height="212" rx="12"/>
-<path class="line" d="M78,86 L122,86" marker-end="url(#ps12)"/>
-<text class="chip" x="100" y="64">빠르게</text>
-<rect class="bad blink" x="130" y="56" width="150" height="60" rx="8"/><text class="chip" x="205" y="76">못 보낸 소식이</text><text class="chip" x="205" y="98">계속 쌓여요</text>
-<path class="line" d="M284,86 L322,86" marker-end="url(#ps12)"/>
-<text class="chip" x="304" y="42">천천히</text>
-<circle class="box" cx="48" cy="86" r="24"/><use class="ic" href="#i-user" x="32" y="70" width="32" height="32"/>
-<circle class="bad" cx="354" cy="86" r="28"/><use class="ic" href="#i-user" x="336" y="68" width="36" height="36"/>
-<text class="big" x="48" y="140">앱 A</text><text class="big" x="354" y="140">앱 B</text>
-<text class="small" x="205" y="140">Redis가 못 보낸 칸</text>
-<text class="alert" x="200" y="196">한도를 넘으면 Redis가 앱 B의 연결을 끊어요</text>
+<svg class="dg" viewBox="0 0 400 330" role="img" aria-label="앱 A가 빠르게 발행해도 앱 B가 느리게 받으면 Redis에서 앱 B 연결로 보낼 데이터가 쌓여요. Redis 8.0 기본값으로 32MB에 도달하거나 8MB를 넘긴 채 60초가 지나면 연결을 끊어요.">
+<g class="product-art">
+<rect class="line" x="4" y="4" width="392" height="322" rx="12"/>
+<text class="big" x="200" y="27">Redis · 앱 B 연결의 전송 대기 공간</text>
+<use href="#rd-server" x="20" y="85" width="46" height="46"/>
+<text class="big" x="43" y="148">앱 A</text>
+<use href="#rd-server" x="334" y="85" width="46" height="46"/>
+<text class="big" x="357" y="148">앱 B</text>
+<text class="chip" x="94" y="80">발행</text>
+<path class="line" d="M70,106 L117,106" marker-end="url(#ps-arrow)"/>
+<rect class="surface" x="120" y="83" width="160" height="46" rx="12"/>
+<rect class="selected" x="126" y="90" width="25" height="32" rx="12"/>
+<rect class="selected" x="157" y="90" width="25" height="32" rx="12"/>
+<rect class="selected" x="188" y="90" width="25" height="32" rx="12"/>
+<rect class="selected" x="219" y="90" width="25" height="32" rx="12"/>
+<rect class="selected" x="250" y="90" width="25" height="32" rx="12"/>
+<path class="line" d="M284,106 L330,106" marker-end="url(#ps-arrow)"/>
+<text class="chip" x="308" y="80">전송</text>
+<text class="chip" x="43" y="177">빠름</text>
+<text class="chip" x="357" y="177">느림</text>
+<use href="#rd-desk" x="120" y="130" width="160" height="49"/>
+<path class="rule" d="M12,198 L388,198"/>
+<text class="chip" x="200" y="222">Redis 8.0 기본값</text>
+<text class="big" x="200" y="253">32MB 도달 또는 8MB 초과 상태로 60초</text>
+<use href="#rd-stop" x="90" y="276" width="28" height="28"/>
+<text class="big" x="218" y="291">앱 B 연결을 끊어요</text>
+</g>
 </svg>
 <ol class="steps">
 <li>못 보낸 소식은 Redis 메모리를 차지해요</li>

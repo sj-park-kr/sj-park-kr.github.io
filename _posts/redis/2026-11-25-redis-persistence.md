@@ -1,5 +1,7 @@
 ---
 layout: post
+design: night
+product_ui: true
 title: "Redis는 재시작 뒤 어디까지 기억할까? 도서관 책상으로 보는 RDB와 AOF"
 description: "도서관 대출 기록으로 Redis의 두 가지 디스크 저장 방식인 RDB와 AOF를 비교하고 정전 뒤 복구되는 시점과 별도 백업이 필요한 이유를 설명합니다."
 date: 2026-11-25 00:00:00 +0900
@@ -13,15 +15,8 @@ youtube: WZJ6GvxWUyE
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
-<!-- 아이콘 원본: https://cdn.jsdelivr.net/npm/lucide-static@1.25.0/icons/ (ISC). 라이선스: assets/icons/LICENSE-lucide.txt. i-desk=lamp-desk, i-book=book-open, i-stack=library-big, i-outage=zap-off, i-disk=hard-drive -->
-<symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
-<symbol id="i-stack" viewBox="0 0 24 24"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></symbol>
-<symbol id="i-desk" viewBox="0 0 24 24"><path d="M10.293 2.293a1 1 0 0 1 1.414 0l2.5 2.5 5.994 1.227a1 1 0 0 1 .506 1.687l-7 7a1 1 0 0 1-1.687-.506l-1.227-5.994-2.5-2.5a1 1 0 0 1 0-1.414z"/><path d="m14.207 4.793-3.414 3.414"/><path d="M3 20a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="m9.086 6.5-4.793 4.793a1 1 0 0 0-.18 1.17L7 18"/></symbol>
-<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
-<symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol>
-<symbol id="i-outage" viewBox="0 0 24 24"><path d="M10.513 4.856 13.12 2.17a.5.5 0 0 1 .86.46l-1.377 4.317"/><path d="M15.656 10H20a1 1 0 0 1 .78 1.63l-1.72 1.773"/><path d="M16.273 16.273 10.88 21.83a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14H4a1 1 0 0 1-.78-1.63l4.507-4.643"/><path d="m2 2 20 20"/></symbol>
-<symbol id="i-disk" viewBox="0 0 24 24"><path d="M10 16h.01"/><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M21.946 12.013H2.054"/><path d="M6 16h.01"/></symbol>
-<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+{% include redis-art.html %}
+<marker id="persist" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker>
 </defs>
 </svg>
 
@@ -30,20 +25,24 @@ youtube: WZJ6GvxWUyE
 
 <section class="slide">
 <h3>책상에만 적은 대출 기록은 정전 때 사라져요</h3>
-<svg class="dg" viewBox="0 0 400 195" role="img" aria-label="왼쪽 정전 전 공용 책상에는 해님 책이 대출 중이라는 기록이 있고 그 기록은 책상에만 있어요. 가운데에서 정전이 나고 오른쪽에서 다시 켠 책상은 비어 있어 대출 기록이 없어요.">
-<defs><marker id="p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="8" y="7" width="150" height="180" rx="12"/>
-<text class="label center" x="83" y="32">정전 전</text>
-<circle class="box" cx="83" cy="86" r="34"/><use class="ic" href="#i-desk" x="61" y="64" width="44" height="44"/>
-<text class="big" x="83" y="147">해님 책 대출 중</text><text class="small" x="83" y="172">책상에만 적음</text>
-<circle class="bad" cx="200" cy="24" r="16"/><use class="ic" href="#i-outage" x="190" y="14" width="20" height="20"/>
-<text class="chip" x="200" y="54">정전</text>
-<text class="chip" x="200" y="74">다시 켜요</text>
-<path class="line" d="M166,92 L234,92" marker-end="url(#p1)"/>
-<rect class="line" x="242" y="7" width="150" height="180" rx="12"/>
-<text class="label center" x="317" y="32">다시 켠 뒤</text>
-<circle class="bad" cx="317" cy="86" r="34"/><use class="ic" href="#i-desk" x="295" y="64" width="44" height="44"/>
-<text class="big" x="317" y="147">빈 책상</text><text class="small" x="317" y="172">대출 기록 없음</text>
+<svg class="dg" viewBox="0 0 400 195" role="img" aria-label="정전 전에는 책상 위 해님 책 대출표에 대출 중이라고 적혀 있어요. 정전 뒤 다시 켠 책상에는 대출표가 없어요.">
+<g class="product-art">
+<rect class="line" x="5" y="4" width="190" height="187" rx="12"/>
+<text class="label center" x="100" y="25">정전 전</text>
+<rect class="line" x="205" y="4" width="190" height="187" rx="12"/>
+<text class="label center" x="300" y="25">다시 켠 뒤</text>
+<path class="rule" d="M200,12 L200,185"/>
+<use href="#rd-desk" x="28" y="118" width="144" height="44"/>
+<use href="#rd-card" x="32" y="46" width="136" height="72"/>
+<use href="#rd-book" x="37" y="58" width="45" height="58"/>
+<text class="small" x="123" y="73">대출표</text>
+<text class="big" x="123" y="98">대출 중</text>
+<use href="#rd-desk" x="228" y="118" width="144" height="44"/>
+<rect class="line dash" x="234" y="49" width="132" height="65" rx="6"/>
+<text class="small" x="300" y="82">기록 없음</text>
+<text class="chip" x="100" y="179">책상에만 적은 대출 기록</text>
+<text class="alert" x="300" y="179">빈 책상</text>
+</g>
 </svg>
 <ol class="steps">
 <li>공용 책상(Redis)은 값을 메모리에 둬요</li>
@@ -55,27 +54,26 @@ youtube: WZJ6GvxWUyE
 <div class="slide-with-question">
 <section class="slide">
 <h3>원본이 없는 값은 서고에서 못 채워요</h3>
-<svg class="dg" viewBox="0 0 400 292" role="img" aria-label="다시 켠 빈 책상을 채울 원본이 있는지 두 값을 같은 모양으로 비교한 그림. 왼쪽 책 소개는 서고(DB)에서 빈 책상으로 화살표가 이어져 값을 다시 채워요. 오른쪽 대출 기록은 서고(DB)에서 출발한 선이 중간의 X에서 끊겨 빈 책상으로 가져올 값이 없어요.">
-<defs><marker id="p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="8" y="7" width="186" height="278" rx="12"/>
-<text class="label center" x="101" y="32">책 소개</text>
-<circle class="box" cx="66" cy="76" r="26"/><use class="ic" href="#i-stack" x="48" y="58" width="36" height="36"/>
-<text class="chip" x="134" y="76">서고(DB)</text>
-<path class="line" d="M66,106 L66,166" marker-end="url(#p2)"/>
-<text class="chip" x="124" y="136">다시 채워요</text>
-<circle class="box" cx="66" cy="196" r="26"/><use class="ic" href="#i-desk" x="48" y="178" width="36" height="36"/>
-<text class="chip" x="134" y="196">빈 책상</text>
-<text class="big" x="101" y="258">원본 있음</text>
-<rect class="line" x="206" y="7" width="186" height="278" rx="12"/>
-<text class="label center" x="299" y="32">대출 기록</text>
-<circle class="bad" cx="264" cy="76" r="26"/><use class="ic" href="#i-stack" x="246" y="58" width="36" height="36"/>
-<text class="chip" x="332" y="76">서고(DB)</text>
-<path class="line dash" d="M264,106 L264,122"/>
-<circle class="bad" cx="264" cy="138" r="11"/><text class="chip" x="264" y="138">✕</text>
-<text class="alert" x="329" y="138">가져올 값 없음</text>
-<circle class="box" cx="264" cy="196" r="26"/><use class="ic" href="#i-desk" x="246" y="178" width="36" height="36"/>
-<text class="chip" x="332" y="196">빈 책상</text>
-<text class="big" x="299" y="258">원본 없음</text>
+<svg class="dg" viewBox="0 0 400 325" role="img" aria-label="서고(DB)에 있는 해님 책 소개는 다시 책상에 채울 수 있어요. 대출 기록은 서고에 원본이 없어 책상이 비어 있어요.">
+<g class="product-art">
+<rect class="line" x="5" y="4" width="190" height="317" rx="12"/>
+<text class="label center" x="100" y="25">책 소개</text>
+<rect class="line" x="205" y="4" width="190" height="317" rx="12"/>
+<text class="label center" x="300" y="25">대출 기록</text>
+<path class="rule" d="M200,12 L200,315"/>
+<use href="#rd-shelf" x="46" y="44" width="108" height="93"/>
+<text class="chip" x="100" y="155">서고에 원본 있음</text>
+<use href="#rd-drawer" x="240" y="65" width="120" height="60"/>
+<text class="chip" x="300" y="88">대출표 없음</text>
+<text class="chip" x="300" y="155">서고에 원본 없음</text>
+<path class="line" d="M100,171 L100,199" marker-end="url(#persist)"/>
+<use href="#rd-stop" x="284" y="169" width="32" height="32"/>
+<use href="#rd-book" x="72" y="204" width="56" height="72"/>
+<use href="#rd-desk" x="28" y="276" width="144" height="44"/>
+<use href="#rd-desk" x="228" y="276" width="144" height="44"/>
+<rect class="line dash" x="234" y="207" width="132" height="65" rx="6"/>
+<text class="small" x="300" y="240">기록 없음</text>
+</g>
 </svg>
 <ol class="steps">
 <li>원본이 있는 값은 잃어도 다시 채워요</li>
@@ -96,17 +94,23 @@ youtube: WZJ6GvxWUyE
 
 <section class="slide">
 <h3>RDB는 책상 전체를 사진 한 장에 담아요</h3>
-<svg class="dg" viewBox="0 0 400 214" role="img" aria-label="해님 책은 대출 중이고 달님 책은 반납 완료인 순간의 책상과 그 상태를 담아 디스크에 둔 사진 파일이 나란히 있어요. RDB는 Redis Database의 줄임말이에요.">
-<rect class="line" x="8" y="7" width="186" height="180" rx="12"/>
-<text class="label center" x="101" y="32">책상</text>
-<circle class="box" cx="101" cy="86" r="34"/><use class="ic" href="#i-desk" x="79" y="64" width="44" height="44"/>
-<text class="big" x="101" y="147">해님 책 · 대출 중</text><text class="small" x="101" y="172">달님 책 · 반납 완료</text>
-<rect class="line" x="206" y="7" width="186" height="180" rx="12"/>
-<text class="label center" x="299" y="32">디스크의 사진 파일</text>
-<circle class="kafka" cx="299" cy="86" r="34"/><use class="ic" href="#i-camera" x="277" y="64" width="44" height="44"/>
-<circle class="box" cx="350" cy="106" r="17"/><use class="ic" href="#i-disk" x="339" y="95" width="22" height="22"/>
-<text class="big" x="299" y="147">해님 책 · 대출 중</text><text class="small" x="299" y="172">달님 책 · 반납 완료</text>
-<text class="small" x="299" y="206">RDB = Redis Database</text>
+<svg class="dg" viewBox="0 0 400 205" role="img" aria-label="해님 책은 대출 중이고 달님 책은 반납 완료인 순간의 책상과 그 상태를 담아 디스크에 둔 사진 파일이 나란히 있어요. RDB는 Redis Database의 줄임말이에요.">
+<g class="product-art">
+<rect class="line" x="5" y="4" width="190" height="197" rx="12"/>
+<text class="label center" x="100" y="25">책상 · 메모리</text>
+<rect class="line" x="205" y="4" width="190" height="197" rx="12"/>
+<text class="label center" x="300" y="25">사진 파일 · 디스크</text>
+<path class="rule" d="M200,12 L200,166"/>
+<use href="#rd-card" x="28" y="46" width="144" height="72"/>
+<text class="big" x="100" y="74">해님 · 대출 중</text>
+<text class="chip" x="100" y="99">달님 · 반납 완료</text>
+<use href="#rd-desk" x="28" y="118" width="144" height="44"/>
+<use href="#rd-photo" x="220" y="46" width="160" height="116"/>
+<text class="big" x="300" y="69">해님 · 대출 중</text>
+<text class="chip" x="300" y="93">달님 · 반납 완료</text>
+<text class="chip rd-ink" x="300" y="147">RDB 사진</text>
+<text class="small" x="200" y="183">RDB = Redis Database</text>
+</g>
 </svg>
 <ol class="steps">
 <li>Redis는 값을 디스크에도 저장해요 (영속성)</li>
@@ -118,19 +122,26 @@ youtube: WZJ6GvxWUyE
 <div class="slide-with-question">
 <section class="slide">
 <h3>Redis는 정한 조건이 차면 사진을 찍어요</h3>
-<svg class="dg" viewBox="0 0 400 230" role="img" aria-label="Redis가 마지막 사진부터 시간과 바뀐 횟수를 재다가 조건이 차면 책상을 찍어 책상 사진(RDB)을 만들어요. 1시간이 지났고 그동안 값이 1번 이상 바뀌었거나, 5분이 지났고 값이 100번 이상 바뀌었거나, 1분이 지났고 값이 1만 번 이상 바뀌었으면 책상 사진(RDB)을 찍어요. 한 칸 안의 두 조건은 모두 맞아야 하고 세 칸 중 한 칸만 맞아도 찍어요. Redis 8.0 설정 파일의 기본 조건이에요.">
-<defs><marker id="p3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<circle class="box" cx="60" cy="38" r="28"/><use class="ic" href="#i-desk" x="42" y="20" width="36" height="36"/>
-<text class="chip" x="60" y="80">책상</text>
-<path class="line" d="M60,96 L60,124" marker-end="url(#p3)"/><text class="chip" x="108" y="98">Redis가</text><text class="chip" x="108" y="114">찍어요</text>
-<circle class="kafka" cx="60" cy="156" r="28"/><use class="ic" href="#i-camera" x="42" y="138" width="36" height="36"/>
-<text class="big" x="60" y="200">책상 사진</text><text class="small" x="60" y="217">RDB</text>
-<rect class="line" x="150" y="10" width="244" height="180" rx="12"/>
-<text class="label center" x="272" y="34">마지막 사진부터 재요</text>
-<rect class="box" x="158" y="52" width="228" height="34" rx="8"/><text class="chip" x="272" y="69">1시간 지남 + 값 1번 이상 바뀜</text>
-<rect class="box" x="158" y="98" width="228" height="34" rx="8"/><text class="chip" x="272" y="115">5분 지남 + 값 100번 이상 바뀜</text>
-<rect class="box" x="158" y="144" width="228" height="34" rx="8"/><text class="chip" x="272" y="161">1분 지남 + 값 1만 번 이상 바뀜</text>
-<text class="small" x="272" y="206">Redis 8.0 기본 조건</text>
+<svg class="dg" viewBox="0 0 400 247" role="img" aria-label="Redis가 마지막 사진부터 시간과 바뀐 횟수를 재다가 조건이 차면 책상을 찍어 책상 사진(RDB)을 만들어요. 1시간이 지났고 그동안 값이 1번 이상 바뀌었거나, 5분이 지났고 값이 100번 이상 바뀌었거나, 1분이 지났고 값이 1만 번 이상 바뀌었으면 책상 사진(RDB)을 찍어요. 한 칸 안의 두 조건은 모두 맞아야 하고 세 칸 중 한 칸만 맞아도 찍어요. Redis 8.0 설정 파일의 기본 조건이에요.">
+<g class="product-art">
+<rect class="line" x="5" y="4" width="390" height="239" rx="12"/>
+<text class="label center" x="200" y="24">마지막 사진 이후 · Redis 8.0 기본 조건</text>
+<text class="small" x="90" y="63">지난 시간</text>
+<text class="small" x="285" y="63">값이 바뀐 횟수</text>
+<rect class="highlight" x="26" y="82" width="348" height="33" rx="6"/>
+<text class="big" x="90" y="99">1시간</text>
+<text class="chip" x="183" y="99">+</text>
+<text class="big" x="285" y="99">1번 이상</text>
+<rect class="highlight" x="26" y="121" width="348" height="33" rx="6"/>
+<text class="big" x="90" y="138">5분</text>
+<text class="chip" x="183" y="138">+</text>
+<text class="big" x="285" y="138">100번 이상</text>
+<rect class="highlight" x="26" y="160" width="348" height="33" rx="6"/>
+<text class="big" x="90" y="177">1분</text>
+<text class="chip" x="183" y="177">+</text>
+<text class="big" x="285" y="177">1만 번 이상</text>
+<text class="big" x="200" y="221">어느 한 줄의 두 조건을 채우면 촬영</text>
+</g>
 </svg>
 <ol class="steps">
 <li>설정(save) 한 칸의 두 조건은 다 맞아야 해요</li>
@@ -151,29 +162,47 @@ youtube: WZJ6GvxWUyE
 <div class="slide-with-question">
 <section class="slide">
 <h3>사진 뒤에 받은 반납은 정전 때 사라져요</h3>
-<svg class="dg" viewBox="0 0 400 574" role="img" aria-label="해님 책 기록을 책상 기록(Redis 메모리)과 사진 속 기록(디스크의 파일) 두 칸으로 보여 줘요. 1 Redis가 대출 중인 책상을 사진에 담아 책상과 사진 모두 대출 중이에요. 2 Redis가 반납을 책상 기록에만 적어 책상은 반납 완료가 되고 사진은 대출 중 그대로예요. 3 새 사진을 찍기 전에 정전이 나 책상 기록이 지워져요. 4 전기가 돌아와 Redis가 다시 시작해요. 5 Redis가 사진을 읽어 사진 값을 책상으로 가져와요. 그래서 반납했는데 대출 중으로 돌아가요.">
-<defs><marker id="p4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<path class="line dash" d="M76,90 L76,142 M76,174 L76,240 M76,272 L76,338 M76,370 L76,500"/>
-<path class="line dash" d="M332,90 L332,142 M332,174 L332,500"/>
-<circle class="box" cx="76" cy="20" r="18"/><use class="ic" href="#i-desk" x="64" y="8" width="24" height="24"/>
-<circle class="kafka" cx="332" cy="20" r="18"/><use class="ic" href="#i-camera" x="320" y="8" width="24" height="24"/>
-<text class="big" x="76" y="54">책상 기록</text><text class="big" x="332" y="54">사진 속 기록</text>
-<text class="small" x="76" y="74">Redis 메모리</text><text class="small" x="332" y="74">디스크의 파일</text>
-<text class="chip" x="204" y="106">① Redis가 대출 중인</text><text class="chip" x="204" y="124">책상을 사진에 담아요</text>
-<rect class="box" x="8" y="142" width="136" height="32" rx="8"/><text class="chip" x="76" y="158">대출 중</text>
-<rect class="box" x="272" y="142" width="120" height="32" rx="8"/><text class="chip" x="332" y="158">대출 중</text>
-<text class="chip" x="204" y="204">② Redis가 반납을</text><text class="chip" x="204" y="222">책상에만 적어요</text>
-<rect class="new" x="8" y="240" width="136" height="32" rx="8"/><text class="chip" x="76" y="256">반납 완료</text>
-<text class="chip" x="204" y="302">③ 새 사진 전에</text><text class="chip" x="204" y="320">정전이 나 지워져요</text>
-<rect class="line dash" x="8" y="338" width="136" height="32" rx="8"/><text class="small" x="76" y="354">기록 없음</text>
-<text class="small" x="366" y="311">그대로</text>
-<text class="chip" x="204" y="400">④ 전기가 돌아와</text><text class="chip" x="204" y="418">Redis가 다시 시작해요</text>
-<text class="chip" x="204" y="454">⑤ Redis가</text><text class="chip" x="204" y="472">사진을 읽어요</text>
-<rect class="bad" x="8" y="500" width="136" height="32" rx="8"/><text class="chip" x="76" y="516">대출 중</text>
-<rect class="box" x="272" y="500" width="120" height="32" rx="8"/><text class="chip" x="332" y="516">대출 중</text>
-<path class="line" d="M270,516 L148,516" marker-end="url(#p4)"/>
-<text class="chip" x="208" y="500">사진 값</text>
-<text class="alert" x="200" y="556">반납했는데 대출 중으로 돌아가요</text>
+<svg class="dg" viewBox="0 0 400 524" role="img" aria-label="해님 책이 대출 중일 때 Redis가 사진을 찍어요. 반납 뒤 책상은 반납 완료지만 사진에는 대출 중으로 남아요. 새 사진을 찍기 전에 정전이 나면 책상 기록이 사라져요. 다시 켠 Redis가 사진을 읽으면 대출 중으로 돌아가요.">
+<g class="product-art">
+<rect class="line" x="5" y="4" width="390" height="166" rx="12"/>
+<text class="label center" x="200" y="24">사진을 찍은 순간</text>
+<use href="#rd-desk" x="11" y="114" width="144" height="44"/>
+<use href="#rd-card" x="15" y="42" width="136" height="72"/>
+<use href="#rd-book" x="20" y="54" width="45" height="58"/>
+<text class="small" x="106" y="69">대출표</text>
+<text class="big" x="106" y="94">대출 중</text>
+<use href="#rd-photo" x="229" y="42" width="160" height="116"/>
+<text class="big" x="309" y="77">해님 · 대출 중</text>
+<text class="chip rd-ink" x="309" y="143">RDB 사진</text>
+<text class="chip" x="192" y="86">저장</text>
+<path class="line" d="M163,103 L221,103" marker-end="url(#persist)"/>
+<path class="rule" d="M12,173 L388,173"/>
+<rect class="line" x="5" y="177" width="390" height="166" rx="12"/>
+<text class="label center" x="200" y="197">반납 뒤 · 새 사진 전에 정전</text>
+<use href="#rd-desk" x="11" y="287" width="144" height="44"/>
+<use href="#rd-card" x="15" y="215" width="136" height="72"/>
+<use href="#rd-book" x="20" y="227" width="45" height="58"/>
+<text class="small" x="106" y="242">대출표</text>
+<text class="big" x="106" y="267">반납 완료</text>
+<use href="#rd-photo" x="229" y="215" width="160" height="116"/>
+<text class="big" x="309" y="250">해님 · 대출 중</text>
+<text class="chip rd-ink" x="309" y="316">RDB 사진</text>
+<text class="chip" x="192" y="247">사진은</text>
+<text class="chip" x="192" y="270">그대로</text>
+<path class="rule" d="M12,346 L388,346"/>
+<rect class="line" x="5" y="350" width="390" height="166" rx="12"/>
+<text class="label center" x="200" y="370">재시작 뒤 · 사진에서 복구</text>
+<use href="#rd-desk" x="11" y="460" width="144" height="44"/>
+<use href="#rd-card" x="15" y="388" width="136" height="72"/>
+<use href="#rd-book" x="20" y="400" width="45" height="58"/>
+<text class="small" x="106" y="415">대출표</text>
+<text class="big" x="106" y="440">대출 중</text>
+<use href="#rd-photo" x="229" y="388" width="160" height="116"/>
+<text class="big" x="309" y="423">해님 · 대출 중</text>
+<text class="chip rd-ink" x="309" y="489">RDB 사진</text>
+<text class="chip" x="192" y="432">읽기</text>
+<path class="line" d="M221,449 L163,449" marker-end="url(#persist)"/>
+</g>
 </svg>
 <ol class="steps">
 <li>사진은 나중에 바뀐 값을 안 따라가요</li>
@@ -196,26 +225,37 @@ youtube: WZJ6GvxWUyE
 <div class="slide-with-question">
 <section class="slide">
 <h3>AOF는 대출과 반납을 순서대로 적어요</h3>
-<svg class="dg" viewBox="0 0 400 356" role="img" aria-label="위아래 두 칸에서 책상(Redis)과 디스크의 AOF 일지 파일을 같은 자리에 둔 그림. 위는 켜져 있는 동안이에요. Redis가 해님 책의 대출과 반납처럼 값을 바꾼 명령을 일지에 순서대로 덧붙여요. 아래는 다시 켠 뒤예요. Redis가 디스크의 일지에 적힌 대출, 반납을 순서대로 다시 처리해 책상의 해님 책은 반납 완료가 돼요. AOF는 Append Only File의 줄임말이고 기본은 꺼짐이에요.">
-<defs><marker id="p7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="6" y="6" width="388" height="154" rx="12"/>
-<text class="label center" x="200" y="28">켜져 있는 동안</text>
-<path class="line" d="M92,76 L300,76" marker-end="url(#p7)"/><text class="chip" x="196" y="60">바꾼 명령을 덧붙여요</text>
-<circle class="box" cx="60" cy="76" r="28"/><use class="ic" href="#i-desk" x="42" y="58" width="36" height="36"/>
-<circle class="kafka" cx="332" cy="76" r="28"/><use class="ic" href="#i-book" x="314" y="58" width="36" height="36"/>
-<circle class="box" cx="370" cy="96" r="14"/><use class="ic" href="#i-disk" x="361" y="87" width="18" height="18"/>
-<text class="chip" x="60" y="124">책상</text><text class="chip" x="332" y="124">AOF 일지</text><text class="small" x="332" y="144">디스크의 파일</text>
-<text class="chip" x="196" y="104">해님 책: 대출 → 반납</text>
-<rect class="line" x="6" y="172" width="388" height="154" rx="12"/>
-<text class="label center" x="200" y="194">다시 켠 뒤</text>
-<path class="line" d="M300,242 L94,242" marker-end="url(#p7)"/><text class="chip" x="196" y="226">일지대로 다시 처리해요</text>
-<circle class="new" cx="60" cy="242" r="28"/><use class="ic" href="#i-desk" x="42" y="224" width="36" height="36"/>
-<circle class="kafka" cx="332" cy="242" r="28"/><use class="ic" href="#i-book" x="314" y="224" width="36" height="36"/>
-<circle class="box" cx="370" cy="262" r="14"/><use class="ic" href="#i-disk" x="361" y="253" width="18" height="18"/>
-<text class="chip" x="60" y="288">책상</text><text class="chip" x="332" y="290">AOF 일지</text><text class="small" x="332" y="310">디스크의 파일</text>
-<text class="chip" x="196" y="270">대출 → 반납 순서로</text>
-<text class="big" x="60" y="308">반납 완료</text>
-<text class="small" x="200" y="346">AOF = Append Only File · 기본은 꺼짐</text>
+<svg class="dg" viewBox="0 0 400 385" role="img" aria-label="위아래 두 칸에서 책상(Redis)과 디스크의 AOF 일지 파일을 같은 자리에 둔 그림. 위는 켜져 있는 동안이에요. Redis가 해님 책의 대출과 반납처럼 값을 바꾼 명령을 일지에 순서대로 덧붙여요. 아래는 다시 켠 뒤예요. Redis가 디스크의 일지에 적힌 대출, 반납을 순서대로 다시 처리해 책상의 해님 책은 반납 완료가 돼요. AOF는 Append Only File의 줄임말이고 기본은 꺼짐이에요.">
+<g class="product-art">
+<rect class="line" x="5" y="4" width="390" height="166" rx="12"/>
+<text class="label center" x="200" y="24">저장 · 바꾼 명령을 디스크 일지에 덧붙여요</text>
+<use href="#rd-desk" x="11" y="114" width="144" height="44"/>
+<use href="#rd-card" x="15" y="42" width="136" height="72"/>
+<use href="#rd-book" x="20" y="54" width="45" height="58"/>
+<text class="small" x="106" y="69">대출표</text>
+<text class="big" x="106" y="94">반납 완료</text>
+<use href="#rd-log" x="243" y="42" width="144" height="116"/>
+<text class="big" x="321" y="64">해님 · 일지</text>
+<text class="chip" x="321" y="98">1   대출</text>
+<text class="chip" x="321" y="130">2   반납</text>
+<text class="chip" x="198.5" y="87">기록</text>
+<path class="line" d="M163,104 L234,104" marker-end="url(#persist)"/>
+<rect class="line" x="5" y="178" width="390" height="196" rx="12"/>
+<text class="label center" x="200" y="198">재시작 · 일지 순서대로 다시 처리해요</text>
+<use href="#rd-desk" x="11" y="288" width="144" height="44"/>
+<use href="#rd-card" x="15" y="216" width="136" height="72"/>
+<use href="#rd-book" x="20" y="228" width="45" height="58"/>
+<text class="small" x="106" y="243">대출표</text>
+<text class="big" x="106" y="268">반납 완료</text>
+<use href="#rd-log" x="243" y="216" width="144" height="116"/>
+<text class="big" x="321" y="238">해님 · 일지</text>
+<text class="chip" x="321" y="272">1   대출</text>
+<text class="chip" x="321" y="304">2   반납</text>
+<text class="chip" x="198.5" y="261">읽기</text>
+<path class="line" d="M234,278 L163,278" marker-end="url(#persist)"/>
+<path class="rule" d="M12,174 L388,174"/>
+<text class="small" x="200" y="362">AOF = Append Only File · 기본은 꺼짐</text>
+</g>
 </svg>
 <ol class="steps">
 <li>AOF는 개발자가 appendonly 설정에서 켜요</li>
@@ -235,62 +275,71 @@ youtube: WZJ6GvxWUyE
 
 <section class="slide">
 <h3>Redis가 답해도 디스크에는 아직 없을 수 있어요</h3>
-<svg class="dg" viewBox="0 0 400 750" role="img" aria-label="앱과 Redis와 디스크의 AOF 일지를 두고 두 방식을 위아래로 비교한 그림. 위 1초마다(everysec)는 appendfsync의 기본값으로 Redis가 1초마다 일지를 디스크에 남겨요(fsync). 1 앱이 Redis에 반납을 적어 달라고 요청하고 2 Redis가 디스크에 남기기를 기다리지 않고 앱에 답해요. 3 정전이 나요. 4 Redis가 다음 차례의 남기기(fsync)를 못 해 반납이 디스크의 일지에 남지 못해요. 그래서 답한 반납도 최근 1초쯤은 사라질 수 있어요. 아래 매번(always)은 아주 느려요. 1 앱이 반납을 요청하고 2 Redis가 먼저 반납을 디스크의 일지에 남긴 뒤 3 앱에 답해요. 셋째 값 no는 디스크에 남기는 때를 운영체제에 맡겨요.">
-<defs><marker id="p6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<circle class="box" cx="52" cy="24" r="22"/><use class="ic" href="#i-user" x="38" y="10" width="28" height="28"/>
-<circle class="kafka" cx="200" cy="24" r="22"/><use class="ic" href="#i-desk" x="186" y="10" width="28" height="28"/>
-<circle class="kafka" cx="348" cy="24" r="22"/><use class="ic" href="#i-book" x="334" y="10" width="28" height="28"/>
-<circle class="box" cx="380" cy="36" r="13"/><use class="ic" href="#i-disk" x="372" y="28" width="16" height="16"/>
-<text class="big" x="52" y="66">앱</text><text class="big" x="200" y="66">Redis</text><text class="big" x="348" y="66">AOF 일지</text>
-<text class="small" x="348" y="84">디스크의 파일</text>
-<rect class="line" x="8" y="102" width="384" height="346" rx="12"/>
-<text class="label center" x="200" y="124">1초마다 (everysec) · 설정 기본값</text>
-<path class="line dash" d="M52,144 L52,406 M200,144 L200,406 M348,144 L348,406"/>
-<text class="chip" x="126" y="160">① 앱이 반납을</text><text class="chip" x="126" y="178">요청해요</text>
-<path class="line" d="M56,194 L196,194" marker-end="url(#p6)"/>
-<text class="chip" x="126" y="230">② Redis가</text><text class="chip" x="126" y="248">앱에 답해요</text>
-<path class="line" d="M196,264 L56,264" marker-end="url(#p6)"/>
-<text class="chip" x="126" y="300">③ 정전이 나요</text>
-<text class="chip" x="274" y="336">④ Redis가 1초마다</text><text class="chip" x="274" y="354">하던 남기기(fsync)를</text><text class="chip" x="274" y="372">못 해요</text>
-<path class="line dash" d="M204,396 L262,396"/>
-<circle class="bad" cx="274" cy="396" r="11"/><text class="chip" x="274" y="396">✕</text>
-<text class="alert" x="200" y="428">답한 반납도 최근 1초쯤은 사라질 수 있어요</text>
-<rect class="line" x="8" y="462" width="384" height="252" rx="12"/>
-<text class="label center" x="200" y="484">매번 (always) · 아주 느려요</text>
-<path class="line dash" d="M52,504 L52,706 M200,504 L200,706 M348,504 L348,706"/>
-<text class="chip" x="126" y="520">① 앱이 반납을</text><text class="chip" x="126" y="538">요청해요</text>
-<path class="line" d="M56,554 L196,554" marker-end="url(#p6)"/>
-<text class="chip" x="274" y="590">② Redis가 일지를</text><text class="chip" x="274" y="608">디스크에 남겨요</text>
-<path class="line" d="M204,624 L344,624" marker-end="url(#p6)"/>
-<text class="chip" x="126" y="660">③ Redis가</text><text class="chip" x="126" y="678">앱에 답해요</text>
-<path class="line" d="M196,694 L56,694" marker-end="url(#p6)"/>
-<text class="small" x="200" y="736">셋째 값 no는 남기는 때를 운영체제에 맡겨요</text>
+<svg class="dg" viewBox="0 0 400 445" role="img" aria-label="앱이 해님 책 반납을 요청하고 답을 받자마자 정전이 난 예시예요. 기본값 everysec는 1초마다 디스크에 기록해요(fsync). 다음 기록 전에 정전이 나서 반납이 사라지면 대출 중으로 돌아가요. always는 매번 디스크에 남긴 뒤 답해 느리지만 반납까지 복구돼요. no는 기록 시점을 운영체제에 맡겨요.">
+<g class="product-art">
+<rect class="line" x="5" y="4" width="190" height="437" rx="12"/>
+<text class="label center" x="100" y="25">1초마다 · everysec</text>
+<rect class="line" x="205" y="4" width="190" height="437" rx="12"/>
+<text class="label center" x="300" y="25">매번 · always</text>
+<path class="rule" d="M200,12 L200,408"/>
+<text class="small" x="100" y="53">기본 · 확정 대기 안 함</text>
+<text class="chip" x="100" y="90">앱의 반납 요청</text>
+<text class="chip" x="100" y="121">기록 확정 전 응답</text>
+<rect class="highlight" x="17" y="144" width="166" height="38" rx="6"/>
+<text class="alert" x="100" y="163">응답 직후 정전</text>
+<text class="small" x="100" y="208">디스크에 남은 일지</text>
+<use href="#rd-log" x="28" y="226" width="144" height="116"/>
+<text class="big" x="106" y="248">해님 · 일지</text>
+<text class="chip" x="106" y="282">1   대출</text>
+<text class="chip" x="106" y="314">—</text>
+<text class="big" x="100" y="370">복구 후 대출 중</text>
+<text class="chip" x="100" y="399">최근 1초쯤 손실 가능</text>
+<text class="small" x="300" y="53">기록을 기다려 느려요</text>
+<text class="chip" x="300" y="90">앱의 반납 요청</text>
+<text class="big" x="300" y="121">기록 확정 후 응답</text>
+<rect class="highlight" x="217" y="144" width="166" height="38" rx="6"/>
+<text class="alert" x="300" y="163">응답 직후 정전</text>
+<text class="small" x="300" y="208">디스크에 남은 일지</text>
+<use href="#rd-log" x="228" y="226" width="144" height="116"/>
+<text class="big" x="306" y="248">해님 · 일지</text>
+<text class="chip" x="306" y="282">1   대출</text>
+<text class="chip" x="306" y="314">2   반납</text>
+<text class="big" x="300" y="370">복구 후 반납 완료</text>
+<text class="chip" x="300" y="399">반납까지 남음</text>
+<text class="small" x="200" y="424">no는 기록 시점을 운영체제에 맡겨요</text>
+</g>
 </svg>
 <ol class="steps">
 <li>기본은 Redis가 디스크를 안 기다리고 답해요</li>
 <li>반납을 디스크에 남기기 전엔 정전에 약해요</li>
-<li>남길 때는 설정(appendfsync)으로 골라요</li>
+<li>디스크 기록 확정(fsync) 시점을 정해요</li>
 </ol>
 <p class="more">참고: <a href="https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/#how-durable-is-the-append-only-file">Redis 공식 문서: 영속성 · AOF의 내구성</a> · <a href="https://raw.githubusercontent.com/redis/redis/8.0/src/aof.c">Redis 8.0 aof.c</a> · <a href="https://raw.githubusercontent.com/redis/redis/8.0/src/server.c">Redis 8.0 server.c</a></p>
 </section>
 
 <section class="slide">
 <h3>RDB와 AOF는 남기는 것과 잃는 범위가 달라요</h3>
-<svg class="dg" viewBox="0 0 400 270" role="img" aria-label="RDB와 AOF를 같은 두 기준으로 나란히 비교한 그림. 왼쪽 RDB는 한 시점의 값 전체를 남겨요. 정상 종료 없이 멈추면 마지막 사진 뒤의 변경을 잃어요. 오른쪽 AOF는 값을 바꾼 명령을 순서대로 남겨요. appendfsync의 기본값인 everysec에서는 정전 때 최근 1초쯤의 변경을 잃을 수 있어요.">
-<rect class="line" x="8" y="7" width="186" height="256" rx="12"/>
-<text class="label center" x="101" y="32">RDB 사진</text>
-<circle class="kafka" cx="101" cy="76" r="28"/><use class="ic" href="#i-camera" x="83" y="58" width="36" height="36"/>
-<text class="small" x="101" y="127">남기는 것</text>
-<rect class="box" x="18" y="142" width="166" height="34" rx="8"/><text class="chip" x="101" y="159">한 시점의 값 전체</text>
-<text class="small" x="101" y="195">정전 때 잃는 것</text>
-<rect class="bad" x="18" y="210" width="166" height="34" rx="8"/><text class="chip" x="101" y="227">마지막 사진 뒤의 변경</text>
-<rect class="line" x="206" y="7" width="186" height="256" rx="12"/>
-<text class="label center" x="299" y="32">AOF 일지</text>
-<circle class="kafka" cx="299" cy="76" r="28"/><use class="ic" href="#i-book" x="281" y="58" width="36" height="36"/>
-<text class="small" x="299" y="127">남기는 것</text>
-<rect class="box" x="216" y="142" width="166" height="34" rx="8"/><text class="chip" x="299" y="159">바꾼 명령을 순서대로</text>
-<text class="small" x="299" y="195">정전 때 잃는 것</text>
-<rect class="bad" x="216" y="210" width="166" height="34" rx="8"/><text class="chip" x="299" y="227">1초쯤 (everysec)</text>
+<svg class="dg" viewBox="0 0 400 293" role="img" aria-label="RDB와 AOF를 같은 두 기준으로 나란히 비교한 그림. 왼쪽 RDB는 한 시점의 값 전체를 남겨요. 정상 종료 없이 멈추면 마지막 사진 뒤의 변경을 잃어요. 오른쪽 AOF는 값을 바꾼 명령을 순서대로 남겨요. appendfsync의 기본값인 everysec에서는 정전 때 최근 1초쯤의 변경을 잃을 수 있어요.">
+<g class="product-art">
+<rect class="line" x="5" y="4" width="190" height="285" rx="12"/>
+<text class="label center" x="100" y="25">RDB 사진</text>
+<rect class="line" x="205" y="4" width="190" height="285" rx="12"/>
+<text class="label center" x="300" y="25">AOF 일지</text>
+<path class="rule" d="M200,12 L200,283"/>
+<use href="#rd-photo" x="20" y="48" width="160" height="116"/>
+<text class="big" x="100" y="83">해님 · 대출 중</text>
+<text class="chip rd-ink" x="100" y="149">RDB 사진</text>
+<use href="#rd-log" x="228" y="48" width="144" height="116"/>
+<text class="big" x="306" y="70">해님 · 일지</text>
+<text class="chip" x="306" y="104">1   대출</text>
+<text class="chip" x="306" y="136">2   반납</text>
+<text class="big" x="100" y="188">한 시점의 값 전체</text>
+<text class="big" x="300" y="188">값을 바꾼 명령 순서</text>
+<text class="small" x="100" y="226">정전 때 잃을 수 있는 값</text>
+<text class="small" x="300" y="226">정전 때 잃을 수 있는 값</text>
+<text class="alert" x="100" y="259">사진 뒤의 변경</text>
+<text class="alert" x="300" y="259">최근 1초쯤 · everysec</text>
+</g>
 </svg>
 <ol class="steps">
 <li>RDB는 마지막 사진 뒤의 변경을 잃어요</li>
@@ -305,19 +354,24 @@ youtube: WZJ6GvxWUyE
 
 <section class="slide">
 <h3>서고에서 못 채우는 값은 저장을 켜요</h3>
-<svg class="dg" viewBox="0 0 400 220" role="img" aria-label="디스크 저장을 언제 켜고 언제 꺼도 되는지 나눈 판단 카드. 왼쪽 RDB나 AOF 저장을 켜는 경우는 서고(DB)에 원본이 없는데 다시 켠 뒤에도 필요한 값이에요. 예는 책상에만 둔 대출 기록이에요. 오른쪽 저장을 꺼도 되는 경우는 서고(DB)에서 다시 채울 수 있는 캐시로만 쓸 때예요. 예는 책 소개예요.">
-<rect class="line" x="8" y="7" width="186" height="206" rx="12"/>
-<text class="label center" x="101" y="32">RDB나 AOF를 켜요</text>
-<circle class="kafka" cx="101" cy="82" r="32"/><use class="ic" href="#i-disk" x="81" y="62" width="40" height="40"/>
-<text class="big" x="101" y="140">원본 없는 값</text>
-<text class="small" x="101" y="166">다시 켠 뒤에도 필요</text>
-<text class="chip" x="101" y="192">예: 대출 기록</text>
-<rect class="line" x="206" y="7" width="186" height="206" rx="12"/>
-<text class="label center" x="299" y="32">꺼도 돼요</text>
-<circle class="box" cx="299" cy="82" r="32"/><use class="ic" href="#i-stack" x="279" y="62" width="40" height="40"/>
-<text class="big" x="299" y="140">캐시로만</text>
-<text class="small" x="299" y="166">서고에서 다시 채움</text>
-<text class="chip" x="299" y="192">예: 책 소개</text>
+<svg class="dg" viewBox="0 0 400 239" role="img" aria-label="디스크 저장을 언제 켜고 언제 꺼도 되는지 나눈 판단 카드. 왼쪽 RDB나 AOF 저장을 켜는 경우는 서고(DB)에 원본이 없는데 다시 켠 뒤에도 필요한 값이에요. 예는 책상에만 둔 대출 기록이에요. 오른쪽 저장을 꺼도 되는 경우는 서고(DB)에서 다시 채울 수 있는 캐시로만 쓸 때예요. 예는 책 소개예요.">
+<g class="product-art">
+<rect class="line" x="5" y="4" width="190" height="231" rx="12"/>
+<text class="label center" x="100" y="25">RDB나 AOF를 켜요</text>
+<rect class="line" x="205" y="4" width="190" height="231" rx="12"/>
+<text class="label center" x="300" y="25">꺼도 돼요</text>
+<path class="rule" d="M200,12 L200,229"/>
+<use href="#rd-desk" x="28" y="119" width="144" height="44"/>
+<use href="#rd-card" x="32" y="47" width="136" height="72"/>
+<use href="#rd-book" x="37" y="59" width="45" height="58"/>
+<text class="small" x="123" y="74">대출표</text>
+<text class="big" x="123" y="99">대출 중</text>
+<use href="#rd-shelf" x="233" y="47" width="134" height="116"/>
+<text class="big" x="100" y="188">대출 기록</text>
+<text class="big" x="300" y="188">책 소개 캐시</text>
+<text class="chip" x="100" y="215">원본 없고 복구 필요</text>
+<text class="chip" x="300" y="215">서고에서 다시 채움</text>
+</g>
 </svg>
 <ol class="steps">
 <li>못 채우는 값은 개발자가 저장 설정을 켜요</li>
@@ -328,27 +382,46 @@ youtube: WZJ6GvxWUyE
 </section>
 
 <section class="slide">
-<h3>사진 뒤 바뀐 값도 남기려면 둘 다 켜요</h3>
-<svg class="dg" viewBox="0 0 400 352" role="img" aria-label="같은 RDB와 AOF 아이콘으로 선택을 비교한 그림. 위 왼쪽 RDB만은 RDB만 켜고 AOF는 꺼서 마지막 사진 뒤 바뀐 값은 잃어도 될 때 써요. 위 오른쪽 둘 다 켜기는 RDB와 AOF를 모두 켜서 사진 뒤 바뀐 값을 일지에 남은 데까지 되살려요. 아래는 AOF만 켜는 선택으로 공식 문서가 권하지 않아요. 가끔 찍은 RDB 사진이 있으면 백업에 좋고, 큰 데이터는 RDB 파일로 켤 때가 AOF보다 빠르고, AOF에 버그가 있을 때도 대비할 수 있기 때문이에요.">
-<rect class="line" x="8" y="7" width="186" height="196" rx="12"/>
-<text class="label center" x="101" y="32">RDB만</text>
-<circle class="kafka" cx="66" cy="86" r="26"/><use class="ic" href="#i-camera" x="48" y="68" width="36" height="36"/>
-<circle class="line dash" cx="136" cy="86" r="26"/><use class="ic" href="#i-book" x="118" y="68" width="36" height="36"/>
-<text class="chip" x="66" y="128">RDB</text><text class="chip" x="136" y="128">AOF 끔</text>
-<text class="chip" x="101" y="160">사진 뒤 바뀐 값:</text><text class="chip" x="101" y="182">잃어도 됨</text>
-<rect class="line" x="206" y="7" width="186" height="196" rx="12"/>
-<text class="label center" x="299" y="32">둘 다 켜기</text>
-<circle class="kafka" cx="264" cy="86" r="26"/><use class="ic" href="#i-camera" x="246" y="68" width="36" height="36"/>
-<circle class="kafka" cx="334" cy="86" r="26"/><use class="ic" href="#i-book" x="316" y="68" width="36" height="36"/>
-<text class="chip" x="264" y="128">RDB</text><text class="chip" x="334" y="128">AOF</text>
-<text class="chip" x="299" y="160">사진 뒤 바뀐 값:</text><text class="chip" x="299" y="182">일지에 남은 데까지</text>
-<rect class="line" x="8" y="215" width="384" height="130" rx="12"/>
-<text class="alert" x="200" y="238">AOF만 켜기는 공식 문서가 권하지 않아요</text>
-<text class="chip" x="200" y="262">가끔 찍은 RDB 사진이 좋은 이유</text>
-<rect class="box" x="16" y="278" width="76" height="36" rx="8"/><text class="chip" x="54" y="296">백업</text>
-<rect class="box" x="100" y="278" width="170" height="36" rx="8"/><text class="chip" x="185" y="296">RDB로 켜면 더 빠름</text>
-<rect class="box" x="278" y="278" width="106" height="36" rx="8"/><text class="chip" x="331" y="296">AOF 버그 대비</text>
-<text class="small" x="185" y="332">큰 데이터 · AOF와 비교</text>
+<h3>둘 다 켜면 일지로 복구하고 사진은 백업에 써요</h3>
+<svg class="dg" viewBox="0 0 400 648" role="img" aria-label="RDB만 켜면 마지막 사진 뒤의 반납을 잃어요. RDB와 AOF를 함께 켜면 재시작할 때 Redis는 AOF만 읽고 일지에 남은 반납까지 복구해요. 공식 문서는 AOF만 켜는 방식을 권하지 않아요. RDB는 백업과 AOF 버그에 대비할 수 있고 큰 데이터에서는 AOF보다 시작이 빨라요.">
+<g class="product-art">
+<rect class="line" x="5" y="4" width="390" height="168" rx="12"/>
+<text class="label center" x="200" y="24">RDB만 켠 경우 · 사진 뒤의 변경은 포기</text>
+<use href="#rd-desk" x="13" y="116" width="144" height="44"/>
+<use href="#rd-card" x="17" y="44" width="136" height="72"/>
+<use href="#rd-book" x="22" y="56" width="45" height="58"/>
+<text class="small" x="108" y="71">대출표</text>
+<text class="big" x="108" y="96">대출 중</text>
+<use href="#rd-photo" x="233" y="44" width="160" height="116"/>
+<text class="big" x="313" y="79">해님 · 대출 중</text>
+<text class="chip rd-ink" x="313" y="145">RDB 사진</text>
+<text class="chip" x="195" y="90">읽기</text>
+<path class="line" d="M225,107 L165,107" marker-end="url(#persist)"/>
+<path class="rule" d="M12,176 L388,176"/>
+<rect class="line" x="5" y="180" width="390" height="460" rx="12"/>
+<text class="label center" x="200" y="200">둘 다 켠 경우 · 재시작 때 AOF만 읽어요</text>
+<use href="#rd-photo" x="5" y="223" width="160" height="116"/>
+<text class="big" x="85" y="258">해님 · 대출 중</text>
+<text class="chip rd-ink" x="85" y="324">RDB 사진</text>
+<use href="#rd-log" x="241" y="223" width="144" height="116"/>
+<text class="big" x="319" y="245">해님 · 일지</text>
+<text class="chip" x="319" y="279">1   대출</text>
+<text class="chip" x="319" y="311">2   반납</text>
+<use href="#rd-desk" x="241" y="464" width="144" height="44"/>
+<use href="#rd-card" x="245" y="392" width="136" height="72"/>
+<use href="#rd-book" x="250" y="404" width="45" height="58"/>
+<text class="small" x="336" y="419">대출표</text>
+<text class="big" x="336" y="444">반납 완료</text>
+<path class="line" d="M313,347 L313,384" marker-end="url(#persist)"/>
+<text class="chip" x="260" y="366">읽기</text>
+<text class="chip" x="85" y="365">백업용 사진 보관</text>
+<text class="chip" x="85" y="439">일지에서 복구</text>
+<text class="big" x="85" y="467">반납까지 반영</text>
+<text class="alert" x="200" y="542">AOF만 켜는 방식은 공식 문서에서 권하지 않아요</text>
+<text class="big" x="200" y="573">RDB 사진을 함께 두는 이유</text>
+<text class="chip" x="200" y="599">백업과 AOF 버그에 대비</text>
+<text class="chip" x="200" y="622">큰 데이터는 AOF보다 RDB로 더 빨리 시작</text>
+</g>
 </svg>
 <ol class="steps">
 <li>둘 다 켠 Redis는 다시 켤 때 AOF를 읽어요</li>
@@ -359,27 +432,40 @@ youtube: WZJ6GvxWUyE
 
 <section class="slide">
 <h3>실수로 지운 기록은 다른 곳에 둔 사본에서 찾아요</h3>
-<svg class="dg" viewBox="0 0 400 366" role="img" aria-label="위아래 두 칸으로 저장과 백업을 비교한 그림. 위는 해님 책의 대출 기록을 실수로 지운 뒤의 저장 파일이에요. Redis는 AOF 일지에 삭제를 적고, RDB 사진을 새로 찍으면 지운 결과가 담겨요. 삭제가 반영된 파일에는 대출 기록이 없어요. 아래는 지우기 전에 해 둔 백업이에요. 1 개발자가 예약한 작업이 RDB 파일을 날짜별로 복사해요. 2 하루 1번 이상 그 사본을 Redis 컴퓨터 밖의 다른 컴퓨터로 옮겨요. 지우기 전에 만든 사본에는 해님 책이 대출 중이라고 남아 있어요. 사본을 같은 컴퓨터에만 두면 그 컴퓨터가 고장 날 때 함께 잃어요. 하루 1번 이상 밖으로 옮기는 것은 Redis 공식 문서의 권장이에요.">
-<defs><marker id="p8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="line" x="8" y="7" width="384" height="136" rx="12"/>
-<text class="label center" x="200" y="30">저장: 실수로 지운 뒤</text>
-<circle class="bad" cx="76" cy="70" r="24"/><use class="ic" href="#i-book" x="60" y="54" width="32" height="32"/>
-<circle class="bad" cx="214" cy="70" r="24"/><use class="ic" href="#i-camera" x="198" y="54" width="32" height="32"/>
-<text class="chip" x="76" y="108">AOF 일지</text><text class="small" x="76" y="128">Redis가 삭제를 적음</text>
-<text class="chip" x="214" y="108">RDB 사진</text><text class="small" x="214" y="128">새로 찍으면 삭제 반영</text>
-<text class="big" x="340" y="76">기록 없음</text>
-<rect class="line" x="8" y="153" width="384" height="206" rx="12"/>
-<text class="label center" x="200" y="176">백업: 지우기 전에 만든 사본</text>
-<circle class="kafka" cx="56" cy="214" r="24"/><use class="ic" href="#i-camera" x="40" y="198" width="32" height="32"/>
-<circle class="new" cx="200" cy="214" r="24"/><use class="ic" href="#i-copy" x="184" y="198" width="32" height="32"/>
-<circle class="new" cx="340" cy="214" r="24"/><use class="ic" href="#i-copy" x="324" y="198" width="32" height="32"/>
-<path class="line" d="M84,214 L172,214" marker-end="url(#p8)"/><text class="chip" x="128" y="197">① 복사</text>
-<path class="line" d="M228,214 L312,214" marker-end="url(#p8)"/><text class="chip" x="270" y="197">② 옮김</text>
-<text class="chip" x="56" y="252">RDB 파일</text><text class="chip" x="200" y="252">날짜별 사본</text><text class="chip" x="340" y="252">다른 컴퓨터</text>
-<text class="chip" x="200" y="278">① 개발자가 예약한 작업이 날짜별로 복사해요</text>
-<text class="chip" x="200" y="299">② 하루 1번 이상 사본을 밖으로 옮겨요 (공식 권장)</text>
-<text class="alert" x="200" y="320">같은 컴퓨터에만 두면 고장 때 함께 잃어요</text>
-<text class="big" x="200" y="343">사본의 해님 책: 대출 중</text>
+<svg class="dg" viewBox="0 0 400 516" role="img" aria-label="위아래 두 칸으로 저장과 백업을 비교한 그림. 위는 해님 책의 대출 기록을 실수로 지운 뒤의 저장 파일이에요. Redis는 AOF 일지에 삭제를 적고, RDB 사진을 새로 찍으면 지운 결과가 담겨요. 삭제가 반영된 파일에는 대출 기록이 없어요. 아래는 지우기 전에 해 둔 백업이에요. 1 개발자가 예약한 작업이 RDB 파일을 날짜별로 복사해요. 2 하루 1번 이상 그 사본을 Redis 컴퓨터 밖의 다른 컴퓨터로 옮겨요. 11월 24일에 만든 사본으로 해님 책 대출 중 기록을 복구해요. 날짜는 예시예요. 사본을 같은 컴퓨터에만 두면 그 컴퓨터가 고장 날 때 함께 잃어요. 하루 1번 이상 밖으로 옮기는 것은 Redis 공식 문서의 권장이에요.">
+<g class="product-art">
+<rect class="line" x="5" y="4" width="390" height="193" rx="12"/>
+<text class="label center" x="200" y="24">해님 대출표를 실수로 지운 뒤</text>
+<use href="#rd-log" x="28" y="45" width="144" height="116"/>
+<text class="big" x="106" y="67">해님 · 일지</text>
+<text class="chip" x="106" y="101">1   대출</text>
+<text class="alert" x="106" y="133">2   삭제</text>
+<use href="#rd-photo" x="220" y="45" width="160" height="116"/>
+<text class="small" x="300" y="81">기록 없음</text>
+<text class="chip rd-ink" x="300" y="146">RDB 사진</text>
+<text class="chip" x="100" y="180">AOF에 삭제 기록</text>
+<text class="chip" x="300" y="180">새 RDB에 삭제 반영</text>
+<path class="rule" d="M12,201 L388,201"/>
+<rect class="line" x="5" y="205" width="390" height="307" rx="12"/>
+<text class="label center" x="200" y="225">삭제 전 사본에서 복구 · 날짜는 예시</text>
+<use href="#rd-desk" x="11" y="333" width="144" height="44"/>
+<use href="#rd-card" x="15" y="261" width="136" height="72"/>
+<use href="#rd-book" x="20" y="273" width="45" height="58"/>
+<text class="small" x="106" y="288">대출표</text>
+<text class="big" x="106" y="313">대출 중</text>
+<rect class="rd-steel" x="220" y="249" width="174" height="130" rx="8"/>
+<use href="#rd-photo" x="227" y="256" width="160" height="116"/>
+<text class="big" x="307" y="291">해님 · 대출 중</text>
+<text class="chip rd-ink" x="307" y="357">11월 24일 사본</text>
+<path class="rd-steel" d="M300 379H314V387H347V392H267V387H300Z"/>
+<text class="chip" x="187" y="301">복구</text>
+<path class="line" d="M211,318 L163,318" marker-end="url(#persist)"/>
+<text class="big" x="83" y="401">Redis 책상</text>
+<text class="big" x="307" y="410">다른 컴퓨터</text>
+<text class="chip" x="200" y="437">예약 작업으로 RDB를 날짜별로 복사</text>
+<text class="chip" x="200" y="464">하루 1번 이상 다른 컴퓨터에 보관 · 공식 권장</text>
+<text class="alert" x="200" y="492">같은 컴퓨터에만 두면 고장 때 함께 잃어요</text>
+</g>
 </svg>
 <ol class="steps">
 <li>실수로 지우면 그 삭제도 저장돼요</li>

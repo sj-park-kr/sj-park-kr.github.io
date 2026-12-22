@@ -1,0 +1,72 @@
+<!-- 쇼츠와 블로그가 같은 투명 시트와 소품 좌표를 쓴다. -->
+<image id="rd-library" href="{{ '/assets/images/clay-library.png' | relative_url }}" width="1254" height="1254"/>
+<image id="rd-records" href="{{ '/assets/images/clay-records.png' | relative_url }}" width="1254" height="1254"/>
+{% for prop in site.data.clay_library %}
+<symbol id="clay-{{ prop[0] }}" viewBox="{{ prop[1] | slice: 1, 4 | join: ' ' }}" preserveAspectRatio="none" overflow="hidden">
+  <use href="#rd-{{ prop[1][0] }}"/>
+</symbol>
+{% endfor %}
+<symbol id="rd-desk" viewBox="0 0 144 44">
+  <use href="#clay-desk" width="144" height="44"/>
+</symbol>
+<symbol id="rd-book" viewBox="0 0 56 72">
+  <use href="#clay-book" width="56" height="72"/>
+  <text class="rd-title" x="31" y="53">해님</text>
+</symbol>
+<symbol id="rd-volume" viewBox="0 0 40 56">
+  <use href="#clay-book" width="40" height="56"/>
+  <rect class="rd-page" x="6" y="6" width="31" height="39" rx="3"/>
+</symbol>
+<symbol id="rd-shelf" viewBox="0 0 144 124">
+  <use href="#clay-shelf" width="144" height="124"/>
+  <use href="#rd-book" x="52" y="14" width="40" height="46"/>
+</symbol>
+<symbol id="rd-app" viewBox="0 0 72 62">
+  <use href="#clay-app" width="72" height="62"/>
+</symbol>
+<symbol id="rd-server" viewBox="0 0 52 64">
+  <use href="#clay-server" width="52" height="64"/>
+</symbol>
+<symbol id="rd-drawer" viewBox="0 0 120 60">
+  <use href="#clay-drawer" width="120" height="60"/>
+  <rect class="rd-shade" x="12" y="10" width="96" height="28" rx="3"/>
+</symbol>
+<symbol id="rd-clock" viewBox="0 0 46 48">
+  <use href="#clay-clock" width="46" height="48"/>
+</symbol>
+<symbol id="rd-person" viewBox="0 0 48 53">
+  <use href="#clay-person" width="48" height="53"/>
+</symbol>
+<symbol id="rd-envelope" viewBox="0 0 34 24">
+  <use href="#clay-envelope" width="34" height="24"/>
+</symbol>
+<symbol id="rd-padlock" viewBox="0 0 38 44">
+  <use href="#clay-padlock" width="38" height="44"/>
+</symbol>
+<symbol id="rd-card" viewBox="0 0 144 72" preserveAspectRatio="none">
+  <!-- 글자가 띠와 겹치지 않도록 윗부분만 낮춘다. -->
+  <svg width="144" height="9" viewBox="0 0 144 16" preserveAspectRatio="none" overflow="hidden">
+    <use href="#clay-card" width="144" height="72"/>
+  </svg>
+  <svg y="9" width="144" height="63" viewBox="0 16 144 56" preserveAspectRatio="none" overflow="hidden">
+    <use href="#clay-card" width="144" height="72"/>
+  </svg>
+  <rect class="rd-shade" x="2" y="9" width="140" height="61" rx="4"/>
+</symbol>
+<symbol id="rd-log" viewBox="0 0 144 116">
+  <use href="#clay-log" width="144" height="116"/>
+  <rect class="rd-shade" x="16" y="7" width="119" height="101" rx="4"/>
+</symbol>
+<symbol id="rd-photo" viewBox="0 0 160 116">
+  <use href="#clay-photo" width="160" height="116"/>
+  <rect class="rd-shade" x="10" y="9" width="140" height="78" rx="3"/>
+  <use href="#rd-desk" x="31" y="56" width="98" height="30"/>
+</symbol>
+<symbol id="rd-stop" viewBox="0 0 32 32">
+  <circle class="rd-red" cx="16" cy="16" r="16"/>
+  <path class="rd-page" d="M8 11L11 8L16 13L21 8L24 11L19 16L24 21L21 24L16 19L11 24L8 21L13 16Z"/>
+</symbol>
+<symbol id="rd-ok" viewBox="0 0 32 32">
+  <circle class="rd-green" cx="16" cy="16" r="16"/>
+  <path class="rd-paper" d="M6 16L9 13L14 18L23 8L26 11L14 24Z"/>
+</symbol>

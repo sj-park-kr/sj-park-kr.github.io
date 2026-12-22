@@ -1,0 +1,15 @@
+{
+  "desk": ["library",14,164,397,196],
+  "shelf": ["library",441,41,369,358],
+  "book": ["library",889,51,304,350],
+  "app": ["library",18,463,394,337],
+  "server": ["library",502,445,249,370],
+  "drawer": ["library",840,528,391,218],
+  "clock": ["library",52,872,318,357],
+  "person": ["library",438,851,365,384],
+  "envelope": ["library",846,905,381,283],
+  "padlock": ["records",88,48,445,550],
+  "card": ["records",645,152,580,365],
+  "log": ["records",26,727,570,456],
+  "photo": ["records",649,707,575,475]
+}
