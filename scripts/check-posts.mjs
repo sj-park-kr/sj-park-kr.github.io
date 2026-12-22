@@ -174,12 +174,16 @@ export function checkPost(path, source, { seriesIds, posts, nightFrom, now = new
 }
 
 // 22 곡 문서의 text 블록. 입력문 내부의 공백과 줄바꿈도 센다.
-export function songLengths(source, heading) {
+export function songBlocks(source, heading) {
   const sections = source.split(new RegExp('^### ' + heading + '[ \\t]*$', 'm')).slice(1);
   return sections.map(section => {
     const body = section.match(/^\s*```text\n((?:(?!```)[\s\S])*)\n```[ \t]*(?:\n|$)/)?.[1];
-    return body?.trim() ? body.length : 0;
+    return body?.trim() ? body : '';
   });
+}
+
+export function songLengths(source, heading) {
+  return songBlocks(source, heading).map(body => body.length);
 }
 
 export function checkSong(source) {

@@ -129,8 +129,17 @@ if(mode==='--install') {
     requirePlan(folder);
   }
   if(mode==='--review-video') {
-    assert(reviewer,'쇼츠 검수자·장면 기록 필요');
-    checkShorts(dir);
+    assert(reviewer,'영상 검수자·장면 기록 필요');
+    const song=basename(folder).replace(/-long$/,'');
+    const record=join('_songs',song,'language-song.json');
+    if(folder===resolve('_motion',song+'-long') && existsSync(record)) {
+      execFileSync(process.execPath,['scripts/language-song.mjs','status',song]);
+      const {done}=JSON.parse(read(record));
+      assert(done[4]?.step==='05' && done[4].session!==done[3].session,'전곡 독립 검수 필요');
+      assert(read(join('_songs',song,'05-review.md')).trimEnd().endsWith('판정: 통과'),'전곡 검수 통과 필요');
+      assert.equal(resolve(dir),dirname(resolve(done[3].media)),'전곡 원본 폴더 불일치');
+      assert.equal(createHash('sha256').update(readFileSync(movie)).digest('hex'),done[3].sha256,'검수한 전곡과 사본 불일치');
+    } else checkShorts(dir);
   }
   review(movie,[movie,sheet],mode==='--review-video'?reviewer:null);
 } else {

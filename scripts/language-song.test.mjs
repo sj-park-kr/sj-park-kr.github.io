@@ -10,9 +10,22 @@ import test from 'node:test';
 const steps = ['01-concept','02-song','03-audio','04-video','05-review','06-release'];
 const hash = text => createHash('sha256').update(text).digest('hex');
 const block = (key, text) => '### ' + key + '\n\n```text\n' + text + '\n```\n';
-const draft = '### Title\nRust\n' + block('Lyrics','너와 나') + block('Styles','rock') + block('Exclude Styles','jazz');
+const source = 'https://example.org/first';
+const research = `- 반응 | ${source} | 처음 통과 | 안도
+- 반응 | https://example.org/second | 여러 번 실패 | 좌절
+- 근거 | https://doc.rust-lang.org/book/ | 소유권 검사
+- 선정 | ${source} | 긴장이 풀리는 순간`;
+const concept = `- 장면 | ${source} | 손을 놓는다`;
+const draft = '### Title\nRust\n' + block('Lyrics','너와 나') + block('Styles','rock') + block('Exclude Styles','jazz') +
+  `- 반영 | ${source} | 너와 나 | 둘이 함께여서 안심한다\n`;
 const audio = '_motion/rust/final.mp3';
 const video = '_motion/rust/final.mp4';
+const review = `${hash('video')}
+- 대조 | 00:01.5 | 너와 나 | 둘이 손을 맞잡는다 | 두 사람이 손을 맞잡았다
+- 점검 | 인과 | 00:01 상대가 내민 손에 응답
+- 점검 | 신체 | 00:01 서로 보며 오른손을 내밈
+- 점검 | 접촉 | 00:02 맞닿은 뒤 손가락을 오므림
+판정: 통과`;
 
 function fixture(t) {
   const cwd = mkdtempSync(join(tmpdir(), 'song-'));
@@ -24,7 +37,7 @@ function fixture(t) {
   cpSync(new URL('./language-song.mjs', import.meta.url), join(cwd, 'scripts/language-song.mjs'));
   // 곡 폴더만 격리하고 공용 검사기는 실제 의존성과 함께 불러온다.
   put('scripts/check-posts.mjs', `export * from ${JSON.stringify(new URL('./check-posts.mjs', import.meta.url).href)};`);
-  for (const key of steps) put('docs/rules/language-song/' + key + '.md', key);
+  for (const key of ['00-research', ...steps]) put('docs/rules/language-song/' + key + '.md', key);
   put('_songs/index.md', '# 곡 목록\n');
   const run = (pass, action, ...args) => {
     const r = spawnSync(process.execPath, ['scripts/language-song.mjs', action, 'rust', ...args], {cwd,encoding:'utf8'});
@@ -35,8 +48,11 @@ function fixture(t) {
   const fail = run.bind(null, false);
   const state = () => JSON.parse(readFileSync(join(cwd,dir,'language-song.json'),'utf8'));
   function start() {
-    assert.match(ok('flow','숨은 의도'), /01-concept/);
-    doc(1, '콘셉트');
+    assert.match(ok('flow','숨은 의도'), /00-research/);
+    put(dir + '00-research.md', research);
+    ok('research','R');
+    assert.match(ok('resume'), /01-concept/);
+    doc(1, concept);
     ok('handoff','01','A');
     doc(2,draft);
   }
@@ -53,10 +69,42 @@ function fixture(t) {
     fail('handoff','04','D',video);
     ok('approve','04','이 장면으로 제작');
     ok('handoff','04','D',video);
-    doc(5,hash('video') + '\n판정: 통과');
+    doc(5,review);
   }
   return {ok,fail,doc,start,render,state,put};
 }
+
+test('조사 원문과 선정 근거, 장면 출처, 안별 실제 가사를 대조한다', t => {
+  const {ok,fail,doc,put,state} = fixture(t);
+  const path = '_songs/rust/00-research.md';
+  ok('flow');
+  doc(1,concept);
+  assert.match(fail('handoff','01','A'), /research/);
+  for (const bad of [research.replace('second','first'), research.replace('안도',''), research.replace('근거','참고'),
+    research.replace('선정 | ' + source,'선정 | https://example.org/other')]) {
+    put(path,bad);
+    fail('research','R');
+  }
+  put(path,research);
+  ok('research','R');
+  fail('handoff','01','R');
+  doc(1,concept.replace('first','second'));
+  fail('handoff','01','A');
+  doc(1,concept);
+  ok('handoff','01','A');
+  for (const bad of [draft.replace('반영','해설'), draft.replace('first','second'), draft.replace('너와 나','다른 가사')]) {
+    doc(2,draft + bad);
+    assert.match(fail('handoff','02','B'), /반영/);
+  }
+  put(path,research + '\n변경');
+  assert.match(fail('resume'), /reopen rust 01/);
+  assert.match(fail('reopen','02','가사 수정'), /reopen rust 01/);
+  put(path,research);
+  ok('reopen','01','재조사');
+  assert.equal(state().history[0].researchText,research);
+  fail('research','R');
+  ok('research','R2');
+});
 
 test('시작·재개, 순서와 세션 중복, 안별 가사·Styles·제외 항목', t => {
   const {start,ok,fail,doc,put} = fixture(t);
@@ -92,8 +140,16 @@ test('독립 검수에는 MP4만 넘기고 게시 승인은 제작 승인과 구
   render();
   const brief = ok('resume');
   assert.match(brief,/final.mp4/);
+  assert.match(brief,/화면을 보기 전/);
   assert.doesNotMatch(brief,/숨은 의도|04-video|제작자|03-audio|뮤비/);
   fail('handoff','05','D','pass');
+  for (const bad of [review.replace('대조','메모'), review.replace('00:01.5','00:60'),
+    review.replace('둘이 손을 맞잡는다',''), review.replace('두 사람이 손을 맞잡았다',''),
+    ...['인과','신체','접촉'].map(kind => review.replace(kind,'기타'))]) {
+    doc(5,bad);
+    assert.match(fail('handoff','05','E','pass'), /대조 기록|점검 근거/);
+  }
+  doc(5,review);
   ok('handoff','05','E','pass');
   fail('handoff','06','F','prepare');
   ok('resume','06','표지');
@@ -123,12 +179,12 @@ test('반려 후 04 재진입, 검수본·원음 변경 및 재검 차단', t =>
   ok('handoff','05','E','reject');
   assert.match(ok('status'),/다음 단계 04/);
   assert.equal(state().history[0].previous.length,2);
-  ok('resume','04','수정');
+  assert.match(ok('resume','04','수정'), /기존 승인 원문/);
   fail('handoff','04','F',video);
-  ok('approve','04','수정 승인');
+  ok('approve','04',state().history[0].previous[0].approval);
   fail('handoff','04','D',video);
   ok('handoff','04','F',video);
-  doc(5,hash('video') + '\n판정: 통과');
+  doc(5,review);
   fail('handoff','05','E','pass');
   ok('handoff','05','G','pass');
   put(video,'changed');
