@@ -131,3 +131,16 @@ body.design-night .product-ui .slide-group .slide svg.dg {
 .kf-led { fill: var(--ui-positive); }
 .kf-slat { fill: none; stroke: var(--ui-metal); stroke-width: 1.2; stroke-linecap: round; }
 .kf-check { fill: none; stroke: var(--ui-kafka); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Redis 도서관. 심벌 안의 색은 use가 복제한 뒤에도 유지한다. */
+.lesson:has(#rd-desk) .dg :is(.small, .chip, .alert) { font-size: 15px; }
+.lesson:has(#rd-desk) marker path { fill: var(--muted); }
+.rd-steel { fill: var(--ui-roof); }
+.rd-blue { fill: var(--ui-location); }
+.rd-red { fill: var(--ui-selected); }
+.rd-page { fill: var(--ui-receipt); }
+.rd-paper { fill: var(--ui-canvas); }
+.rd-green { fill: var(--ui-positive); }
+.rd-shade { fill: light-dark(transparent, #171a20e6); }
+.rd-ink { --ink: var(--ui-inverse); }
+.rd-title { fill: white; font: 700 15px var(--ui-font); text-anchor: middle; dominant-baseline: middle; }

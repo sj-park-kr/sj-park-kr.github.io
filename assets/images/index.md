@@ -2,6 +2,10 @@
 
 위 단계: [assets/](../index.md). 
 
+## 블로그·쇼츠 공용 클레이
+
+- [도서관](clay-library.png) · [기록과 자물쇠](clay-records.png) · [소품 좌표](../../_data/clay_library.json)
+
 ## 하위 폴더
 
 - [ai-skill/](ai-skill/index.md): AI 스킬 글 이미지

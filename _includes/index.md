@@ -20,4 +20,6 @@
 
 - [product-row.html](product-row.html) 데이터 행과 상태
 
+- [redis-art.html](redis-art.html) Redis 시리즈 도서관 소품과 앱·서버·상태 표시
+
 - [kafka-art.html](kafka-art.html) Kafka 시리즈 택배 물류센터 소품 심벌(상자·작업자·가게·센터·접수증·서버, 건물 kf-bldg·리더 건물 kf-bldg-lead·관리실 kf-office·대표 관리실 kf-office-lead·멈춤 배지 kf-stop)
