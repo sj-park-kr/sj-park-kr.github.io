@@ -17,14 +17,14 @@ youtube: -vq-8GKqIR0
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
 {% include kafka-art.html %}
-<!-- 7편 전용 소품. 직접 그림. 색은 product.css의 kf- 클래스. ledger=장부(읽을 자리), db=저장소, stop=멈춤 표지, clock=제한 시간, phone=문자 받는 휴대폰, tally=집계판, gauge=측정 계기, screen=실시간 화면 -->
-<symbol id="kf-ds-ledger" viewBox="0 0 64 48"><rect class="kf-roof" x="0" y="4" width="64" height="44" rx="4"/><rect class="kf-paper" x="5" y="8" width="54" height="36" rx="2"/><path class="kf-slat" d="M12 34H52M12 39H40"/><rect class="kf-metal" x="13" y="0" width="3" height="10" rx="1.5"/><rect class="kf-metal" x="25" y="0" width="3" height="10" rx="1.5"/><rect class="kf-metal" x="37" y="0" width="3" height="10" rx="1.5"/><path class="kf-orange" d="M50 4H56V18L53 15L50 18Z"/></symbol>
-<symbol id="kf-ds-db" viewBox="0 0 48 56"><path class="kf-door" d="M2 8V48A22 6 0 0 0 46 48V8Z"/><ellipse class="kf-roof" cx="24" cy="8" rx="22" ry="6"/><path class="kf-slat" d="M2 19A22 6 0 0 0 46 19"/><rect class="kf-paper" x="7" y="28" width="34" height="14" rx="2"/></symbol>
+<!-- 7편 전용 소품. 공용 클레이와 SVG 조합. 색은 product.css의 kf- 클래스. ledger=장부(읽을 자리), db=저장소, stop=멈춤 표지, clock=제한 시간, phone=문자 받는 휴대폰, tally=집계판, gauge=측정 계기, screen=실시간 화면 -->
+<symbol id="kf-ds-ledger" viewBox="0 0 64 48"><use href="#kf-log" width="64" height="48"/><rect class="rd-shade" x="7" y="3" width="53" height="39" rx="2"/><path class="kf-slat" d="M14 34H50M14 39H40"/></symbol>
+<symbol id="kf-ds-db" viewBox="0 0 48 56"><use href="#clay-database" width="48" height="56"/><rect class="kf-paper" x="6" y="24" width="36" height="22" rx="4"/></symbol>
 <symbol id="kf-ds-stop" viewBox="0 0 32 32"><path class="kf-orange" d="M9.4 0H22.6L32 9.4V22.6L22.6 32H9.4L0 22.6V9.4Z"/></symbol>
-<symbol id="kf-ds-clock" viewBox="0 0 32 36"><rect class="kf-roof" x="12" y="0" width="8" height="5" rx="1.5"/><circle class="kf-roof" cx="16" cy="20" r="15"/><circle class="kf-paper" cx="16" cy="20" r="12"/><path class="kf-check" d="M16 20V12M16 20L21 23"/></symbol>
-<symbol id="kf-ds-phone" viewBox="0 0 28 46"><rect class="kf-roof" x="0" y="0" width="28" height="46" rx="5"/><rect class="kf-paper" x="3" y="6" width="22" height="31" rx="2"/><rect class="kf-orange" x="6" y="10" width="14" height="7" rx="2"/><rect class="kf-door" x="8" y="21" width="14" height="6" rx="2"/><circle class="kf-door" cx="14" cy="41.5" r="2"/></symbol>
+<symbol id="kf-ds-clock" viewBox="0 0 32 36"><use href="#kf-clock" width="32" height="36"/></symbol>
+<symbol id="kf-ds-phone" viewBox="0 0 28 46"><use href="#clay-phone" width="28" height="46"/></symbol>
 <symbol id="kf-ds-tally" viewBox="0 0 40 32"><rect class="kf-roof" x="0" y="0" width="40" height="32" rx="3"/><rect class="kf-paper" x="3" y="3" width="34" height="26" rx="2"/><rect class="kf-orange" x="8.5" y="8" width="3" height="16" rx="1"/><rect class="kf-orange" x="13.5" y="8" width="3" height="16" rx="1"/><rect class="kf-orange" x="18.5" y="8" width="3" height="16" rx="1"/><rect class="kf-orange" x="23.5" y="8" width="3" height="16" rx="1"/><path class="kf-orange" d="M6 18.6L29.4 10.8L30.4 13.6L7 21.4Z"/></symbol>
-<symbol id="kf-ds-screen" viewBox="0 0 40 32"><rect class="kf-roof" x="0" y="0" width="40" height="26" rx="3"/><rect class="kf-paper" x="3" y="3" width="34" height="20" rx="1"/><rect class="kf-orange" x="7" y="14" width="5" height="7" rx="1"/><rect class="kf-orange" x="14" y="10" width="5" height="11" rx="1"/><rect class="kf-orange" x="21" y="12" width="5" height="9" rx="1"/><rect class="kf-orange" x="28" y="6" width="5" height="15" rx="1"/><rect class="kf-roof" x="16" y="26" width="8" height="4"/><rect class="kf-roof" x="11" y="30" width="18" height="2"/></symbol>
+<symbol id="kf-ds-screen" viewBox="0 0 40 32"><use href="#kf-app" width="40" height="32"/></symbol>
 <symbol id="kf-ds-gauge" viewBox="0 0 40 26"><path class="kf-roof" d="M0 24A20 20 0 0 1 40 24V26H0Z"/><path class="kf-paper" d="M5 24A15 15 0 0 1 35 24Z"/><path class="kf-orange" d="M18.4 22.8L27.4 10.6L21.6 25.2Z"/><circle class="kf-door" cx="20" cy="24" r="3"/></symbol>
 </defs>
 </svg>
@@ -39,10 +39,10 @@ youtube: -vq-8GKqIR0
 <defs><marker id="ds1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="268" rx="12"/>
 <g class="product-art">
-<rect class="kf-metal" x="8" y="84" width="5" height="49"/><rect class="kf-metal" x="100" y="84" width="5" height="49"/>
+<use href="#kf-post" x="8" y="84" width="5" height="49"/><use href="#kf-post" x="100" y="84" width="5" height="49"/>
 <use href="#kf-box" x="14" y="90" width="40" height="35.0"/>
-<use href="#kf-box" x="56" y="90" width="40" height="35.0"/><text class="chip" x="72.7" y="112.1">B</text>
-<rect class="kf-metal" x="8" y="125" width="97" height="5"/>
+<use href="#kf-box" x="56" y="90" width="40" height="35.0"/><text class="chip" x="74.75" y="111.67">B</text>
+<use href="#clay-beam" x="8" y="125" width="97" height="5"/>
 <text class="chip" x="30.7" y="146">3번</text><text class="chip" x="72.7" y="146">4번</text>
 <text class="big" x="56" y="176">선반</text><text class="small" x="56" y="196">토픽</text>
 <path class="line" d="M110,108 L190,108" marker-end="url(#ds1)"/><text class="chip" x="152" y="124">① 4번을 읽어요</text>
@@ -77,13 +77,13 @@ youtube: -vq-8GKqIR0
 <use href="#kf-shop" x="6" y="40" width="56" height="48.9"/>
 <text class="chip" x="34" y="106">가게</text><text class="small" x="34" y="122">프로듀서</text>
 <path class="line" d="M62,70 L160,70" marker-end="url(#ds2)"/><text class="chip" x="106" y="56">B · 보낸 번호 7</text><text class="small" x="110" y="86">가게가 붙임</text>
-<path class="kf-roof" d="M156,48 L176,26 H284 L304,48 Z"/>
+<use href="#clay-roof" x="156" y="26" width="148" height="22"/>
 <rect class="kf-wall" x="162" y="48" width="136" height="78"/>
 <rect class="kf-orange" x="200" y="29" width="60" height="17" rx="3"/><text class="chip white" x="230" y="37.5">센터</text>
-<rect class="kf-metal" x="176" y="58" width="4" height="48"/><rect class="kf-metal" x="280" y="58" width="4" height="48"/>
+<use href="#kf-post" x="176" y="58" width="4" height="48"/><use href="#kf-post" x="280" y="58" width="4" height="48"/>
 <use href="#kf-box" x="188" y="66" width="40" height="35.0"/>
-<use href="#kf-box" x="232" y="66" width="40" height="35.0"/><text class="chip" x="248.7" y="88.1">B</text>
-<rect class="kf-metal" x="176" y="101" width="108" height="5"/>
+<use href="#kf-box" x="232" y="66" width="40" height="35.0"/><text class="chip" x="250.75" y="87.67">B</text>
+<use href="#clay-beam" x="176" y="101" width="108" height="5"/>
 <text class="chip" x="204.7" y="117">3번</text><text class="chip" x="252" y="117">4번 자리</text>
 <text class="small" x="346" y="64">센터 선반에</text><text class="small" x="346" y="82">한 번만 쌓여요</text>
 <path class="line" d="M170,128 L86,196" marker-end="url(#ds2)"/><text class="chip" x="92" y="150">① 4번 건네요</text>
@@ -126,7 +126,7 @@ youtube: -vq-8GKqIR0
 <g class="product-art">
 <text class="chip" x="98" y="40">담당자</text>
 <use href="#kf-worker" x="124" y="12" width="30" height="48"/>
-<use href="#kf-box" x="162" y="22" width="40" height="35.0"/><text class="chip" x="178.7" y="44.1">B</text>
+<use href="#kf-box" x="162" y="22" width="40" height="35.0"/><text class="chip" x="180.75" y="43.67">B</text>
 <text class="chip" x="294" y="30">4번 상자 · 주문 B</text>
 <text class="small" x="294" y="52">새 담당 = 칸을 이어받은 담당</text>
 <path class="rule" d="M12,70 L388,70"/>
@@ -176,7 +176,7 @@ youtube: -vq-8GKqIR0
 <circle class="kf-roof" cx="60" cy="133" r="6"/><circle class="kf-roof" cx="150" cy="133" r="6"/><circle class="kf-roof" cx="270" cy="133" r="6"/>
 <text class="small" x="60" y="154">0초</text><text class="small" x="150" y="154">3초</text><text class="small" x="210" y="154">5초</text><text class="small" x="270" y="154">7초</text><text class="small" x="330" y="154">9초</text><text class="small" x="366" y="154">시간 →</text>
 <use href="#kf-worker" x="74" y="162" width="24" height="38.4"/><text class="small" x="86" y="214">담당자</text>
-<use href="#kf-box" x="112" y="164" width="34" height="29.75"/><text class="chip" x="126.2" y="182.8">B</text>
+<use href="#kf-box" x="112" y="164" width="34" height="29.75"/><text class="chip" x="127.94" y="182.42">B</text>
 <rect class="highlight" x="150" y="162" width="180" height="34" rx="8"/><text class="big" x="210" y="179">4번 처리 중</text>
 <path class="line dash" d="M270,164 L270,202"/>
 <text class="chip" x="244" y="220">이때 멈추면 새 담당은 5번부터</text>
@@ -205,7 +205,7 @@ youtube: -vq-8GKqIR0
 <rect class="line" x="6" y="6" width="388" height="272" rx="12"/>
 <g class="product-art">
 <text class="label center" x="200" y="26">처음 온 주문</text>
-<use href="#kf-box" x="16" y="48" width="40" height="35.0"/><text class="chip" x="32.7" y="70.1">B</text>
+<use href="#kf-box" x="16" y="48" width="40" height="35.0"/><text class="chip" x="34.75" y="69.67">B</text>
 <path class="line" d="M62,66 L90,66" marker-end="url(#ds5)"/><text class="chip" x="76" y="52">읽기</text>
 <use href="#kf-worker" x="94" y="42" width="28" height="44.8"/>
 <path class="line" d="M126,60 L172,60" marker-end="url(#ds5)"/><text class="chip" x="147" y="48">B 있나?</text>
@@ -218,7 +218,7 @@ youtube: -vq-8GKqIR0
 <text class="small" x="305" y="110">함께 적음</text>
 <path class="rule" d="M12,132 L388,132"/>
 <text class="label center" x="200" y="154">다시 온 같은 주문</text>
-<use href="#kf-box" x="16" y="176" width="40" height="35.0"/><text class="chip" x="32.7" y="198.1">B</text>
+<use href="#kf-box" x="16" y="176" width="40" height="35.0"/><text class="chip" x="34.75" y="197.67">B</text>
 <path class="line" d="M62,194 L90,194" marker-end="url(#ds5)"/><text class="chip" x="76" y="180">읽기</text>
 <use href="#kf-worker" x="94" y="170" width="28" height="44.8"/>
 <path class="line" d="M126,188 L172,188" marker-end="url(#ds5)"/><text class="chip" x="147" y="176">B 있나?</text>
@@ -252,17 +252,17 @@ youtube: -vq-8GKqIR0
 <rect class="line" x="6" y="6" width="388" height="244" rx="12"/>
 <g class="product-art">
 <text class="label center" x="200" y="22">이번엔 결과를 선반에 맡길 때</text>
-<path class="kf-roof" d="M10,50 L28,32 H372 L390,50 Z"/>
+<use href="#clay-roof" x="10" y="32" width="380" height="18"/>
 <rect class="kf-wall" x="16" y="50" width="368" height="80"/>
 <rect class="kf-orange" x="166" y="30" width="68" height="20" rx="3"/><text class="chip white" x="200" y="40">센터</text>
-<rect class="kf-metal" x="30" y="60" width="5" height="51"/><rect class="kf-metal" x="112" y="60" width="5" height="51"/>
+<use href="#kf-post" x="30" y="60" width="5" height="51"/><use href="#kf-post" x="112" y="60" width="5" height="51"/>
 <use href="#kf-box" x="38" y="76" width="34" height="29.75"/>
-<use href="#kf-box" x="75" y="76" width="34" height="29.75"/><text class="chip" x="89.2" y="94.8">B</text>
-<rect class="kf-metal" x="30" y="106" width="87" height="5"/>
+<use href="#kf-box" x="75" y="76" width="34" height="29.75"/><text class="chip" x="90.94" y="94.42">B</text>
+<use href="#clay-beam" x="30" y="106" width="87" height="5"/>
 <text class="chip" x="52.2" y="122">3번</text><text class="chip" x="89.2" y="122">4번</text>
-<rect class="kf-metal" x="270" y="56" width="5" height="55"/><rect class="kf-metal" x="352" y="56" width="5" height="55"/>
-<use href="#kf-box" x="282" y="60" width="58" height="50.75"/><text class="chip" x="306.2" y="92">B 결과</text>
-<rect class="kf-metal" x="270" y="111" width="87" height="5"/>
+<use href="#kf-post" x="270" y="56" width="5" height="55"/><use href="#kf-post" x="352" y="56" width="5" height="55"/>
+<use href="#kf-box" x="282" y="60" width="58" height="50.75"/><text class="chip" x="309.19" y="91.42">B 결과</text>
+<use href="#clay-beam" x="270" y="111" width="87" height="5"/>
 <text class="chip" x="71" y="144">주문 선반</text>
 <text class="chip" x="311" y="144">결과 선반</text><text class="small" x="322" y="160">재고 확보됨</text>
 <path class="line" d="M110,132 L180,168" marker-end="url(#ds6)"/><text class="chip" x="110" y="170">4번 건네요</text>
@@ -304,14 +304,14 @@ youtube: -vq-8GKqIR0
 <text class="chip" x="88" y="70">① 묶음에</text><text class="chip" x="88" y="86">올려요</text>
 <path class="line" d="M44,100 L126,100" marker-end="url(#ds10)"/>
 <path class="line" d="M44,140 L126,140" marker-end="url(#ds10)"/><text class="chip" x="98" y="156">② 확정</text>
-<path class="kf-roof" d="M124,52 L144,32 H298 L318,52 Z"/>
+<use href="#clay-roof" x="124" y="32" width="194" height="20"/>
 <rect class="kf-wall" x="130" y="52" width="182" height="160"/>
 <rect class="kf-orange" x="187" y="30" width="68" height="20" rx="3"/><text class="chip white" x="221" y="40">센터</text>
 <text class="label center" x="221" y="68">묶음에 든 것 (트랜잭션)</text>
 <rect class="line dash" x="140" y="80" width="164" height="126" rx="10"/>
-<use href="#kf-box" x="146" y="92" width="56" height="49"/><text class="chip" x="169.3" y="122.9">B 결과</text>
+<use href="#kf-box" x="146" y="92" width="56" height="49"/><text class="chip" x="172.25" y="122.33">B 결과</text>
 <use href="#kf-ds-ledger" x="214" y="99" width="56" height="42"/><text class="chip" x="242" y="117.4">5번</text>
-<rect class="kf-box" x="144" y="141" width="156" height="5"/>
+<use href="#clay-beam" x="144" y="141" width="156" height="5"/>
 <text class="chip" x="170" y="160">결과 소식</text>
 <text class="chip" x="242" y="158">장부</text><text class="small mono" x="230" y="176">__consumer_offsets</text>
 <text class="small" x="230" y="194">장부도 센터 안 선반</text>
@@ -342,11 +342,11 @@ youtube: -vq-8GKqIR0
 <rect class="line dash" x="148" y="20" width="240" height="170" rx="10"/>
 <text class="label center" x="268" y="38">센터가 취소한 묶음</text>
 <text class="chip" x="262" y="58">다시 켤 때나 1분이 지나면</text>
-<use href="#kf-box" x="166" y="80" width="58" height="50.75"/><text class="chip" x="190.2" y="112">B 결과</text>
+<use href="#kf-box" x="166" y="80" width="58" height="50.75"/><text class="chip" x="193.19" y="111.42">B 결과</text>
 <g transform="rotate(-12 222 82)"><rect class="selected" x="200" y="71" width="44" height="22" rx="4"/><text class="chip white" x="222" y="82">취소</text></g>
-<rect class="line dash" x="330" y="70" width="40" height="24" rx="3"/><text class="chip" x="350" y="82">5번</text>
-<use href="#kf-ds-ledger" x="284" y="83" width="64" height="48"/><text class="chip" x="316" y="104">4번</text>
-<rect class="kf-box" x="160" y="131" width="214" height="5"/>
+<rect class="line dash" x="342" y="78" width="36" height="24" rx="3"/><text class="chip" x="360" y="90">5번</text>
+<use href="#kf-ds-ledger" x="270" y="83" width="64" height="48"/><text class="chip" x="302" y="104">4번</text>
+<use href="#clay-beam" x="160" y="131" width="214" height="5"/>
 <text class="chip" x="197" y="152">결과 · 취소 표시</text>
 <text class="chip" x="318" y="152">장부 4번 그대로</text>
 <text class="small" x="300" y="170">5번으로 바꾸려던 건 취소</text>
@@ -371,9 +371,9 @@ youtube: -vq-8GKqIR0
 <use href="#kf-center" x="14" y="52" width="70" height="47.8"/>
 <text class="big" x="49" y="122">센터</text>
 <path class="line" d="M88,70 L236,70" marker-end="url(#ds9)"/><text class="chip" x="162" y="56">1분 지나 취소</text>
-<text class="small" x="162" y="90">묶음에 처음 올린 때부터 셈</text>
+<text class="small" x="162" y="88">묶음에 처음 올린</text><text class="small" x="162" y="106">때부터 셈</text>
 <rect class="line dash" x="240" y="44" width="146" height="62" rx="8"/>
-<use href="#kf-box" x="250" y="50" width="58" height="50.75"/><text class="chip" x="274.2" y="82">B 결과</text>
+<use href="#kf-box" x="250" y="50" width="58" height="50.75"/><text class="chip" x="277.19" y="81.42">B 결과</text>
 <use href="#kf-ds-clock" x="322" y="56" width="28" height="31.5"/>
 <g transform="rotate(-12 278 56)"><rect class="selected" x="260" y="46" width="36" height="20" rx="4"/><text class="chip white" x="278" y="56">취소</text></g>
 <text class="chip" x="313" y="122">열린 묶음 취소</text>
@@ -389,7 +389,7 @@ youtube: -vq-8GKqIR0
 <text class="big" x="209" y="248">센터</text>
 <path class="line" d="M248,206 L290,206" marker-end="url(#ds9)"/><text class="chip" x="269" y="192">취소</text>
 <rect class="line dash" x="294" y="174" width="94" height="62" rx="8"/>
-<use href="#kf-box" x="302" y="180" width="58" height="50.75"/><text class="chip" x="326.2" y="212">B 결과</text>
+<use href="#kf-box" x="302" y="180" width="58" height="50.75"/><text class="chip" x="329.19" y="211.42">B 결과</text>
 <g transform="rotate(-12 352 188)"><rect class="selected" x="334" y="178" width="36" height="20" rx="4"/><text class="chip white" x="352" y="188">취소</text></g>
 <text class="chip" x="341" y="248">앞 묶음 취소</text>
 </g>
@@ -422,13 +422,13 @@ youtube: -vq-8GKqIR0
 <rect class="line" x="6" y="6" width="388" height="256" rx="12"/>
 <g class="product-art">
 <text class="label center" x="200" y="22">결과 선반 · 확정만 읽기</text><text class="small mono" x="200" y="40">isolation.level=read_committed</text>
-<rect class="kf-metal" x="84" y="56" width="5" height="62"/><rect class="kf-metal" x="377" y="56" width="5" height="62"/>
-<use href="#kf-box" x="110" y="71" width="48" height="42"/><text class="chip" x="130" y="97.5">✓</text>
+<use href="#kf-post" x="84" y="56" width="5" height="62"/><use href="#kf-post" x="377" y="56" width="5" height="62"/>
+<use href="#kf-box" x="110" y="71" width="48" height="42"/><text class="chip" x="132.5" y="97">✓</text>
 <use href="#kf-box" x="210" y="71" width="48" height="42"/>
 <use href="#kf-ds-clock" x="244" y="56" width="22" height="24.75"/>
 <use href="#kf-box" x="310" y="71" width="48" height="42"/>
 <g transform="rotate(-12 340 80)"><rect class="selected" x="320" y="70" width="40" height="20" rx="4"/><text class="chip white" x="340" y="80">취소</text></g>
-<rect class="kf-metal" x="84" y="113" width="298" height="5"/>
+<use href="#clay-beam" x="84" y="113" width="298" height="5"/>
 <text class="big" x="130" y="134">확정</text><text class="big" x="230" y="134">열린 묶음</text><text class="big" x="330" y="134">취소</text>
 <path class="line" d="M130,146 L130,172" marker-end="url(#ds8)"/>
 <path class="line" d="M230,146 L230,172" marker-end="url(#ds8)"/>
@@ -469,9 +469,9 @@ youtube: -vq-8GKqIR0
 <g class="product-art">
 <path class="rule" d="M200,12 L200,210"/>
 <text class="label center" x="101" y="28">묶음에 든 것</text>
-<rect class="kf-metal" x="56" y="40" width="4" height="56"/><rect class="kf-metal" x="142" y="40" width="4" height="56"/>
-<use href="#kf-box" x="70" y="40" width="58" height="50.75"/><text class="chip" x="94.2" y="72">B 결과</text>
-<rect class="kf-metal" x="56" y="91" width="90" height="5"/>
+<use href="#kf-post" x="56" y="40" width="4" height="56"/><use href="#kf-post" x="142" y="40" width="4" height="56"/>
+<use href="#kf-box" x="70" y="40" width="58" height="50.75"/><text class="chip" x="97.19" y="71.42">B 결과</text>
+<use href="#clay-beam" x="56" y="91" width="90" height="5"/>
 <text class="chip" x="101" y="112">결과 선반</text>
 <use href="#kf-ds-ledger" x="69" y="132" width="64" height="48"/><text class="chip" x="101" y="153">5번</text>
 <text class="chip" x="101" y="198">장부</text>
@@ -487,7 +487,7 @@ youtube: -vq-8GKqIR0
 <path class="rule" d="M12,216 L388,216"/>
 <text class="label center" x="200" y="236">묶음이 취소되면</text>
 <path class="rule" d="M200,248 L200,350"/>
-<use href="#kf-box" x="22" y="248" width="58" height="50.75"/><text class="chip" x="46.2" y="280">B 결과</text>
+<use href="#kf-box" x="22" y="248" width="58" height="50.75"/><text class="chip" x="49.19" y="279.42">B 결과</text>
 <g transform="rotate(-12 72 254)"><rect class="selected" x="54" y="244" width="36" height="20" rx="4"/><text class="chip white" x="72" y="254">취소</text></g>
 <use href="#kf-ds-ledger" x="112" y="250" width="64" height="48"/><text class="chip" x="144" y="271">4번</text>
 <text class="chip" x="101" y="324">결과 취소</text><text class="chip" x="101" y="340">장부 4번으로</text>

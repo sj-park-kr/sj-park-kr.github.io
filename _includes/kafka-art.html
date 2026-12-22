@@ -1,14 +1,69 @@
-<!-- Kafka 시리즈 택배 물류센터 소품. 직접 그림. 색은 assets/css/product.css의 kf-* 클래스(조상 선택자 없음). 글 스프라이트의 defs 안에서 include한다.
+<!-- Kafka 시리즈 택배 물류센터 소품. 쇼츠 공용 클레이 원본 위에 이름표와 상태를 따로 그린다. 색은 assets/css/product.css의 kf-* 클래스(조상 선택자 없음). 글 스프라이트의 defs 안에서 include한다.
 kf-center는 "센터 = 클러스터 전체"로만 쓴다. 건물(브로커) 한 채는 kf-bldg, 리더 건물은 kf-bldg-lead, 관리실(컨트롤러)은 kf-office, 대표 관리실은 kf-office-lead. 주황 띠는 리더·대표에만 쓴다.
 멈춤 표시: 멈춘 대상은 아이콘 <use>에만 opacity(.5 안팎)를 주고 오른쪽 위에 kf-stop 배지를 겹쳐 붙이고 아래에 "멈춤" 이름표를 단다. 글자(이름표·상자 번호)에는 opacity를 주지 않는다. -->
-<symbol id="kf-box" viewBox="0 0 48 42"><path class="kf-tape" d="M0 8L8 0H48L40 8Z"/><rect class="kf-box" x="0" y="8" width="40" height="34"/><path class="kf-side" d="M40 8L48 0V34L40 42Z"/><path class="kf-side" d="M17 8L25 0H29L21 8Z"/><rect class="kf-tape" x="17" y="8" width="4" height="8"/><rect class="kf-paper" x="3" y="17" width="34" height="19" rx="2"/></symbol>
-<symbol id="kf-worker" viewBox="0 0 40 64"><path class="kf-roof" d="M12 44H19V62H12ZM21 44H28V62H21Z"/><path class="kf-orange" d="M5 27Q5 23 9 23V40H5ZM31 23Q35 23 35 27V40H31ZM9 26Q9 21 15 21H25Q31 21 31 26V46H9Z"/><rect class="kf-tape" x="9" y="34" width="22" height="3"/><circle class="kf-skin" cx="7" cy="42" r="2.5"/><circle class="kf-skin" cx="33" cy="42" r="2.5"/><circle class="kf-skin" cx="20" cy="12" r="8"/><path class="kf-roof" d="M11 11Q11 3 20 3Q29 3 29 11ZM27 9H34V11H27Z"/></symbol>
-<symbol id="kf-shop" viewBox="0 0 110 96"><rect class="kf-wall" x="8" y="34" width="94" height="62"/><rect class="kf-roof" x="4" y="4" width="102" height="20" rx="3"/><path class="kf-orange" d="M4 24H21V36Q12.5 42 4 36ZM38 24H55V36Q46.5 42 38 36ZM72 24H89V36Q80.5 42 72 36Z"/><path class="kf-paper" d="M21 24H38V36Q29.5 42 21 36ZM55 24H72V36Q63.5 42 55 36ZM89 24H106V36Q97.5 42 89 36Z"/><rect class="kf-door" x="16" y="50" width="40" height="30" rx="2"/><path class="kf-slat" d="M36 50V80M16 65H56"/><rect class="kf-roof" x="66" y="52" width="26" height="44" rx="2"/><circle class="kf-tape" cx="87" cy="75" r="1.8"/></symbol>
-<symbol id="kf-center" viewBox="0 0 170 116"><path class="kf-roof" d="M0 40L28 10H142L170 40Z"/><rect class="kf-wall" x="8" y="40" width="154" height="76"/><rect class="kf-orange" x="55" y="16" width="60" height="18" rx="3"/><rect class="kf-door" x="18" y="56" width="28" height="18" rx="2"/><rect class="kf-door" x="124" y="56" width="28" height="18" rx="2"/><rect class="kf-door" x="58" y="62" width="54" height="54"/><path class="kf-slat" d="M58 71H112M58 80H112M58 89H112M58 98H112M58 107H112"/></symbol>
-<symbol id="kf-receipt" viewBox="0 0 32 42"><path class="kf-receipt" d="M2 2H30V38L26 35L22 38L18 35L14 38L10 35L6 38L2 35Z"/><path class="kf-slat" d="M2 2H30V38L26 35L22 38L18 35L14 38L10 35L6 38L2 35ZM8 10H24M8 16H24M8 22H18"/><path class="kf-check" d="M14 28L18 32L25 24"/></symbol>
-<symbol id="kf-server" viewBox="0 0 40 54"><rect class="kf-roof" x="2" y="2" width="36" height="50" rx="4"/><rect class="kf-door" x="7" y="8" width="26" height="10" rx="2"/><rect class="kf-door" x="7" y="22" width="26" height="10" rx="2"/><rect class="kf-door" x="7" y="36" width="26" height="10" rx="2"/><circle class="kf-led" cx="28" cy="13" r="2"/><circle class="kf-led" cx="28" cy="27" r="2"/><circle class="kf-led" cx="28" cy="41" r="2"/></symbol>
-<symbol id="kf-bldg" viewBox="0 0 60 48"><path class="kf-roof" d="M0 18L12 4H48L60 18Z"/><rect class="kf-wall" x="4" y="18" width="52" height="30"/><rect class="kf-door" x="9" y="24" width="9" height="8" rx="1"/><rect class="kf-door" x="42" y="24" width="9" height="8" rx="1"/><rect class="kf-door" x="21" y="28" width="18" height="20"/><path class="kf-slat" d="M21 33H39M21 38H39M21 43H39"/><rect class="kf-paper" x="20" y="7" width="20" height="5" rx="1.5"/></symbol>
-<symbol id="kf-bldg-lead" viewBox="0 0 60 48"><path class="kf-roof" d="M0 18L12 4H48L60 18Z"/><path class="kf-orange" d="M4.3 13H55.7L60 18H0Z"/><rect class="kf-wall" x="4" y="18" width="52" height="30"/><rect class="kf-door" x="9" y="24" width="9" height="8" rx="1"/><rect class="kf-door" x="42" y="24" width="9" height="8" rx="1"/><rect class="kf-door" x="21" y="28" width="18" height="20"/><path class="kf-slat" d="M21 33H39M21 38H39M21 43H39"/><rect class="kf-paper" x="20" y="7" width="20" height="5" rx="1.5"/></symbol>
-<symbol id="kf-office" viewBox="0 0 64 60"><rect class="kf-metal" x="47" y="1" width="2.4" height="9"/><circle class="kf-led" cx="48.2" cy="2.6" r="2.6"/><rect class="kf-wall" x="4" y="14" width="56" height="46"/><rect class="kf-roof" x="0" y="8" width="64" height="8" rx="2"/><rect class="kf-door" x="9" y="25" width="30" height="23" rx="2"/><rect class="kf-roof" x="13" y="28" width="22" height="7" rx="1"/><rect class="kf-roof" x="13" y="38" width="22" height="7" rx="1"/><circle class="kf-led" cx="31" cy="31.5" r="1.5"/><circle class="kf-led" cx="31" cy="41.5" r="1.5"/><rect class="kf-roof" x="44" y="28" width="12" height="32" rx="1"/><circle class="kf-tape" cx="53" cy="45" r="1.4"/></symbol>
-<symbol id="kf-office-lead" viewBox="0 0 64 60"><rect class="kf-metal" x="47" y="1" width="2.4" height="9"/><circle class="kf-led" cx="48.2" cy="2.6" r="2.6"/><rect class="kf-wall" x="4" y="14" width="56" height="46"/><rect class="kf-roof" x="0" y="8" width="64" height="8" rx="2"/><rect class="kf-orange" x="4" y="16" width="56" height="4"/><rect class="kf-door" x="9" y="25" width="30" height="23" rx="2"/><rect class="kf-roof" x="13" y="28" width="22" height="7" rx="1"/><rect class="kf-roof" x="13" y="38" width="22" height="7" rx="1"/><circle class="kf-led" cx="31" cy="31.5" r="1.5"/><circle class="kf-led" cx="31" cy="41.5" r="1.5"/><rect class="kf-roof" x="44" y="28" width="12" height="32" rx="1"/><circle class="kf-tape" cx="53" cy="45" r="1.4"/></symbol>
-<symbol id="kf-stop" viewBox="0 0 20 20"><circle class="kf-paper" cx="10" cy="10" r="10"/><circle class="kf-roof" cx="10" cy="10" r="8"/><path class="kf-paper" d="M5.68 7.52L12.48 14.32L14.32 12.48L7.52 5.68ZM7.52 14.32L14.32 7.52L12.48 5.68L5.68 12.48Z"/></symbol>
+<image id="kf-parcels" href="{{ '/assets/images/clay-parcels.png' | relative_url }}" width="1254" height="1254"/>
+<image id="kf-equipment" href="{{ '/assets/images/clay-equipment.png' | relative_url }}" width="1254" height="1254"/>
+<symbol id="clay-parcel" viewBox="{{ site.data.clay_logistics.parcel | slice: 1, 4 | join: ' ' }}" preserveAspectRatio="none" overflow="hidden"><use href="#kf-parcels"/></symbol>
+<symbol id="clay-courier" viewBox="{{ site.data.clay_logistics.courier | slice: 1, 4 | join: ' ' }}" preserveAspectRatio="none" overflow="hidden"><use href="#kf-parcels"/></symbol>
+<symbol id="clay-empty" viewBox="{{ site.data.clay_logistics.empty | slice: 1, 4 | join: ' ' }}" preserveAspectRatio="none" overflow="hidden"><use href="#kf-parcels"/></symbol>
+<symbol id="clay-hub" viewBox="{{ site.data.clay_logistics.hub | slice: 1, 4 | join: ' ' }}" preserveAspectRatio="none" overflow="hidden"><use href="#kf-parcels"/></symbol>
+<symbol id="clay-warehouse" viewBox="{{ site.data.clay_logistics.warehouse | slice: 1, 4 | join: ' ' }}" preserveAspectRatio="none" overflow="hidden"><use href="#kf-parcels"/></symbol>
+<symbol id="clay-office" viewBox="{{ site.data.clay_logistics.office | slice: 1, 4 | join: ' ' }}" preserveAspectRatio="none" overflow="hidden"><use href="#kf-parcels"/></symbol>
+<symbol id="clay-store" viewBox="{{ site.data.clay_logistics.store | slice: 1, 4 | join: ' ' }}" preserveAspectRatio="none" overflow="hidden"><use href="#kf-parcels"/></symbol>
+<symbol id="clay-cart" viewBox="{{ site.data.clay_logistics.cart | slice: 1, 4 | join: ' ' }}" preserveAspectRatio="none" overflow="hidden"><use href="#kf-parcels"/></symbol>
+<symbol id="clay-cabinet" viewBox="{{ site.data.clay_logistics.cabinet | slice: 1, 4 | join: ' ' }}" preserveAspectRatio="none" overflow="hidden"><use href="#kf-parcels"/></symbol>
+<symbol id="clay-cab" viewBox="{{ site.data.clay_logistics.cab | slice: 1, 4 | join: ' ' }}" preserveAspectRatio="none" overflow="hidden"><use href="#kf-equipment"/></symbol>
+<symbol id="clay-beam" viewBox="{{ site.data.clay_logistics.beam | slice: 1, 4 | join: ' ' }}" preserveAspectRatio="none" overflow="hidden"><use href="#kf-equipment" filter="brightness(2.4) saturate(.52)"/></symbol>
+<symbol id="clay-roof" viewBox="{{ site.data.clay_logistics.roof | slice: 1, 4 | join: ' ' }}" preserveAspectRatio="none" overflow="hidden"><use href="#kf-equipment" filter="brightness(1.7) saturate(.65)"/></symbol>
+<symbol id="clay-calculator" viewBox="{{ site.data.clay_logistics.calculator | slice: 1, 4 | join: ' ' }}" preserveAspectRatio="none" overflow="hidden"><use href="#kf-equipment"/></symbol>
+<symbol id="clay-database" viewBox="{{ site.data.clay_logistics.database | slice: 1, 4 | join: ' ' }}" preserveAspectRatio="none" overflow="hidden"><use href="#kf-equipment"/></symbol>
+<symbol id="clay-disk" viewBox="{{ site.data.clay_logistics.disk | slice: 1, 4 | join: ' ' }}" preserveAspectRatio="none" overflow="hidden"><use href="#kf-equipment"/></symbol>
+<symbol id="clay-slip" viewBox="{{ site.data.clay_logistics.slip | slice: 1, 4 | join: ' ' }}" preserveAspectRatio="none" overflow="hidden"><use href="#kf-equipment"/></symbol>
+<symbol id="clay-phone" viewBox="{{ site.data.clay_logistics.phone | slice: 1, 4 | join: ' ' }}" preserveAspectRatio="none" overflow="hidden"><use href="#kf-equipment"/></symbol>
+<symbol id="clay-board" viewBox="{{ site.data.clay_logistics.board | slice: 1, 4 | join: ' ' }}" preserveAspectRatio="none" overflow="hidden"><use href="#kf-equipment"/></symbol>
+{% if page.episode == 2 or page.episode == 3 or page.episode == 4 or page.episode == 7 or page.episode == 8 %}
+<image id="kf-library" href="{{ '/assets/images/clay-library.png' | relative_url }}" width="1254" height="1254"/>
+<symbol id="kf-server" viewBox="{{ site.data.clay_library.server | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#kf-library"/></symbol>
+<symbol id="kf-clock" viewBox="{{ site.data.clay_library.clock | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#kf-library"/></symbol>
+<symbol id="kf-app" viewBox="{{ site.data.clay_library.app | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#kf-library"/></symbol>
+{% endif %}
+{% if page.episode == 4 or page.episode == 7 %}
+<symbol id="kf-log" viewBox="{{ site.data.clay_library.log | slice: 1, 4 | join: ' ' }}" preserveAspectRatio="none" overflow="hidden">
+  <image href="{{ '/assets/images/clay-records.png' | relative_url }}" width="1254" height="1254"/>
+</symbol>
+{% endif %}
+<symbol id="kf-box" viewBox="0 0 48 42">
+  <use href="#clay-parcel" width="48" height="42"/>
+  <rect class="rd-shade" x="3.5" y="14" width="38" height="24" rx="2"/>
+</symbol>
+<symbol id="kf-worker" viewBox="0 0 40 64">
+  <use href="#clay-courier" x="4" width="32" height="64"/>
+</symbol>
+<symbol id="kf-shop" viewBox="0 0 110 96">
+  <use href="#clay-store" width="110" height="96"/>
+</symbol>
+<symbol id="kf-center" viewBox="0 0 170 116">
+  <use href="#clay-hub" width="170" height="116"/>
+</symbol>
+<symbol id="kf-receipt" viewBox="0 0 32 42">
+  <use href="#clay-slip" width="32" height="42"/>
+  <path class="kf-check" d="M9 28L14 33L24 22"/>
+</symbol>
+<symbol id="kf-bldg" viewBox="0 0 60 48">
+  <use href="#clay-warehouse" y="3" width="60" height="45"/>
+</symbol>
+<symbol id="kf-bldg-lead" viewBox="0 0 60 48">
+  <use href="#kf-bldg" width="60" height="48"/>
+  <rect class="kf-orange" x="3" y="17" width="54" height="5" rx="2"/>
+</symbol>
+<symbol id="kf-office" viewBox="0 0 64 60">
+  <use href="#clay-office" width="64" height="60"/>
+</symbol>
+<symbol id="kf-office-lead" viewBox="0 0 64 60">
+  <use href="#kf-office" width="64" height="60"/>
+  <rect class="kf-orange" x="2" y="26" width="60" height="5" rx="2"/>
+</symbol>
+<symbol id="kf-post" viewBox="0 0 8 48" preserveAspectRatio="none">
+  <use href="#clay-beam" width="48" height="8" transform="translate(8 0) rotate(90)"/>
+</symbol>
+<symbol id="kf-stop" viewBox="0 0 20 20"><circle class="kf-receipt" cx="10" cy="10" r="10"/><circle class="kf-roof" cx="10" cy="10" r="8"/><path class="kf-receipt" d="M5.68 7.52L12.48 14.32L14.32 12.48L7.52 5.68ZM7.52 14.32L14.32 7.52L12.48 5.68L5.68 12.48Z"/></symbol>

@@ -75,6 +75,7 @@
 GitHub Pages 빌드도 새 글과 적용 글에 정적 검사를 수행한다. 독립 검수 기록과 브라우저 검사는 로컬에서만 확인한다.
 
 - [홈 전체 색감·배치 시안 3종](hero.html) · 로컬 비교용
+- [Kafka 8편 클레이 그림 점검과 생성 프롬프트](kafka-review.md)
 - [홈 편집 디자인 3종](editorial.html) · i-D, The New Yorker, Pickle 비교용
 - 홈 미리보기 [A](editorial-a.png) · [B](editorial-b.png) · [C](editorial-c.png)
 - [C안 책장 넘김 미리보기](editorial-turn.png)

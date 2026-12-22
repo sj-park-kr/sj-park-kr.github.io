@@ -17,9 +17,9 @@ youtube: YTL22xtEngI
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
 {% include kafka-art.html %}
-<!-- 이 글 전용 소품(직접 그림): kf-rc-empty=뚜껑이 열린 빈 상자(톰스톤), kf-rc-cart=폐기 수레 -->
-<symbol id="kf-rc-empty" viewBox="0 0 48 42"><path class="kf-side" d="M10 4L13 0H45L48 4Z"/><path class="kf-roof" d="M0 18L10 4H48L38 18Z"/><rect class="kf-box" x="0" y="18" width="38" height="24"/><path class="kf-side" d="M38 18L48 4V32L38 42Z"/><rect class="kf-paper" x="3" y="21" width="32" height="17" rx="2"/></symbol>
-<symbol id="kf-rc-cart" viewBox="0 0 64 48"><rect class="kf-metal" x="2" y="8" width="60" height="6" rx="2"/><path class="kf-roof" d="M6 14H58L53 40H11Z"/><rect class="kf-orange" x="9" y="22" width="46" height="4"/><circle class="kf-roof" cx="16" cy="43" r="4.5"/><circle class="kf-roof" cx="48" cy="43" r="4.5"/><circle class="kf-door" cx="16" cy="43" r="1.6"/><circle class="kf-door" cx="48" cy="43" r="1.6"/></symbol>
+<!-- 이 글 전용 소품(공용 클레이와 SVG 조합): kf-rc-empty=뚜껑이 열린 빈 상자(톰스톤), kf-rc-cart=폐기 수레 -->
+<symbol id="kf-rc-empty" viewBox="0 0 48 42"><use href="#clay-empty" width="48" height="42"/><rect class="rd-shade" x="8" y="16" width="32" height="22" rx="2"/></symbol>
+<symbol id="kf-rc-cart" viewBox="0 0 64 48"><use href="#clay-cart" x="4" width="56" height="48"/></symbol>
 </defs>
 </svg>
 <!-- 기획: 오늘은 11/15, 기본 보관 7일(예시). 칸 0의 자리 번호(오프셋)와 맡긴 날은 글 전체에서 같다: 0번 11/1, 1번 11/3, 2번 11/6, 3번 11/9, 4번 11/10, 5번 11/12, 6번 11/14, 7번 11/15. 컴팩션 예시 로그는 0번 용산 오전, 1번 강남 오전, 2번 용산 오후, 3번 강남 저녁, 4번 강남 휴무, 5번 용산 톰스톤(값 null). 색: 새로 남는 값 highlight, 지워질 값 surface, selected는 "쓰는 중"에만. 동사: 기간 정리는 버려요, 컴팩션은 덜어내요, 톰스톤은 치워요. -->
@@ -34,13 +34,13 @@ youtube: YTL22xtEngI
 <rect class="line" x="6" y="6" width="388" height="218" rx="12"/>
 <g class="product-art">
 <text class="label center" x="198" y="22">주문 선반</text>
-<rect class="kf-metal" x="118" y="34" width="5" height="153"/><rect class="kf-metal" x="276" y="34" width="5" height="153"/>
+<use href="#kf-post" x="118" y="34" width="5" height="153"/><use href="#kf-post" x="276" y="34" width="5" height="153"/>
 <use href="#kf-box" x="127" y="40" width="44" height="38.5"/><use href="#kf-box" x="175" y="40" width="44" height="38.5"/><use href="#kf-box" x="223" y="40" width="44" height="38.5"/>
-<rect class="kf-metal" x="118" y="78" width="163" height="5"/>
+<use href="#clay-beam" x="118" y="78" width="163" height="5"/>
 <use href="#kf-box" x="127" y="92" width="44" height="38.5"/><use href="#kf-box" x="175" y="92" width="44" height="38.5"/><use href="#kf-box" x="223" y="92" width="44" height="38.5"/>
-<rect class="kf-metal" x="118" y="130" width="163" height="5"/>
+<use href="#clay-beam" x="118" y="130" width="163" height="5"/>
 <use href="#kf-box" x="127" y="144" width="44" height="38.5"/><use href="#kf-box" x="175" y="144" width="44" height="38.5"/><use href="#kf-box" x="223" y="144" width="44" height="38.5"/>
-<rect class="kf-metal" x="118" y="182" width="163" height="5"/>
+<use href="#clay-beam" x="118" y="182" width="163" height="5"/>
 <use href="#kf-shop" x="8" y="78" width="66" height="57.6"/>
 <text class="big" x="41" y="152">가게</text>
 <text class="small" x="41" y="172">프로듀서</text>
@@ -75,17 +75,17 @@ youtube: YTL22xtEngI
 <rect class="highlight" x="316" y="33" width="72" height="22" rx="11"/><text class="chip" x="352" y="44">오늘 11/15</text>
 <path class="seam" fill="none" d="M61,62 L61,55 L169,55 L169,62"/>
 <text class="small" x="32" y="72">맡긴 날</text><text class="chip" x="75" y="72">11/1</text><text class="chip" x="115" y="72">11/3</text><text class="chip" x="155" y="72">11/6</text><text class="chip" x="195" y="72">11/9</text><text class="chip" x="235" y="72">11/10</text><text class="chip" x="275" y="72">11/12</text><text class="chip" x="315" y="72">11/14</text><text class="chip" x="355" y="72">11/15</text>
-<rect class="kf-metal" x="54" y="78" width="4" height="40"/><rect class="kf-metal" x="388" y="78" width="4" height="40"/>
+<use href="#kf-post" x="54" y="78" width="4" height="40"/><use href="#kf-post" x="388" y="78" width="4" height="40"/>
 <text class="small" x="32" y="100">자리</text>
 <rect class="line dash" x="61" y="87" width="28" height="26" rx="3"/><text class="small" x="75" y="100">0번</text>
 <rect class="line dash" x="101" y="87" width="28" height="26" rx="3"/><text class="small" x="115" y="100">1번</text>
 <rect class="line dash" x="141" y="87" width="28" height="26" rx="3"/><text class="small" x="155" y="100">2번</text>
-<use href="#kf-box" x="180" y="82" width="36" height="31.5"/><text class="chip" x="195" y="101.9">3번</text>
-<use href="#kf-box" x="220" y="82" width="36" height="31.5"/><text class="chip" x="235" y="101.9">4번</text>
-<use href="#kf-box" x="260" y="82" width="36" height="31.5"/><text class="chip" x="275" y="101.9">5번</text>
-<use href="#kf-box" x="300" y="82" width="36" height="31.5"/><text class="chip" x="315" y="101.9">6번</text>
-<use href="#kf-box" x="340" y="82" width="36" height="31.5"/><text class="chip" x="355" y="101.9">7번</text>
-<rect class="kf-metal" x="54" y="113" width="338" height="5"/>
+<use href="#kf-box" x="180" y="82" width="36" height="31.5"/><text class="chip" x="196.88" y="101.5">3번</text>
+<use href="#kf-box" x="220" y="82" width="36" height="31.5"/><text class="chip" x="236.88" y="101.5">4번</text>
+<use href="#kf-box" x="260" y="82" width="36" height="31.5"/><text class="chip" x="276.88" y="101.5">5번</text>
+<use href="#kf-box" x="300" y="82" width="36" height="31.5"/><text class="chip" x="316.88" y="101.5">6번</text>
+<use href="#kf-box" x="340" y="82" width="36" height="31.5"/><text class="chip" x="356.88" y="101.5">7번</text>
+<use href="#clay-beam" x="54" y="113" width="338" height="5"/>
 <path class="line" d="M115,186 L115,122" marker-end="url(#rc2)"/>
 <text class="chip" x="182" y="146">1번 소식 주세요</text>
 <text class="small" x="182" y="166">이미 없어요</text>
@@ -124,24 +124,24 @@ youtube: YTL22xtEngI
 <rect class="highlight" x="182" y="11" width="126" height="22" rx="11"/><text class="chip" x="245" y="22">기본 7일 보관 (예시)</text>
 <rect class="highlight" x="316" y="11" width="72" height="22" rx="11"/><text class="chip" x="352" y="22">오늘 11/15</text>
 <rect class="surface" x="10" y="38" width="250" height="66" rx="8"/>
-<rect class="kf-metal" x="92" y="38" width="4" height="175"/><rect class="kf-metal" x="252" y="38" width="4" height="175"/>
+<use href="#kf-post" x="92" y="38" width="4" height="175"/><use href="#kf-post" x="252" y="38" width="4" height="175"/>
 <text class="big" x="50" y="54">단 A</text><text class="small" x="50" y="76">11/1~11/6</text>
-<use href="#kf-box" x="103.3" y="44" width="40" height="35"/><text class="chip" x="120" y="66.1">0번</text>
-<use href="#kf-box" x="153.3" y="44" width="40" height="35"/><text class="chip" x="170" y="66.1">1번</text>
-<use href="#kf-box" x="203.3" y="44" width="40" height="35"/><text class="chip" x="220" y="66.1">2번</text>
-<rect class="kf-metal" x="92" y="79" width="164" height="5"/>
+<use href="#kf-box" x="103.3" y="44" width="40" height="35"/><text class="chip" x="122.05" y="65.67">0번</text>
+<use href="#kf-box" x="153.3" y="44" width="40" height="35"/><text class="chip" x="172.05" y="65.67">1번</text>
+<use href="#kf-box" x="203.3" y="44" width="40" height="35"/><text class="chip" x="222.05" y="65.67">2번</text>
+<use href="#clay-beam" x="92" y="79" width="164" height="5"/>
 <text class="chip" x="120" y="96">11/1</text><text class="chip" x="170" y="96">11/3</text><text class="chip" x="220" y="96">11/6</text>
 <text class="big" x="50" y="116">단 B</text><text class="small" x="50" y="138">11/9~11/12</text>
-<use href="#kf-box" x="103.3" y="106" width="40" height="35"/><text class="chip" x="120" y="128.1">3번</text>
-<use href="#kf-box" x="153.3" y="106" width="40" height="35"/><text class="chip" x="170" y="128.1">4번</text>
-<use href="#kf-box" x="203.3" y="106" width="40" height="35"/><text class="chip" x="220" y="128.1">5번</text>
-<rect class="kf-metal" x="92" y="141" width="164" height="5"/>
+<use href="#kf-box" x="103.3" y="106" width="40" height="35"/><text class="chip" x="122.05" y="127.67">3번</text>
+<use href="#kf-box" x="153.3" y="106" width="40" height="35"/><text class="chip" x="172.05" y="127.67">4번</text>
+<use href="#kf-box" x="203.3" y="106" width="40" height="35"/><text class="chip" x="222.05" y="127.67">5번</text>
+<use href="#clay-beam" x="92" y="141" width="164" height="5"/>
 <text class="chip" x="120" y="158">11/9</text><text class="chip" x="170" y="158">11/10</text><text class="chip" x="220" y="158">11/12</text>
 <text class="big" x="50" y="178">단 C</text><text class="small" x="50" y="200">11/14~지금</text>
-<use href="#kf-box" x="103.3" y="168" width="40" height="35"/><text class="chip" x="120" y="190.1">6번</text>
-<use href="#kf-box" x="153.3" y="168" width="40" height="35"/><text class="chip" x="170" y="190.1">7번</text>
+<use href="#kf-box" x="103.3" y="168" width="40" height="35"/><text class="chip" x="122.05" y="189.67">6번</text>
+<use href="#kf-box" x="153.3" y="168" width="40" height="35"/><text class="chip" x="172.05" y="189.67">7번</text>
 <rect class="line dash" x="205" y="174" width="29" height="29" rx="3"/>
-<rect class="kf-metal" x="92" y="203" width="164" height="5"/>
+<use href="#clay-beam" x="92" y="203" width="164" height="5"/>
 <text class="chip" x="120" y="220">11/14</text><text class="chip" x="170" y="220">11/15</text>
 <path class="line" d="M260,60 L296,60" marker-end="url(#rc3)"/>
 <use href="#kf-rc-cart" x="300" y="36" width="64" height="48"/>
@@ -176,18 +176,18 @@ youtube: YTL22xtEngI
 <text class="label" x="16" y="22">주문 선반의 한 칸</text>
 <text class="chip" x="115" y="44">이미 버렸어요</text>
 <path class="seam" fill="none" d="M61,62 L61,55 L169,55 L169,62"/>
-<rect class="kf-metal" x="54" y="62" width="4" height="44"/><rect class="kf-metal" x="388" y="62" width="4" height="44"/>
+<use href="#kf-post" x="54" y="62" width="4" height="44"/><use href="#kf-post" x="388" y="62" width="4" height="44"/>
 <text class="small" x="32" y="88">자리</text><text class="small" x="32" y="118">맡긴 날</text>
 <rect class="line dash" x="61" y="75" width="28" height="26" rx="3"/><text class="small" x="75" y="88">0번</text>
 <rect class="line dash" x="101" y="75" width="28" height="26" rx="3"/><text class="small" x="115" y="88">1번</text>
 <rect class="line dash" x="141" y="75" width="28" height="26" rx="3"/><text class="small" x="155" y="88">2번</text>
-<use href="#kf-box" x="180" y="70" width="36" height="31.5"/><text class="chip" x="195" y="89.9">3번</text>
-<use href="#kf-box" x="220" y="70" width="36" height="31.5"/><text class="chip" x="235" y="89.9">4번</text>
-<use href="#kf-box" x="260" y="70" width="36" height="31.5"/><text class="chip" x="275" y="89.9">5번</text>
-<use href="#kf-box" x="300" y="70" width="36" height="31.5"/><text class="chip" x="315" y="89.9">6번</text>
-<use href="#kf-box" x="340" y="70" width="36" height="31.5"/><text class="chip" x="355" y="89.9">7번</text>
+<use href="#kf-box" x="180" y="70" width="36" height="31.5"/><text class="chip" x="196.88" y="89.5">3번</text>
+<use href="#kf-box" x="220" y="70" width="36" height="31.5"/><text class="chip" x="236.88" y="89.5">4번</text>
+<use href="#kf-box" x="260" y="70" width="36" height="31.5"/><text class="chip" x="276.88" y="89.5">5번</text>
+<use href="#kf-box" x="300" y="70" width="36" height="31.5"/><text class="chip" x="316.88" y="89.5">6번</text>
+<use href="#kf-box" x="340" y="70" width="36" height="31.5"/><text class="chip" x="356.88" y="89.5">7번</text>
 <path class="line dash" d="M381,62 L381,106"/>
-<rect class="kf-metal" x="54" y="101" width="338" height="5"/>
+<use href="#clay-beam" x="54" y="101" width="338" height="5"/>
 <text class="chip" x="75" y="118">11/1</text><text class="chip" x="115" y="118">11/3</text><text class="chip" x="155" y="118">11/6</text><text class="chip" x="195" y="118">11/9</text><text class="chip" x="235" y="118">11/10</text><text class="chip" x="275" y="118">11/12</text><text class="chip" x="315" y="118">11/14</text><text class="chip" x="355" y="118">11/15</text>
 <use href="#kf-worker" x="18" y="172" width="28" height="44.8"/>
 <text class="big" x="32" y="234">담당자</text>
@@ -220,13 +220,13 @@ youtube: YTL22xtEngI
 <g class="product-art">
 <text class="label center" x="200" y="22">정리 전 · 동네별 배송 시간 안내</text>
 <text class="small" x="38" y="60">키(동네)</text><text class="small" x="38" y="93">값(안내)</text>
-<rect class="kf-metal" x="72" y="32" width="5" height="48"/><rect class="kf-metal" x="380" y="32" width="5" height="48"/>
-<use href="#kf-box" x="87.3" y="38" width="40" height="35"/><text class="chip" x="104" y="60.1">용산</text>
-<use href="#kf-box" x="149.3" y="38" width="40" height="35"/><text class="chip" x="166" y="60.1">강남</text>
-<use href="#kf-box" x="211.3" y="38" width="40" height="35"/><text class="chip" x="228" y="60.1">용산</text>
-<use href="#kf-box" x="273.3" y="38" width="40" height="35"/><text class="chip" x="290" y="60.1">강남</text>
-<use href="#kf-box" x="335.3" y="38" width="40" height="35"/><text class="chip" x="352" y="60.1">강남</text>
-<rect class="kf-metal" x="72" y="73" width="313" height="5"/>
+<use href="#kf-post" x="72" y="32" width="5" height="48"/><use href="#kf-post" x="380" y="32" width="5" height="48"/>
+<use href="#kf-box" x="87.3" y="38" width="40" height="35"/><text class="chip" x="106.05" y="59.67">용산</text>
+<use href="#kf-box" x="149.3" y="38" width="40" height="35"/><text class="chip" x="168.05" y="59.67">강남</text>
+<use href="#kf-box" x="211.3" y="38" width="40" height="35"/><text class="chip" x="230.05" y="59.67">용산</text>
+<use href="#kf-box" x="273.3" y="38" width="40" height="35"/><text class="chip" x="292.05" y="59.67">강남</text>
+<use href="#kf-box" x="335.3" y="38" width="40" height="35"/><text class="chip" x="354.05" y="59.67">강남</text>
+<use href="#clay-beam" x="72" y="73" width="313" height="5"/>
 <rect class="surface" x="82" y="84" width="44" height="18" rx="9"/><text class="chip" x="104" y="93">오전</text>
 <rect class="surface" x="144" y="84" width="44" height="18" rx="9"/><text class="chip" x="166" y="93">오전</text>
 <rect class="highlight" x="206" y="84" width="44" height="18" rx="9"/><text class="chip" x="228" y="93">오후</text>
@@ -235,13 +235,13 @@ youtube: YTL22xtEngI
 <text class="small" x="104" y="116">0번 자리</text><text class="small" x="166" y="116">1번 자리</text><text class="small" x="228" y="116">2번 자리</text><text class="small" x="290" y="116">3번 자리</text><text class="small" x="352" y="116">4번 자리</text>
 <path class="rule" d="M12,130 L388,130"/>
 <text class="label center" x="200" y="148">센터가 닫힌 단을 틈틈이 정리한 뒤</text>
-<rect class="kf-metal" x="72" y="158" width="5" height="48"/><rect class="kf-metal" x="380" y="158" width="5" height="48"/>
+<use href="#kf-post" x="72" y="158" width="5" height="48"/><use href="#kf-post" x="380" y="158" width="5" height="48"/>
 <rect class="line dash" x="89" y="169" width="30" height="28" rx="3"/>
 <rect class="line dash" x="151" y="169" width="30" height="28" rx="3"/>
-<use href="#kf-box" x="211.3" y="164" width="40" height="35"/><text class="chip" x="228" y="186.1">용산</text>
+<use href="#kf-box" x="211.3" y="164" width="40" height="35"/><text class="chip" x="230.05" y="185.67">용산</text>
 <rect class="line dash" x="275" y="169" width="30" height="28" rx="3"/>
-<use href="#kf-box" x="335.3" y="164" width="40" height="35"/><text class="chip" x="352" y="186.1">강남</text>
-<rect class="kf-metal" x="72" y="199" width="313" height="5"/>
+<use href="#kf-box" x="335.3" y="164" width="40" height="35"/><text class="chip" x="354.05" y="185.67">강남</text>
+<use href="#clay-beam" x="72" y="199" width="313" height="5"/>
 <text class="chip" x="135" y="219">옛 안내는 덜어내요</text>
 <rect class="highlight" x="206" y="210" width="44" height="18" rx="9"/><text class="chip" x="228" y="219">오후</text>
 <rect class="highlight" x="330" y="210" width="44" height="18" rx="9"/><text class="chip" x="352" y="219">휴무</text>
@@ -264,13 +264,13 @@ youtube: YTL22xtEngI
 <rect class="line" x="6" y="6" width="388" height="232" rx="12"/>
 <g class="product-art">
 <text class="label center" x="200" y="22">닫힌 단을 컴팩션한 뒤의 칸 0</text>
-<rect class="kf-metal" x="72" y="32" width="5" height="48"/><rect class="kf-metal" x="380" y="32" width="5" height="48"/>
+<use href="#kf-post" x="72" y="32" width="5" height="48"/><use href="#kf-post" x="380" y="32" width="5" height="48"/>
 <rect class="line dash" x="89" y="43" width="30" height="28" rx="3"/>
 <rect class="line dash" x="151" y="43" width="30" height="28" rx="3"/>
-<use href="#kf-box" x="211.3" y="38" width="40" height="35"/><text class="chip" x="228" y="60.1">용산</text>
+<use href="#kf-box" x="211.3" y="38" width="40" height="35"/><text class="chip" x="230.05" y="59.67">용산</text>
 <rect class="line dash" x="275" y="43" width="30" height="28" rx="3"/>
-<use href="#kf-box" x="335.3" y="38" width="40" height="35"/><text class="chip" x="352" y="60.1">강남</text>
-<rect class="kf-metal" x="72" y="73" width="313" height="5"/>
+<use href="#kf-box" x="335.3" y="38" width="40" height="35"/><text class="chip" x="354.05" y="59.67">강남</text>
+<use href="#clay-beam" x="72" y="73" width="313" height="5"/>
 <rect class="highlight" x="206" y="84" width="44" height="18" rx="9"/><text class="chip" x="228" y="93">오후</text>
 <rect class="highlight" x="330" y="84" width="44" height="18" rx="9"/><text class="chip" x="352" y="93">휴무</text>
 <text class="small" x="104" y="116">0번 자리</text><text class="small" x="166" y="116">1번 자리</text><text class="small" x="228" y="116">2번 자리</text><text class="small" x="290" y="116">3번 자리</text><text class="small" x="352" y="116">4번 자리</text>
@@ -300,14 +300,14 @@ youtube: YTL22xtEngI
 <text class="label" x="16" y="22">칸 0 · 정리 도중</text>
 <text class="big" x="103" y="44">단 A</text><text class="small" x="103" y="64">11/1~11/6 · 닫힘</text>
 <text class="big" x="272" y="44">단 B</text><rect class="selected" x="296" y="33" width="64" height="22" rx="11"/><text class="chip white" x="328" y="44">쓰는 중</text><text class="small" x="303" y="64">11/9~지금</text>
-<rect class="kf-metal" x="12" y="74" width="4" height="46"/><rect class="kf-metal" x="190" y="74" width="4" height="46"/>
-<rect class="kf-metal" x="214" y="74" width="4" height="46"/><rect class="kf-metal" x="388" y="74" width="4" height="46"/>
+<use href="#kf-post" x="12" y="74" width="4" height="46"/><use href="#kf-post" x="190" y="74" width="4" height="46"/>
+<use href="#kf-post" x="214" y="74" width="4" height="46"/><use href="#kf-post" x="388" y="74" width="4" height="46"/>
 <rect class="line dash" x="30" y="85" width="28" height="28" rx="3"/><text class="small" x="44" y="99">용산</text>
-<use href="#kf-box" x="86.3" y="80" width="40" height="35"/><text class="chip" x="103" y="102.1">강남</text>
-<use href="#kf-box" x="145.3" y="80" width="40" height="35"/><text class="chip" x="162" y="102.1">용산</text>
-<use href="#kf-box" x="233.3" y="80" width="40" height="35"/><text class="chip" x="250" y="102.1">강남</text>
-<use href="#kf-box" x="293.3" y="80" width="40" height="35"/><text class="chip" x="310" y="102.1">강남</text>
-<rect class="kf-metal" x="12" y="115" width="182" height="5"/><rect class="kf-metal" x="214" y="115" width="178" height="5"/>
+<use href="#kf-box" x="86.3" y="80" width="40" height="35"/><text class="chip" x="105.05" y="101.67">강남</text>
+<use href="#kf-box" x="145.3" y="80" width="40" height="35"/><text class="chip" x="164.05" y="101.67">용산</text>
+<use href="#kf-box" x="233.3" y="80" width="40" height="35"/><text class="chip" x="252.05" y="101.67">강남</text>
+<use href="#kf-box" x="293.3" y="80" width="40" height="35"/><text class="chip" x="312.05" y="101.67">강남</text>
+<use href="#clay-beam" x="12" y="115" width="182" height="5"/><use href="#clay-beam" x="214" y="115" width="178" height="5"/>
 <rect class="surface" x="81" y="126" width="44" height="18" rx="9"/><text class="chip" x="103" y="135">오전</text>
 <rect class="highlight" x="140" y="126" width="44" height="18" rx="9"/><text class="chip" x="162" y="135">오후</text>
 <rect class="surface" x="228" y="126" width="44" height="18" rx="9"/><text class="chip" x="250" y="135">저녁</text>
@@ -333,13 +333,13 @@ youtube: YTL22xtEngI
 <rect class="line" x="6" y="6" width="388" height="140" rx="12"/>
 <g class="product-art">
 <text class="label center" x="200" y="26">기간 정리 · cleanup.policy=delete</text>
-<rect class="kf-metal" x="14" y="36" width="5" height="46"/><rect class="kf-metal" x="381" y="36" width="5" height="46"/>
+<use href="#kf-post" x="14" y="36" width="5" height="46"/><use href="#kf-post" x="381" y="36" width="5" height="46"/>
 <rect class="line dash" x="33" y="47" width="30" height="29" rx="3"/><text class="small" x="48" y="61.5">용산</text>
 <rect class="line dash" x="109" y="47" width="30" height="29" rx="3"/><text class="small" x="124" y="61.5">강남</text>
 <rect class="line dash" x="185" y="47" width="30" height="29" rx="3"/><text class="small" x="200" y="61.5">용산</text>
-<use href="#kf-box" x="259.3" y="42" width="40" height="35"/><text class="chip" x="276" y="64.1">강남</text>
-<use href="#kf-box" x="335.3" y="42" width="40" height="35"/><text class="chip" x="352" y="64.1">강남</text>
-<rect class="kf-metal" x="14" y="77" width="372" height="5"/>
+<use href="#kf-box" x="259.3" y="42" width="40" height="35"/><text class="chip" x="278.05" y="63.67">강남</text>
+<use href="#kf-box" x="335.3" y="42" width="40" height="35"/><text class="chip" x="354.05" y="63.67">강남</text>
+<use href="#clay-beam" x="14" y="77" width="372" height="5"/>
 <rect class="surface" x="254" y="88" width="44" height="16" rx="8"/><text class="chip" x="276" y="96">저녁</text>
 <rect class="highlight" x="330" y="88" width="44" height="16" rx="8"/><text class="chip" x="352" y="96">휴무</text>
 <text class="small" x="48" y="118">0번 자리</text><text class="small" x="124" y="118">1번 자리</text><text class="small" x="200" y="118">2번 자리</text><text class="small" x="276" y="118">3번 자리</text><text class="small" x="352" y="118">4번 자리</text>
@@ -349,13 +349,13 @@ youtube: YTL22xtEngI
 <rect class="line" x="6" y="158" width="388" height="140" rx="12"/>
 <g class="product-art">
 <text class="label center" x="200" y="178">컴팩션 · cleanup.policy=compact</text>
-<rect class="kf-metal" x="14" y="188" width="5" height="46"/><rect class="kf-metal" x="381" y="188" width="5" height="46"/>
+<use href="#kf-post" x="14" y="188" width="5" height="46"/><use href="#kf-post" x="381" y="188" width="5" height="46"/>
 <rect class="line dash" x="33" y="199" width="30" height="29" rx="3"/><text class="small" x="48" y="213.5">용산</text>
 <rect class="line dash" x="109" y="199" width="30" height="29" rx="3"/><text class="small" x="124" y="213.5">강남</text>
-<use href="#kf-box" x="183.3" y="194" width="40" height="35"/><text class="chip" x="200" y="216.1">용산</text>
+<use href="#kf-box" x="183.3" y="194" width="40" height="35"/><text class="chip" x="202.05" y="215.67">용산</text>
 <rect class="line dash" x="261" y="199" width="30" height="29" rx="3"/><text class="small" x="276" y="213.5">강남</text>
-<use href="#kf-box" x="335.3" y="194" width="40" height="35"/><text class="chip" x="352" y="216.1">강남</text>
-<rect class="kf-metal" x="14" y="229" width="372" height="5"/>
+<use href="#kf-box" x="335.3" y="194" width="40" height="35"/><text class="chip" x="354.05" y="215.67">강남</text>
+<use href="#clay-beam" x="14" y="229" width="372" height="5"/>
 <rect class="highlight" x="178" y="240" width="44" height="16" rx="8"/><text class="chip" x="200" y="248">오후</text>
 <rect class="highlight" x="330" y="240" width="44" height="16" rx="8"/><text class="chip" x="352" y="248">휴무</text>
 <text class="small" x="48" y="270">0번 자리</text><text class="small" x="124" y="270">1번 자리</text><text class="small" x="200" y="270">2번 자리</text><text class="small" x="276" y="270">3번 자리</text><text class="small" x="352" y="270">4번 자리</text>
@@ -394,14 +394,14 @@ youtube: YTL22xtEngI
 <text class="big" x="200" y="20">톰스톤 = 값이 빈(null) 상자</text>
 <text class="small" x="200" y="38">선반은 끝에 덧붙이기만 해서 중간 상자를 바로 못 지워요</text>
 <text class="label center" x="200" y="64">① 가게가 빈 안내를 맡겨요</text>
-<rect class="kf-metal" x="8" y="70" width="4" height="42"/><rect class="kf-metal" x="272" y="70" width="4" height="42"/>
-<use href="#kf-box" x="14.2" y="74" width="38" height="33.25"/><text class="chip" x="30" y="95">용산</text>
-<use href="#kf-box" x="58.2" y="74" width="38" height="33.25"/><text class="chip" x="74" y="95">강남</text>
-<use href="#kf-box" x="102.2" y="74" width="38" height="33.25"/><text class="chip" x="118" y="95">용산</text>
-<use href="#kf-box" x="146.2" y="74" width="38" height="33.25"/><text class="chip" x="162" y="95">강남</text>
-<use href="#kf-box" x="190.2" y="74" width="38" height="33.25"/><text class="chip" x="206" y="95">강남</text>
-<use href="#kf-rc-empty" x="234.2" y="74" width="38" height="33.25"/><text class="chip" x="249.2" y="97.4">용산</text>
-<rect class="kf-metal" x="8" y="107" width="268" height="5"/>
+<use href="#kf-post" x="8" y="70" width="4" height="42"/><use href="#kf-post" x="272" y="70" width="4" height="42"/>
+<use href="#kf-box" x="14.2" y="74" width="38" height="33.25"/><text class="chip" x="32.01" y="94.58">용산</text>
+<use href="#kf-box" x="58.2" y="74" width="38" height="33.25"/><text class="chip" x="76.01" y="94.58">강남</text>
+<use href="#kf-box" x="102.2" y="74" width="38" height="33.25"/><text class="chip" x="120.01" y="94.58">용산</text>
+<use href="#kf-box" x="146.2" y="74" width="38" height="33.25"/><text class="chip" x="164.01" y="94.58">강남</text>
+<use href="#kf-box" x="190.2" y="74" width="38" height="33.25"/><text class="chip" x="208.01" y="94.58">강남</text>
+<use href="#kf-rc-empty" x="234.2" y="74" width="38" height="33.25"/><text class="chip" x="253.2" y="95.38">용산</text>
+<use href="#clay-beam" x="8" y="107" width="268" height="5"/>
 <text class="chip" x="30" y="122">0번</text><text class="chip" x="74" y="122">1번</text><text class="chip" x="118" y="122">2번</text><text class="chip" x="162" y="122">3번</text><text class="chip" x="206" y="122">4번</text><text class="chip" x="250" y="122">5번</text>
 <rect class="surface" x="12" y="130" width="36" height="16" rx="8"/><text class="small" x="30" y="138">오전</text>
 <rect class="surface" x="56" y="130" width="36" height="16" rx="8"/><text class="small" x="74" y="138">오전</text>
@@ -416,28 +416,28 @@ youtube: YTL22xtEngI
 <text class="chip" x="306" y="102">톰스톤</text>
 <path class="rule" d="M12,155 L388,155"/>
 <text class="label center" x="200" y="174">② 컴팩션이 옛 용산·강남 안내를 치워요</text>
-<rect class="kf-metal" x="8" y="180" width="4" height="42"/><rect class="kf-metal" x="272" y="180" width="4" height="42"/>
+<use href="#kf-post" x="8" y="180" width="4" height="42"/><use href="#kf-post" x="272" y="180" width="4" height="42"/>
 <rect class="line dash" x="16" y="189" width="28" height="26" rx="3"/>
 <rect class="line dash" x="60" y="189" width="28" height="26" rx="3"/>
 <rect class="line dash" x="104" y="189" width="28" height="26" rx="3"/>
 <rect class="line dash" x="148" y="189" width="28" height="26" rx="3"/>
-<use href="#kf-box" x="190.2" y="184" width="38" height="33.25"/><text class="chip" x="206" y="205">강남</text>
-<use href="#kf-rc-empty" x="234.2" y="184" width="38" height="33.25"/><text class="chip" x="249.2" y="207.4">용산</text>
-<rect class="kf-metal" x="8" y="217" width="268" height="5"/>
+<use href="#kf-box" x="190.2" y="184" width="38" height="33.25"/><text class="chip" x="208.01" y="204.58">강남</text>
+<use href="#kf-rc-empty" x="234.2" y="184" width="38" height="33.25"/><text class="chip" x="253.2" y="205.38">용산</text>
+<use href="#clay-beam" x="8" y="217" width="268" height="5"/>
 <text class="chip" x="30" y="232">0번</text><text class="chip" x="74" y="232">1번</text><text class="chip" x="118" y="232">2번</text><text class="chip" x="162" y="232">3번</text><text class="chip" x="206" y="232">4번</text><text class="chip" x="250" y="232">5번</text>
 <rect class="highlight" x="188" y="240" width="36" height="16" rx="8"/><text class="small" x="206" y="248">휴무</text>
 <rect class="surface" x="232" y="240" width="36" height="16" rx="8"/><text class="small mono" x="250" y="248">null</text>
 <text class="small" x="334" y="192">톰스톤(묘비) =</text><text class="small" x="334" y="210">지운다는 표시</text>
 <path class="rule" d="M12,265 L388,265"/>
 <text class="label center" x="200" y="284">③ 하루 뒤 컴팩션이 빈 안내도 치워요</text>
-<rect class="kf-metal" x="8" y="290" width="4" height="42"/><rect class="kf-metal" x="272" y="290" width="4" height="42"/>
+<use href="#kf-post" x="8" y="290" width="4" height="42"/><use href="#kf-post" x="272" y="290" width="4" height="42"/>
 <rect class="line dash" x="16" y="299" width="28" height="26" rx="3"/>
 <rect class="line dash" x="60" y="299" width="28" height="26" rx="3"/>
 <rect class="line dash" x="104" y="299" width="28" height="26" rx="3"/>
 <rect class="line dash" x="148" y="299" width="28" height="26" rx="3"/>
-<use href="#kf-box" x="190.2" y="294" width="38" height="33.25"/><text class="chip" x="206" y="315">강남</text>
+<use href="#kf-box" x="190.2" y="294" width="38" height="33.25"/><text class="chip" x="208.01" y="314.58">강남</text>
 <rect class="line dash" x="236" y="299" width="28" height="26" rx="3"/>
-<rect class="kf-metal" x="8" y="327" width="268" height="5"/>
+<use href="#clay-beam" x="8" y="327" width="268" height="5"/>
 <text class="chip" x="30" y="342">0번</text><text class="chip" x="74" y="342">1번</text><text class="chip" x="118" y="342">2번</text><text class="chip" x="162" y="342">3번</text><text class="chip" x="206" y="342">4번</text><text class="chip" x="250" y="342">5번</text>
 <rect class="highlight" x="188" y="350" width="36" height="16" rx="8"/><text class="small" x="206" y="358">휴무</text>
 </g>
@@ -473,7 +473,7 @@ youtube: YTL22xtEngI
 <rect class="line" x="6" y="142" width="388" height="124" rx="12"/>
 <g class="product-art">
 <text class="label center" x="200" y="26">하루 안에 톰스톤을 읽었어요</text>
-<use href="#kf-rc-empty" x="30" y="46" width="44" height="38.5"/><text class="chip" x="47.4" y="73">용산</text>
+<use href="#kf-rc-empty" x="30" y="46" width="44" height="38.5"/><text class="chip" x="52" y="70.75">용산</text>
 <text class="chip" x="52" y="106">용산 톰스톤</text>
 <path class="line" d="M78,66 L150,66" marker-end="url(#rc7)"/>
 <text class="chip" x="113" y="52">읽어요</text>
@@ -533,9 +533,9 @@ youtube: YTL22xtEngI
 <path class="rule" d="M200,12 L200,258"/>
 <rect class="highlight" x="21" y="16" width="160" height="30" rx="15"/><text class="label center" x="101" y="31">기간 정리 (delete)</text>
 <text class="small" x="102" y="58">예: 주문·클릭 기록</text>
-<use href="#kf-box" x="44.3" y="66" width="40" height="35"/><text class="chip" x="61" y="88.1">용산</text>
-<use href="#kf-box" x="124.3" y="66" width="40" height="35"/><text class="chip" x="141" y="88.1">용산</text>
-<rect class="kf-metal" x="34" y="101" width="134" height="4"/>
+<use href="#kf-box" x="44.3" y="66" width="40" height="35"/><text class="chip" x="63.05" y="87.67">용산</text>
+<use href="#kf-box" x="124.3" y="66" width="40" height="35"/><text class="chip" x="143.05" y="87.67">용산</text>
+<use href="#clay-beam" x="34" y="101" width="134" height="4"/>
 <text class="small" x="61" y="116">오전</text><text class="small" x="141" y="116">오후</text>
 <rect class="surface" x="14" y="126" width="176" height="40" rx="8"/><text class="small" x="102" y="139">남는 것</text><text class="chip" x="102" y="155">최근 7일 안 이력 전부</text>
 <rect class="surface" x="14" y="170" width="176" height="40" rx="8"/><text class="small" x="102" y="183">다시 읽을 때</text><text class="chip" x="102" y="199">최근 기간만 다시 읽어요</text>
@@ -543,8 +543,8 @@ youtube: YTL22xtEngI
 <rect class="highlight" x="219" y="16" width="160" height="30" rx="15"/><text class="label center" x="299" y="31">컴팩션 (compact)</text>
 <text class="small" x="298" y="58">예: 동네별 배송 안내</text>
 <rect class="line dash" x="244" y="71" width="30" height="29" rx="3"/>
-<use href="#kf-box" x="322.3" y="66" width="40" height="35"/><text class="chip" x="339" y="88.1">용산</text>
-<rect class="kf-metal" x="232" y="101" width="134" height="4"/>
+<use href="#kf-box" x="322.3" y="66" width="40" height="35"/><text class="chip" x="341.05" y="87.67">용산</text>
+<use href="#clay-beam" x="232" y="101" width="134" height="4"/>
 <text class="small" x="339" y="116">오후</text>
 <rect class="surface" x="210" y="126" width="176" height="40" rx="8"/><text class="small" x="298" y="139">남는 것</text><text class="chip" x="298" y="155">동네마다 마지막 안내</text>
 <rect class="surface" x="210" y="170" width="176" height="40" rx="8"/><text class="small" x="298" y="183">다시 읽을 때</text><text class="chip" x="298" y="199">담당자를 다시 켜면 복구해요</text>
@@ -567,25 +567,25 @@ youtube: YTL22xtEngI
 <g class="product-art">
 <text class="label mono" x="16" y="22">cleanup.policy=delete,compact</text>
 <rect class="highlight" x="316" y="11" width="72" height="22" rx="11"/><text class="chip" x="352" y="22">오늘 11/15</text>
-<rect class="kf-metal" x="84" y="38" width="4" height="229"/><rect class="kf-metal" x="252" y="38" width="4" height="229"/>
+<use href="#kf-post" x="84" y="38" width="4" height="229"/><use href="#kf-post" x="252" y="38" width="4" height="229"/>
 <text class="big" x="46" y="54">단 A</text><text class="small" x="46" y="74">11/1~11/6</text>
-<use href="#kf-box" x="103.3" y="42" width="40" height="35"/><text class="chip" x="120" y="64.1">용산</text>
-<use href="#kf-box" x="155.3" y="42" width="40" height="35"/><text class="chip" x="172" y="64.1">강남</text>
-<use href="#kf-box" x="207.3" y="42" width="40" height="35"/><text class="chip" x="224" y="64.1">용산</text>
-<rect class="kf-metal" x="84" y="77" width="172" height="5"/>
+<use href="#kf-box" x="103.3" y="42" width="40" height="35"/><text class="chip" x="122.05" y="63.67">용산</text>
+<use href="#kf-box" x="155.3" y="42" width="40" height="35"/><text class="chip" x="174.05" y="63.67">강남</text>
+<use href="#kf-box" x="207.3" y="42" width="40" height="35"/><text class="chip" x="226.05" y="63.67">용산</text>
+<use href="#clay-beam" x="84" y="77" width="172" height="5"/>
 <rect class="surface" x="98" y="88" width="44" height="18" rx="9"/><text class="chip" x="120" y="97">오전</text>
 <rect class="surface" x="150" y="88" width="44" height="18" rx="9"/><text class="chip" x="172" y="97">오전</text>
 <rect class="surface" x="202" y="88" width="44" height="18" rx="9"/><text class="chip" x="224" y="97">오후</text>
 <text class="small" x="120" y="116">0번</text><text class="small" x="172" y="116">1번</text><text class="small" x="224" y="116">2번</text>
 <text class="big" x="46" y="148">단 B</text><text class="small" x="46" y="168">11/9~11/10</text><text class="chip" x="46" y="188">닫힘</text>
 <rect class="line dash" x="105" y="141" width="30" height="29" rx="3"/><text class="small" x="120" y="155.5">강남</text>
-<use href="#kf-box" x="155.3" y="136" width="40" height="35"/><text class="chip" x="172" y="158.1">강남</text>
-<rect class="kf-metal" x="84" y="171" width="172" height="5"/>
+<use href="#kf-box" x="155.3" y="136" width="40" height="35"/><text class="chip" x="174.05" y="157.67">강남</text>
+<use href="#clay-beam" x="84" y="171" width="172" height="5"/>
 <rect class="highlight" x="150" y="182" width="44" height="18" rx="9"/><text class="chip" x="172" y="191">휴무</text>
 <text class="small" x="120" y="210">3번</text><text class="small" x="172" y="210">4번</text>
 <text class="big" x="46" y="240">단 C</text><rect class="selected" x="16" y="252" width="60" height="22" rx="11"/><text class="chip white" x="46" y="263">쓰는 중</text>
 <rect class="line dash" x="105" y="233" width="30" height="29" rx="3"/>
-<rect class="kf-metal" x="84" y="262" width="172" height="5"/>
+<use href="#clay-beam" x="84" y="262" width="172" height="5"/>
 <path class="line" d="M260,60 L296,60" marker-end="url(#rc8)"/>
 <use href="#kf-rc-cart" x="300" y="36" width="64" height="48"/>
 <text class="chip" x="332" y="98">센터가 단째 버려요</text>

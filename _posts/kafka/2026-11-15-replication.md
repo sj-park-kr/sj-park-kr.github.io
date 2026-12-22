@@ -17,8 +17,8 @@ summary: "건물이 멈춰도 소식을 이어 가려면 사본이 필요해요.
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
 {% include kafka-art.html %}
-<!-- 이 글 전용 소품(직접 그림): kf-rp-disk 디스크. 건물·관리실·멈춤 배지는 공용 kf-bldg, kf-bldg-lead, kf-office, kf-stop을 쓴다. -->
-<symbol id="kf-rp-disk" viewBox="0 0 40 34"><rect class="kf-roof" x="0" y="0" width="40" height="34" rx="4"/><circle class="kf-door" cx="17" cy="17" r="12"/><circle class="kf-roof" cx="17" cy="17" r="3"/><rect class="kf-metal" x="26" y="7" width="10" height="3" rx="1"/><circle class="kf-led" cx="34" cy="28" r="2"/></symbol>
+<!-- 이 글 전용 소품(공용 클레이와 SVG 조합): kf-rp-disk 디스크. 건물·관리실·멈춤 배지는 공용 kf-bldg, kf-bldg-lead, kf-office, kf-stop을 쓴다. -->
+<symbol id="kf-rp-disk" viewBox="0 0 40 34"><use href="#clay-disk" x="3" width="34" height="34"/></symbol>
 </defs>
 </svg>
 
@@ -36,7 +36,7 @@ summary: "건물이 멈춰도 소식을 이어 가려면 사본이 필요해요.
 <text class="small" x="48" y="156">프로듀서</text>
 <path class="line" d="M90,96 L128,96" marker-end="url(#rp1)"/>
 <text class="chip" x="109" y="84">소식</text>
-<g opacity=".5"><path class="kf-roof" d="M130,62 L150,40 L250,40 L270,62 Z"/><rect class="kf-wall" x="134" y="62" width="132" height="78"/><rect class="kf-metal" x="138" y="72" width="4" height="48.5"/><rect class="kf-metal" x="258" y="72" width="4" height="48.5"/><use href="#kf-box" x="145" y="84" width="36" height="31.5"/><use href="#kf-box" x="183" y="84" width="36" height="31.5"/><use href="#kf-box" x="221" y="84" width="36" height="31.5"/><rect class="kf-metal" x="138" y="115.5" width="124" height="5"/></g><text class="chip" x="160" y="103.88">A12</text><text class="chip" x="198" y="103.88">A15</text><text class="chip" x="236" y="103.88">A20</text><text class="chip" x="200" y="131">칸 0 · 용산</text><rect class="kf-paper" x="172" y="42" width="56" height="17" rx="3"/><text class="chip" x="200" y="50.5">건물 1</text><use class="blink" href="#kf-stop" x="255" y="33" width="18" height="18"/>
+<g opacity=".5"><use href="#clay-roof" x="130" y="40" width="140" height="22"/><rect class="kf-wall" x="134" y="62" width="132" height="78"/><use href="#kf-post" x="138" y="72" width="4" height="48.5"/><use href="#kf-post" x="258" y="72" width="4" height="48.5"/><use href="#kf-box" x="145" y="84" width="36" height="31.5"/><use href="#kf-box" x="183" y="84" width="36" height="31.5"/><use href="#kf-box" x="221" y="84" width="36" height="31.5"/><use href="#clay-beam" x="138" y="115.5" width="124" height="5"/></g><text class="chip" x="161.88" y="103.5">A12</text><text class="chip" x="199.88" y="103.5">A15</text><text class="chip" x="237.88" y="103.5">A20</text><text class="chip" x="200" y="131">칸 0 · 용산</text><rect class="kf-paper" x="172" y="42" width="56" height="17" rx="3"/><text class="chip" x="200" y="50.5">건물 1</text><use class="blink" href="#kf-stop" x="255" y="33" width="18" height="18"/>
 <text class="big" x="200" y="152">건물 · 멈춤</text>
 <text class="small" x="200" y="172">브로커</text>
 <use href="#kf-worker" x="330" y="58" width="30" height="48"/>
@@ -62,12 +62,12 @@ summary: "건물이 멈춰도 소식을 이어 가려면 사본이 필요해요.
 <path class="rule" d="M200,12 L200,180"/>
 <text class="label center" x="103" y="26">잠시 멈춤</text>
 <text class="label center" x="297" y="26">디스크 고장</text>
-<g opacity=".5"><path class="kf-roof" d="M10,64 L30,42 L114,42 L134,64 Z"/><rect class="kf-wall" x="14" y="64" width="116" height="54"/></g><rect class="kf-paper" x="44" y="44" width="56" height="17" rx="3"/><text class="chip" x="72" y="52.5">건물 1</text><use href="#kf-stop" x="119" y="35" width="18" height="18"/>
-<rect class="kf-metal" x="17" y="72" width="4" height="45"/><rect class="kf-metal" x="123" y="72" width="4" height="45"/><use href="#kf-box" x="22" y="84" width="32" height="28"/><use href="#kf-box" x="56" y="84" width="32" height="28"/><use href="#kf-box" x="90" y="84" width="32" height="28"/><rect class="kf-metal" x="17" y="112" width="110" height="5"/><text class="chip" x="35.33" y="101.67">A12</text><text class="chip" x="69.33" y="101.67">A15</text><text class="chip" x="103.33" y="101.67">A20</text>
+<g opacity=".5"><use href="#clay-roof" x="10" y="42" width="124" height="22"/><rect class="kf-wall" x="14" y="64" width="116" height="54"/></g><rect class="kf-paper" x="44" y="44" width="56" height="17" rx="3"/><text class="chip" x="72" y="52.5">건물 1</text><use href="#kf-stop" x="119" y="35" width="18" height="18"/>
+<use href="#kf-post" x="17" y="72" width="4" height="45"/><use href="#kf-post" x="123" y="72" width="4" height="45"/><use href="#kf-box" x="22" y="84" width="32" height="28"/><use href="#kf-box" x="56" y="84" width="32" height="28"/><use href="#kf-box" x="90" y="84" width="32" height="28"/><use href="#clay-beam" x="17" y="112" width="110" height="5"/><text class="chip" x="37" y="101.33">A12</text><text class="chip" x="71" y="101.33">A15</text><text class="chip" x="105" y="101.33">A20</text>
 <use href="#kf-rp-disk" x="146" y="66" width="36" height="30.6"/>
 <text class="chip" x="164" y="112">디스크 정상</text>
-<g opacity=".5"><path class="kf-roof" d="M204,64 L224,42 L308,42 L328,64 Z"/><rect class="kf-wall" x="208" y="64" width="116" height="54"/></g><rect class="kf-paper" x="238" y="44" width="56" height="17" rx="3"/><text class="chip" x="266" y="52.5">건물 1</text><use href="#kf-stop" x="313" y="35" width="18" height="18"/>
-<rect class="kf-metal" x="211" y="72" width="4" height="45"/><rect class="kf-metal" x="317" y="72" width="4" height="45"/><rect class="line dash" x="216" y="89.33" width="26.67" height="22.67" rx="3"/><rect class="line dash" x="250" y="89.33" width="26.67" height="22.67" rx="3"/><rect class="line dash" x="284" y="89.33" width="26.67" height="22.67" rx="3"/><rect class="kf-metal" x="211" y="112" width="110" height="5"/><text class="chip" x="229.33" y="100.67">A12</text><text class="chip" x="263.33" y="100.67">A15</text><text class="chip" x="297.33" y="100.67">A20</text>
+<g opacity=".5"><use href="#clay-roof" x="204" y="42" width="124" height="22"/><rect class="kf-wall" x="208" y="64" width="116" height="54"/></g><rect class="kf-paper" x="238" y="44" width="56" height="17" rx="3"/><text class="chip" x="266" y="52.5">건물 1</text><use href="#kf-stop" x="313" y="35" width="18" height="18"/>
+<use href="#kf-post" x="211" y="72" width="4" height="45"/><use href="#kf-post" x="317" y="72" width="4" height="45"/><rect class="line dash" x="216" y="89.33" width="26.67" height="22.67" rx="3"/><rect class="line dash" x="250" y="89.33" width="26.67" height="22.67" rx="3"/><rect class="line dash" x="284" y="89.33" width="26.67" height="22.67" rx="3"/><use href="#clay-beam" x="211" y="112" width="110" height="5"/><text class="chip" x="229.33" y="100.67">A12</text><text class="chip" x="263.33" y="100.67">A15</text><text class="chip" x="297.33" y="100.67">A20</text>
 <use href="#kf-rp-disk" x="340" y="66" width="36" height="30.6"/><polygon class="kf-paper" points="357,66 362,76 356,82 363,96.6 359,96.6 352,83 358,77 353,66"/>
 <text class="chip" x="358" y="112">디스크 깨짐</text>
 <text class="chip" x="103" y="140">멈춤 · 이 칸을 못 써요</text>
@@ -105,11 +105,11 @@ summary: "건물이 멈춰도 소식을 이어 가려면 사본이 필요해요.
 <text class="big" x="48" y="110">가게</text>
 <path class="line" d="M88,74 L120,74" marker-end="url(#rp2)"/>
 <text class="chip" x="104" y="60">① A20</text>
-<path class="kf-roof" d="M120,42 L140,20 L260,20 L280,42 Z"/><path class="kf-orange" d="M123.64,38 L276.36,38 L280,42 L120,42 Z"/><rect class="kf-wall" x="124" y="42" width="152" height="58"/><rect class="kf-metal" x="128" y="52" width="4" height="46.5"/><rect class="kf-metal" x="268" y="52" width="4" height="46.5"/><use href="#kf-box" x="143" y="62" width="36" height="31.5"/><use href="#kf-box" x="182" y="62" width="36" height="31.5"/><use href="#kf-box" x="221" y="62" width="36" height="31.5"/><rect class="kf-metal" x="128" y="93.5" width="144" height="5"/><text class="chip" x="158" y="81.88">A12</text><text class="chip" x="197" y="81.88">A15</text><text class="chip" x="236" y="81.88">A20</text><rect class="kf-paper" x="172" y="22" width="56" height="17" rx="3"/><text class="chip" x="200" y="30.5">건물 1</text>
+<use href="#clay-roof" x="120" y="20" width="160" height="22"/><path class="kf-orange" d="M123.64,38 L276.36,38 L280,42 L120,42 Z"/><rect class="kf-wall" x="124" y="42" width="152" height="58"/><use href="#kf-post" x="128" y="52" width="4" height="46.5"/><use href="#kf-post" x="268" y="52" width="4" height="46.5"/><use href="#kf-box" x="143" y="62" width="36" height="31.5"/><use href="#kf-box" x="182" y="62" width="36" height="31.5"/><use href="#kf-box" x="221" y="62" width="36" height="31.5"/><use href="#clay-beam" x="128" y="93.5" width="144" height="5"/><text class="chip" x="159.88" y="81.5">A12</text><text class="chip" x="198.88" y="81.5">A15</text><text class="chip" x="237.88" y="81.5">A20</text><rect class="kf-paper" x="172" y="22" width="56" height="17" rx="3"/><text class="chip" x="200" y="30.5">건물 1</text>
 <text class="big" x="338" y="52">사본 1</text>
 <text class="small" x="338" y="74">리더도 사본</text>
-<path class="kf-roof" d="M12,172 L32,150 L160,150 L180,172 Z"/><rect class="kf-wall" x="16" y="172" width="160" height="58"/><rect class="kf-metal" x="20" y="182" width="4" height="46.5"/><rect class="kf-metal" x="168" y="182" width="4" height="46.5"/><use href="#kf-box" x="39" y="192" width="36" height="31.5"/><use href="#kf-box" x="78" y="192" width="36" height="31.5"/><rect class="line dash" x="117" y="198" width="30" height="25.5" rx="3"/><rect class="kf-metal" x="20" y="223.5" width="152" height="5"/><text class="chip" x="54" y="211.88">A12</text><text class="chip" x="93" y="211.88">A15</text><text class="chip" x="132" y="210.75">A20</text><rect class="kf-paper" x="68" y="152" width="56" height="17" rx="3"/><text class="chip" x="96" y="160.5">건물 2</text>
-<path class="kf-roof" d="M220,172 L240,150 L368,150 L388,172 Z"/><rect class="kf-wall" x="224" y="172" width="160" height="58"/><rect class="kf-metal" x="228" y="182" width="4" height="46.5"/><rect class="kf-metal" x="376" y="182" width="4" height="46.5"/><use href="#kf-box" x="247" y="192" width="36" height="31.5"/><use href="#kf-box" x="286" y="192" width="36" height="31.5"/><rect class="line dash" x="325" y="198" width="30" height="25.5" rx="3"/><rect class="kf-metal" x="228" y="223.5" width="152" height="5"/><text class="chip" x="262" y="211.88">A12</text><text class="chip" x="301" y="211.88">A15</text><text class="chip" x="340" y="210.75">A20</text><rect class="kf-paper" x="276" y="152" width="56" height="17" rx="3"/><text class="chip" x="304" y="160.5">건물 3</text>
+<use href="#clay-roof" x="12" y="150" width="168" height="22"/><rect class="kf-wall" x="16" y="172" width="160" height="58"/><use href="#kf-post" x="20" y="182" width="4" height="46.5"/><use href="#kf-post" x="168" y="182" width="4" height="46.5"/><use href="#kf-box" x="39" y="192" width="36" height="31.5"/><use href="#kf-box" x="78" y="192" width="36" height="31.5"/><rect class="line dash" x="117" y="198" width="30" height="25.5" rx="3"/><use href="#clay-beam" x="20" y="223.5" width="152" height="5"/><text class="chip" x="55.88" y="211.5">A12</text><text class="chip" x="94.88" y="211.5">A15</text><text class="chip" x="132" y="210.75">A20</text><rect class="kf-paper" x="68" y="152" width="56" height="17" rx="3"/><text class="chip" x="96" y="160.5">건물 2</text>
+<use href="#clay-roof" x="220" y="150" width="168" height="22"/><rect class="kf-wall" x="224" y="172" width="160" height="58"/><use href="#kf-post" x="228" y="182" width="4" height="46.5"/><use href="#kf-post" x="376" y="182" width="4" height="46.5"/><use href="#kf-box" x="247" y="192" width="36" height="31.5"/><use href="#kf-box" x="286" y="192" width="36" height="31.5"/><rect class="line dash" x="325" y="198" width="30" height="25.5" rx="3"/><use href="#clay-beam" x="228" y="223.5" width="152" height="5"/><text class="chip" x="263.88" y="211.5">A12</text><text class="chip" x="302.88" y="211.5">A15</text><text class="chip" x="340" y="210.75">A20</text><rect class="kf-paper" x="276" y="152" width="56" height="17" rx="3"/><text class="chip" x="304" y="160.5">건물 3</text>
 <path class="line" d="M136,148 L136,102" marker-end="url(#rp2)"/>
 <text class="chip" x="100" y="125">② 주세요</text>
 <path class="line" d="M160,102 L160,148" marker-end="url(#rp2)"/>
@@ -150,47 +150,47 @@ summary: "건물이 멈춰도 소식을 이어 가려면 사본이 필요해요.
 <svg class="dg" viewBox="0 0 400 232" role="img" aria-label="건물 세 곳이 각각 칸 0, 1, 2 선반을 모두 보관하는 그림. 건물 1은 칸 0의 리더이고 칸 1과 2는 사본으로 둔다. 건물 2는 칸 1의 리더, 건물 3은 칸 2의 리더다. 연주황 줄이 리더 칸이고 리더 칸이 건물마다 달라 한 건물에 일이 몰리지 않는다. 같은 칸의 사본은 서로 다른 건물에 있다. 배치는 설명용 예시다">
 <rect class="line" x="6" y="6" width="388" height="220" rx="12"/>
 <g class="product-art">
-<path class="kf-roof" d="M6,42 L26,20 L114,20 L134,42 Z"/><rect class="kf-wall" x="10" y="42" width="120" height="116"/><rect class="kf-paper" x="42" y="22" width="56" height="17" rx="3"/><text class="chip" x="70" y="30.5">건물 1</text>
+<use href="#clay-roof" x="6" y="20" width="128" height="22"/><rect class="kf-wall" x="10" y="42" width="120" height="116"/><rect class="kf-paper" x="42" y="22" width="56" height="17" rx="3"/><text class="chip" x="70" y="30.5">건물 1</text>
 <rect class="highlight" x="14" y="48" width="112" height="30" rx="5"/>
 <text class="chip" x="32" y="63">칸 0</text>
 <use href="#kf-box" x="56" y="52" width="24" height="21"/>
-<rect class="kf-metal" x="52" y="73" width="34" height="3"/>
+<use href="#clay-beam" x="52" y="73" width="34" height="3"/>
 <rect class="selected" x="96" y="54" width="28" height="18" rx="9"/><text class="chip white" x="110" y="63">리더</text>
 <text class="chip" x="32" y="99">칸 1</text>
 <use href="#kf-box" x="56" y="88" width="24" height="21"/>
-<rect class="kf-metal" x="52" y="109" width="34" height="3"/>
+<use href="#clay-beam" x="52" y="109" width="34" height="3"/>
 <text class="chip" x="110" y="99">사본</text>
 <text class="chip" x="32" y="135">칸 2</text>
 <use href="#kf-box" x="56" y="124" width="24" height="21"/>
-<rect class="kf-metal" x="52" y="145" width="34" height="3"/>
+<use href="#clay-beam" x="52" y="145" width="34" height="3"/>
 <text class="chip" x="110" y="135">사본</text>
-<path class="kf-roof" d="M136,42 L156,20 L244,20 L264,42 Z"/><rect class="kf-wall" x="140" y="42" width="120" height="116"/><rect class="kf-paper" x="172" y="22" width="56" height="17" rx="3"/><text class="chip" x="200" y="30.5">건물 2</text>
+<use href="#clay-roof" x="136" y="20" width="128" height="22"/><rect class="kf-wall" x="140" y="42" width="120" height="116"/><rect class="kf-paper" x="172" y="22" width="56" height="17" rx="3"/><text class="chip" x="200" y="30.5">건물 2</text>
 <text class="chip" x="162" y="63">칸 0</text>
 <use href="#kf-box" x="186" y="52" width="24" height="21"/>
-<rect class="kf-metal" x="182" y="73" width="34" height="3"/>
+<use href="#clay-beam" x="182" y="73" width="34" height="3"/>
 <text class="chip" x="240" y="63">사본</text>
 <rect class="highlight" x="144" y="84" width="112" height="30" rx="5"/>
 <text class="chip" x="162" y="99">칸 1</text>
 <use href="#kf-box" x="186" y="88" width="24" height="21"/>
-<rect class="kf-metal" x="182" y="109" width="34" height="3"/>
+<use href="#clay-beam" x="182" y="109" width="34" height="3"/>
 <rect class="selected" x="226" y="90" width="28" height="18" rx="9"/><text class="chip white" x="240" y="99">리더</text>
 <text class="chip" x="162" y="135">칸 2</text>
 <use href="#kf-box" x="186" y="124" width="24" height="21"/>
-<rect class="kf-metal" x="182" y="145" width="34" height="3"/>
+<use href="#clay-beam" x="182" y="145" width="34" height="3"/>
 <text class="chip" x="240" y="135">사본</text>
-<path class="kf-roof" d="M266,42 L286,20 L374,20 L394,42 Z"/><rect class="kf-wall" x="270" y="42" width="120" height="116"/><rect class="kf-paper" x="302" y="22" width="56" height="17" rx="3"/><text class="chip" x="330" y="30.5">건물 3</text>
+<use href="#clay-roof" x="266" y="20" width="128" height="22"/><rect class="kf-wall" x="270" y="42" width="120" height="116"/><rect class="kf-paper" x="302" y="22" width="56" height="17" rx="3"/><text class="chip" x="330" y="30.5">건물 3</text>
 <text class="chip" x="292" y="63">칸 0</text>
 <use href="#kf-box" x="316" y="52" width="24" height="21"/>
-<rect class="kf-metal" x="312" y="73" width="34" height="3"/>
+<use href="#clay-beam" x="312" y="73" width="34" height="3"/>
 <text class="chip" x="370" y="63">사본</text>
 <text class="chip" x="292" y="99">칸 1</text>
 <use href="#kf-box" x="316" y="88" width="24" height="21"/>
-<rect class="kf-metal" x="312" y="109" width="34" height="3"/>
+<use href="#clay-beam" x="312" y="109" width="34" height="3"/>
 <text class="chip" x="370" y="99">사본</text>
 <rect class="highlight" x="274" y="120" width="112" height="30" rx="5"/>
 <text class="chip" x="292" y="135">칸 2</text>
 <use href="#kf-box" x="316" y="124" width="24" height="21"/>
-<rect class="kf-metal" x="312" y="145" width="34" height="3"/>
+<use href="#clay-beam" x="312" y="145" width="34" height="3"/>
 <rect class="selected" x="356" y="126" width="28" height="18" rx="9"/><text class="chip white" x="370" y="135">리더</text>
 <rect class="highlight" x="102" y="176" width="16" height="16" rx="3"/>
 <text class="chip" x="206" y="184">= 리더 칸 · 건물마다 달라요</text>
@@ -211,13 +211,13 @@ summary: "건물이 멈춰도 소식을 이어 가려면 사본이 필요해요.
 <text class="chip" x="130" y="20">칸 0 · 용산</text>
 <use href="#kf-bldg-lead" x="14" y="32" width="48" height="38.4"/>
 <text class="chip" x="38" y="82">건물 1</text>
-<rect class="kf-metal" x="72" y="32" width="4" height="39"/><rect class="kf-metal" x="184" y="32" width="4" height="39"/><use href="#kf-box" x="78" y="38" width="32" height="28"/><use href="#kf-box" x="113" y="38" width="32" height="28"/><use href="#kf-box" x="148" y="38" width="32" height="28"/><rect class="kf-metal" x="72" y="66" width="116" height="5"/><text class="chip" x="91.33" y="55.67">A12</text><text class="chip" x="126.33" y="55.67">A15</text><text class="chip" x="161.33" y="55.67">A20</text>
+<use href="#kf-post" x="72" y="32" width="4" height="39"/><use href="#kf-post" x="184" y="32" width="4" height="39"/><use href="#kf-box" x="78" y="38" width="32" height="28"/><use href="#kf-box" x="113" y="38" width="32" height="28"/><use href="#kf-box" x="148" y="38" width="32" height="28"/><use href="#clay-beam" x="72" y="66" width="116" height="5"/><text class="chip" x="93" y="55.33">A12</text><text class="chip" x="128" y="55.33">A15</text><text class="chip" x="163" y="55.33">A20</text>
 <use href="#kf-bldg" x="14" y="96" width="48" height="38.4"/>
 <text class="chip" x="38" y="146">건물 2</text>
-<rect class="kf-metal" x="72" y="96" width="4" height="39"/><rect class="kf-metal" x="184" y="96" width="4" height="39"/><use href="#kf-box" x="78" y="102" width="32" height="28"/><use href="#kf-box" x="113" y="102" width="32" height="28"/><use href="#kf-box" x="148" y="102" width="32" height="28"/><rect class="kf-metal" x="72" y="130" width="116" height="5"/><text class="chip" x="91.33" y="119.67">A12</text><text class="chip" x="126.33" y="119.67">A15</text><text class="chip" x="161.33" y="119.67">A20</text>
+<use href="#kf-post" x="72" y="96" width="4" height="39"/><use href="#kf-post" x="184" y="96" width="4" height="39"/><use href="#kf-box" x="78" y="102" width="32" height="28"/><use href="#kf-box" x="113" y="102" width="32" height="28"/><use href="#kf-box" x="148" y="102" width="32" height="28"/><use href="#clay-beam" x="72" y="130" width="116" height="5"/><text class="chip" x="93" y="119.33">A12</text><text class="chip" x="128" y="119.33">A15</text><text class="chip" x="163" y="119.33">A20</text>
 <use href="#kf-bldg" x="14" y="160" width="48" height="38.4"/>
 <text class="chip" x="38" y="210">건물 3</text>
-<rect class="kf-metal" x="72" y="160" width="4" height="39"/><rect class="kf-metal" x="184" y="160" width="4" height="39"/><use href="#kf-box" x="78" y="166" width="32" height="28"/><rect class="line dash" x="113" y="171.33" width="26.67" height="22.67" rx="3"/><rect class="line dash" x="148" y="171.33" width="26.67" height="22.67" rx="3"/><rect class="kf-metal" x="72" y="194" width="116" height="5"/><text class="chip" x="91.33" y="183.67">A12</text>
+<use href="#kf-post" x="72" y="160" width="4" height="39"/><use href="#kf-post" x="184" y="160" width="4" height="39"/><use href="#kf-box" x="78" y="166" width="32" height="28"/><rect class="line dash" x="113" y="171.33" width="26.67" height="22.67" rx="3"/><rect class="line dash" x="148" y="171.33" width="26.67" height="22.67" rx="3"/><use href="#clay-beam" x="72" y="194" width="116" height="5"/><text class="chip" x="93" y="183.33">A12</text>
 <g><circle class="kf-paper" cx="58" cy="164" r="8"/><circle class="line" cx="58" cy="164" r="8"/><path class="line" d="M58,159.2 L58,164 L61.6,166.4"/></g>
 <rect class="kf-paper" x="210" y="20" width="176" height="196" rx="8"/>
 <rect class="kf-metal" x="272" y="14" width="52" height="12" rx="4"/>
@@ -258,15 +258,15 @@ summary: "건물이 멈춰도 소식을 이어 가려면 사본이 필요해요.
 <text class="chip" x="316" y="40">상자 = 주문 번호</text>
 <use href="#kf-bldg" x="28" y="58" width="36" height="28.8"/>
 <text class="chip" x="46" y="98">건물 2 · 사본</text>
-<rect class="kf-metal" x="100" y="56" width="4" height="38"/><rect class="kf-metal" x="248" y="56" width="4" height="38"/><use href="#kf-box" x="106" y="57.5" width="36" height="31.5"/><use href="#kf-box" x="148" y="57.5" width="36" height="31.5"/><rect class="line dash" x="190" y="63.5" width="30" height="25.5" rx="3"/><rect class="kf-metal" x="100" y="89" width="152" height="5"/><text class="chip" x="121" y="77.38">A12</text><text class="chip" x="163" y="77.38">A15</text>
+<use href="#kf-post" x="100" y="56" width="4" height="38"/><use href="#kf-post" x="248" y="56" width="4" height="38"/><use href="#kf-box" x="106" y="57.5" width="36" height="31.5"/><use href="#kf-box" x="148" y="57.5" width="36" height="31.5"/><rect class="line dash" x="190" y="63.5" width="30" height="25.5" rx="3"/><use href="#clay-beam" x="100" y="89" width="152" height="5"/><text class="chip" x="122.88" y="77">A12</text><text class="chip" x="164.88" y="77">A15</text>
 <text class="chip" x="300" y="74">아직 없음</text>
 <use href="#kf-bldg" x="28" y="114" width="36" height="28.8"/>
 <text class="chip" x="46" y="154">건물 3 · 사본</text>
-<rect class="kf-metal" x="100" y="112" width="4" height="38"/><rect class="kf-metal" x="248" y="112" width="4" height="38"/><use href="#kf-box" x="106" y="113.5" width="36" height="31.5"/><use href="#kf-box" x="148" y="113.5" width="36" height="31.5"/><rect class="line dash" x="190" y="119.5" width="30" height="25.5" rx="3"/><rect class="kf-metal" x="100" y="145" width="152" height="5"/><text class="chip" x="121" y="133.38">A12</text><text class="chip" x="163" y="133.38">A15</text>
+<use href="#kf-post" x="100" y="112" width="4" height="38"/><use href="#kf-post" x="248" y="112" width="4" height="38"/><use href="#kf-box" x="106" y="113.5" width="36" height="31.5"/><use href="#kf-box" x="148" y="113.5" width="36" height="31.5"/><rect class="line dash" x="190" y="119.5" width="30" height="25.5" rx="3"/><use href="#clay-beam" x="100" y="145" width="152" height="5"/><text class="chip" x="122.88" y="133">A12</text><text class="chip" x="164.88" y="133">A15</text>
 <text class="chip" x="300" y="130">아직 없음</text>
 <use href="#kf-bldg-lead" x="28" y="170" width="36" height="28.8"/>
 <text class="chip" x="46" y="210">건물 1 · 리더</text>
-<rect class="kf-metal" x="100" y="168" width="4" height="38"/><rect class="kf-metal" x="248" y="168" width="4" height="38"/><use href="#kf-box" x="106" y="169.5" width="36" height="31.5"/><use href="#kf-box" x="148" y="169.5" width="36" height="31.5"/><use href="#kf-box" x="190" y="169.5" width="36" height="31.5"/><rect class="kf-metal" x="100" y="201" width="152" height="5"/><text class="chip" x="121" y="189.38">A12</text><text class="chip" x="163" y="189.38">A15</text><text class="chip" x="205" y="189.38">A20</text>
+<use href="#kf-post" x="100" y="168" width="4" height="38"/><use href="#kf-post" x="248" y="168" width="4" height="38"/><use href="#kf-box" x="106" y="169.5" width="36" height="31.5"/><use href="#kf-box" x="148" y="169.5" width="36" height="31.5"/><use href="#kf-box" x="190" y="169.5" width="36" height="31.5"/><use href="#clay-beam" x="100" y="201" width="152" height="5"/><text class="chip" x="122.88" y="189">A12</text><text class="chip" x="164.88" y="189">A15</text><text class="chip" x="206.88" y="189">A20</text>
 <text class="chip" x="316" y="178">리더에만 · 접수증 전</text>
 <text class="small" x="316" y="197">고장 나면 사라져요</text>
 <path class="line" d="M187,28 L187,208"/>
@@ -375,9 +375,9 @@ summary: "건물이 멈춰도 소식을 이어 가려면 사본이 필요해요.
 <text class="small" x="314" y="50">리더를 정하는 곳 (컨트롤러)</text>
 <path class="line" d="M200,68 L200,122" marker-end="url(#rp5)"/>
 <text class="chip" x="132" y="74">새 리더로 정해요</text>
-<g opacity=".5"><path class="kf-roof" d="M8,146 L28,124 L112,124 L132,146 Z"/><rect class="kf-wall" x="12" y="146" width="116" height="54"/><rect class="kf-metal" x="15" y="154" width="4" height="45"/><rect class="kf-metal" x="121" y="154" width="4" height="45"/><use href="#kf-box" x="20" y="166" width="32" height="28"/><use href="#kf-box" x="54" y="166" width="32" height="28"/><use href="#kf-box" x="88" y="166" width="32" height="28"/><rect class="kf-metal" x="15" y="194" width="110" height="5"/></g><text class="chip" x="33.33" y="183.67">A12</text><text class="chip" x="67.33" y="183.67">A15</text><text class="chip" x="101.33" y="183.67">A20</text><rect class="kf-paper" x="42" y="126" width="56" height="17" rx="3"/><text class="chip" x="70" y="134.5">건물 1</text><use href="#kf-stop" x="117" y="117" width="18" height="18"/>
-<path class="kf-roof" d="M138,146 L158,124 L242,124 L262,146 Z"/><path class="kf-orange" d="M141.64,142 L258.36,142 L262,146 L138,146 Z"/><rect class="kf-wall" x="142" y="146" width="116" height="54"/><rect class="kf-metal" x="145" y="154" width="4" height="45"/><rect class="kf-metal" x="251" y="154" width="4" height="45"/><use href="#kf-box" x="150" y="166" width="32" height="28"/><use href="#kf-box" x="184" y="166" width="32" height="28"/><use href="#kf-box" x="218" y="166" width="32" height="28"/><rect class="kf-metal" x="145" y="194" width="110" height="5"/><text class="chip" x="163.33" y="183.67">A12</text><text class="chip" x="197.33" y="183.67">A15</text><text class="chip" x="231.33" y="183.67">A20</text><rect class="kf-paper" x="172" y="126" width="56" height="17" rx="3"/><text class="chip" x="200" y="134.5">건물 2</text>
-<path class="kf-roof" d="M268,146 L288,124 L372,124 L392,146 Z"/><rect class="kf-wall" x="272" y="146" width="116" height="54"/><rect class="kf-metal" x="275" y="154" width="4" height="45"/><rect class="kf-metal" x="381" y="154" width="4" height="45"/><use href="#kf-box" x="280" y="166" width="32" height="28"/><use href="#kf-box" x="314" y="166" width="32" height="28"/><use href="#kf-box" x="348" y="166" width="32" height="28"/><rect class="kf-metal" x="275" y="194" width="110" height="5"/><text class="chip" x="293.33" y="183.67">A12</text><text class="chip" x="327.33" y="183.67">A15</text><text class="chip" x="361.33" y="183.67">A20</text><rect class="kf-paper" x="302" y="126" width="56" height="17" rx="3"/><text class="chip" x="330" y="134.5">건물 3</text>
+<g opacity=".5"><use href="#clay-roof" x="8" y="124" width="124" height="22"/><rect class="kf-wall" x="12" y="146" width="116" height="54"/><use href="#kf-post" x="15" y="154" width="4" height="45"/><use href="#kf-post" x="121" y="154" width="4" height="45"/><use href="#kf-box" x="20" y="166" width="32" height="28"/><use href="#kf-box" x="54" y="166" width="32" height="28"/><use href="#kf-box" x="88" y="166" width="32" height="28"/><use href="#clay-beam" x="15" y="194" width="110" height="5"/></g><text class="chip" x="35" y="183.33">A12</text><text class="chip" x="69" y="183.33">A15</text><text class="chip" x="103" y="183.33">A20</text><rect class="kf-paper" x="42" y="126" width="56" height="17" rx="3"/><text class="chip" x="70" y="134.5">건물 1</text><use href="#kf-stop" x="117" y="117" width="18" height="18"/>
+<use href="#clay-roof" x="138" y="124" width="124" height="22"/><path class="kf-orange" d="M141.64,142 L258.36,142 L262,146 L138,146 Z"/><rect class="kf-wall" x="142" y="146" width="116" height="54"/><use href="#kf-post" x="145" y="154" width="4" height="45"/><use href="#kf-post" x="251" y="154" width="4" height="45"/><use href="#kf-box" x="150" y="166" width="32" height="28"/><use href="#kf-box" x="184" y="166" width="32" height="28"/><use href="#kf-box" x="218" y="166" width="32" height="28"/><use href="#clay-beam" x="145" y="194" width="110" height="5"/><text class="chip" x="165" y="183.33">A12</text><text class="chip" x="199" y="183.33">A15</text><text class="chip" x="233" y="183.33">A20</text><rect class="kf-paper" x="172" y="126" width="56" height="17" rx="3"/><text class="chip" x="200" y="134.5">건물 2</text>
+<use href="#clay-roof" x="268" y="124" width="124" height="22"/><rect class="kf-wall" x="272" y="146" width="116" height="54"/><use href="#kf-post" x="275" y="154" width="4" height="45"/><use href="#kf-post" x="381" y="154" width="4" height="45"/><use href="#kf-box" x="280" y="166" width="32" height="28"/><use href="#kf-box" x="314" y="166" width="32" height="28"/><use href="#kf-box" x="348" y="166" width="32" height="28"/><use href="#clay-beam" x="275" y="194" width="110" height="5"/><text class="chip" x="295" y="183.33">A12</text><text class="chip" x="329" y="183.33">A15</text><text class="chip" x="363" y="183.33">A20</text><rect class="kf-paper" x="302" y="126" width="56" height="17" rx="3"/><text class="chip" x="330" y="134.5">건물 3</text>
 <text class="big" x="70" y="216">리더 · 멈춤</text>
 <text class="big" x="200" y="216">새 리더</text>
 <text class="big" x="330" y="216">사본</text>
@@ -402,18 +402,18 @@ summary: "건물이 멈춰도 소식을 이어 가려면 사본이 필요해요.
 <rect class="line dash" x="8" y="52" width="384" height="42" rx="8"/>
 <use href="#kf-bldg-lead" x="12" y="62" width="28" height="22.4"/>
 <text class="chip" x="66" y="74">건물 1</text>
-<rect class="kf-metal" x="98" y="56" width="4" height="37"/><rect class="kf-metal" x="212" y="56" width="4" height="37"/><use href="#kf-box" x="102" y="60" width="32" height="28"/><use href="#kf-box" x="140" y="60" width="32" height="28"/><use href="#kf-box" x="178" y="60" width="32" height="28"/><rect class="kf-metal" x="98" y="88" width="118" height="5"/><text class="chip" x="115.33" y="77.67">A12</text><text class="chip" x="153.33" y="77.67">A15</text><text class="chip" x="191.33" y="77.67">A20</text>
+<use href="#kf-post" x="98" y="56" width="4" height="37"/><use href="#kf-post" x="212" y="56" width="4" height="37"/><use href="#kf-box" x="102" y="60" width="32" height="28"/><use href="#kf-box" x="140" y="60" width="32" height="28"/><use href="#kf-box" x="178" y="60" width="32" height="28"/><use href="#clay-beam" x="98" y="88" width="118" height="5"/><text class="chip" x="117" y="77.33">A12</text><text class="chip" x="155" y="77.33">A15</text><text class="chip" x="193" y="77.33">A20</text>
 <text class="chip" x="304" y="66">명단 (ISR): 리더뿐</text>
 <text class="small" x="304" y="84">지금 잘 따라오는 곳</text>
 <use href="#kf-bldg" x="12" y="106" width="28" height="22.4"/>
 <text class="chip" x="66" y="118">건물 2</text>
-<rect class="kf-metal" x="98" y="100" width="4" height="37"/><rect class="kf-metal" x="212" y="100" width="4" height="37"/><use href="#kf-box" x="102" y="104" width="32" height="28"/><use href="#kf-box" x="140" y="104" width="32" height="28"/><rect class="line dash" x="178" y="109.33" width="26.67" height="22.67" rx="3"/><rect class="kf-metal" x="98" y="132" width="118" height="5"/><text class="chip" x="115.33" y="121.67">A12</text><text class="chip" x="153.33" y="121.67">A15</text>
+<use href="#kf-post" x="98" y="100" width="4" height="37"/><use href="#kf-post" x="212" y="100" width="4" height="37"/><use href="#kf-box" x="102" y="104" width="32" height="28"/><use href="#kf-box" x="140" y="104" width="32" height="28"/><rect class="line dash" x="178" y="109.33" width="26.67" height="22.67" rx="3"/><use href="#clay-beam" x="98" y="132" width="118" height="5"/><text class="chip" x="117" y="121.33">A12</text><text class="chip" x="155" y="121.33">A15</text>
 <rect class="highlight" x="266" y="101" width="76" height="20" rx="10"/>
 <text class="chip" x="304" y="111">안전 후보</text>
 <text class="small" x="304" y="129">빠졌지만 경계선 앞은 다 있음</text>
 <use opacity=".5" href="#kf-bldg" x="12" y="150" width="28" height="22.4"/><use href="#kf-stop" x="30" y="147" width="14" height="14"/>
 <text class="chip" x="66" y="162">건물 3</text>
-<g opacity=".5"><rect class="kf-metal" x="98" y="144" width="4" height="37"/><rect class="kf-metal" x="212" y="144" width="4" height="37"/><use href="#kf-box" x="102" y="148" width="32" height="28"/><rect class="line dash" x="140" y="153.33" width="26.67" height="22.67" rx="3"/><rect class="line dash" x="178" y="153.33" width="26.67" height="22.67" rx="3"/><rect class="kf-metal" x="98" y="176" width="118" height="5"/></g><text class="chip" x="115.33" y="165.67">A12</text>
+<g opacity=".5"><use href="#kf-post" x="98" y="144" width="4" height="37"/><use href="#kf-post" x="212" y="144" width="4" height="37"/><use href="#kf-box" x="102" y="148" width="32" height="28"/><rect class="line dash" x="140" y="153.33" width="26.67" height="22.67" rx="3"/><rect class="line dash" x="178" y="153.33" width="26.67" height="22.67" rx="3"/><use href="#clay-beam" x="98" y="176" width="118" height="5"/></g><text class="chip" x="117" y="165.33">A12</text>
 <text class="chip" x="304" y="162">멈춤</text>
 <path class="line" d="M175,50 L175,182"/>
 <path class="rule" d="M12,194 L388,194"/>
@@ -459,16 +459,16 @@ summary: "건물이 멈춰도 소식을 이어 가려면 사본이 필요해요.
 <text class="chip" x="200" y="23">안전 후보도 없을 때</text>
 <path class="rule" d="M12,188 L388,188"/>
 <text class="label center" x="200" y="52">기다리기 (기본)</text>
-<g opacity=".5"><path class="kf-roof" d="M14,90 L34,68 L118,68 L138,90 Z"/><rect class="kf-wall" x="18" y="90" width="116" height="54"/><rect class="kf-metal" x="21" y="98" width="4" height="45"/><rect class="kf-metal" x="127" y="98" width="4" height="45"/><use href="#kf-box" x="26" y="110" width="32" height="28"/><use href="#kf-box" x="60" y="110" width="32" height="28"/><use href="#kf-box" x="94" y="110" width="32" height="28"/><rect class="kf-metal" x="21" y="138" width="110" height="5"/></g><text class="chip" x="39.33" y="127.67">A12</text><text class="chip" x="73.33" y="127.67">A15</text><text class="chip" x="107.33" y="127.67">A20</text><rect class="kf-paper" x="48" y="70" width="56" height="17" rx="3"/><text class="chip" x="76" y="78.5">건물 1</text><use href="#kf-stop" x="123" y="61" width="18" height="18"/>
+<g opacity=".5"><use href="#clay-roof" x="14" y="68" width="124" height="22"/><rect class="kf-wall" x="18" y="90" width="116" height="54"/><use href="#kf-post" x="21" y="98" width="4" height="45"/><use href="#kf-post" x="127" y="98" width="4" height="45"/><use href="#kf-box" x="26" y="110" width="32" height="28"/><use href="#kf-box" x="60" y="110" width="32" height="28"/><use href="#kf-box" x="94" y="110" width="32" height="28"/><use href="#clay-beam" x="21" y="138" width="110" height="5"/></g><text class="chip" x="41" y="127.33">A12</text><text class="chip" x="75" y="127.33">A15</text><text class="chip" x="109" y="127.33">A20</text><rect class="kf-paper" x="48" y="70" width="56" height="17" rx="3"/><text class="chip" x="76" y="78.5">건물 1</text><use href="#kf-stop" x="123" y="61" width="18" height="18"/>
 <text class="chip" x="76" y="160">리더 · 멈춤</text>
 <path class="line dash" d="M144,122 L256,122" marker-end="url(#rp6)"/>
 <text class="chip" x="200" y="108">돌아오길 기다려요</text>
 <text class="chip" x="325" y="86">건물 1 돌아옴</text>
-<rect class="kf-metal" x="260" y="100" width="4" height="43"/><rect class="kf-metal" x="386" y="100" width="4" height="43"/><use href="#kf-box" x="266" y="104.75" width="38" height="33.25"/><use href="#kf-box" x="305" y="104.75" width="38" height="33.25"/><use href="#kf-box" x="344" y="104.75" width="38" height="33.25"/><rect class="kf-metal" x="260" y="138" width="130" height="5"/><text class="chip" x="281.83" y="125.73">A12</text><text class="chip" x="320.83" y="125.73">A15</text><text class="chip" x="359.83" y="125.73">A20</text>
+<use href="#kf-post" x="260" y="100" width="4" height="43"/><use href="#kf-post" x="386" y="100" width="4" height="43"/><use href="#kf-box" x="266" y="104.75" width="38" height="33.25"/><use href="#kf-box" x="305" y="104.75" width="38" height="33.25"/><use href="#kf-box" x="344" y="104.75" width="38" height="33.25"/><use href="#clay-beam" x="260" y="138" width="130" height="5"/><text class="chip" x="283.81" y="125.33">A12</text><text class="chip" x="322.81" y="125.33">A15</text><text class="chip" x="361.81" y="125.33">A20</text>
 <text class="chip" x="325" y="158">소식이 남아요</text>
 <text class="chip" x="318" y="176">기다리는 동안 못 받아요</text>
 <text class="label center" x="200" y="208">명단 밖 사본도 리더로 고르기 (unclean)</text>
-<path class="kf-roof" d="M14,246 L34,224 L118,224 L138,246 Z"/><path class="kf-orange" d="M17.64,242 L134.36,242 L138,246 L14,246 Z"/><rect class="kf-wall" x="18" y="246" width="116" height="54"/><rect class="kf-metal" x="21" y="254" width="4" height="45"/><rect class="kf-metal" x="127" y="254" width="4" height="45"/><use href="#kf-box" x="26" y="266" width="32" height="28"/><rect class="line dash" x="60" y="271.33" width="26.67" height="22.67" rx="3"/><rect class="line dash" x="94" y="271.33" width="26.67" height="22.67" rx="3"/><rect class="kf-metal" x="21" y="294" width="110" height="5"/><text class="chip" x="39.33" y="283.67">A12</text><rect class="kf-paper" x="48" y="226" width="56" height="17" rx="3"/><text class="chip" x="76" y="234.5">건물 3</text>
+<use href="#clay-roof" x="14" y="224" width="124" height="22"/><path class="kf-orange" d="M17.64,242 L134.36,242 L138,246 L14,246 Z"/><rect class="kf-wall" x="18" y="246" width="116" height="54"/><use href="#kf-post" x="21" y="254" width="4" height="45"/><use href="#kf-post" x="127" y="254" width="4" height="45"/><use href="#kf-box" x="26" y="266" width="32" height="28"/><rect class="line dash" x="60" y="271.33" width="26.67" height="22.67" rx="3"/><rect class="line dash" x="94" y="271.33" width="26.67" height="22.67" rx="3"/><use href="#clay-beam" x="21" y="294" width="110" height="5"/><text class="chip" x="41" y="283.33">A12</text><rect class="kf-paper" x="48" y="226" width="56" height="17" rx="3"/><text class="chip" x="76" y="234.5">건물 3</text>
 <text class="chip" x="76" y="316">뒤처진 사본</text>
 <use href="#kf-office" x="185" y="220" width="30" height="28.13"/>
 <path class="line" d="M144,276 L256,276" marker-end="url(#rp6)"/>
@@ -477,7 +477,7 @@ summary: "건물이 멈춰도 소식을 이어 가려면 사본이 필요해요.
 <text class="chip" x="218" y="300">건물 1 · 멈춤</text>
 <text class="chip" x="218" y="320">A15·A20 보유</text>
 <text class="chip" x="325" y="242">새 리더 건물 3</text>
-<rect class="kf-metal" x="260" y="256" width="4" height="43"/><rect class="kf-metal" x="386" y="256" width="4" height="43"/><use href="#kf-box" x="266" y="260.75" width="38" height="33.25"/><rect class="line dash" x="305" y="267.08" width="31.67" height="26.92" rx="3"/><rect class="line dash" x="344" y="267.08" width="31.67" height="26.92" rx="3"/><rect class="kf-metal" x="260" y="294" width="130" height="5"/><text class="chip" x="281.83" y="281.73">A12</text><text class="chip" x="320.83" y="280.54">A15</text><text class="chip" x="359.83" y="280.54">A20</text>
+<use href="#kf-post" x="260" y="256" width="4" height="43"/><use href="#kf-post" x="386" y="256" width="4" height="43"/><use href="#kf-box" x="266" y="260.75" width="38" height="33.25"/><rect class="line dash" x="305" y="267.08" width="31.67" height="26.92" rx="3"/><rect class="line dash" x="344" y="267.08" width="31.67" height="26.92" rx="3"/><use href="#clay-beam" x="260" y="294" width="130" height="5"/><text class="chip" x="283.81" y="281.33">A12</text><text class="chip" x="320.83" y="280.54">A15</text><text class="chip" x="359.83" y="280.54">A20</text>
 <text class="chip" x="325" y="314">일부가 없어요</text>
 <text class="chip" x="310" y="338">멈추지 않고 계속 받아요</text>
 </g>

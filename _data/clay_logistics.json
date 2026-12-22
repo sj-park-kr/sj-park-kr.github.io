@@ -1,0 +1,20 @@
+{
+  "parcel": ["parcels",39,89,363,323],
+  "courier": ["parcels",526,4,201,438],
+  "empty": ["parcels",813,86,424,327],
+  "hub": ["parcels",4,517,432,282],
+  "warehouse": ["parcels",452,521,374,278],
+  "office": ["parcels",872,458,352,345],
+  "store": ["parcels",34,890,379,331],
+  "cart": ["parcels",451,899,385,335],
+  "cabinet": ["parcels",913,866,267,378],
+  "cab": ["equipment",49,68,326,290],
+  "beam": ["equipment",433,196,384,64],
+  "roof": ["equipment",848,159,392,140],
+  "calculator": ["equipment",41,454,334,336],
+  "database": ["equipment",480,448,289,344],
+  "disk": ["equipment",877,454,331,336],
+  "slip": ["equipment",70,848,273,368],
+  "phone": ["equipment",505,840,235,381],
+  "board": ["equipment",854,867,378,350]
+}

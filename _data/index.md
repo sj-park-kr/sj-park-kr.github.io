@@ -6,3 +6,4 @@
 
 - [series.yml](series.yml): 시리즈 id·이름·로고 목록
 - [clay_library.json](clay_library.json) · 블로그와 쇼츠가 함께 쓰는 클레이 소품 좌표
+- [clay_logistics.json](clay_logistics.json) · 블로그와 쇼츠의 택배 물류센터 소품 좌표

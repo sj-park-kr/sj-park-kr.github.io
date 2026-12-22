@@ -17,11 +17,11 @@ youtube: KgLt0RLMcHM
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
 {% include kafka-art.html %}
-<!-- kf-tp-calc(계산기), kf-tp-split(칸 수로 나누는 기계), kf-tp-gear(도우미 톱니), kf-tp-file(기록 파일)은 이 글에서 직접 그린 소품. 색은 kafka-art 클래스만 쓴다. -->
-<symbol id="kf-tp-calc" viewBox="0 0 96 76"><rect class="kf-roof" x="0" y="0" width="96" height="76" rx="6"/><rect class="kf-paper" x="6" y="6" width="84" height="40" rx="3"/><rect class="kf-door" x="8" y="54" width="16" height="14" rx="2"/><rect class="kf-door" x="30" y="54" width="16" height="14" rx="2"/><rect class="kf-door" x="52" y="54" width="16" height="14" rx="2"/><rect class="kf-orange" x="74" y="54" width="16" height="14" rx="2"/></symbol>
-<symbol id="kf-tp-split" viewBox="0 0 96 76"><rect class="kf-roof" x="0" y="0" width="96" height="58" rx="6"/><rect class="kf-paper" x="6" y="6" width="84" height="40" rx="3"/><path class="kf-roof" d="M8 58H28V76H8ZM38 58H58V76H38ZM68 58H88V76H68Z"/><rect class="kf-orange" x="42" y="62" width="12" height="10" rx="2"/></symbol>
+<!-- kf-tp-calc(계산기), kf-tp-split(칸 수로 나누는 기계), kf-tp-gear(도우미 톱니), kf-tp-file(기록 파일)은 공용 클레이와 이 글 전용 SVG를 조합한다. -->
+<symbol id="kf-tp-calc" viewBox="0 0 96 76"><use href="#clay-calculator" width="96" height="76"/><rect class="kf-paper" x="9" y="8" width="78" height="36" rx="5"/></symbol>
+<symbol id="kf-tp-split" viewBox="0 0 96 76"><use href="#clay-beam" x="8" y="51" width="20" height="25"/><use href="#clay-beam" x="38" y="51" width="20" height="25"/><use href="#clay-beam" x="68" y="51" width="20" height="25"/><use href="#clay-beam" width="96" height="58"/><rect class="kf-paper" x="9" y="8" width="78" height="36" rx="5"/><rect class="kf-orange" x="42" y="62" width="12" height="10" rx="2"/></symbol>
 <symbol id="kf-tp-gear" viewBox="0 0 24 24"><path class="kf-roof" d="M10 0H14V5H10ZM10 19H14V24H10ZM0 10H5V14H0ZM19 10H24V14H19Z"/><path class="kf-roof" transform="rotate(45 12 12)" d="M10 0H14V5H10ZM10 19H14V24H10ZM0 10H5V14H0ZM19 10H24V14H19Z"/><circle class="kf-roof" cx="12" cy="12" r="8"/><circle class="kf-orange" cx="12" cy="12" r="3.5"/></symbol>
-<symbol id="kf-tp-file" viewBox="0 0 18 22"><path class="kf-paper" d="M1 1H12L17 6V21H1Z"/><path class="kf-slat" d="M1 1H12L17 6V21H1ZM12 1V6H17M4 11H14M4 15H14"/></symbol>
+<symbol id="kf-tp-file" viewBox="0 0 18 22"><use href="#clay-slip" width="18" height="22"/></symbol>
 </defs>
 </svg>
 <!-- 기획: 1편의 주문 상자 A12~A18을 하나의 배치로 끝까지 쓴다. 키는 배송 지역이다. 용산은 칸 0(A12·A15), 강남은 칸 1(A13·A16·A18, 해시 7 ÷ 3 나머지 1), 마포는 칸 2(A14·A17). 칸 3개에서 4개로 늘리면 새 강남 주문 A19만 칸 3으로 간다. 키 없는 주문(A21~A26)은 "다른 예시"로 표시한다. 담당자가 선반에 "주세요"라고 하고, 선반이 "건네요". -->
@@ -40,10 +40,10 @@ youtube: KgLt0RLMcHM
 <path class="line" d="M86,100 L120,100" marker-end="url(#tp1)"/>
 <text class="chip" x="102" y="86">맡겨요</text>
 <text class="chip" x="194" y="40">칸이 하나뿐인 주문 선반</text>
-<rect class="kf-metal" x="126" y="60" width="4" height="60"/><rect class="kf-metal" x="262" y="60" width="4" height="60"/>
-<use href="#kf-box" x="134" y="83.5" width="36" height="31.5"/><text class="chip" x="149" y="103.4">A12</text><use href="#kf-box" x="170" y="83.5" width="36" height="31.5"/><text class="chip" x="185" y="103.4">A13</text><use href="#kf-box" x="206" y="83.5" width="36" height="31.5"/><text class="chip" x="221" y="103.4">A14</text>
+<use href="#kf-post" x="126" y="60" width="4" height="60"/><use href="#kf-post" x="262" y="60" width="4" height="60"/>
+<use href="#kf-box" x="134" y="83.5" width="36" height="31.5"/><text class="chip" x="150.88" y="103">A12</text><use href="#kf-box" x="170" y="83.5" width="36" height="31.5"/><text class="chip" x="186.88" y="103">A13</text><use href="#kf-box" x="206" y="83.5" width="36" height="31.5"/><text class="chip" x="222.88" y="103">A14</text>
 <text class="chip" x="252" y="100">⋯</text>
-<rect class="kf-metal" x="126" y="115" width="140" height="5"/>
+<use href="#clay-beam" x="126" y="115" width="140" height="5"/>
 <path class="seam" fill="none" d="M134,127 L134,133 L258,133 L258,127"/>
 <text class="chip" x="196" y="150">아직 못 읽음 · 계속 쌓여요</text>
 <path class="line" d="M330,100 L270,100" marker-end="url(#tp1)"/>
@@ -68,10 +68,10 @@ youtube: KgLt0RLMcHM
 <g class="product-art">
 <rect class="line dash" x="12" y="12" width="376" height="152" rx="8"/>
 <text class="label" x="22" y="30">만약 둘이 같이 읽으면</text>
-<rect class="kf-metal" x="24" y="50" width="4" height="52"/><rect class="kf-metal" x="172" y="50" width="4" height="52"/>
+<use href="#kf-post" x="24" y="50" width="4" height="52"/><use href="#kf-post" x="172" y="50" width="4" height="52"/>
 <rect class="highlight" x="78" y="56" width="46" height="44" rx="4"/>
-<use href="#kf-box" x="34" y="62" width="40" height="35.0"/><text class="chip" x="50.7" y="84.1">A12</text><use href="#kf-box" x="80" y="62" width="40" height="35.0"/><text class="chip" x="96.7" y="84.1">A13</text><use href="#kf-box" x="126" y="62" width="40" height="35.0"/><text class="chip" x="142.7" y="84.1">A14</text>
-<rect class="kf-metal" x="24" y="97" width="152" height="5"/>
+<use href="#kf-box" x="34" y="62" width="40" height="35.0"/><text class="chip" x="52.75" y="83.67">A12</text><use href="#kf-box" x="80" y="62" width="40" height="35.0"/><text class="chip" x="98.75" y="83.67">A13</text><use href="#kf-box" x="126" y="62" width="40" height="35.0"/><text class="chip" x="144.75" y="83.67">A14</text>
+<use href="#clay-beam" x="24" y="97" width="152" height="5"/>
 <text class="chip" x="96.7" y="114">1번</text>
 <text class="chip" x="100" y="138">센터의 팀 기록: 다음은 1번</text>
 <use href="#kf-worker" x="292" y="44" width="26" height="41.6"/>
@@ -82,10 +82,10 @@ youtube: KgLt0RLMcHM
 <path class="line dash" d="M286,125 L126,96" marker-end="url(#tp2)"/><text class="chip" x="220" y="134">1번 주세요</text>
 <path class="rule" d="M12,174 L388,174"/>
 <text class="label" x="22" y="190">그래서 Kafka는</text>
-<rect class="kf-metal" x="24" y="206" width="4" height="52"/><rect class="kf-metal" x="172" y="206" width="4" height="52"/>
+<use href="#kf-post" x="24" y="206" width="4" height="52"/><use href="#kf-post" x="172" y="206" width="4" height="52"/>
 <rect class="highlight" x="78" y="212" width="46" height="44" rx="4"/>
-<use href="#kf-box" x="34" y="218" width="40" height="35.0"/><text class="chip" x="50.7" y="240.1">A12</text><use href="#kf-box" x="80" y="218" width="40" height="35.0"/><text class="chip" x="96.7" y="240.1">A13</text><use href="#kf-box" x="126" y="218" width="40" height="35.0"/><text class="chip" x="142.7" y="240.1">A14</text>
-<rect class="kf-metal" x="24" y="253" width="152" height="5"/>
+<use href="#kf-box" x="34" y="218" width="40" height="35.0"/><text class="chip" x="52.75" y="239.67">A12</text><use href="#kf-box" x="80" y="218" width="40" height="35.0"/><text class="chip" x="98.75" y="239.67">A13</text><use href="#kf-box" x="126" y="218" width="40" height="35.0"/><text class="chip" x="144.75" y="239.67">A14</text>
+<use href="#clay-beam" x="24" y="253" width="152" height="5"/>
 <text class="chip" x="96.7" y="270">1번</text>
 <use href="#kf-worker" x="294" y="196" width="24" height="38.4"/>
 <rect class="selected" x="324" y="204" width="60" height="22" rx="11"/><text class="chip white" x="354" y="215">A13 처리</text>
@@ -121,16 +121,16 @@ youtube: KgLt0RLMcHM
 <g class="product-art">
 <text class="label center" x="137" y="24">주문 선반 (토픽)</text>
 <text class="label center" x="340" y="24">재고 팀</text>
-<rect class="kf-metal" x="56" y="40" width="5" height="206"/><rect class="kf-metal" x="214" y="40" width="5" height="206"/>
+<use href="#kf-post" x="56" y="40" width="5" height="206"/><use href="#kf-post" x="214" y="40" width="5" height="206"/>
 <text class="chip" x="32" y="78">칸 0</text>
-<use href="#kf-box" x="66" y="57.5" width="44" height="38.5"/><text class="chip" x="84.3" y="81.8">A12</text><use href="#kf-box" x="112" y="57.5" width="44" height="38.5"/><text class="chip" x="130.3" y="81.8">A15</text>
-<rect class="kf-metal" x="56" y="96" width="163" height="5"/>
+<use href="#kf-box" x="66" y="57.5" width="44" height="38.5"/><text class="chip" x="86.63" y="81.33">A12</text><use href="#kf-box" x="112" y="57.5" width="44" height="38.5"/><text class="chip" x="132.63" y="81.33">A15</text>
+<use href="#clay-beam" x="56" y="96" width="163" height="5"/>
 <text class="chip" x="32" y="148">칸 1</text>
-<use href="#kf-box" x="66" y="127.5" width="44" height="38.5"/><text class="chip" x="84.3" y="151.8">A13</text><use href="#kf-box" x="112" y="127.5" width="44" height="38.5"/><text class="chip" x="130.3" y="151.8">A16</text><use href="#kf-box" x="158" y="127.5" width="44" height="38.5"/><text class="chip" x="176.3" y="151.8">A18</text>
-<rect class="kf-metal" x="56" y="166" width="163" height="5"/>
+<use href="#kf-box" x="66" y="127.5" width="44" height="38.5"/><text class="chip" x="86.63" y="151.33">A13</text><use href="#kf-box" x="112" y="127.5" width="44" height="38.5"/><text class="chip" x="132.63" y="151.33">A16</text><use href="#kf-box" x="158" y="127.5" width="44" height="38.5"/><text class="chip" x="178.63" y="151.33">A18</text>
+<use href="#clay-beam" x="56" y="166" width="163" height="5"/>
 <text class="chip" x="32" y="218">칸 2</text>
-<use href="#kf-box" x="66" y="197.5" width="44" height="38.5"/><text class="chip" x="84.3" y="221.8">A14</text><use href="#kf-box" x="112" y="197.5" width="44" height="38.5"/><text class="chip" x="130.3" y="221.8">A17</text>
-<rect class="kf-metal" x="56" y="236" width="163" height="5"/>
+<use href="#kf-box" x="66" y="197.5" width="44" height="38.5"/><text class="chip" x="86.63" y="221.33">A14</text><use href="#kf-box" x="112" y="197.5" width="44" height="38.5"/><text class="chip" x="132.63" y="221.33">A17</text>
+<use href="#clay-beam" x="56" y="236" width="163" height="5"/>
 <use href="#kf-worker" x="296" y="56" width="26" height="41.6"/><text class="chip" x="358" y="77">담당자 1</text>
 <use href="#kf-worker" x="296" y="126" width="26" height="41.6"/><text class="chip" x="358" y="147">담당자 2</text>
 <use href="#kf-worker" x="296" y="196" width="26" height="41.6"/><text class="chip" x="358" y="217">담당자 3</text>
@@ -140,10 +140,10 @@ youtube: KgLt0RLMcHM
 <text class="small" x="200" y="258">칸 = 파티션 · 어느 칸에 둘지는 다음 장의 키로 정해요</text>
 <path class="rule" d="M12,266 L388,266"/>
 <text class="chip" x="62" y="300">담당자가 둘이면</text>
-<rect class="kf-metal" x="122" y="270" width="3" height="66"/><rect class="kf-metal" x="180" y="270" width="3" height="66"/>
-<text class="chip" x="152" y="280">칸 0</text><rect class="kf-metal" x="122" y="289" width="61" height="3"/>
-<text class="chip" x="152" y="302">칸 1</text><rect class="kf-metal" x="122" y="311" width="61" height="3"/>
-<text class="chip" x="152" y="324">칸 2</text><rect class="kf-metal" x="122" y="333" width="61" height="3"/>
+<use href="#kf-post" x="122" y="270" width="3" height="66"/><use href="#kf-post" x="180" y="270" width="3" height="66"/>
+<text class="chip" x="152" y="280">칸 0</text><use href="#clay-beam" x="122" y="289" width="61" height="3"/>
+<text class="chip" x="152" y="302">칸 1</text><use href="#clay-beam" x="122" y="311" width="61" height="3"/>
+<text class="chip" x="152" y="324">칸 2</text><use href="#clay-beam" x="122" y="333" width="61" height="3"/>
 <use href="#kf-worker" x="200" y="270" width="18" height="28.8"/><text class="chip" x="290" y="284">담당자 1 · 칸 0</text>
 <use href="#kf-worker" x="200" y="304" width="18" height="28.8"/><text class="chip" x="294" y="318">담당자 2 · 칸 1·2</text>
 </g>
@@ -162,21 +162,21 @@ youtube: KgLt0RLMcHM
 <rect class="line" x="6" y="6" width="388" height="326" rx="12"/>
 <g class="product-art">
 <text class="label" x="48" y="22">칸 0 (파티션 0)</text>
-<rect class="kf-metal" x="40" y="34" width="5" height="253"/><rect class="kf-metal" x="355" y="34" width="5" height="253"/>
-<use href="#kf-box" x="70" y="36" width="48" height="42"/><text class="chip" x="90" y="62.5">A12</text><use href="#kf-box" x="160" y="36" width="48" height="42"/><text class="chip" x="180" y="62.5">A15</text>
-<rect class="kf-metal" x="40" y="78" width="320" height="5"/>
+<use href="#kf-post" x="40" y="34" width="5" height="253"/><use href="#kf-post" x="355" y="34" width="5" height="253"/>
+<use href="#kf-box" x="70" y="36" width="48" height="42"/><text class="chip" x="92.5" y="62">A12</text><use href="#kf-box" x="160" y="36" width="48" height="42"/><text class="chip" x="182.5" y="62">A15</text>
+<use href="#clay-beam" x="40" y="78" width="320" height="5"/>
 <text class="chip" x="90" y="98">0번</text>
 <rect class="selected" x="162" y="88" width="36" height="20" rx="10"/><text class="chip white" x="180" y="98">1번</text>
 <text class="chip" x="304" y="98">← 자리 번호</text>
 <text class="label" x="48" y="126">칸 1 (파티션 1)</text>
-<use href="#kf-box" x="70" y="138" width="48" height="42"/><text class="chip" x="90" y="164.5">A13</text><use href="#kf-box" x="160" y="138" width="48" height="42"/><text class="chip" x="180" y="164.5">A16</text><use href="#kf-box" x="250" y="138" width="48" height="42"/><text class="chip" x="270" y="164.5">A18</text>
-<rect class="kf-metal" x="40" y="180" width="320" height="5"/>
+<use href="#kf-box" x="70" y="138" width="48" height="42"/><text class="chip" x="92.5" y="164">A13</text><use href="#kf-box" x="160" y="138" width="48" height="42"/><text class="chip" x="182.5" y="164">A16</text><use href="#kf-box" x="250" y="138" width="48" height="42"/><text class="chip" x="272.5" y="164">A18</text>
+<use href="#clay-beam" x="40" y="180" width="320" height="5"/>
 <text class="chip" x="90" y="200">0번</text>
 <rect class="selected" x="162" y="190" width="36" height="20" rx="10"/><text class="chip white" x="180" y="200">1번</text>
 <text class="chip" x="270" y="200">2번</text>
 <text class="label" x="48" y="228">칸 2 (파티션 2)</text>
-<use href="#kf-box" x="70" y="240" width="48" height="42"/><text class="chip" x="90" y="266.5">A14</text><use href="#kf-box" x="160" y="240" width="48" height="42"/><text class="chip" x="180" y="266.5">A17</text>
-<rect class="kf-metal" x="40" y="282" width="320" height="5"/>
+<use href="#kf-box" x="70" y="240" width="48" height="42"/><text class="chip" x="92.5" y="266">A14</text><use href="#kf-box" x="160" y="240" width="48" height="42"/><text class="chip" x="182.5" y="266">A17</text>
+<use href="#clay-beam" x="40" y="282" width="320" height="5"/>
 <text class="chip" x="90" y="302">0번</text><text class="chip" x="180" y="302">1번</text>
 <text class="small" x="200" y="324">색칠한 두 1번은 서로 다른 상자예요</text>
 </g>
@@ -202,23 +202,23 @@ youtube: KgLt0RLMcHM
 <text class="chip" x="290" y="24">주문 선반</text>
 <use href="#kf-shop" x="8" y="104" width="72" height="62.8"/>
 <text class="big" x="44" y="186">가게</text><text class="small" x="44" y="206">프로듀서</text>
-<rect class="kf-metal" x="196" y="40" width="5" height="189"/><rect class="kf-metal" x="380" y="40" width="5" height="189"/>
+<use href="#kf-post" x="196" y="40" width="5" height="189"/><use href="#kf-post" x="380" y="40" width="5" height="189"/>
 <rect class="kf-paper" x="205.3" y="37.5" width="38" height="19" rx="3"/><text class="chip" x="224.3" y="47">용산</text><rect class="kf-paper" x="251.3" y="37.5" width="38" height="19" rx="3"/><text class="chip" x="270.3" y="47">용산</text>
-<use href="#kf-box" x="206" y="57.5" width="44" height="38.5"/><text class="chip" x="224.3" y="81.8">A12</text><use href="#kf-box" x="252" y="57.5" width="44" height="38.5"/><text class="chip" x="270.3" y="81.8">A15</text>
+<use href="#kf-box" x="206" y="57.5" width="44" height="38.5"/><text class="chip" x="226.63" y="81.33">A12</text><use href="#kf-box" x="252" y="57.5" width="44" height="38.5"/><text class="chip" x="272.63" y="81.33">A15</text>
 <text class="chip" x="362" y="78">칸 0</text>
-<rect class="kf-metal" x="196" y="96" width="189" height="5"/>
+<use href="#clay-beam" x="196" y="96" width="189" height="5"/>
 <rect class="kf-paper" x="205.3" y="101.5" width="38" height="19" rx="3"/><text class="chip" x="224.3" y="111">강남</text><rect class="kf-paper" x="251.3" y="101.5" width="38" height="19" rx="3"/><text class="chip" x="270.3" y="111">강남</text>
-<use href="#kf-box" x="206" y="121.5" width="44" height="38.5"/><text class="chip" x="224.3" y="145.8">A13</text><use href="#kf-box" x="252" y="121.5" width="44" height="38.5"/><text class="chip" x="270.3" y="145.8">A16</text>
+<use href="#kf-box" x="206" y="121.5" width="44" height="38.5"/><text class="chip" x="226.63" y="145.33">A13</text><use href="#kf-box" x="252" y="121.5" width="44" height="38.5"/><text class="chip" x="272.63" y="145.33">A16</text>
 <text class="chip" x="362" y="142">칸 1</text>
 <rect class="kf-paper" x="297.3" y="101.5" width="38" height="19" rx="3"/><text class="chip" x="316.3" y="111">강남</text>
-<use href="#kf-box" x="298" y="121.5" width="44" height="38.5"/><text class="chip" x="316.3" y="145.8">A18</text>
-<rect class="kf-metal" x="196" y="160" width="189" height="5"/>
+<use href="#kf-box" x="298" y="121.5" width="44" height="38.5"/><text class="chip" x="318.63" y="145.33">A18</text>
+<use href="#clay-beam" x="196" y="160" width="189" height="5"/>
 <rect class="kf-paper" x="205.3" y="165.5" width="38" height="19" rx="3"/><text class="chip" x="224.3" y="175">마포</text>
-<use href="#kf-box" x="206" y="185.5" width="44" height="38.5"/><text class="chip" x="224.3" y="209.8">A14</text>
+<use href="#kf-box" x="206" y="185.5" width="44" height="38.5"/><text class="chip" x="226.63" y="209.33">A14</text>
 <rect class="kf-paper" x="251.3" y="165.5" width="38" height="19" rx="3"/><text class="chip" x="270.3" y="175">마포</text>
-<use href="#kf-box" x="252" y="185.5" width="44" height="38.5"/><text class="chip" x="270.3" y="209.8">A17</text>
+<use href="#kf-box" x="252" y="185.5" width="44" height="38.5"/><text class="chip" x="272.63" y="209.33">A17</text>
 <text class="chip" x="362" y="206">칸 2</text>
-<rect class="kf-metal" x="196" y="224" width="189" height="5"/>
+<use href="#clay-beam" x="196" y="224" width="189" height="5"/>
 <path class="line" d="M84,110 L120,110 L120,78 L192,78" marker-end="url(#tp4)"/><text class="chip" x="154" y="64">용산</text>
 <path class="line" d="M84,142 L192,142" marker-end="url(#tp4)"/><text class="chip" x="152" y="128">강남</text>
 <path class="line" d="M84,160 L120,160 L120,206 L192,206" marker-end="url(#tp4)"/><text class="chip" x="156" y="192">마포</text>
@@ -245,7 +245,7 @@ youtube: KgLt0RLMcHM
 <rect class="line dash" x="8" y="12" width="282" height="160" rx="8"/>
 <use href="#kf-shop" x="18" y="20" width="50" height="43.6"/>
 <text class="chip" x="176" y="38">가게(프로듀서)가 계산해요</text>
-<use href="#kf-box" x="14" y="84" width="44" height="38.5"/><text class="chip" x="32.3" y="108.3">강남</text>
+<use href="#kf-box" x="14" y="84" width="44" height="38.5"/><text class="chip" x="34.63" y="107.83">강남</text>
 <text class="chip" x="50" y="146">키: 배송 지역</text>
 <path class="line" d="M62,103 L96,103" marker-end="url(#tp5)"/><text class="chip" x="79" y="88">강남</text>
 <use href="#kf-tp-calc" x="100" y="72" width="78" height="61.75"/>
@@ -257,13 +257,13 @@ youtube: KgLt0RLMcHM
 <text class="chip" x="243" y="148">② 나누기</text>
 <path class="line" d="M286,103 L314,103" marker-end="url(#tp5)"/><text class="chip" x="304" y="88">칸 1</text>
 <text class="chip" x="353" y="50">칸 3개</text>
-<rect class="kf-metal" x="318" y="64" width="4" height="88"/><rect class="kf-metal" x="384" y="64" width="4" height="88"/>
+<use href="#kf-post" x="318" y="64" width="4" height="88"/><use href="#kf-post" x="384" y="64" width="4" height="88"/>
 <text class="chip" x="353" y="80">칸 0</text>
-<rect class="kf-metal" x="318" y="92" width="70" height="4"/>
+<use href="#clay-beam" x="318" y="92" width="70" height="4"/>
 <rect class="selected" x="324" y="97" width="58" height="21" rx="4"/><text class="chip white" x="353" y="107.5">칸 1</text>
-<rect class="kf-metal" x="318" y="120" width="70" height="4"/>
+<use href="#clay-beam" x="318" y="120" width="70" height="4"/>
 <text class="chip" x="353" y="136">칸 2</text>
-<rect class="kf-metal" x="318" y="148" width="70" height="4"/>
+<use href="#clay-beam" x="318" y="148" width="70" height="4"/>
 <text class="big" x="353" y="176">칸 1</text><text class="small" x="353" y="196">파티션 1</text>
 <text class="small" x="150" y="192">7과 칸 3개는 예시</text>
 </g>
@@ -294,16 +294,16 @@ youtube: KgLt0RLMcHM
 <text class="chip" x="300" y="24">주문 선반</text>
 <use href="#kf-shop" x="10" y="98" width="72" height="62.8"/>
 <text class="big" x="46" y="180">가게</text><text class="chip" x="46" y="202">키 없음 · null</text>
-<rect class="kf-metal" x="214" y="40" width="5" height="189"/><rect class="kf-metal" x="384" y="40" width="5" height="189"/>
-<use href="#kf-box" x="224" y="59.25" width="42" height="36.75"/><text class="chip" x="241.5" y="82.4">A21</text><use href="#kf-box" x="268" y="59.25" width="42" height="36.75"/><text class="chip" x="285.5" y="82.4">A22</text><use href="#kf-box" x="312" y="59.25" width="42" height="36.75"/><text class="chip" x="329.5" y="82.4">A23</text>
+<use href="#kf-post" x="214" y="40" width="5" height="189"/><use href="#kf-post" x="384" y="40" width="5" height="189"/>
+<use href="#kf-box" x="224" y="59.25" width="42" height="36.75"/><text class="chip" x="243.69" y="82">A21</text><use href="#kf-box" x="268" y="59.25" width="42" height="36.75"/><text class="chip" x="287.69" y="82">A22</text><use href="#kf-box" x="312" y="59.25" width="42" height="36.75"/><text class="chip" x="331.69" y="82">A23</text>
 <text class="chip" x="370" y="78">칸 0</text>
-<rect class="kf-metal" x="214" y="96" width="175" height="5"/>
+<use href="#clay-beam" x="214" y="96" width="175" height="5"/>
 <text class="small" x="285" y="142">옆 칸이 아닐 수도</text>
 <text class="chip" x="370" y="142">칸 1</text>
-<rect class="kf-metal" x="214" y="160" width="175" height="5"/>
-<use href="#kf-box" x="224" y="187.25" width="42" height="36.75"/><text class="chip" x="241.5" y="210.4">A24</text><use href="#kf-box" x="268" y="187.25" width="42" height="36.75"/><text class="chip" x="285.5" y="210.4">A25</text><use href="#kf-box" x="312" y="187.25" width="42" height="36.75"/><text class="chip" x="329.5" y="210.4">A26</text>
+<use href="#clay-beam" x="214" y="160" width="175" height="5"/>
+<use href="#kf-box" x="224" y="187.25" width="42" height="36.75"/><text class="chip" x="243.69" y="210">A24</text><use href="#kf-box" x="268" y="187.25" width="42" height="36.75"/><text class="chip" x="287.69" y="210">A25</text><use href="#kf-box" x="312" y="187.25" width="42" height="36.75"/><text class="chip" x="331.69" y="210">A26</text>
 <text class="chip" x="370" y="206">칸 2</text>
-<rect class="kf-metal" x="214" y="224" width="175" height="5"/>
+<use href="#clay-beam" x="214" y="224" width="175" height="5"/>
 <path class="line" d="M86,116 L100,116 L100,78 L210,78" marker-end="url(#tp6)"/><text class="chip" x="152" y="64">첫 묶음 A21~A23</text>
 <path class="line dash" d="M86,150 L100,150 L100,206 L210,206" marker-end="url(#tp6)"/><text class="chip" x="156" y="222">다음 묶음 A24~A26</text>
 <text class="small" x="200" y="246">키를 안 붙이고 보내면 null이에요</text>
@@ -331,25 +331,25 @@ youtube: KgLt0RLMcHM
 <text class="chip" x="200" y="20">①②③④ = 들어온 순서</text>
 <path class="rule" d="M200,30 L200,224"/>
 <text class="label center" x="101" y="42">키가 같아요</text><text class="small" x="101" y="60">모두 강남</text>
-<rect class="kf-metal" x="12" y="70" width="4" height="129"/><rect class="kf-metal" x="192" y="70" width="4" height="129"/>
+<use href="#kf-post" x="12" y="70" width="4" height="129"/><use href="#kf-post" x="192" y="70" width="4" height="129"/>
 <text class="chip" x="30" y="94">칸 0</text>
-<rect class="kf-metal" x="12" y="110" width="184" height="5"/>
+<use href="#clay-beam" x="12" y="110" width="184" height="5"/>
 <text class="chip" x="30" y="136">칸 1</text>
-<use href="#kf-box" x="44" y="120.5" width="36" height="31.5"/><text class="chip" x="59" y="140.4">①</text><use href="#kf-box" x="80" y="120.5" width="36" height="31.5"/><text class="chip" x="95" y="140.4">②</text><use href="#kf-box" x="116" y="120.5" width="36" height="31.5"/><text class="chip" x="131" y="140.4">③</text><use href="#kf-box" x="152" y="120.5" width="36" height="31.5"/><text class="chip" x="167" y="140.4">④</text>
-<rect class="kf-metal" x="12" y="152" width="184" height="5"/>
+<use href="#kf-box" x="44" y="120.5" width="36" height="31.5"/><text class="chip" x="60.88" y="140">①</text><use href="#kf-box" x="80" y="120.5" width="36" height="31.5"/><text class="chip" x="96.88" y="140">②</text><use href="#kf-box" x="116" y="120.5" width="36" height="31.5"/><text class="chip" x="132.88" y="140">③</text><use href="#kf-box" x="152" y="120.5" width="36" height="31.5"/><text class="chip" x="168.88" y="140">④</text>
+<use href="#clay-beam" x="12" y="152" width="184" height="5"/>
 <text class="chip" x="30" y="178">칸 2</text>
-<rect class="kf-metal" x="12" y="194" width="184" height="5"/>
+<use href="#clay-beam" x="12" y="194" width="184" height="5"/>
 <text class="chip" x="101" y="214">차례대로 이어져요</text>
 <text class="label center" x="299" y="42">키가 없어요</text><text class="small" x="299" y="60">null</text>
-<rect class="kf-metal" x="206" y="70" width="4" height="129"/><rect class="kf-metal" x="388" y="70" width="4" height="129"/>
+<use href="#kf-post" x="206" y="70" width="4" height="129"/><use href="#kf-post" x="388" y="70" width="4" height="129"/>
 <text class="chip" x="224" y="94">칸 0</text>
-<use href="#kf-box" x="242" y="78.5" width="36" height="31.5"/><text class="chip" x="257" y="98.4">①</text><use href="#kf-box" x="278" y="78.5" width="36" height="31.5"/><text class="chip" x="293" y="98.4">②</text>
-<rect class="kf-metal" x="206" y="110" width="186" height="5"/>
-<text class="chip" x="224" y="136">칸 1</text><text class="small" x="305" y="136">묶음마다 새 칸</text>
-<rect class="kf-metal" x="206" y="152" width="186" height="5"/>
+<use href="#kf-box" x="242" y="78.5" width="36" height="31.5"/><text class="chip" x="258.88" y="98">①</text><use href="#kf-box" x="278" y="78.5" width="36" height="31.5"/><text class="chip" x="294.88" y="98">②</text>
+<use href="#clay-beam" x="206" y="110" width="186" height="5"/>
+<text class="chip" x="224" y="136">칸 1</text><text class="small" x="313" y="136">두 칸에 나뉜 예</text>
+<use href="#clay-beam" x="206" y="152" width="186" height="5"/>
 <text class="chip" x="224" y="178">칸 2</text>
-<use href="#kf-box" x="314" y="162.5" width="36" height="31.5"/><text class="chip" x="329" y="182.4">③</text><use href="#kf-box" x="350" y="162.5" width="36" height="31.5"/><text class="chip" x="365" y="182.4">④</text>
-<rect class="kf-metal" x="206" y="194" width="186" height="5"/>
+<use href="#kf-box" x="314" y="162.5" width="36" height="31.5"/><text class="chip" x="330.88" y="182">③</text><use href="#kf-box" x="350" y="162.5" width="36" height="31.5"/><text class="chip" x="366.88" y="182">④</text>
+<use href="#clay-beam" x="206" y="194" width="186" height="5"/>
 <text class="chip" x="299" y="214">전체 차례는 몰라요</text>
 </g>
 </svg>
@@ -375,9 +375,9 @@ youtube: KgLt0RLMcHM
 <rect class="line" x="6" y="6" width="388" height="298" rx="12"/>
 <g class="product-art">
 <text class="label" x="20" y="22">칸 1</text>
-<rect class="kf-metal" x="16" y="32" width="4" height="60"/><rect class="kf-metal" x="156" y="32" width="4" height="60"/>
-<use href="#kf-box" x="26" y="52" width="40" height="35.0"/><text class="chip" x="42.7" y="74.1">A13</text><use href="#kf-box" x="70" y="52" width="40" height="35.0"/><text class="chip" x="86.7" y="74.1">A16</text><use href="#kf-box" x="114" y="52" width="40" height="35.0"/><text class="chip" x="130.7" y="74.1">A18</text>
-<rect class="kf-metal" x="16" y="87" width="144" height="5"/>
+<use href="#kf-post" x="16" y="32" width="4" height="60"/><use href="#kf-post" x="156" y="32" width="4" height="60"/>
+<use href="#kf-box" x="26" y="52" width="40" height="35.0"/><text class="chip" x="44.75" y="73.67">A13</text><use href="#kf-box" x="70" y="52" width="40" height="35.0"/><text class="chip" x="88.75" y="73.67">A16</text><use href="#kf-box" x="114" y="52" width="40" height="35.0"/><text class="chip" x="132.75" y="73.67">A18</text>
+<use href="#clay-beam" x="16" y="87" width="144" height="5"/>
 <text class="chip" x="42.7" y="106">0번</text><text class="chip" x="86.7" y="106">1번</text><text class="chip" x="130.7" y="106">2번</text>
 <rect class="line dash" x="176" y="12" width="212" height="290" rx="8"/>
 <text class="chip" x="282" y="28">담당자 프로그램</text>
@@ -416,22 +416,22 @@ youtube: KgLt0RLMcHM
 <rect class="line" x="6" y="6" width="388" height="394" rx="12"/>
 <g class="product-art">
 <text class="label center" x="200" y="24">칸 3개: 강남 7 ÷ 3 나머지 1 → 칸 1</text>
-<rect class="kf-metal" x="70" y="36" width="4" height="114"/><rect class="kf-metal" x="260" y="36" width="4" height="114"/>
-<text class="chip" x="46" y="54">칸 0</text><text class="chip" x="165" y="54">다른 담당</text><rect class="kf-metal" x="70" y="70" width="194" height="4"/>
-<text class="chip" x="46" y="92">칸 1</text><use href="#kf-box" x="84" y="76.5" width="36" height="31.5"/><text class="chip" x="99" y="96.4">A13</text><use href="#kf-box" x="124" y="76.5" width="36" height="31.5"/><text class="chip" x="139" y="96.4">A16</text><use href="#kf-box" x="164" y="76.5" width="36" height="31.5"/><text class="chip" x="179" y="96.4">A18</text><rect class="kf-metal" x="70" y="108" width="194" height="4"/>
-<text class="chip" x="46" y="130">칸 2</text><text class="chip" x="165" y="130">다른 담당</text><rect class="kf-metal" x="70" y="146" width="194" height="4"/>
+<use href="#kf-post" x="70" y="36" width="4" height="114"/><use href="#kf-post" x="260" y="36" width="4" height="114"/>
+<text class="chip" x="46" y="54">칸 0</text><text class="chip" x="165" y="54">다른 담당</text><use href="#clay-beam" x="70" y="70" width="194" height="4"/>
+<text class="chip" x="46" y="92">칸 1</text><use href="#kf-box" x="84" y="76.5" width="36" height="31.5"/><text class="chip" x="100.88" y="96">A13</text><use href="#kf-box" x="124" y="76.5" width="36" height="31.5"/><text class="chip" x="140.88" y="96">A16</text><use href="#kf-box" x="164" y="76.5" width="36" height="31.5"/><text class="chip" x="180.88" y="96">A18</text><use href="#clay-beam" x="70" y="108" width="194" height="4"/>
+<text class="chip" x="46" y="130">칸 2</text><text class="chip" x="165" y="130">다른 담당</text><use href="#clay-beam" x="70" y="146" width="194" height="4"/>
 <use href="#kf-worker" x="344" y="72" width="24" height="38.4"/><text class="chip" x="356" y="122">담당 1</text>
 <path class="line" d="M338,92 L268,92" marker-end="url(#tp9)"/><text class="chip" x="303" y="78">달라고 해요</text>
 <path class="rule" d="M12,162 L388,162"/>
 <text class="chip" x="200" y="178">운영자가 칸을 4개로 늘리면</text>
 <text class="label center" x="200" y="198">칸 4개: 강남 7 ÷ 4 나머지 3 → 칸 3</text>
-<rect class="kf-metal" x="70" y="210" width="4" height="152"/><rect class="kf-metal" x="260" y="210" width="4" height="152"/>
-<text class="chip" x="46" y="228">칸 0</text><text class="chip" x="165" y="228">다른 담당</text><rect class="kf-metal" x="70" y="244" width="194" height="4"/>
-<text class="chip" x="46" y="266">칸 1</text><use href="#kf-box" x="84" y="250.5" width="36" height="31.5"/><text class="chip" x="99" y="270.4">A13</text><use href="#kf-box" x="124" y="250.5" width="36" height="31.5"/><text class="chip" x="139" y="270.4">A16</text><use href="#kf-box" x="164" y="250.5" width="36" height="31.5"/><text class="chip" x="179" y="270.4">A18</text><text class="chip" x="225" y="266">그대로</text><rect class="kf-metal" x="70" y="282" width="194" height="4"/>
-<text class="chip" x="46" y="304">칸 2</text><text class="chip" x="165" y="304">다른 담당</text><rect class="kf-metal" x="70" y="320" width="194" height="4"/>
+<use href="#kf-post" x="70" y="210" width="4" height="152"/><use href="#kf-post" x="260" y="210" width="4" height="152"/>
+<text class="chip" x="46" y="228">칸 0</text><text class="chip" x="165" y="228">다른 담당</text><use href="#clay-beam" x="70" y="244" width="194" height="4"/>
+<text class="chip" x="46" y="266">칸 1</text><use href="#kf-box" x="84" y="250.5" width="36" height="31.5"/><text class="chip" x="100.88" y="270">A13</text><use href="#kf-box" x="124" y="250.5" width="36" height="31.5"/><text class="chip" x="140.88" y="270">A16</text><use href="#kf-box" x="164" y="250.5" width="36" height="31.5"/><text class="chip" x="180.88" y="270">A18</text><text class="chip" x="225" y="266">그대로</text><use href="#clay-beam" x="70" y="282" width="194" height="4"/>
+<text class="chip" x="46" y="304">칸 2</text><text class="chip" x="165" y="304">다른 담당</text><use href="#clay-beam" x="70" y="320" width="194" height="4"/>
 <text class="chip" x="46" y="342">칸 3</text>
-<rect class="highlight" x="78" y="324" width="48" height="34" rx="4"/><use href="#kf-box" x="84" y="326.5" width="36" height="31.5"/><text class="chip" x="99" y="346.4">A19</text><text class="chip" x="185" y="342">새 상자만 여기로</text>
-<rect class="kf-metal" x="70" y="358" width="194" height="4"/>
+<rect class="highlight" x="78" y="324" width="48" height="34" rx="4"/><use href="#kf-box" x="84" y="326.5" width="36" height="31.5"/><text class="chip" x="100.88" y="346">A19</text><text class="chip" x="185" y="342">새 상자만 여기로</text>
+<use href="#clay-beam" x="70" y="358" width="194" height="4"/>
 <use href="#kf-worker" x="344" y="246" width="24" height="38.4"/><text class="chip" x="356" y="296">담당 1</text>
 <path class="line" d="M338,266 L268,266" marker-end="url(#tp9)"/><text class="chip" x="303" y="252">달라고 해요</text>
 <use href="#kf-worker" x="344" y="322" width="24" height="38.4"/><text class="chip" x="356" y="372">담당 2</text>
@@ -463,27 +463,27 @@ youtube: KgLt0RLMcHM
 <g class="product-art">
 <path class="rule" d="M200,12 L200,198"/>
 <rect class="selected" x="36" y="18" width="130" height="30" rx="15"/><text class="big white" x="101" y="33">✓ 칸 늘리기</text>
-<rect class="kf-metal" x="22" y="88" width="3" height="62"/><rect class="kf-metal" x="70" y="88" width="3" height="62"/>
-<use href="#kf-box" x="32" y="95" width="24" height="21"/><rect class="kf-metal" x="22" y="116" width="51" height="4"/>
-<use href="#kf-box" x="32" y="125" width="24" height="21"/><rect class="kf-metal" x="22" y="146" width="51" height="4"/>
+<use href="#kf-post" x="22" y="88" width="3" height="62"/><use href="#kf-post" x="70" y="88" width="3" height="62"/>
+<use href="#kf-box" x="32" y="95" width="24" height="21"/><use href="#clay-beam" x="22" y="116" width="51" height="4"/>
+<use href="#kf-box" x="32" y="125" width="24" height="21"/><use href="#clay-beam" x="22" y="146" width="51" height="4"/>
 <path class="line" d="M78,120 L122,120" marker-end="url(#tp8)"/><text class="chip" x="100" y="102">늘려요</text>
-<rect class="kf-metal" x="126" y="58" width="3" height="92"/><rect class="kf-metal" x="174" y="58" width="3" height="92"/>
+<use href="#kf-post" x="126" y="58" width="3" height="92"/><use href="#kf-post" x="174" y="58" width="3" height="92"/>
 <rect class="highlight" x="130" y="61" width="43" height="24" rx="3"/><text class="chip" x="151.5" y="73">새 칸</text>
-<rect class="kf-metal" x="126" y="86" width="51" height="4"/>
-<use href="#kf-box" x="136" y="95" width="24" height="21"/><rect class="kf-metal" x="126" y="116" width="51" height="4"/>
-<use href="#kf-box" x="136" y="125" width="24" height="21"/><rect class="kf-metal" x="126" y="146" width="51" height="4"/>
+<use href="#clay-beam" x="126" y="86" width="51" height="4"/>
+<use href="#kf-box" x="136" y="95" width="24" height="21"/><use href="#clay-beam" x="126" y="116" width="51" height="4"/>
+<use href="#kf-box" x="136" y="125" width="24" height="21"/><use href="#clay-beam" x="126" y="146" width="51" height="4"/>
 <text class="chip" x="47" y="166">2칸</text><text class="chip" x="151.5" y="166">3칸</text>
 <text class="chip" x="101" y="188">늘리기는 돼요</text>
 <rect class="highlight" x="228" y="18" width="142" height="30" rx="15"/><text class="big" x="299" y="33">✕ 칸 줄이기</text>
-<rect class="kf-metal" x="218" y="58" width="3" height="92"/><rect class="kf-metal" x="266" y="58" width="3" height="92"/>
-<use href="#kf-box" x="228" y="65" width="24" height="21"/><rect class="kf-metal" x="218" y="86" width="51" height="4"/>
-<use href="#kf-box" x="228" y="95" width="24" height="21"/><rect class="kf-metal" x="218" y="116" width="51" height="4"/>
-<use href="#kf-box" x="228" y="125" width="24" height="21"/><rect class="kf-metal" x="218" y="146" width="51" height="4"/>
+<use href="#kf-post" x="218" y="58" width="3" height="92"/><use href="#kf-post" x="266" y="58" width="3" height="92"/>
+<use href="#kf-box" x="228" y="65" width="24" height="21"/><use href="#clay-beam" x="218" y="86" width="51" height="4"/>
+<use href="#kf-box" x="228" y="95" width="24" height="21"/><use href="#clay-beam" x="218" y="116" width="51" height="4"/>
+<use href="#kf-box" x="228" y="125" width="24" height="21"/><use href="#clay-beam" x="218" y="146" width="51" height="4"/>
 <path class="line dash" d="M274,120 L324,120" marker-end="url(#tp8)"/><text class="chip" x="299" y="98">줄여요</text>
 <circle class="kf-paper" cx="299" cy="120" r="8"/><text class="chip" x="299" y="120">✕</text>
-<rect class="kf-metal" x="330" y="88" width="3" height="62"/><rect class="kf-metal" x="378" y="88" width="3" height="62"/>
-<use href="#kf-box" x="340" y="95" width="24" height="21"/><rect class="kf-metal" x="330" y="116" width="51" height="4"/>
-<use href="#kf-box" x="340" y="125" width="24" height="21"/><rect class="kf-metal" x="330" y="146" width="51" height="4"/>
+<use href="#kf-post" x="330" y="88" width="3" height="62"/><use href="#kf-post" x="378" y="88" width="3" height="62"/>
+<use href="#kf-box" x="340" y="95" width="24" height="21"/><use href="#clay-beam" x="330" y="116" width="51" height="4"/>
+<use href="#kf-box" x="340" y="125" width="24" height="21"/><use href="#clay-beam" x="330" y="146" width="51" height="4"/>
 <text class="chip" x="243.5" y="166">3칸</text><text class="chip" x="355.5" y="166">2칸</text>
 <text class="chip" x="299" y="188">줄이기는 지원하지 않아요</text>
 <text class="small" x="200" y="210">줄이려면 칸이 적은 새 토픽을 만들어 옮겨야 해요</text>
@@ -505,19 +505,19 @@ youtube: KgLt0RLMcHM
 <g class="product-art">
 <path class="rule" d="M133,12 L133,198"/>
 <path class="rule" d="M266,12 L266,198"/>
-<rect class="kf-metal" x="24" y="22" width="3" height="99"/><rect class="kf-metal" x="108" y="22" width="3" height="99"/>
+<use href="#kf-post" x="24" y="22" width="3" height="99"/><use href="#kf-post" x="108" y="22" width="3" height="99"/>
 <rect class="highlight" x="27" y="27" width="81" height="27" rx="3"/>
 <use href="#kf-box" x="29" y="31.25" width="26" height="22.75"/><use href="#kf-box" x="56" y="31.25" width="26" height="22.75"/><use href="#kf-box" x="83" y="31.25" width="26" height="22.75"/>
-<rect class="kf-metal" x="24" y="54" width="87" height="3"/>
+<use href="#clay-beam" x="24" y="54" width="87" height="3"/>
 <text class="chip" x="67.5" y="71">한 키에 몰림</text>
-<rect class="kf-metal" x="24" y="86" width="87" height="3"/><rect class="kf-metal" x="24" y="118" width="87" height="3"/>
+<use href="#clay-beam" x="24" y="86" width="87" height="3"/><use href="#clay-beam" x="24" y="118" width="87" height="3"/>
 <text class="big" x="67" y="150">쏠림</text>
 <text class="chip" x="200" y="20">칸 4 · 담당자 6</text>
-<rect class="kf-metal" x="146" y="30" width="3" height="94"/><rect class="kf-metal" x="180" y="30" width="3" height="94"/>
-<use href="#kf-box" x="152" y="36.25" width="18" height="15.75"/><rect class="kf-metal" x="146" y="52" width="37" height="3"/>
-<use href="#kf-box" x="152" y="59.25" width="18" height="15.75"/><rect class="kf-metal" x="146" y="75" width="37" height="3"/>
-<use href="#kf-box" x="152" y="82.25" width="18" height="15.75"/><rect class="kf-metal" x="146" y="98" width="37" height="3"/>
-<use href="#kf-box" x="152" y="105.25" width="18" height="15.75"/><rect class="kf-metal" x="146" y="121" width="37" height="3"/>
+<use href="#kf-post" x="146" y="30" width="3" height="94"/><use href="#kf-post" x="180" y="30" width="3" height="94"/>
+<use href="#kf-box" x="152" y="36.25" width="18" height="15.75"/><use href="#clay-beam" x="146" y="52" width="37" height="3"/>
+<use href="#kf-box" x="152" y="59.25" width="18" height="15.75"/><use href="#clay-beam" x="146" y="75" width="37" height="3"/>
+<use href="#kf-box" x="152" y="82.25" width="18" height="15.75"/><use href="#clay-beam" x="146" y="98" width="37" height="3"/>
+<use href="#kf-box" x="152" y="105.25" width="18" height="15.75"/><use href="#clay-beam" x="146" y="121" width="37" height="3"/>
 <use href="#kf-worker" x="188" y="29.6" width="14" height="22.4"/><use href="#kf-worker" x="188" y="52.6" width="14" height="22.4"/><use href="#kf-worker" x="188" y="75.6" width="14" height="22.4"/><use href="#kf-worker" x="188" y="98.6" width="14" height="22.4"/>
 <use href="#kf-worker" x="222" y="52" width="18" height="28.8"/><use href="#kf-worker" x="242" y="52" width="18" height="28.8"/>
 <text class="chip" x="241" y="96">2명 쉼</text>
