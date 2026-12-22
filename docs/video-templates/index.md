@@ -11,11 +11,13 @@
 - 인물·이동 [MintScene.tsx](MintScene.tsx) — 사람 `<Person step={step}/>`, 물건 이동 `<Transfer from={[0,0]} to={[100,0]} progress={t}><Oil/></Transfer>`
 - 창고 [Warehouse.tsx](Warehouse.tsx) — 작업자 `<Picker step={step}/>`, 선반·상자 `<Rack><Carton/></Rack>`, 통로 `<Route y={800}/>`, 거리 `<Distance name="식용유" meters={8}/>`
 - 식용유·소금 [Warehouse.tsx](Warehouse.tsx) — `<Oil/>`, `<Salt/>`
+- 승용차·터널·도로 [Road.tsx](Road.tsx)와 [도로 팔레트](road-palette.ts) — `<Car/>`는 주황색 실차, `<Car color={roadInk.jade} brake/>`는 정차한 앞차, `<Car color={roadInk.blue} outline/>`은 점선 위치 표시다. 바퀴 접지선 중앙이 원점이고 `rotation`으로 바퀴 회전각을 도 단위로 준다. `<Tunnel width={700} height={300}/>`과 `<Road width={780}/>`은 노면 왼쪽 끝을 원점으로 쓴다.
+- 클레이 승용차·터널·도로 [ClayRoad.tsx](ClayRoad.tsx)와 [투명 소품 8개](clay/index.md) — TSX는 `src/templates/`, PNG는 `public/clay/`에 복사한다. SVG 안에서 `<ClayCar rotation={angle} brake={stopped}/>`를 쓰고 청록 차는 `variant="teal"`로 고른다. 바퀴 접지선 중앙을 기준으로 움직이며 각도는 도 단위다. `<ClayTunnel/>`, `<ClayRoad/>`, `<ClaySlope/>`의 원점은 노면 왼쪽 끝이다.
 - 김·라면·참치캔·과자·생수 [Foods.tsx](Foods.tsx) — `<Food kind="라면"/>`의 kind에 앞 네 이름 중 하나를 넣는다. 생수는 `<WaterBottle/>`을 쓴다.
 
 ### 새 장면 만들기
 
-- [그림체 기준](../rules/18-shorts-screen.md#예시-일러스트)에 맞춰 장소를 알려 줄 소품, 움직일 대상, 결과 표시를 고른다. 새 소품은 중심을 (0, 0)에 놓은 SVG 그룹으로 만든다. 큰 실루엣을 먼저 그리고 같은 계열의 어두운 면과 밝은 면으로 부피를 준다. 글자는 그림과 분리한다.
+- [클레이 제작·검수 기준](../rules/18-shorts-screen.md#예시-일러스트)에 맞춰 [공용 소품](clay/index.md)부터 찾는다. [ClayRoad.tsx](ClayRoad.tsx)처럼 SVG 그룹의 (0, 0)을 접지점이나 회전축에 맞춘다. 기존 평면 예시는 배치와 동작을 참고한다.
 - `MintScene`이 민트 배경과 가운데 제목을 그린다. 1080×1920은 x=540, 그림 하단 y=1244, 1920×1080은 x=960, 그림 하단 y=780이다. 구도와 이동 방향은 소재에 맞춰 정한다.
 - `Person`은 160×200 비율의 인물이다. `step`은 한 걸음 주기 0~1이며 멈추면 0이다. 필요한 소품만 `held`로 손에 넣는다. `phase`는 일정한 속도, `motion`은 출발과 도착이 부드러운 진행률을 반환한다. `Transfer`는 임의의 SVG 그룹을 두 좌표 사이로 옮긴다. `lift`는 들어 올리는 높이다.
 
