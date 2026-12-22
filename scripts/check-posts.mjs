@@ -9,11 +9,13 @@
 // 문장의 뜻, 사실 관계, 비유 일관성은 검사하지 않는다. 그림 겹침은 check-diagrams.mjs가 본다.
 // shortcut: HTML을 정규식으로 읽는다. 동화책 형식의 정해진 태그 모양만 맞으며, 틀이 바뀌면 여기도 고친다.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { thumbnailError } from './check-thumbnail.mjs';
-import { requirePlan } from './shorts-plan.mjs';
+import { narration, newsEpisode, packageHash, requirePlan, subtitlePath } from './shorts-plan.mjs';
+import { instagramCaption } from './social-upload.mjs';
+import { threadTexts } from './threads-upload.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const read = path => readFileSync(path, 'utf8').replace(/^﻿/, '').replaceAll('\r\n', '\n');
@@ -192,6 +194,46 @@ export function checkSong(source) {
 }
 
 // 12 영상 규격과 업로드 문안
+function newsTagError(episode, prompt) {
+  const tags = new Set(prompt.match(/AI (?:뉴스|소식) \d+편/g));
+  if (episode ? tags.size !== 1 || !tags.has('AI 뉴스 ' + episode + '편') : tags.size)
+    return 'thumbnail-prompt.txt의 AI 뉴스 회차와 _motion/index.md를 확인하세요';
+}
+
+function subtitleError(srt, script, duration) {
+  const frame = time => {
+    const [h,m,s,ms] = time.split(/[:,]/).map(Number);
+    return Math.round((h*3600 + m*60 + s + ms/1000)*30);
+  };
+  const text = [];
+  let end = -2;
+  for (const [i, block] of srt.trim().split(/\n[ \t]*\n+/).entries()) {
+    const [n, timing, ...lines] = block.split('\n');
+    const match = timing?.match(/^(\d\d:[0-5]\d:[0-5]\d,\d{3}) --> (\d\d:[0-5]\d:[0-5]\d,\d{3})$/);
+    if (+n !== i+1 || !match || !lines.length || lines.length > 2 || lines.some(s => !s.trim())) return 'SRT 형식 오류 ' + (i+1);
+    const start = frame(match[1]), stop = frame(match[2]);
+    if (start-end < 2 || stop-start < 25 || stop-start > 210 || stop > Math.round(duration*30)-99) return 'SRT 간격·길이·엔딩 확인 ' + n;
+    const widths = lines.map(s => [...s].reduce((sum,c) => sum + (/[\p{Script=Latin}\p{N}\p{P}\s]/u.test(c) ? 0.5 : 1), 0));
+    if (Math.max(...widths) > 16 || (widths[0]+(widths[1] || 0))*30 > 14*(stop-start)) return 'SRT 줄 길이·읽기 속도 초과 ' + n;
+    text.push(...lines);
+    end = stop;
+  }
+  // 수량 뒤의 단위와 고유어 수사만 바꿔 소수점, 숫자, 조사 차이는 유지한다.
+  const tens = ['', '열','스물','서른','마흔','쉰','예순','일흔','여든','아흔'];
+  const ones = ['', '한','두','세','네','다섯','여섯','일곱','여덟','아홉'];
+  const normalize = s => s.replace(/(\d)\s*미터/g, '$1m')
+    .replace(/(열|스물|서른|마흔|쉰|예순|일흔|여든|아흔)(한|두|세|네|다섯|여섯|일곱|여덟|아홉)?(?=\s*(?:가지|개|명|번|편|장|조각))/g,
+      (_, t, n = '') => String(tens.indexOf(t)*10 + ones.indexOf(n)))
+    .replace(/(?<!\d)[.,]|[.,](?!\d)|\s/g, '');
+  if (normalize(text.join('\n')) !== normalize(script)) return 'SRT와 승인 대본이 다릅니다. 영어·숫자는 화면 표기로 맞추세요';
+}
+
+function loudnessError(report) {
+  const integrated = Number(report.match(/Integrated loudness:\s+I:\s+([-.\d]+) LUFS/)?.[1]);
+  const peak = Number(report.match(/True peak:\s+Peak:\s+([-.\d]+) dBFS/)?.[1]);
+  if (!(integrated >= -17 && integrated <= -14 && peak <= -1)) return `음량 확인 필요 ${integrated} LUFS, ${peak} dBTP`;
+}
+
 export function checkVideo({ info, markdown, postUrl, longForm = false }) {
   const errors = [];
   const video = info.streams.find(s => s.codec_type === 'video') ?? {};
@@ -309,12 +351,31 @@ function selfTest() {
   const badVideo = checkVideo({ info: { streams: [], format: { duration: '200' } }, markdown: '', postUrl: 'https://x/' });
   if (badVideo.length !== 10) failures.push(`잘못된 영상 검사 수가 다름: ${badVideo.length}`);
   if (thumbnailError(Buffer.alloc(1024))) failures.push('정상 크기 썸네일이 걸림');
+  if (newsTagError(3, '"AI 뉴스 3편"') || newsTagError(null, '다른 시리즈')) failures.push('정상 회차가 걸림');
+  if (!newsTagError(null, 'AI 뉴스 1편')) failures.push('미등록 AI 뉴스');
+  for (const tag of ['AI 소식 1편', 'AI 뉴스 1편', 'AI 뉴스 3편 AI 뉴스 2편', '']) {
+    if (!newsTagError(3, tag)) failures.push('못 잡음: AI 뉴스 썸네일 회차 ' + tag);
+  }
+  const cue = '1\n00:00:00,000 --> 00:00:01,000\n오퍼스 5.6\n\n2\n00:00:01,067 --> 00:00:02,000\n출시';
+  const sub = s => subtitleError(s, '오퍼스 5.6, 출시.', 5.3);
+  if (sub(cue) || !sub(cue.replace('5.6','56')) || !sub(cue.replace('067','033')) || !sub(cue.replace('출시',''))
+    || !sub(cue.replace('02,000','02,034')) || !sub(cue.replace('02,000','01,800'))) failures.push('SRT 검사 오류');
+  const units = cue.replace('오퍼스 5.6', '2m').replace('출시', '24가지');
+  if (subtitleError(units, '2미터 스물네 가지', 6) || !subtitleError(units, '2미터 스물세 가지', 6)) failures.push('수량 표기 검사 오류');
+  const audio = (i,p) => loudnessError(`Integrated loudness:\n I: ${i} LUFS\n True peak:\n Peak: ${p} dBFS`);
+  if (audio(-17,-1) || audio(-14,-3) || !audio(-13,-2) || !audio(-18,-2) || !audio(-15,-0.9) || !loudnessError('')) failures.push('음량 검사 오류');
   if (!thumbnailError(Buffer.alloc(2 * 1024 * 1024))) failures.push('못 잡음: 2MB 이상 썸네일');
   const style = n => '### Styles\n\n```text\nA \n' + 'B'.repeat(n - 3) + '\n```\n';
   if (!checkSong(style(1000)).ok || checkSong(style(999) + style(1001)).ok || checkSong('### Exclude Styles').ok
     || checkSong('### Styles\n### Lyrics\n```text\n가사\n```').ok
     || checkSong('### Styles\n```text\n```\n### Lyrics\n```text\n가사\n```').ok)
     failures.push('Suno Styles 누락 또는 1,000자 경계 검사 실패');
+  const intro = '곡 소개'.repeat(80);
+  const lyrics = '🎧 가사 해설\n\n' + '가사 구절'.repeat(80);
+  const description = intro + '\n\n' + lyrics + '\n음악 제작에 Suno를 사용했습니다.\n\n#파이썬';
+  if (instagramCaption('제목', description) !== '제목\n\n' + intro + '\n\n' + lyrics + '\n\n#파이썬'
+    || threadTexts('제목', description).join('\n\n') !== '제목\n\n' + intro + '\n\n' + lyrics)
+    failures.push('소셜 게시 문안에서 해설이 누락되거나 제작 도구 문구가 남음');
   console.log(failures.length ? `self-test 실패:\n${failures.join('\n')}` : 'self-test 통과');
   return failures.length ? 1 : 0;
 }
@@ -340,8 +401,24 @@ function main(args) {
     const post = posts.find(f => f.slice(11, -3) === basename(resolve(dir)));
     const postUrl = post && `https://sj-park-kr.github.io/${post.slice(0, 10).replaceAll('-', '/')}/${post.slice(11, -3)}/`;
     const longForm = basename(resolve(dir)).endsWith('-long');
-    if (!longForm) requirePlan(dir);
+    const plan = !longForm && requirePlan(dir);
     const errors = checkVideo({ info, markdown: read(join(dir, 'youtube.md')), postUrl, longForm });
+    if (!longForm) {
+      const prompt = readdirSync(dir).includes('thumbnail-prompt.txt') ? read(join(dir, 'thumbnail-prompt.txt')) : '';
+      const slug = basename(resolve(dir));
+      const error = newsTagError(newsEpisode(slug), prompt);
+      if (error) errors.push(error);
+      if (narration(plan)) {
+        const script = read(join(dir, 'planning', plan.done[2].file));
+        const srt = subtitlePath(dir);
+        const problem = existsSync(srt) ? subtitleError(read(srt), script, Number(info.format.duration)) : srt + ' 누락';
+        if (problem) errors.push(problem);
+      }
+      const audio = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', join(dir, videos[0]), '-map', '0:a:0',
+        '-af', 'ebur128=peak=true:framelog=verbose', '-f', 'null', '-'], { encoding:'utf8' });
+      const issue = audio.status === 0 ? loudnessError(audio.stderr) : 'ffmpeg 음량 측정 실패';
+      if (issue) errors.push(issue);
+    }
     if (!post && args[2] !== '--standalone') errors.push('폴더 이름과 같은 슬러그의 글이 없음');
     if (!readdirSync(dir).includes('thumbnail.png')) errors.push('thumbnail.png가 없음');
     else {
@@ -352,6 +429,7 @@ function main(args) {
       else if (center.status !== 0) errors.push(`썸네일 제목이 가운데가 아님: ${(center.stdout || center.stderr).trim()}`);
     }
     for (const e of errors) console.log(`오류: ${e}`);
+    if (plan && !errors.length) console.log('공개 승인용 SHA-256', packageHash(dir, plan, readFileSync(join(dir, videos[0])), readFileSync(join(dir, 'youtube.md'), 'utf8')));
     console.log(`영상 검사: 오류 ${errors.length}개`);
     return errors.length ? 1 : 0;
   }

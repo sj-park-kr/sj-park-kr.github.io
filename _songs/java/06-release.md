@@ -35,3 +35,10 @@
 - 독립 검수자 java_teaser_review가 [검수 이력](../../_motion/java-hook-short/planning/index.md)에 기록한 범위로 통과했다. 초판에서 잘린 손끝을 4개 컷 174프레임에서 복원했다. 약 3.3~3.7초의 가리키는 손끝은 쇼츠 버튼과 겹칠 수 있다. 메인이 18개 문장·시각과 전 구간 음성을 대조하고 Orca에서 31.8초 끝까지 재생해 누락 0과 0초 복귀를 확인했다.
 
 - 2026-12-22 15:51 KST. 개발 한 입 채널 [티저](https://www.youtube.com/shorts/At1Ii8h_vIg) [예약](../../_motion/java-hook-short/youtube-upload.json) 확인. 본편보다 20시간 앞선 2026-12-25 20:00 KST로 정했다. YouTube Data API 음악 10, 합성 콘텐츠 표시 전송. 처리 성공, 썸네일 적용 성공, API 길이 PT32S. 두 영상 모두 예약 전용 비공개 상태다. 공개 재생과 공개 후 노출 이미지는 미확인.
+
+### 본편 공개 후 하이라이트 쇼츠
+
+- 2026-12-22 · [기획서](../../_motion/java-highlight-short/SPEC.md)와 [유튜브 문안](../../_motion/java-highlight-short/youtube.md)을 준비했다. 본편 86.1~117.9초의 31.8초 구간과 가사 18개를 유지하고 상단 y=413에 곡명만 남긴다. 설명에 보컬의 빈 한 마디를 자바와 관객이 이어 부르는 장면과 본편 링크를 넣었다.
+- 사용자 요청 “웅 올려줘. 티저말고 하이라이트 자체도 그냥 쇼츠로도 발메일 이후에 올려줘”. [하이라이트](https://www.youtube.com/shorts/HcJjNOnzqMA)는 본편 다음 날인 2026-12-27 16:00 KST [공개 예약](../../_motion/java-highlight-short/youtube-upload.json). 티저와 본편 예약 유지. 개발 한 입 채널에서 음악 카테고리 10, 합성 콘텐츠 표시 전송, 처리 성공, [표지](../../_motion/java-highlight-short/thumbnail.png) 적용 성공. 공개 재생은 아직 확인 전이다.
+- [원본](../../_motion/java/java-highlight.mp4)과 [업로드 사본](../../_motion/java-highlight-short/java-highlight-short.mp4) SHA-256 `79C3BFCF2FE4F10776ED7F6176815B41DA1DC1FD776665DDA7DBDBC942BD3FBA` 일치. 티저와 오디오 패킷이 동일하다. 1080×1920, 30fps, 954프레임. [표지 지시서](../../_motion/java-highlight-short/thumbnail-prompt.txt)에 따라 하단 문구를 JAVA • HIGHLIGHT로 바꿨다.
+- [독립 검수](../../_motion/java-highlight-short/planning/index.md) highlight_review 통과. Orca 접근 제한으로 Chrome에서 31.8초를 끝까지 재생한 뒤 0초로 돌렸다. 재생 중 1프레임 누락. 원본 저장소가 읽기 전용이라 검수 해시는 임시 로컬 Git 저장소에 기록했다. 디자인·영상 검사 통과.

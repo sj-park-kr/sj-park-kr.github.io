@@ -13,13 +13,14 @@ export function readVideoPackage(dir) {
   return { video: resolve(dir, videos[0]), title, description };
 }
 
-export function removeVideoReferences(description) {
+export function socialDescription(description) {
   const reference = /^[ \t]*(?:[-*·•][ \t]+)?(?:\*\*)?참고(?:한)?[ \t]*영상(?=[\s:：·*]|$)[^\r\n]*(?:\r?\n[ \t]*(?:[-*][ \t]+)?(?:<?https?:\/\/|\[[^\]\r\n]+\]\(https?:\/\/)[^\r\n]*)*/gm;
-  return description.replace(reference, '').replace(/(?:\r?\n[ \t]*){3,}/g, '\n\n').trim();
+  const credit = /^[ \t]*(?:(?:음악|음원|영상|이미지) 제작에 (?![^\r\n]*(?:클로바더빙|CLOVA Dubbing))[^\r\n]+[를을] 사용했습니다\.?|(?:Suno|수노)(?:로|에서) (?:만들었습니다|제작했습니다)\.?)[ \t]*$/gim;
+  return description.replace(reference, '').replace(credit, '').replace(/(?:\r?\n[ \t]*){3,}/g, '\n\n').trim();
 }
 
 export function instagramCaption(title, description, hashtags) {
-  let body = removeVideoReferences(description).replace(/(^|\s)#Shorts(?=\s|$)/gi, '$1')
+  let body = socialDescription(description).replace(/(^|\s)#Shorts(?=\s|$)/gi, '$1')
     .replace(/(?:\r?\n[ \t]*){3,}/g, '\n\n').trim();
   if (hashtags) {
     body = body.replace(/\r?\n(?:[ \t]*#[\p{L}\p{N}_]+)+$/u, '').trim() + '\n\n' + hashtags;

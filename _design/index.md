@@ -43,7 +43,8 @@
 - [설정](../_includes/product-setting.html) 예시 `{% include product-setting.html label="저장 공간" value="7GB / 10GB" percent=70 %}`. 표시값에 맞게 진행률을 정한다.
 - [프로필](../_includes/product-profile.html)은 두 사람을 나란히 놓는 `.td-pair` 안에 두 번 호출한다. 이름·상세·상태와 사진 경로를 교체한다. 현재 사진 형식은 2×2 시트의 윗줄 두 장이다.
 - [도시 지도](../_includes/product-map.html)는 400 너비 SVG의 product-art 그룹 안에서 `{% include product-map.html id="search" x=183 y=125 radius=99 %}`로 부른다. id는 그림마다 다르게 준다. 마커는 데이터 위치에 따로 올린다.
-- 시리즈에서 반복되는 소품(예: Kafka의 상자·작업자·건물)은 직접 그린 SVG 심벌로 `_includes/<시리즈>-art.html`에 한 번 두고 스프라이트 `defs` 안에서 include한다. 색 클래스는 `product.css`에 조상 선택자 없이 정의한다(`use` 안쪽에는 조상 선택자가 닿지 않는다). 예: [kafka-art.html](../_includes/kafka-art.html).
+- 블로그 비유 속 인물과 물체는 첫 시안부터 [쇼츠 클레이 기준](../docs/rules/18-shorts-screen.md#예시-일러스트)을 따른다. [공용 소품](../docs/video-templates/clay/index.md)부터 찾는다. 새 소품은 움직일 부분을 분리한 투명 원본과 좌표를 등록해 영상과 글에서 함께 쓴다. 실제 화면·지도와 그래프·숫자·화살표는 기존 표현을 유지한다.
+- 시리즈의 소품을 조합하는 SVG 심벌은 [Redis 예시](../_includes/redis-art.html)처럼 `_includes/<시리즈>-art.html`에 한 번 두고 스프라이트 `defs` 안에서 include한다. 색 클래스는 `product.css`에 조상 선택자 없이 정의한다(`use` 안쪽에는 조상 선택자가 닿지 않는다). 예: [kafka-art.html](../_includes/kafka-art.html).
 - 일반 SVG는 product-art 안에서 surface, highlight, selected, white를 쓴다. 틴더 전용 td-art 클래스는 기존 그림 호환용이다. 중간 계산과 마지막 비교에도 같은 배경·획·여백을 유지한다.
 
 ## 쇼츠·롱폼
@@ -75,6 +76,7 @@
 GitHub Pages 빌드도 새 글과 적용 글에 정적 검사를 수행한다. 독립 검수 기록과 브라우저 검사는 로컬에서만 확인한다.
 
 - [홈 전체 색감·배치 시안 3종](hero.html) · 로컬 비교용
+- [Redis 1편 기한 만료 시안](redis-ttl.html) · [PNG 미리보기](redis-ttl.png) · [전편 그림 점검](redis-review.md)
 - [Kafka 8편 클레이 그림 점검과 생성 프롬프트](kafka-review.md)
 - [Docker 5편과 쿠버네티스 9편 클레이 그림 점검과 생성 프롬프트](containers-review.md)
 - [홈 편집 디자인 3종](editorial.html) · i-D, The New Yorker, Pickle 비교용

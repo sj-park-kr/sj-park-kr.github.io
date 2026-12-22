@@ -1,0 +1,57 @@
+{
+  "request": "PYTHON",
+  "done": [
+    {
+      "step": "01",
+      "source": "existing",
+      "hash": "296562e57ec98bf1380d20aed9b407ad7ca4491952450424650c37f7947cd432"
+    },
+    {
+      "step": "02",
+      "source": "existing",
+      "hash": "5779d0af12a8f469e53b43328a152b85fb532f2298a1fa2c256737cbadca6aa1"
+    },
+    {
+      "step": "03",
+      "source": "existing",
+      "hash": "1a75bef9e787ea50ddd81f36d968589ff6cd5b3bbfcb07499ac5b6a587505350",
+      "media": "_motion/python-keep-it-simple/python-hook.mp3",
+      "sha256": "0f169ac7ea22ff79eb917fd2b74a452b3d8e64ca4b3d2bb0ab4d1f99a291a089"
+    },
+    {
+      "step": "04",
+      "source": "existing",
+      "hash": "f372af7579ba21dd422f49457b6b80356d4b6faf7794fae0bb84de569f94a36a",
+      "media": "_motion/python-keep-it-simple/python-blue-looks.mp4",
+      "sha256": "64dfc766eedc6e3a36f2d4ebb351501a3685cfe75b375f7b01c00cdb75b27fb2"
+    },
+    {
+      "step": "05",
+      "source": "existing",
+      "hash": "dfd577939d0f9ec5a5372a426669be68f12f80035f5bde78a01a8bf416e4d571"
+    },
+    {
+      "step": "06",
+      "session": "/root/python_release_teaser",
+      "hash": "b312eb423c0c84818c90cc09fe92865d2b178d11f2e09853e61bc4d750c151ad",
+      "reason": "티저도 만들어줘 자바처럼. 기존 예약 및 소셜 기록 유지, 별도 티저 즉시 공개",
+      "scope": "티저도 만들어줘 자바처럼 / 티저는.바로 올려줘",
+      "approval": "티저는.바로 올려줘",
+      "mode": "publish"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-22T06:57:22.564Z",
+      "reason": "티저도 만들어줘 자바처럼. 기존 예약 및 소셜 기록 유지, 별도 티저 즉시 공개",
+      "previous": [
+        {
+          "step": "06",
+          "source": "existing",
+          "hash": "e8da5957a95f1cd731781a6240a02eb02b07a2f48280fd9afdc43ed9c98d6a94",
+          "text": "# 06 · PYTHON 썸네일과 공개 준비\n\n1. **[초기 본편 썸네일](../../_motion/python-keep-it-simple/thumbnail-original.png)** — 약 7초의 레코드 장면을 골랐다. 처음에는 화면을 그대로 잘라 하단 재생바와 자막 띠가 남았다. 둘을 없애고 배경을 끝까지 채웠다. 왼쪽 제목과 오른쪽 레코드를 1920×1080에 다시 배치했다.\n2. **[설명란](../../_motion/python-keep-it-simple/youtube.md)** — “한 줄 고백에 왜 답장이 열두 줄일까?”에서 시작했다. 간결한 출력, 미리 정하지 않는 타입, 조건문과 들여쓰기를 실제 구절과 연결했다. 그늘 자리와 고백의 주인이 바뀐 결말, Suno 사용도 적었다.\n3. **[하이라이트](../../_motion/python-hook-short/youtube.md)** — 후렴부터 자르면 한 줄을 보낸 사연이 빠졌다. “쉽게 말해 봐”부터 대답·후렴·춤이 끝나는 00:33.94~01:05.74, 총 31.8초를 골랐다. 비교 장면을 좌우에서 상하로 바꾸고 1080×1920으로 다시 그렸다.\n4. **예약** — [본편](https://youtu.be/76Q9xMlZ240)은 Studio로, [쇼츠](https://www.youtube.com/shorts/cBBwDc7KC7w)는 YouTube Data API로 예약했다. 음악 카테고리와 합성 콘텐츠 표시를 적용했다. 인증 재시도 후 두 ID의 처리 완료와 같은 예약 시각을 API로 확인했다.\n5. **[최종 본편 썸네일](../../_motion/python-keep-it-simple/thumbnail.png)** — 쇼츠의 디자인을 더 선호해 하늘색 바탕, 남색·주황색 훅, 점토 레코드와 하트를 가로 화면에 옮겼다. 기존 본편 ID에 썸네일을 교체하고 공개 예약 유지를 확인했다.\n\n[쇼츠 재검](05-review.md) · [본편 예약 기록](../../_motion/python-keep-it-simple/youtube-upload.json) · [쇼츠 예약 기록](../../_motion/python-hook-short/youtube-upload.json)\n\n- [본편 썸네일 지시서](../../_motion/python-keep-it-simple/thumbnail-prompt.txt) · [쇼츠 썸네일 지시서](../../_motion/python-hook-short/thumbnail-prompt.txt)\n- 2026-12-23 07:00 KST 동시 공개 예약. 실제 공개 재생은 예약 확인 시점에 미확인.\n\n## 2026-12-22 · 인스타그램·Threads 전곡 공개\n\n- 사용자 요청에 따라 `@dev.byte.kr`의 [인스타그램](https://www.instagram.com/dev.byte.kr/reel/DhN6vLZRuuT/)과 [Threads](https://www.threads.com/@dev.byte.kr/post/DhN6w2njEtz)에 [전곡 뮤직비디오](../../_motion/python-keep-it-simple/python-blue-looks.mp4)만 공개했다. 첫 후렴 세로본은 두 곳에 게시하지 않았다. 유튜브 예약은 유지했다.\n- 전곡 파일의 SHA-256이 [본편 검수 기록](05-review.md)과 일치했다. 1920×1080, 30fps, 5,243프레임이다. H.264 영상은 174.767초, AAC 음성은 174.760초다.\n- 두 채널에서 AI 레이블을 켰다. 게시 후 가로 16:9 영상 길이를 확인했다. 인스타그램 174.77초, Threads 174.87초.\n- 두 게시물의 제목과 설명을 유튜브 등록 원문과 대조해 수정했다. 제작 도구 문구를 빼고 곡 소개와 가사 해설을 복원했다. Threads는 [가사 해설 답글](https://www.threads.com/@dev.byte.kr/post/DhN7fiMI5xT)까지 확인했다.\n"
+        }
+      ]
+    }
+  ]
+}

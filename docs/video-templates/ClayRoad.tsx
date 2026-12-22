@@ -1,7 +1,7 @@
 import {useLayoutEffect} from 'react';
 import {cancelRender,continueRender,delayRender,staticFile} from 'remotion';
 
-function Layer({src,...box}:{src:string;x:number;y:number;width:number;height:number}){
+export function Layer({src,...box}:{src:string;x:number;y:number;width:number;height:number}){
   const href=staticFile(src);
   useLayoutEffect(()=>{
     // SVG images share Chromium's cache with the HTML decoder.

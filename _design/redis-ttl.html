@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redis 1편 · 보관 기한</title>
+<style>
+  :root { color-scheme: only light }
+  body { max-width: 560px; margin: 4vh auto; padding: 0 14px; font: 16px/1.6 system-ui, sans-serif; color: #17181c; background: #fff; word-break: keep-all }
+  header { font-size: 14px; font-weight: bold; color: #ac243e }
+  h1 { margin: 6px 0 16px; font-size: clamp(21px, 5vw, 30px); letter-spacing: -.045em; line-height: 1.35 }
+  img { display: block; width: 100%; height: auto }
+</style>
+<header>Redis 01　/　캐시</header>
+<h1>보관 기한(TTL)이 지나면 복사본이 사라져요</h1>
+<img src="redis-ttl.png" width="1440" height="1552" alt="기한이 10초 남았을 때는 책상과 서고에 해님 책이 한 권씩 있어요. 기한이 지나면 서고에만 원본이 남아요.">
+<p>앱이 복사본의 보관 기한을 정해요. 기한이 지난 뒤 처음으로 해님 책을 찾으면 앱이 서고에서 다시 읽어 와요.</p>
+</html>

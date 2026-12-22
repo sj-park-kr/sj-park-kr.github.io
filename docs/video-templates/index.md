@@ -9,17 +9,23 @@
 기본 두 파일과 필요한 소품 파일만 같은 폴더에 둔다. [설계·재사용·검수·등록 순서](../rules/18-shorts-screen.md#예시-일러스트)를 따른다.
 
 - 인물·이동 [MintScene.tsx](MintScene.tsx) — 사람 `<Person step={step}/>`, 물건 이동 `<Transfer from={[0,0]} to={[100,0]} progress={t}><Oil/></Transfer>`
+- 정면 인물·가게 [PaperShop.tsx](PaperShop.tsx)와 [크림색 팔레트](paper-palette.ts) — `<FrontPerson name="민지" look={-1} blink={1} reach={[1,0]}/>`의 기준점은 두 눈 사이. 시선은 왼쪽 −1~오른쪽 1, 눈과 두 팔은 0~1. 편지를 받을 때 인물 위에 `<Envelope socks={false}/>`와 `<Grip/>`을 같은 그룹으로 얹는다. 왼손 쪽은 손가락을 좌우 반전한다.
+- 같은 파일의 `<Shop name="신발" socks={false}/>`, `<Product socks={true}/>`, `<Desk title="상담업체 A" incident="사고 1회"/>`는 가게·상품·상담 창구다. 부모 SVG 그룹에서 위치와 시간을 정한다.
+- 클레이 도서관·기록 [ClayLibrary.tsx](ClayLibrary.tsx)는 영상 프로젝트의 `src/templates/`에, [좌표 파일](../../_data/clay_library.json)은 프로젝트 루트의 `_data/`에, [두 시트](clay/index.md#도서관)는 `public/clay/`에 복사한다. SVG 안에서 `<ClayLibrary kind="book" width={120}/>`처럼 쓴다. 원점은 밑면 중앙이고 높이를 생략하면 원본 비율을 유지한다.
+- 클레이 가게·상담 창구 [ClayShop.tsx](ClayShop.tsx)를 `src/templates/`에, [소품 시트](clay/shops.png)를 `public/clay/`에 복사한다. SVG에서 `<ClayShop kind="shoe"/>`의 `kind`는 운동화 가게 `shoe`, 양말 가게 `socks`, 상담원 `agent`, 열린 봉투 `letter`다. 원점은 밑면 중앙이다. `<ClaySlip color={p.blue}/>`는 중앙이 원점인 202×72 문의지다. 글자와 동작은 부모가 정한다.
+- 같은 파일의 `<ClayCustomer kind="book"/>`에는 [두 손님과 장부, 닫힌 봉투](clay/customers.png)를 `public/clay/`에 복사한다. 정면 손님 `minji`, 안경 쓴 손님 `other`, 장부 `book`, 닫힌 봉투 `closed`의 원점은 밑면 중앙이다.
 - 창고 [Warehouse.tsx](Warehouse.tsx) — 작업자 `<Picker step={step}/>`, 선반·상자 `<Rack><Carton/></Rack>`, 통로 `<Route y={800}/>`, 거리 `<Distance name="식용유" meters={8}/>`
 - 식용유·소금 [Warehouse.tsx](Warehouse.tsx) — `<Oil/>`, `<Salt/>`
 - 승용차·터널·도로 [Road.tsx](Road.tsx)와 [도로 팔레트](road-palette.ts) — `<Car/>`는 주황색 실차, `<Car color={roadInk.jade} brake/>`는 정차한 앞차, `<Car color={roadInk.blue} outline/>`은 점선 위치 표시다. 바퀴 접지선 중앙이 원점이고 `rotation`으로 바퀴 회전각을 도 단위로 준다. `<Tunnel width={700} height={300}/>`과 `<Road width={780}/>`은 노면 왼쪽 끝을 원점으로 쓴다.
 - 클레이 승용차·터널·도로 [ClayRoad.tsx](ClayRoad.tsx)와 [투명 소품 8개](clay/index.md) — TSX는 `src/templates/`, PNG는 `public/clay/`에 복사한다. SVG 안에서 `<ClayCar rotation={angle} brake={stopped}/>`를 쓰고 청록 차는 `variant="teal"`로 고른다. 바퀴 접지선 중앙을 기준으로 움직이며 각도는 도 단위다. `<ClayTunnel/>`, `<ClayRoad/>`, `<ClaySlope/>`의 원점은 노면 왼쪽 끝이다.
+- 클레이 요금소·안테나·단말기·선불카드·통행권·나무 [투명 소품 6개](clay/index.md#요금소와-통행료)는 필요한 PNG만 `public/clay/`에 복사한다. [ClayRoad.tsx](ClayRoad.tsx)의 `Layer`를 SVG 안에서 `<Layer src="clay/gate.png" x={0} y={0} width={460} height={660}/>`처럼 쓴다. 원점은 PNG의 왼쪽 위다.
 - 김·라면·참치캔·과자·생수 [Foods.tsx](Foods.tsx) — `<Food kind="라면"/>`의 kind에 앞 네 이름 중 하나를 넣는다. 생수는 `<WaterBottle/>`을 쓴다.
 
 ### 새 장면 만들기
 
 - [클레이 제작·검수 기준](../rules/18-shorts-screen.md#예시-일러스트)에 맞춰 [공용 소품](clay/index.md)부터 찾는다. [ClayRoad.tsx](ClayRoad.tsx)처럼 SVG 그룹의 (0, 0)을 접지점이나 회전축에 맞춘다. 기존 평면 예시는 배치와 동작을 참고한다.
-- `MintScene`이 민트 배경과 가운데 제목을 그린다. 1080×1920은 x=540, 그림 하단 y=1244, 1920×1080은 x=960, 그림 하단 y=780이다. 구도와 이동 방향은 소재에 맞춰 정한다.
-- `Person`은 160×200 비율의 인물이다. `step`은 한 걸음 주기 0~1이며 멈추면 0이다. 필요한 소품만 `held`로 손에 넣는다. `phase`는 일정한 속도, `motion`은 출발과 도착이 부드러운 진행률을 반환한다. `Transfer`는 임의의 SVG 그룹을 두 좌표 사이로 옮긴다. `lift`는 들어 올리는 높이다.
+- `MintScene`의 기본 배경은 `ink.mint`다. [편별 색과 인물 방향](../rules/18-shorts-screen.md#예시-일러스트)에 맞춰 작업 폴더의 `illustration.ts`와 인물 컴포넌트를 조정한다. 가운데 제목은 1080×1920에서 x=540, 그림 하단 y=1244, 1920×1080에서 x=960, 그림 하단 y=780이다.
+- `Person`은 160×200 비율의 뒷모습이다. `step`은 한 걸음 주기 0~1이며 멈추면 0이다. 필요한 소품만 `held`로 손에 넣는다. `phase`는 일정한 속도, `motion`은 출발과 도착이 부드러운 진행률을 반환한다. `Transfer`는 임의의 SVG 그룹을 두 좌표 사이로 옮긴다. `lift`는 들어 올리는 높이다.
 
 아래처럼 새 장면 파일에서 필요한 요소를 조합한다. 예시는 편지를 전달하는 세로 장면이다.
 
@@ -81,6 +87,7 @@ if ($v.width -ne 1080 -or $v.height -ne 1920 -or $v.r_frame_rate -ne '30/1' -or 
 - `compare` · `rows` 두 쌍을 남겨 차이를 읽게 한다. 결과는 아래 한 줄에 표시한다.
 - `change` · `label` 위치를 고정하고 `values`의 이전 값을 다음 값으로 바꾼다.
 - 카운터는 장면 프레임에 따라 계산한 문자열을 `values`나 `rows`에 전달할 수 있다. 막대·점·선처럼 새 도형이 필요한 연출은 공통 `Editorial`에 해당 동작을 추가한 뒤 사용한다.
+- `unruled`는 구분선을 뺀다. 값이나 결과 이름을 기다리는 동안 빈 문자열을 쓰면 자리표시가 없다. `compare`에서 `valueFrames={[첫째, 둘째]}`를 지정하면 두 항목명은 처음부터 보이고 각 값은 지정한 장면 프레임부터 10f에 걸쳐 나타난다.
 
 자막은 `cues` 또는 외부 자막 중 한 곳에서만 그린다. 흰 설명 화면에서는 먹색 자막을 쓴다. `Editorial`은 자동 적용하고 외부 자막은 `<Subtitles cues={SUBS} ink/>`로 지정한다. 장면을 `Sequence`로 감싸서 상대 프레임 0부터 시작한다. 예시 90f는 시안 길이다. 본편은 [발화와 정지](../rules/18-shorts-screen.md#정지와-겹침)에 맞춰 결과를 읽을 시간을 둔다.
 

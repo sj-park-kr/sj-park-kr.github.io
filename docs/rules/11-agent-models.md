@@ -18,13 +18,13 @@ Claude와 Codex는 공통 작성 프롬프트와 검토 절차를 따른다. 서
 
 | 작업 | Claude `model` | Codex `model` | 비고 |
 |---|---|---|---|
-| 글 작성·판단이 필요한 수정 | `sonnet` (Sonnet 5.5, effort `high`) | `gpt-6.3-astra` | 본문 구성, 비유, 슬라이드 문장, 검토 의견 반영 포함 |
+| 글 작성·판단이 필요한 수정 | `opus` (Opus 5.5, effort `high`) | `gpt-6.3-astra` | 본문 구성, 비유, 슬라이드 문장, 검토 의견 반영 포함 |
 | 자료 조사 | `sonnet` | `gpt-6.2-sol` | [사실 확인](07-fact-checking.md)에 따라 공식 출처와 함께 보고 |
 | 양식 검토 | `sonnet` | `gpt-6.2-sol` | [양식 검토](08-review.md#8-0-양식-검토-초보자-검토-전) |
 | 초보자 페르소나 검토 | `sonnet` | `gpt-6.2-sol` | [초보자 페르소나 검토](08-review.md#8-초보자-페르소나-검토) |
 | SEO 검토 | `sonnet` | `gpt-6.2-sol` | [SEO 검토](08-review.md#8-2-seo-검토-초보자-검토-뒤) |
 
-- Claude의 글 작성·수정은 반드시 Sonnet 5.5, effort `high`로 한다. Opus는 절대 쓰지 않는다. 서브에이전트나 워커를 띄울 때 모델과 effort를 모두 명시한다.
+- Claude의 글 작성·수정은 반드시 Opus 5.5, effort `high`로 한다(2026-12-19 사용자 지시, Codex의 Astra에 대응). 서브에이전트나 워커를 띄울 때 모델과 effort를 모두 명시한다.
 - 메인 세션이 표의 글 작성 모델이면(Claude는 effort도 `high`일 때) 직접 써도 된다. 그 외에는 해당 모델의 서브에이전트에 글 작성을 맡긴다. 사용자가 서브에이전트를 요청하면 직접 작성할 수 있는 경우에도 위임한다.
 - Claude에서는 오탈자나 한두 단어 수준의 수정은 메인이 직접 해도 된다.
 - 글 작성 서브에이전트는 [먼저 볼 기준](index.md#먼저-볼-기준), [공통 디자인](../../_design/index.md), [글 작업에 해당하는 규칙](index.md#글)을 읽고 시작한다.

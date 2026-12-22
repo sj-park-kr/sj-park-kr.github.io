@@ -3,12 +3,30 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { normalize, orca, readVideoPackage, ref, removeVideoReferences, waitFor } from './social-upload.mjs';
+import { normalize, orca, readVideoPackage, ref, socialDescription, waitFor } from './social-upload.mjs';
 
 const profile = 'https://www.threads.com/@dev.byte.kr';
 const composer = '[role=dialog]:has([role=textbox][contenteditable])';
 const editor = composer + ' [role=textbox][contenteditable]';
 const attachment = composer + ' video';
+
+export function threadTexts(title, description) {
+  const body = socialDescription(description).replace(/(?:^|\r?\n)[ \t]*(?:#[\p{L}\p{N}_]+[ \t]*)+$/u, '').trim();
+  let text = [title, body].join('\n\n').trim().replaceAll('\r\n', '\n');
+  const parts = [];
+  while (text.length > 500) {
+    const head = text.slice(0, 501);
+    // 가사 해설 등 이모지로 시작하는 소제목부터 새 답글로 보낸다.
+    let cut = head.search(/\n\n\p{Extended_Pictographic}[^\n]*\n\n/u);
+    if (cut < 1) cut = head.lastIndexOf('\n\n');
+    if (cut < 1) cut = head.lastIndexOf('\n');
+    if (cut < 1) cut = head.match(/^.*[.!?。](?=\s)/)?.[0].length;
+    if (!cut) throw new Error('Threads에서 한 문장이 500자를 넘습니다. 원문을 확인하세요.');
+    parts.push(text.slice(0, cut).trimEnd());
+    text = text.slice(cut).trimStart();
+  }
+  return [...parts, text];
+}
 
 export async function prepareThreads(dir, { topic, publish = false, aiLabel = false } = {}) {
   const receiptPath = resolve(dir, 'threads-upload.json');
@@ -27,14 +45,7 @@ export async function prepareThreads(dir, { topic, publish = false, aiLabel = fa
     throw new Error('Threads 주제는 # 없이 이름만 지정하세요.');
   }
 
-  let text = title;
-  const paragraphs = removeVideoReferences(description).replace(/(?:^|\r?\n)[ \t]*(?:#[\p{L}\p{N}_]+[ \t]*)+$/u, '')
-    .trim().split(/\r?\n[ \t]*\r?\n/);
-  for (const paragraph of paragraphs) {
-    if (text.length + paragraph.length + 2 > 500) break;
-    text += '\n\n' + paragraph.replace(/\r\n/g, '\n');
-  }
-  if (text.length > 500) throw new Error('Threads 문안은 500자까지입니다.');
+  const texts = threadTexts(title, description);
 
   const { tabs } = orca(['tab', 'list']);
   const tab = tabs.find((item) => item.url === profile && item.active) ?? tabs.find((item) => item.url === profile);
@@ -62,13 +73,15 @@ export async function prepareThreads(dir, { topic, publish = false, aiLabel = fa
   const videoReady = 'document.querySelector(' + JSON.stringify(attachment) + ')?.duration > 0';
   await waitFor(() => evaluate(videoReady), 'Threads 영상 미리보기');
 
-  const textField = await control('textbox "');
-  const [firstLine, ...lines] = text.split('\n');
-  action('fill', '--element', textField, '--value', firstLine);
-  for (const line of lines) {
-    action('keypress', '--key', 'Enter');
-    if (line) action('inserttext', '--text', line);
+  async function fillPost(text) {
+    const [firstLine, ...lines] = text.split('\n');
+    action('fill', '--element', await control('textbox "'), '--value', firstLine);
+    for (const line of lines) {
+      action('keypress', '--key', 'Enter');
+      if (line) action('inserttext', '--text', line.replace(/^ +/, spaces => '\u2002'.repeat(spaces.length)));
+    }
   }
+  await fillPost(texts[0]);
 
   if (topic) {
     action('fill', '--element', await control('searchbox "태그"'), '--value', topic);
@@ -89,9 +102,15 @@ export async function prepareThreads(dir, { topic, publish = false, aiLabel = fa
     await control('button "AI 레이블 삭제"');
   }
 
+  const readPosts = () => evaluate('Array.from(document.querySelectorAll(' + JSON.stringify(editor) + '), el => el.innerText)');
+  for (let i = 1; i < texts.length; i++) {
+    click(await control('button "스레드에 추가"'));
+    await waitFor(() => readPosts().length === i + 1, 'Threads 답글 입력창');
+    await fillPost(texts[i]);
+  }
   function verifyComposer() {
-    const actual = evaluate('document.querySelector(' + JSON.stringify(editor) + ')?.innerText ?? ""');
-    if (normalize(actual) !== normalize(text) || !evaluate(videoReady)) {
+    const actual = readPosts();
+    if (actual.length !== texts.length || actual.some((value, i) => normalize(value) !== normalize(texts[i])) || !evaluate(videoReady)) {
       throw new Error('Threads 화면의 문안과 영상 첨부를 확인하세요.');
     }
   }
