@@ -1,5 +1,7 @@
 ---
 layout: post
+design: night
+product_ui: true
 title: "파드가 CPU와 메모리를 다 쓰면? 항구 자리 예약으로 이해하는 쿠버네티스 requests와 limits"
 description: "그림으로 보는 쿠버네티스 requests와 limits: 한 앱이 서버 자원을 다 쓰는 문제, 스케줄러가 예약량(requests)으로 노드를 고르는 법, 상한(limits)을 넘을 때 CPU 스로틀링과 메모리 OOMKilled의 차이, 파드가 쫓겨나는 Eviction, 숫자를 정할 때 조심할 점을 동화책처럼 설명합니다."
 date: 2026-12-04 21:20:00 +0900
@@ -12,16 +14,11 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
+{% include kubernetes-art.html %}
 <!-- 아이콘 원본: https://cdn.jsdelivr.net/npm/lucide-static@1.25.0/icons/ (ISC). 라이선스: assets/icons/LICENSE-lucide.txt. 이름 대응: i-tower=tower-control, i-memory=memory-stick, i-clip=clipboard-list. -->
-<symbol id="i-ship" viewBox="0 0 24 24"><path d="M12 10.189V14"/><path d="M12 2v3"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76"/><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol>
-<symbol id="i-container" viewBox="0 0 24 24"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z"/><path d="M10 21.9V14L2.1 9.1"/><path d="m10 14 11.9-6.9"/><path d="M14 19.8v-8.1"/><path d="M18 17.5V9.4"/></symbol>
-<symbol id="i-tower" viewBox="0 0 24 24"><path d="M18.2 12.27 20 6H4l1.8 6.27a1 1 0 0 0 .95.73h10.5a1 1 0 0 0 .96-.73Z"/><path d="M8 13v9"/><path d="M16 22v-9"/><path d="m9 6 1 7"/><path d="m15 6-1 7"/><path d="M12 6V2"/><path d="M13 2h-2"/></symbol>
-<symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol>
 <symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
 <symbol id="i-memory" viewBox="0 0 24 24"><path d="M12 12v-2"/><path d="M12 18v-2"/><path d="M16 12v-2"/><path d="M16 18v-2"/><path d="M2 11h1.5"/><path d="M20 18v-2"/><path d="M20.5 11H22"/><path d="M4 18v-2"/><path d="M8 12v-2"/><path d="M8 18v-2"/><rect x="2" y="6" width="20" height="10" rx="2"/></symbol>
-<symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
 <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></symbol>
-<symbol id="i-clip" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
 </defs>
 </svg>
 
@@ -31,8 +28,9 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <section class="slide">
 <h3>한 앱이 메모리를 다 쓰면 이웃이 쓸 곳이 없어요</h3>
 <svg class="dg" viewBox="0 0 400 250" role="img" aria-label="같은 배의 메모리 막대를 위아래로 비교한다. 위는 처음 상태로 검색 앱, 주문 앱, 결제 앱이 쓰고 남은 곳이 있다. 아래는 검색 앱이 늘어난 뒤로 남은 곳이 없어 주문 앱과 결제 앱이 더 받을 곳이 없다. 크기는 설명용 예시다.">
+<g class="product-art">
 <rect class="line" x="6" y="6" width="388" height="116" rx="12"/>
-<circle class="box" cx="34" cy="28" r="15"/><use class="ic" href="#i-ship" x="24" y="18" width="20" height="20"/>
+<use href="#clay-ship" x="19" y="13" width="30" height="30"/>
 <text class="label center" x="200" y="28">처음 배의 메모리</text>
 <rect class="box" x="24" y="52" width="96" height="36" rx="6"/><text class="chip" x="72" y="70">검색 앱</text>
 <rect class="box" x="120" y="52" width="82" height="36" rx="6"/><text class="chip" x="161" y="70">주문 앱</text>
@@ -45,6 +43,8 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <rect class="box" x="212" y="170" width="82" height="36" rx="6"/><text class="chip" x="253" y="188">주문 앱</text>
 <rect class="box" x="294" y="170" width="82" height="36" rx="6"/><text class="chip" x="335" y="188">결제 앱</text>
 <text class="alert" x="200" y="226">이웃이 더 받을 곳이 없어요</text>
+<path class="rule" d="M10,125 L390,125"/>
+</g>
 </svg>
 <ol class="steps">
 <li>배(노드)의 CPU와 메모리는 정해져 있어요</li>
@@ -56,21 +56,23 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <section class="slide">
 <h3>필요한 양을 안 적은 앱은 0처럼 계산돼요</h3>
 <svg class="dg" viewBox="0 0 400 260" role="img" aria-label="CPU와 메모리 양이 적혀 있지 않은 새 묶음이 배정 담당에게 배를 골라 달라고 한다. 배정 담당에게는 필요한 양이 0으로 보여 남은 자리가 적은 배 1과 많은 배 2가 모두 후보가 된다.">
+<g class="product-art">
 <defs><marker id="rl2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="248" rx="12"/>
 <path class="line" d="M84,126 L146,126" marker-end="url(#rl2)"/>
 <path class="line dash" d="M214,110 L294,72" marker-end="url(#rl2)"/>
 <path class="line dash" d="M214,146 L294,182" marker-end="url(#rl2)"/>
-<circle class="new" cx="54" cy="126" r="26"/><use class="ic" href="#i-container" x="38" y="110" width="32" height="32"/>
+<use href="#clay-replacement" x="28" y="100" width="52" height="52"/>
 <text class="chip" x="114" y="108">골라 줘</text>
 <text class="chip" x="54" y="170">새 묶음</text><text class="alert" x="54" y="192">양 안 적음</text>
-<circle class="kafka" cx="182" cy="126" r="32"/><use class="ic" href="#i-tower" x="162" y="106" width="40" height="40"/>
+<use href="#clay-tower" x="150" y="94" width="64" height="64"/>
 <text class="big" x="182" y="180">배정 담당</text><text class="chip" x="182" y="204">필요한 양 0?</text>
 <text class="chip" x="244" y="74">후보</text><text class="chip" x="244" y="184">후보</text>
-<circle class="bad" cx="326" cy="60" r="28"/><use class="ic" href="#i-ship" x="308" y="42" width="36" height="36"/>
+<use href="#clay-ship" x="298" y="32" width="56" height="56"/><use href="#clay-warn" x="332" y="32" width="22" height="22"/>
 <text class="chip" x="326" y="102">배 1</text><text class="alert" x="326" y="122">남은 자리 적음</text>
-<circle class="box" cx="326" cy="188" r="28"/><use class="ic" href="#i-ship" x="308" y="170" width="36" height="36"/>
+<use href="#clay-ship" x="298" y="160" width="56" height="56"/>
 <text class="chip" x="326" y="228">배 2</text><text class="chip" x="326" y="244">남은 자리 많음</text>
+</g>
 </svg>
 <ol class="steps">
 <li>배정 담당(스케줄러)은 적힌 양으로 따져요</li>
@@ -87,8 +89,9 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <section class="slide">
 <h3>requests는 예약량이고 limits는 상한이에요</h3>
 <svg class="dg" viewBox="0 0 400 220" role="img" aria-label="주문 앱 상자의 메모리를 가로 눈금으로 나타낸다. 256Mi 위치에 배를 고를 때 쓰는 requests 예약량이 있고 512Mi 위치에 실행 중에 쓰는 limits 상한이 있다. 값은 설명용 예시다.">
+<g class="product-art">
 <rect class="line" x="6" y="6" width="388" height="208" rx="12"/>
-<circle class="box" cx="48" cy="46" r="24"/><use class="ic" href="#i-container" x="33" y="31" width="30" height="30"/>
+<use href="#clay-container" x="24" y="30" width="48" height="32"/>
 <text class="big" x="150" y="46">주문 앱 상자</text>
 <text class="small" x="320" y="46">메모리 눈금</text>
 <rect class="kafka" x="24" y="92" width="150" height="36" rx="6"/><text class="chip" x="99" y="110">예약</text>
@@ -98,6 +101,7 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <polygon class="mark" points="304,134 296,150 312,150"/>
 <text class="big" x="174" y="170">requests</text><text class="small" x="174" y="192">배 고를 때 256Mi</text>
 <text class="big" x="304" y="170">limits</text><text class="small" x="304" y="192">실행 중 512Mi</text>
+</g>
 </svg>
 <ol class="steps">
 <li>배정 담당은 requests만큼 자리를 챙겨요</li>
@@ -110,17 +114,20 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <section class="slide">
 <h3>메모리에 m을 쓰면 아주 작아져요</h3>
 <svg class="dg" viewBox="0 0 400 230" role="img" aria-label="왼쪽 CPU 카드는 1이 코어 하나이고 500m이 절반이다. 오른쪽 메모리 카드는 256Mi처럼 적으며 400m이라고 적으면 0.4바이트가 된다.">
+<g class="product-art">
 <rect class="line" x="6" y="6" width="190" height="218" rx="12"/>
-<circle class="box" cx="101" cy="48" r="28"/><use class="ic" href="#i-cpu" x="83" y="30" width="36" height="36"/>
+<use class="ic" href="#i-cpu" x="83" y="30" width="36" height="36"/>
 <text class="big" x="101" y="100">CPU</text>
 <rect class="kafka" x="26" y="122" width="150" height="30" rx="6"/><text class="chip" x="101" y="137">1 = 코어 1개</text>
 <rect class="kafka" x="26" y="164" width="75" height="30" rx="6"/><text class="chip" x="63" y="179">500m</text>
 <rect class="line dash" x="101" y="164" width="75" height="30" rx="6"/><text class="small" x="138" y="179">절반</text>
 <rect class="line" x="204" y="6" width="190" height="218" rx="12"/>
-<circle class="box" cx="299" cy="48" r="28"/><use class="ic" href="#i-memory" x="281" y="30" width="36" height="36"/>
+<use class="ic" href="#i-memory" x="281" y="30" width="36" height="36"/>
 <text class="big" x="299" y="100">메모리</text>
 <rect class="kafka" x="224" y="122" width="150" height="30" rx="6"/><text class="chip" x="299" y="137">400Mi</text>
 <rect class="bad" x="224" y="164" width="6" height="30" rx="2"/><text class="chip" x="308" y="179">400m은 0.4바이트</text>
+<path class="rule" d="M200,10 L200,220"/>
+</g>
 </svg>
 <ol class="steps">
 <li>CPU의 1000m은 코어(가상 코어) 1개예요</li>
@@ -138,6 +145,7 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <section class="slide">
 <h3>배정 담당은 지금 사용량보다 예약 합을 봐요</h3>
 <svg class="dg" viewBox="0 0 400 300" role="img" aria-label="CPU 4개를 내줄 수 있는 두 배에 CPU 1개를 requests로 적은 새 묶음을 놓는다. 위 배 1은 예약 합이 3.5이고 실제 사용은 1이라서 새 묶음을 더하면 4를 넘어 못 올린다. 아래 배 2는 예약 합이 2이고 실제 사용은 1.5라서 새 묶음을 올린다. 숫자는 설명용 예시다.">
+<g class="product-art">
 <rect class="line" x="6" y="6" width="388" height="140" rx="12"/>
 <text class="label center" x="200" y="26">배 1 · 내줄 CPU 4개</text>
 <text class="chip" x="48" y="62">예약 합</text>
@@ -156,6 +164,8 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <rect class="box" x="90" y="236" width="90" height="24" rx="4"/><text class="chip" x="135" y="248">1.5</text>
 <path class="line dash" d="M330,190 L330,266"/>
 <text class="chip" x="150" y="278">새 묶음을 올려요</text><text class="chip" x="330" y="278">4개 끝</text>
+<path class="rule" d="M10,150 L390,150"/>
+</g>
 </svg>
 <ol class="steps">
 <li>묶음의 requests는 속 상자들의 값을 더해요</li>
@@ -175,24 +185,26 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <section class="slide">
 <h3>들어갈 배가 없으면 묶음은 기다려요</h3>
 <svg class="dg" viewBox="0 0 400 270" role="img" aria-label="CPU 2개를 requests로 적은 새 묶음을 배정 담당이 배 1과 배 2에 맞춰 본다. 배 1은 예약하고 남은 CPU가 1개, 배 2는 0.5개라서 둘 다 못 받고 새 묶음은 Pending 상태로 기다린다. 숫자는 설명용 예시다.">
+<g class="product-art">
 <defs><marker id="rl4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="258" rx="12"/>
 <path class="line" d="M82,120 L146,120" marker-end="url(#rl4)"/>
 <path class="line dash" d="M214,104 L296,62" marker-end="url(#rl4)"/>
 <path class="line dash" d="M214,136 L296,178" marker-end="url(#rl4)"/>
-<circle class="new blink" cx="52" cy="120" r="26"/><use class="ic" href="#i-hourglass" x="36" y="104" width="32" height="32"/>
+<use href="#clay-replacement" x="26" y="94" width="52" height="52"/><use href="#clay-hourglass" x="59" y="87" width="22" height="22" class="blink"/>
 <text class="chip" x="114" y="102">골라 줘</text>
 <text class="chip" x="52" y="164">새 묶음</text><text class="chip" x="52" y="186">CPU 2개</text>
 <text class="chip" x="232" y="54">맞춰 봄</text><text class="chip" x="252" y="188">맞춰 봄</text>
-<circle class="kafka" cx="184" cy="120" r="30"/><use class="ic" href="#i-tower" x="165" y="101" width="38" height="38"/>
+<use href="#clay-tower" x="154" y="90" width="60" height="60"/>
 <text class="big" x="184" y="172">배정 담당</text>
 <circle class="bad" cx="255" cy="83" r="12"/><text class="big" x="255" y="84">✕</text>
 <circle class="bad" cx="255" cy="157" r="12"/><text class="big" x="255" y="158">✕</text>
-<circle class="box" cx="326" cy="48" r="28"/><use class="ic" href="#i-ship" x="308" y="30" width="36" height="36"/>
+<use href="#clay-ship" x="298" y="20" width="56" height="56"/>
 <text class="chip" x="326" y="90">배 1</text><text class="chip" x="326" y="108">더 예약할 CPU 1</text>
-<circle class="box" cx="326" cy="188" r="28"/><use class="ic" href="#i-ship" x="308" y="170" width="36" height="36"/>
+<use href="#clay-ship" x="298" y="160" width="56" height="56"/>
 <text class="chip" x="326" y="230">배 2</text><text class="chip" x="326" y="248">더 예약할 CPU 0.5</text>
 <text class="alert" x="140" y="232">받을 배가 없어요</text>
+</g>
 </svg>
 <ol class="steps">
 <li>묶음은 대기 상태(Pending)로 남아요</li>
@@ -209,6 +221,7 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <section class="slide">
 <h3>배에 여유가 있으면 상자는 예약보다 더 써요</h3>
 <svg class="dg" viewBox="0 0 400 240" role="img" aria-label="시간에 따른 상자의 CPU 또는 메모리 사용량 그림. 사용량은 requests 선 아래에서 시작해 배에 남는 것이 있어 requests 선을 넘고 limits 선 아래에서 쓴다. 모양은 설명용 예시다.">
+<g class="product-art">
 <rect class="line" x="6" y="6" width="388" height="228" rx="12"/>
 <path class="line dash" d="M96,66 L378,66"/>
 <path class="line dash" d="M96,144 L378,144"/>
@@ -217,6 +230,7 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <circle class="packet" r="5"><animateMotion dur="3s" repeatCount="indefinite" path="M96,190 L150,172 L206,112 L260,92 L320,104 L378,94"/></circle>
 <text class="chip" x="290" y="118">예약보다 더 써요</text>
 <text class="small" x="130" y="214">상자의 사용량</text><text class="small" x="340" y="214">시간 →</text>
+</g>
 </svg>
 <ol class="steps">
 <li>requests는 쓸 수 있는 최대량이 아니에요</li>
@@ -229,10 +243,11 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <section class="slide">
 <h3>CPU는 늦어지고 메모리는 앱이 꺼질 수 있어요</h3>
 <svg class="dg" viewBox="0 0 400 320" role="img" aria-label="위 카드는 CPU가 limits에 닿은 경우로 배의 리눅스가 상자를 일하고 쉬기를 되풀이하게 하며 상자는 계속 켜져 있다. 아래 카드는 메모리가 limits를 넘은 경우로 리눅스가 앱을 강제로 끌 수 있고 갑판장이 다시 켠다. 시간 길이는 설명용 예시다.">
+<g class="product-art">
 <defs><marker id="rl6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="134" rx="12"/>
 <text class="label center" x="200" y="24">CPU가 limits에 닿으면</text>
-<circle class="box" cx="44" cy="72" r="20"/><use class="ic" href="#i-terminal" x="31" y="59" width="26" height="26"/>
+<use class="ic" href="#i-terminal" x="31" y="59" width="26" height="26"/>
 <text class="chip" x="44" y="112">리눅스</text>
 <path class="line" d="M66,72 L94,72" marker-end="url(#rl6)"/><text class="chip" x="76" y="46">제한</text><text class="chip" x="236" y="46">상자가 일하는 시간</text>
 <rect class="kafka" x="96" y="57" width="68" height="30" rx="6"/><text class="chip" x="130" y="72">일해요</text>
@@ -242,15 +257,17 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <text class="small" x="236" y="116">상자는 켜진 채 늦어져요</text>
 <rect class="line" x="6" y="148" width="388" height="166" rx="12"/>
 <text class="label center" x="200" y="167">메모리가 limits를 넘으면</text>
-<circle class="box" cx="44" cy="212" r="20"/><use class="ic" href="#i-terminal" x="31" y="199" width="26" height="26"/>
+<use class="ic" href="#i-terminal" x="31" y="199" width="26" height="26"/>
 <text class="chip" x="44" y="252">리눅스</text>
 <path class="line" d="M66,212 L94,212" marker-end="url(#rl6)"/><text class="chip" x="72" y="188">앱을 끔</text><text class="chip" x="190" y="188">상자의 메모리</text>
 <rect class="kafka" x="96" y="197" width="96" height="30" rx="6"/><text class="chip" x="144" y="212">늘어요</text>
 <rect class="bad blink" x="196" y="197" width="88" height="30" rx="6"/><text class="chip" x="240" y="212">강제 종료</text>
 <rect class="new" x="288" y="197" width="92" height="30" rx="6"/><text class="chip" x="334" y="212">다시 켜짐</text>
-<circle class="box" cx="334" cy="276" r="18"/><use class="ic" href="#i-user" x="322" y="264" width="24" height="24"/>
+<use href="#clay-worker" x="316" y="258" width="36" height="36"/>
 <path class="line" d="M334,256 L334,230" marker-end="url(#rl6)"/><text class="chip" x="362" y="244">켜요</text>
 <text class="chip" x="282" y="276">갑판장</text>
+<path class="rule" d="M10,144 L390,144"/>
+</g>
 </svg>
 <ol class="steps">
 <li>CPU는 배의 운영체제(리눅스)가 잠깐씩 쉬게 해요</li>
@@ -270,33 +287,36 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <section class="slide">
 <h3>상자만 꺼지는 일과 묶음이 쫓겨나는 일은 달라요</h3>
 <svg class="dg" viewBox="0 0 400 340" role="img" aria-label="위 카드는 상자가 자기 메모리 limits를 넘어 꺼지고 갑판장이 같은 묶음 테두리 안에서 상자를 다시 켠다. 아래 카드는 배의 메모리가 모자라 갑판장이 묶음을 통째로 끄고, 계획표에 따라 새 묶음이 따로 만들어진다.">
+<g class="product-art">
 <defs><marker id="rl7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="388" height="158" rx="12"/>
 <text class="label center" x="200" y="28">상자가 자기 limits를 넘으면</text>
-<circle class="box" cx="44" cy="92" r="20"/><use class="ic" href="#i-user" x="31" y="79" width="26" height="26"/>
+<use href="#clay-worker" x="24" y="72" width="40" height="40"/>
 <text class="chip" x="44" y="130">갑판장</text>
 <path class="line" d="M66,92 L98,92" marker-end="url(#rl7)"/>
 <rect class="line dash" x="100" y="48" width="280" height="86" rx="10"/>
-<circle class="bad" cx="148" cy="80" r="20"/><use class="ic" href="#i-container" x="135" y="67" width="26" height="26"/>
+<use href="#clay-container" x="128" y="67" width="40" height="26" opacity=".52"/><use href="#clay-stop" x="152" y="60" width="16" height="16"/>
 <text class="chip" x="148" y="118">꺼진 상자</text>
 <path class="line" d="M172,80 L308,80" marker-end="url(#rl7)"/><text class="chip" x="240" y="64">다시 켜요</text>
-<circle class="new" cx="332" cy="80" r="20"/><use class="ic" href="#i-container" x="319" y="67" width="26" height="26"/>
+<use href="#clay-replacement" x="312" y="60" width="40" height="40"/>
 <text class="chip" x="332" y="118">새 상자</text>
 <text class="small" x="240" y="150">묶음은 그대로예요</text>
 <rect class="line" x="6" y="172" width="388" height="162" rx="12"/>
 <text class="label center" x="200" y="194">배의 메모리가 모자라면</text>
-<circle class="box" cx="44" cy="248" r="20"/><use class="ic" href="#i-user" x="31" y="235" width="26" height="26"/>
+<use href="#clay-worker" x="24" y="228" width="40" height="40"/>
 <text class="chip" x="44" y="286">갑판장</text>
 <path class="line" d="M66,248 L118,248" marker-end="url(#rl7)"/><text class="chip" x="92" y="230">꺼요</text>
 <rect class="bad blink" x="120" y="214" width="76" height="70" rx="10"/>
-<circle class="box" cx="158" cy="249" r="20"/><use class="ic" href="#i-container" x="145" y="236" width="26" height="26"/>
+<use href="#clay-container" x="138" y="236" width="40" height="26"/>
 <text class="chip" x="158" y="302">끈 묶음</text>
-<circle class="box" cx="218" cy="249" r="15"/><use class="ic" href="#i-clip" x="208" y="239" width="20" height="20"/>
+<use href="#clay-clipboard" x="203" y="234" width="30" height="30"/>
 <text class="chip" x="218" y="286">계획표</text>
 <path class="line" d="M235,249 L296,249" marker-end="url(#rl7)"/><text class="chip" x="265" y="228">새로 만듦</text>
 <rect class="line dash" x="298" y="214" width="80" height="70" rx="10"/>
-<circle class="new" cx="338" cy="249" r="20"/><use class="ic" href="#i-container" x="325" y="236" width="26" height="26"/>
+<use href="#clay-replacement" x="318" y="229" width="40" height="40"/>
 <text class="chip" x="338" y="302">새 묶음</text>
+<path class="rule" d="M10,168 L390,168"/>
+</g>
 </svg>
 <ol class="steps">
 <li>갑판장은 메모리를 되찾으려 묶음을 꺼요</li>
@@ -309,6 +329,7 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <section class="slide">
 <h3>갑판장은 예약을 넘긴 묶음부터 쫓아내요</h3>
 <svg class="dg" viewBox="0 0 400 260" role="img" aria-label="배의 메모리가 모자랄 때 requests가 같은 세 묶음을 비교한다. 검색 묶음과 주문 묶음은 사용량이 requests 선을 넘어 후보이고 그중 중요도가 낮은 검색 묶음이 첫 번째, 중요도가 높은 주문 묶음이 두 번째다. 선 아래인 결제 묶음은 뒤로 밀린다. 크기와 중요도는 설명용 예시다.">
+<g class="product-art">
 <rect class="line" x="6" y="6" width="388" height="248" rx="12"/>
 <text class="label center" x="200" y="26">배의 메모리가 모자랄 때</text>
 <rect class="bad blink" x="44" y="92" width="52" height="92" rx="4"/>
@@ -319,6 +340,7 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <text class="alert" x="70" y="72">① 먼저</text><text class="alert" x="168" y="52">② 다음</text><text class="chip" x="266" y="100">나중</text>
 <text class="chip" x="70" y="204">검색 묶음</text><text class="chip" x="168" y="204">주문 묶음</text><text class="chip" x="266" y="204">결제 묶음</text>
 <text class="small" x="70" y="230">중요도 낮음</text><text class="small" x="168" y="230">중요도 높음</text>
+</g>
 </svg>
 <ol class="steps">
 <li>requests를 넘기면 limits 안이어도 후보예요</li>
@@ -334,6 +356,7 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <section class="slide">
 <h3>limits만 적으면 requests도 같은 값이 돼요</h3>
 <svg class="dg" viewBox="0 0 400 230" role="img" aria-label="왼쪽 카드는 limits 512Mi만 적어 requests도 512Mi로 복사된다. 오른쪽 카드는 requests와 limits를 모두 적지 않아 예약도 상한도 없고 배의 메모리가 모자라면 쫓겨날 후보가 되기 쉽다. 따로 정한 기본값이 없는 경우이며 값은 설명용 예시다.">
+<g class="product-art">
 <defs><marker id="rl9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="6" y="6" width="190" height="218" rx="12"/>
 <text class="label center" x="101" y="28">limits만 적음</text>
@@ -347,6 +370,8 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <rect class="line dash" x="224" y="52" width="150" height="34" rx="8"/><text class="chip" x="299" y="69">limits 없음</text>
 <rect class="line dash" x="224" y="146" width="150" height="34" rx="8"/><text class="chip" x="299" y="163">requests 없음</text>
 <text class="alert" x="299" y="204">쫓겨날 후보가 되기 쉬움</text>
+<path class="rule" d="M200,10 L200,220"/>
+</g>
 </svg>
 <ol class="steps">
 <li>따로 정해 둔 기본값이 없을 때예요 (값은 예시)</li>
@@ -358,6 +383,7 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <section class="slide">
 <h3>requests는 너무 커도 너무 작아도 손해예요</h3>
 <svg class="dg" viewBox="0 0 400 300" role="img" aria-label="메모리 크기가 같은 배에서 두 경우를 비교한다. 위 카드는 requests를 크게 적어 두 묶음의 예약만으로 배가 꽉 차지만 실제 사용은 적다. 아래 카드는 requests를 작게 적어 네 묶음이 예약상 여유 있게 올라가지만 실제 사용은 배의 크기를 넘으려 한다. 크기는 설명용 예시다.">
+<g class="product-art">
 <rect class="line" x="6" y="6" width="388" height="140" rx="12"/>
 <text class="label center" x="200" y="26">requests를 크게 적으면</text>
 <text class="chip" x="48" y="62">예약</text>
@@ -382,6 +408,8 @@ summary: "requests는 배에 미리 잡아 두는 예약량이고 limits는 실�
 <rect class="bad blink" x="300" y="236" width="70" height="24" rx="4"/><text class="chip" x="352" y="248">D</text>
 <path class="line dash" d="M330,190 L330,266"/>
 <text class="alert" x="150" y="278">메모리가 모자라요</text><text class="small" x="330" y="278">배 크기</text>
+<path class="rule" d="M10,150 L390,150"/>
+</g>
 </svg>
 <ol class="steps">
 <li>크게 적으면 안 쓰는 몫까지 예약돼요</li>

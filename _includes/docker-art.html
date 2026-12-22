@@ -1,0 +1,45 @@
+<!-- 밀키트 주방 소품. 글자와 상태 표시는 투명 원본 위에 따로 놓는다. -->
+<image id="sheet-kitchen" href="{{ '/assets/images/clay-kitchen.png' | relative_url }}" width="1254" height="1254"/>
+<symbol id="clay-fridge" viewBox="{{ site.data.clay_containers.fridge | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-kitchen"/></symbol>
+<symbol id="clay-pot" viewBox="{{ site.data.clay_containers.pot | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-kitchen"/></symbol>
+<symbol id="clay-soup" viewBox="{{ site.data.clay_containers.soup | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-kitchen"/></symbol>
+<symbol id="clay-house" viewBox="{{ site.data.clay_containers.house | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-kitchen"/></symbol>
+<symbol id="clay-factory" viewBox="{{ site.data.clay_containers.factory | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-kitchen"/></symbol>
+<symbol id="clay-sauce" viewBox="{{ site.data.clay_containers.sauce | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-kitchen"/></symbol>
+<symbol id="clay-carrot" viewBox="{{ site.data.clay_containers.carrot | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-kitchen"/></symbol>
+<symbol id="clay-kit" viewBox="{{ site.data.clay_containers.kit | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-kitchen"/></symbol>
+<symbol id="clay-chili" viewBox="{{ site.data.clay_containers.chili | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-kitchen"/></symbol>
+<image id="sheet-tools" href="{{ '/assets/images/clay-tools.png' | relative_url }}" width="1254" height="1254"/>
+<symbol id="clay-file" viewBox="{{ site.data.clay_containers.file | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-tools"/></symbol>
+<symbol id="clay-globe" viewBox="{{ site.data.clay_containers.globe | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-tools"/></symbol>
+<symbol id="clay-chef" viewBox="{{ site.data.clay_containers.chef | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-tools"/></symbol>
+<symbol id="clay-hourglass" viewBox="{{ site.data.clay_containers.hourglass | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-tools"/></symbol>
+<symbol id="clay-open" viewBox="{{ site.data.clay_containers.open | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-tools"/></symbol>
+<symbol id="clay-tag" viewBox="{{ site.data.clay_containers.tag | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-tools"/></symbol>
+<symbol id="clay-closed" viewBox="{{ site.data.clay_containers.closed | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-tools"/></symbol>
+<symbol id="clay-flame" viewBox="{{ site.data.clay_containers.flame | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-tools"/></symbol>
+{% if page.episode == 4 %}
+<image id="sheet-equipment" href="{{ '/assets/images/clay-equipment.png' | relative_url }}" width="1254" height="1254"/>
+<symbol id="clay-database" viewBox="{{ site.data.clay_logistics.database | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-equipment"/></symbol>
+{% endif %}
+{% if page.episode == 4 %}
+<image id="sheet-harbor" href="{{ '/assets/images/clay-harbor.png' | relative_url }}" width="1254" height="1254"/>
+<symbol id="clay-clipboard" viewBox="{{ site.data.clay_containers.clipboard | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-harbor"/></symbol>
+{% endif %}
+{% if page.episode == 3 %}
+<image id="sheet-library" href="{{ '/assets/images/clay-library.png' | relative_url }}" width="1254" height="1254"/>
+<symbol id="clay-person" viewBox="{{ site.data.clay_library.person | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-library"/></symbol>
+<symbol id="clay-app" viewBox="{{ site.data.clay_library.app | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-library"/></symbol>
+{% endif %}
+{% if page.episode == 3 %}
+<image id="sheet-records" href="{{ '/assets/images/clay-records.png' | relative_url }}" width="1254" height="1254"/>
+<symbol id="clay-padlock" viewBox="{{ site.data.clay_library.padlock | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-records"/></symbol>
+{% endif %}
+{% if page.episode == 1 or page.episode == 2 or page.episode == 5 %}
+<image id="sheet-parcels" href="{{ '/assets/images/clay-parcels.png' | relative_url }}" width="1254" height="1254"/>
+<symbol id="clay-cart" viewBox="{{ site.data.clay_logistics.cart | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-parcels"/></symbol>
+<symbol id="clay-warehouse" viewBox="{{ site.data.clay_logistics.warehouse | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-parcels"/></symbol>
+<symbol id="clay-store" viewBox="{{ site.data.clay_logistics.store | slice: 1, 4 | join: ' ' }}" overflow="hidden"><use href="#sheet-parcels"/></symbol>
+{% endif %}
+<symbol id="clay-warn" viewBox="0 0 24 24"><circle class="rd-red" cx="12" cy="12" r="12"/><path class="rd-page" d="M10 4H14L13.5 14H10.5ZM10.5 16H13.5V20H10.5Z"/></symbol>
+<symbol id="clay-stop" viewBox="0 0 24 24"><circle class="rd-red" cx="12" cy="12" r="12"/><path class="rd-page" d="M5 8L8 5L12 9L16 5L19 8L15 12L19 16L16 19L12 15L8 19L5 16L9 12Z"/></symbol>

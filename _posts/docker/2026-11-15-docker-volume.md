@@ -1,5 +1,7 @@
 ---
 layout: post
+design: night
+product_ui: true
 title: "상자를 뜯고 요리하면 남은 음식은 어디에 둘까? 밀키트로 이해하는 Docker 볼륨"
 description: "컨테이너를 지우면 안의 데이터도 사라지는 문제를 밀키트 주방 비유로 설명하고 Docker의 쓰기 레이어·볼륨·바인드 마운트·tmpfs 마운트가 어떻게 다르고 언제 무엇을 쓰는지 실제 동작으로 이어서 설명합니다."
 date: 2026-11-15 21:10:00 +0900
@@ -13,14 +15,8 @@ youtube: 8XFdJ9sP7Es
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
+{% include docker-art.html %}
 <!-- i-pot=cooking-pot, i-fridge=refrigerator, i-trash=trash-2, i-memory=memory-stick, i-box=package. 아이콘 원본: https://cdn.jsdelivr.net/npm/lucide-static@1.25.0/icons/ (ISC). 라이선스: assets/icons/LICENSE-lucide.txt. i-bowl만 Lucide에 맞는 것이 없어 1편과 같이 직접 그렸어요. -->
-<symbol id="i-pot" viewBox="0 0 24 24"><path d="M2 12h20M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M4 8l16-4M8.86 6.78l-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></symbol>
-<symbol id="i-box" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zM12 22V12M3.29 7 12 12 20.71 7M7.5 4.27l9 5.15"/></symbol>
-<symbol id="i-fridge" viewBox="0 0 24 24"><path d="M5 6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6ZM5 10h14M15 7v6"/></symbol>
-<symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0zM7 12c1-4 3-6 5-8 2 2 4 4 5 8"/></symbol>
-<symbol id="i-trash" viewBox="0 0 24 24"><path d="M10 11v6M14 11v6M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
-<symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></symbol>
-<symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
 <symbol id="i-memory" viewBox="0 0 24 24"><path d="M12 12v-2M12 18v-2M16 12v-2M16 18v-2M2 11h1.5M20 18v-2M20.5 11H22M4 18v-2M8 12v-2M8 18v-2"/><rect x="2" y="6" width="20" height="10" rx="2"/></symbol>
 </defs>
 </svg>
@@ -31,23 +27,25 @@ youtube: 8XFdJ9sP7Es
 <section class="slide">
 <h3>조리대를 치우면 남은 음식도 사라져요</h3>
 <svg class="dg" viewBox="0 0 400 290" role="img" aria-label="요리를 마친 조리대를 통째로 치우고 새 조리대를 차리면 조리대 위에 두었던 남은 음식이 함께 버려져 새 조리대에는 남은 음식이 없다는 그림">
+<g class="product-art">
 <defs><marker id="v1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <path class="line" d="M108,78 L164,78" marker-end="url(#v1)"/>
 <path class="line" d="M236,78 L292,78" marker-end="url(#v1)"/>
-<circle class="box" cx="65" cy="78" r="42"/><use class="ic" href="#i-pot" x="39" y="52" width="52" height="52"/>
-<circle class="box" cx="200" cy="78" r="32"/><use class="ic" href="#i-trash" x="178" y="56" width="44" height="44"/>
-<circle class="box" cx="335" cy="78" r="42"/><use class="ic" href="#i-pot" x="309" y="52" width="52" height="52"/>
+<use href="#clay-pot" x="23" y="36" width="84" height="84"/>
+<use href="#clay-cart" x="168" y="46" width="64" height="64"/>
+<use href="#clay-pot" x="293" y="36" width="84" height="84"/>
 <text class="big" x="65" y="144">조리대</text><text class="small" x="65" y="163">삭제 전</text>
 <text class="big" x="200" y="144">삭제</text><text class="small" x="200" y="163">컨테이너 삭제</text>
 <text class="big" x="335" y="144">새 조리대</text><text class="alert" x="335" y="163">빈 조리대</text>
 <rect class="line" x="10" y="184" width="380" height="96" rx="12"/>
 <text class="label center" x="200" y="204">조리대 위에 둔 남은 음식</text>
-<circle class="kafka" cx="150" cy="234" r="19"/><use class="ic" href="#i-bowl" x="136" y="220" width="28" height="28"/>
+<use href="#clay-soup" x="131" y="215" width="38" height="38"/>
 <path class="line" d="M174,234 L222,234" marker-end="url(#v1)"/>
 <circle class="line dash" cx="250" cy="234" r="19"/><path class="line" d="M237,247 L263,221"/>
 <text class="chip" x="150" y="268">치우기 전</text><text class="chip" x="250" y="268">치운 뒤</text>
 <circle class="packet" r="5"><animateMotion dur="1.2s" begin="0s" repeatCount="indefinite" path="M108,78 L164,78"/></circle>
 <circle class="packet" r="5"><animateMotion dur="1.2s" begin="0.6s" repeatCount="indefinite" path="M236,78 L292,78"/></circle>
+</g>
 </svg>
 <ol class="steps">
 <li>남은 음식(주문 기록)을 조리대(컨테이너)에만 뒀어요</li>
@@ -59,14 +57,17 @@ youtube: 8XFdJ9sP7Es
 <section class="slide">
 <h3>조리대를 멈추면 주문 기록은 남아요</h3>
 <svg class="dg" viewBox="0 0 400 204" role="img" aria-label="이미지 v1으로 만든 같은 컨테이너를 멈췄다 다시 시작하면 기록 공간의 주문 100건이 남고 지운 뒤 같은 v1으로 다시 만들면 0건이에요. 주문 수는 예시예요.">
+<g class="product-art">
 <rect class="line" x="7" y="8" width="191" height="188" rx="12"/>
 <text class="label center" x="102.5" y="35">멈춤 뒤 재시작</text>
-<circle class="new" cx="102.5" cy="88" r="32"/><use class="ic" href="#i-pot" x="80.5" y="66" width="44" height="44"/>
+<use href="#clay-pot" x="70.5" y="56" width="64" height="64"/>
 <text class="chip" x="102.5" y="149">같은 기록 공간</text><text class="small" x="102.5" y="176">주문 100건 (예시)</text>
 <rect class="line" x="202" y="8" width="191" height="188" rx="12"/>
 <text class="label center" x="297.5" y="35">삭제 뒤 새로 생성</text>
-<circle class="bad" cx="297.5" cy="88" r="32"/><use class="ic" href="#i-pot" x="275.5" y="66" width="44" height="44"/>
+<use href="#clay-pot" x="265.5" y="56" width="64" height="64"/><use href="#clay-warn" x="304.5" y="56" width="25" height="25"/>
 <text class="chip" x="297.5" y="149">새 기록 공간</text><text class="small" x="297.5" y="176">주문 0건 (예시)</text>
+<path class="rule" d="M200,12 L200,192"/>
+</g>
 </svg>
 <ol class="steps">
 <li>상자(이미지)는 읽기 전용이라 조리대에 기록해요</li>
@@ -91,18 +92,20 @@ youtube: 8XFdJ9sP7Es
 <section class="slide">
 <h3>남길 음식은 이름 붙인 냉장고 칸에 둬요</h3>
 <svg class="dg" viewBox="0 0 400 180" role="img" aria-label="조리대 1에서 남은 음식을 카레라는 이름표를 붙인 냉장고 칸에 넣고 조리대 1을 치운 뒤 새 조리대가 같은 칸을 열어 음식을 꺼내 쓰는 그림">
+<g class="product-art">
 <defs><marker id="v3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <path class="line" d="M108,80 L156,80" marker-end="url(#v3)"/>
 <path class="line" d="M244,80 L292,80" marker-end="url(#v3)"/>
-<circle class="box" cx="65" cy="80" r="42"/><use class="ic" href="#i-pot" x="39" y="54" width="52" height="52"/>
-<circle class="new" cx="200" cy="80" r="42"/><use class="ic" href="#i-fridge" x="174" y="54" width="52" height="52"/>
-<circle class="box" cx="246" cy="36" r="17"/><use class="ic" href="#i-tag" x="235" y="25" width="22" height="22"/>
-<circle class="box" cx="335" cy="80" r="42"/><use class="ic" href="#i-pot" x="309" y="54" width="52" height="52"/>
+<use href="#clay-pot" x="23" y="38" width="84" height="84"/>
+<use href="#clay-fridge" x="158" y="38" width="84" height="84"/>
+<use href="#clay-tag" x="229" y="19" width="34" height="34"/>
+<use href="#clay-pot" x="293" y="38" width="84" height="84"/>
 <text class="big" x="65" y="146">조리대 1</text><text class="small" x="65" y="165">이전 앱</text>
 <text class="big" x="200" y="146">냉장고 칸</text><text class="small" x="200" y="165">이름표: 카레</text>
 <text class="big" x="335" y="146">새 조리대</text><text class="small" x="335" y="165">새 앱</text>
 <circle class="packet" r="5"><animateMotion dur="1.2s" begin="0s" repeatCount="indefinite" path="M108,80 L156,80"/></circle>
 <circle class="packet" r="5"><animateMotion dur="1.2s" begin="0.7s" repeatCount="indefinite" path="M244,80 L292,80"/></circle>
+</g>
 </svg>
 <ol class="steps">
 <li>주방이 맡은 냉장고 칸(볼륨)에 카레를 넣어요</li>
@@ -114,16 +117,18 @@ youtube: 8XFdJ9sP7Es
 <section class="slide">
 <h3>앱이 쓰는 폴더에 볼륨을 연결해요</h3>
 <svg class="dg" viewBox="0 0 400 256" role="img" aria-label="호스트 안에서 지운 컨테이너 v1과 새로 실행한 컨테이너 v2가 각 컨테이너의 /data 폴더에 같은 볼륨 db-data를 연결하고 볼륨은 Docker가 관리해서 컨테이너를 지워도 남는다는 그림">
+<g class="product-art">
 <defs><marker id="v4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="line" x="10" y="10" width="380" height="236" rx="12"/>
 <text class="label center" x="200" y="30">Docker를 실행하는 컴퓨터(호스트)</text>
-<circle class="box" cx="88" cy="73" r="29"/><use class="ic" href="#i-pot" x="68" y="53" width="40" height="40"/>
-<circle class="box" cx="312" cy="73" r="29"/><use class="ic" href="#i-pot" x="292" y="53" width="40" height="40"/>
+<use href="#clay-pot" x="59" y="44" width="58" height="58"/>
+<use href="#clay-pot" x="283" y="44" width="58" height="58"/>
 <text class="small" x="88" y="119">① 이전 조리대 삭제</text><text class="small" x="312" y="119">② 새 조리대 실행</text>
 <text class="chip" x="88" y="139">/data</text><text class="chip" x="312" y="139">/data</text>
 <path class="line dash" d="M88,151 L162,177"/><path class="line" d="M312,151 L235,177" marker-end="url(#v4)"/>
-<circle class="new" cx="200" cy="184" r="29"/><use class="ic" href="#i-fridge" x="180" y="164" width="40" height="40"/>
+<use href="#clay-fridge" x="171" y="155" width="58" height="58"/>
 <text class="chip" x="200" y="229">db-data</text>
+</g>
 </svg>
 <ol class="steps">
 <li><code>-v db-data:/data</code>에서 콜론 앞은 볼륨 이름이에요</li>
@@ -151,17 +156,19 @@ youtube: 8XFdJ9sP7Es
 <section class="slide">
 <h3>내가 고칠 레시피는 집 서랍에 둬요</h3>
 <svg class="dg" viewBox="0 0 400 180" role="img" aria-label="내 PC 폴더(집 서랍)와 조리대가 양쪽으로 이어져 내 PC에서 고친 파일이 조리대에서 바로 보이고 앱이 지운 파일은 내 PC에서도 삭제된다는 그림">
+<g class="product-art">
 <defs><marker id="v5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <path class="line" d="M108,64 L292,64" marker-end="url(#v5)"/>
 <path class="line" d="M292,96 L108,96" marker-end="url(#v5)"/>
-<circle class="box" cx="65" cy="80" r="42"/><use class="ic" href="#i-house" x="39" y="54" width="52" height="52"/>
-<circle class="box" cx="335" cy="80" r="42"/><use class="ic" href="#i-pot" x="309" y="54" width="52" height="52"/>
+<use href="#clay-house" x="23" y="38" width="84" height="84"/>
+<use href="#clay-pot" x="293" y="38" width="84" height="84"/>
 <text class="small" x="200" y="48">PC에서 고치면 바로 반영</text>
 <text class="alert" x="200" y="113">앱이 지우면 PC에서도 삭제</text>
 <text class="big" x="65" y="146">집 서랍</text><text class="small" x="65" y="165">내 PC 폴더(호스트)</text>
 <text class="big" x="335" y="146">조리대</text><text class="small" x="335" y="165">앱 폴더</text>
 <circle class="packet" r="5"><animateMotion dur="1.6s" begin="0s" repeatCount="indefinite" path="M108,64 L292,64"/></circle>
 <circle class="packet" r="5"><animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite" path="M292,96 L108,96"/></circle>
+</g>
 </svg>
 <ol class="steps">
 <li>내 PC 폴더를 조리대에 연결해요 (바인드 마운트)</li>
@@ -173,14 +180,17 @@ youtube: 8XFdJ9sP7Es
 <section class="slide">
 <h3>내 폴더를 연결하면 고친 파일이 바로 보여요</h3>
 <svg class="dg" viewBox="0 0 400 204" role="img" aria-label="호스트의 my-app/src와 조리대의 /app/src가 같은 레시피 파일을 보여 줘서 편집 후 이미지 재빌드 없이 파일 내용이 바뀌어요.">
+<g class="product-art">
 <rect class="line" x="7" y="8" width="191" height="188" rx="12"/>
 <text class="label center" x="102.5" y="35">내 편집기</text>
-<circle class="box" cx="102.5" cy="88" r="32"/><use class="ic" href="#i-house" x="80.5" y="66" width="44" height="44"/>
+<use href="#clay-house" x="70.5" y="56" width="64" height="64"/>
 <text class="chip" x="102.5" y="149">my-app/src</text><text class="small" x="102.5" y="176">고친 레시피</text>
 <rect class="line" x="202" y="8" width="191" height="188" rx="12"/>
 <text class="label center" x="297.5" y="35">조리대 안</text>
-<circle class="new" cx="297.5" cy="88" r="32"/><use class="ic" href="#i-pot" x="275.5" y="66" width="44" height="44"/>
+<use href="#clay-pot" x="265.5" y="56" width="64" height="64"/>
 <text class="chip" x="297.5" y="149">/app/src</text><text class="small" x="297.5" y="176">같은 레시피</text>
+<path class="rule" d="M200,12 L200,192"/>
+</g>
 </svg>
 <ol class="steps">
 <li><code>-v</code> 왼쪽에 내 폴더 경로를 쓰면 그 폴더가 열려요</li>
@@ -193,6 +203,7 @@ youtube: 8XFdJ9sP7Es
 <section class="slide">
 <h3>빈 볼륨은 파일을 받고 빈 PC 폴더는 가려요</h3>
 <svg class="dg" viewBox="0 0 400 246" role="img" aria-label="이미지의 /app 폴더에 파일이 있을 때의 두 명령 비교예요. docker run -v my-vol:/app은 콜론 왼쪽이 이름이라 볼륨을 연결해요. my-vol이 빈 볼륨이면 이미지의 파일이 복사돼 /app에 보여요. docker run -v ./empty:/app은 콜론 왼쪽이 경로라 내 PC 폴더를 연결해요. empty가 빈 폴더면 /app이 비어 보여요.">
+<g class="product-art">
 <rect class="line" x="7" y="8" width="386" height="110" rx="12"/>
 <text class="label center" x="200" y="34">빈 볼륨: 왼쪽이 이름</text>
 <text class="mono center" x="200" y="67" text-anchor="middle">-v my-vol:/app</text>
@@ -201,6 +212,8 @@ youtube: 8XFdJ9sP7Es
 <text class="label center" x="200" y="154">빈 PC 폴더: 왼쪽이 경로</text>
 <text class="mono center" x="200" y="187" text-anchor="middle">-v ./empty:/app</text>
 <text class="chip" x="200" y="220">복사 없이 /app이 비어 보여요</text>
+<path class="rule" d="M11,123 L389,123"/>
+</g>
 </svg>
 <ol class="steps">
 <li><code>my-vol</code>처럼 이름만 쓰면 Docker 볼륨이에요</li>
@@ -217,18 +230,22 @@ youtube: 8XFdJ9sP7Es
 <section class="slide">
 <h3>언제까지 남길지 보고 저장할 곳을 골라요</h3>
 <svg class="dg" viewBox="0 0 400 205" role="img" aria-label="볼륨과 바인드 마운트는 컨테이너를 지워도 파일이 남고 tmpfs는 멈추면 비워져요.">
+<g class="product-art">
 <rect class="line" x="7" y="8" width="126" height="188" rx="12"/>
 <text class="label center" x="70" y="34">볼륨</text>
-<circle class="new" cx="70" cy="91" r="34"/><use class="ic" href="#i-fridge" x="47" y="68" width="46" height="46"/>
+<use href="#clay-fridge" x="36" y="57" width="68" height="68"/>
 <text class="chip" x="70" y="149">주문 기록</text><text class="small" x="70" y="175">조리대 삭제 후 남음</text>
 <rect class="line" x="137" y="8" width="126" height="188" rx="12"/>
 <text class="label center" x="200" y="34">집 서랍</text>
-<circle class="box" cx="200" cy="91" r="34"/><use class="ic" href="#i-house" x="177" y="68" width="46" height="46"/>
+<use href="#clay-house" x="166" y="57" width="68" height="68"/>
 <text class="chip" x="200" y="149">개발 코드</text><text class="small" x="200" y="175">조리대 삭제 후 남음</text>
 <rect class="line" x="267" y="8" width="126" height="188" rx="12"/>
 <text class="label center" x="330" y="34">임시 공간</text>
 <circle class="bad" cx="330" cy="91" r="34"/><use class="ic" href="#i-memory" x="307" y="68" width="46" height="46"/>
 <text class="chip" x="330" y="149">임시 계산 파일</text><text class="small" x="330" y="175">멈추면 비움</text>
+<path class="rule" d="M135,12 L135,192"/>
+<path class="rule" d="M265,12 L265,192"/>
+</g>
 </svg>
 <ol class="steps">
 <li>다음 조리대에서도 쓸 주문 장부는 볼륨에 둬요</li>
@@ -241,6 +258,7 @@ youtube: 8XFdJ9sP7Es
 <section class="slide">
 <h3>--rm으로 지워도 이름 있는 볼륨은 남아요</h3>
 <svg class="dg" viewBox="0 0 400 246" role="img" aria-label="--rm을 붙여 실행한 컨테이너는 종료되면 자동으로 삭제돼요. docker run --rm -v db-data:/data는 이름 있는 볼륨이라 컨테이너가 삭제돼도 볼륨이 남아요. docker run --rm -v /data는 이름이 없는 익명 볼륨이라 컨테이너와 함께 볼륨도 삭제돼요.">
+<g class="product-art">
 <rect class="line" x="7" y="8" width="386" height="110" rx="12"/>
 <text class="label center" x="200" y="34">이름 있는 볼륨</text>
 <text class="mono" x="200" y="67">--rm -v db-data:/data</text>
@@ -249,6 +267,8 @@ youtube: 8XFdJ9sP7Es
 <text class="label center" x="200" y="154">이름 없는 볼륨(익명 볼륨)</text>
 <text class="mono" x="200" y="187">--rm -v /data</text>
 <text class="chip" x="200" y="220">컨테이너와 볼륨 모두 삭제</text>
+<path class="rule" d="M11,123 L389,123"/>
+</g>
 </svg>
 <ol class="steps">
 <li><code>--rm</code>을 붙이면 끝난 컨테이너를 자동으로 지워요</li>
@@ -260,14 +280,17 @@ youtube: 8XFdJ9sP7Es
 <section class="slide">
 <h3>정리 옵션에 따라 지워지는 칸이 달라요</h3>
 <svg class="dg" viewBox="0 0 400 204" role="img" aria-label="어떤 컨테이너에도 연결되지 않은 볼륨 가운데 기본 정리는 익명 볼륨만 지우고 --all을 붙이면 이름 있는 볼륨까지 지워요.">
+<g class="product-art">
 <rect class="line" x="7" y="8" width="191" height="188" rx="12"/>
 <text class="label center" x="102.5" y="35">기본 정리</text>
-<circle class="box" cx="102.5" cy="88" r="32"/><use class="ic" href="#i-trash" x="80.5" y="66" width="44" height="44"/>
+<use href="#clay-cart" x="70.5" y="56" width="64" height="64"/>
 <text class="chip" x="102.5" y="149">미사용 익명 볼륨</text><text class="small" x="102.5" y="176">Docker 엔진 23.0</text>
 <rect class="line" x="202" y="8" width="191" height="188" rx="12"/>
 <text class="label center" x="297.5" y="35">--all (-a)</text>
-<circle class="bad" cx="297.5" cy="88" r="32"/><use class="ic" href="#i-trash" x="275.5" y="66" width="44" height="44"/>
+<use href="#clay-cart" x="265.5" y="56" width="64" height="64"/>
 <text class="chip" x="297.5" y="149">미사용 이름 있는 칸도</text><text class="small" x="297.5" y="176">명령 도구 23.0.5부터</text>
+<path class="rule" d="M200,12 L200,192"/>
+</g>
 </svg>
 <ol class="steps">
 <li>멈춘 조리대라도 연결된 칸은 정리에서 빠져요</li>
@@ -280,11 +303,13 @@ youtube: 8XFdJ9sP7Es
 <section class="slide">
 <h3>볼륨을 지우기 전에 장부를 따로 복사해요</h3>
 <svg class="dg" viewBox="0 0 400 182" role="img" aria-label="주방 냉장고의 장부를 다른 저장소에 복사하면 원래 칸이 지워져도 사본은 남아요.">
+<g class="product-art">
 <defs><marker id="v11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<circle class="box" cx="86" cy="81" r="40"/><use class="ic" href="#i-fridge" x="60" y="55" width="52" height="52"/>
+<use href="#clay-fridge" x="46" y="41" width="80" height="80"/>
 <path class="line" d="M133,81 L262,81" marker-end="url(#v11)"/><text class="chip" x="198" y="65">장부 복사</text>
-<circle class="new" cx="316" cy="81" r="40"/><use class="ic" href="#i-house" x="290" y="55" width="52" height="52"/>
+<use href="#clay-house" x="276" y="41" width="80" height="80"/>
 <text class="big" x="86" y="153">원래 칸</text><text class="big" x="316" y="153">다른 저장소</text>
+</g>
 </svg>
 <ol class="steps">
 <li>볼륨 자체를 지우면 그 안의 주문 장부도 사라져요</li>

@@ -7,6 +7,13 @@
 회전축은 바퀴 중앙이다. 두 차체와 브레이크등은 같은 좌표로 겹친다.
 기본 크기에서 경사로는 (0, 0)부터 시작한다. 오르막은 (440.2, −204.48)에서 끝난다. 고개는 (527, −244.8)에서 내리막으로 바뀌고 (775, −129.6)에서 끝난다.
 
+## 밀키트 주방과 항구
+
+- [주방](../../../assets/images/clay-kitchen.png) · 냄비 `pot`, 밀키트 `kit`, 냉장고 `fridge`, 집 `house`, 소스 `sauce`, 고춧가루 `chili`, 고명 `carrot`, 육수 `soup`, 공장 `factory`
+- [항구](../../../assets/images/clay-harbor.png) · 배 `ship`, 주황 상자 `container`, 관제탑 `tower`, 창구 벨 `bell`, 항구 직원 `worker`, 보관함 `locker`, 정문 `gate`, 계획표 `clipboard`, 열쇠 `key`
+- [공용 도구](../../../assets/images/clay-tools.png) · 청록 상자 `replacement`, 닫힌 문 `closed`, 열린 문 `open`, 이름표 `tag`, 지구본 `globe`, 모래시계 `hourglass`, 불 `flame`, 주방장 `chef`, 문서 `file`
+- ImageGen 투명 원본 3장(각 1254×1254). [Docker](../../../_includes/docker-art.html)와 [쿠버네티스](../../../_includes/kubernetes-art.html)는 [좌표](../../../_data/clay_containers.json)를 공유한다. 쇼츠는 아래 택배 시트와 같은 방법으로 좌표를 합친 뒤 `<ClayLibrary kind="ship" width={144}/>`처럼 쓴다. 배와 상자, 상태 기호와 글자는 따로 배치한다. 주황 상자는 폭 100에 높이 66으로 맞춘다.
+
 ## 택배 물류센터
 
 - [택배 시트](../../../assets/images/clay-parcels.png) · 상자 `parcel`, 담당자 `courier`, 빈 상자 `empty`, 센터 `hub`, 건물 `warehouse`, 관리실 `office`, 가게 `store`, 폐기 수레 `cart`, 서류함 `cabinet`
