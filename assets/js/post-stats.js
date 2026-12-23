@@ -3,6 +3,8 @@
   const body = table.tBodies[0];
   const rows = Array.from(body.rows);
   const status = document.querySelector('#post-stats-status');
+  const more = document.querySelector('#post-stats-more');
+  const pageSize = 10;
   const today = new Date();
   const date = daysAgo => {
     const day = new Date(today);
@@ -11,7 +13,6 @@
   };
   const starts = [null, date(6), date(13)];
   const number = new Intl.NumberFormat('ko-KR');
-  status.textContent = '방문수를 불러오는 중이에요.';
 
   async function readCount(endpoint, start) {
     const url = new URL(endpoint);
@@ -40,12 +41,27 @@
   }
 
   const results = [];
-  for (let index = 0; index < rows.length; index += 3) {
-    results.push(...await Promise.all(rows.slice(index, index + 3).map(load)));
+  body.replaceChildren();
+
+  async function loadMore() {
+    more.disabled = true;
+    status.textContent = '방문수를 불러오는 중이에요.';
+    const start = results.length;
+    const end = Math.min(start + pageSize, rows.length);
+    body.append(...rows.slice(start, end));
+    for (let index = start; index < end; index += 3) {
+      results.push(...await Promise.all(rows.slice(index, Math.min(index + 3, end)).map(load)));
+    }
+    results.sort((a, b) => (b.recent ?? -1) - (a.recent ?? -1) || (b.total ?? -1) - (a.total ?? -1));
+    body.append(...results.map(result => result.row));
+    const failed = results.filter(result => !result.complete).length;
+    const progress = results.length + ' / ' + rows.length + '개 글을 최근 7일 방문수 순으로 표시해요.';
+    status.textContent = failed ? progress + ' 일부 통계가 없는 글 ' + failed + '개는 —로 표시해요.' : progress;
+    table.tHead.rows[0].cells[2].setAttribute('aria-sort', 'descending');
+    more.hidden = end === rows.length;
+    more.disabled = false;
   }
-  results.sort((a, b) => (b.recent ?? -1) - (a.recent ?? -1) || (b.total ?? -1) - (a.total ?? -1));
-  body.append(...results.map(result => result.row));
-  const failed = results.filter(result => !result.complete).length;
-  status.textContent = failed ? failed + '개 글의 일부 통계를 불러오지 못했어요. —로 표시합니다.' : '';
-  table.tHead.rows[0].cells[2].setAttribute('aria-sort', 'descending');
+
+  more.addEventListener('click', loadMore);
+  await loadMore();
 })();

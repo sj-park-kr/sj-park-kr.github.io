@@ -69,7 +69,7 @@
 - [검사기](check.mjs)는 대표 색상쌍 대비 4.5 이상, 직접 색상·그라데이션·그림자·근접 중복 사각형을 검사한다. 전체 화면의 미감과 사진 자연스러움, 실제 색 조합은 독립 검수에서 판단한다.
 - 새 작업 환경에서는 `node _design/check.mjs --install`로 로컬 훅을 한 번 설치한다. 기존 훅이 있으면 덮어쓰지 말고 명령을 합친다. 로컬 scripts/check-posts.mjs, scripts/check-diagrams.mjs, Jekyll, Chrome이 필요하다.
 - 글은 `node _design/check.mjs --check <글>` 후 빌드·시각 검수한다. 통과 보고를 받은 뒤에만 `node _design/check.mjs --review <글> "검수자와 실제 확인한 화면"`으로 기록하고 `node _design/check.mjs --verify <글>`을 실행한다. 검수 기록은 로컬 Git에만 저장한다. 신규 글과 적용 글의 커밋에서는 훅이 기록과 파일 일치 여부·글 양식·빌드·도식 검사를 확인한다. 업로드 링크만 추가할 때도 공개 후 검수한다.
-- `assets/css/product.css`나 `_includes/product-*`가 바뀌면 [검사기](check.mjs)의 `--staged`가 지정하는 기존 글도 다시 렌더한다. 본문을 고치지 않았어도 독립 검수 후 글별로 `--review` 기록을 갱신하고 `--verify`로 확인한다.
+- `assets/css/product.css`나 `_includes/product-*`의 추가·수정·삭제·이름 변경을 스테이징하면 [검사기](check.mjs)의 `--staged`는 Git 인덱스의 `product_ui: true` 글을 모두 확인한다. 본문을 고치지 않았어도 다시 렌더해 독립 검수를 받고 글별로 `--review` 기록을 갱신한다. `--verify`로 확인한다.
 - 쇼츠는 독립 검수를 통과한 최종 MP4를 `_motion/<슬러그>/`에 복사한다. 두 파일의 SHA-256이 일치할 때만 [업로드 순서](../docs/rules/12-youtube-video.md#순서)에 따라 사본에 검수 기록을 남긴다. 새 업로드 시 경로·파일·토큰 원본을 포함한 해시를 검사한다. 예약된 영상의 공개 확인은 유지한다.
 - 실패하면 원인을 고치고 다시 검수한다. 쇼츠는 첫 전체 검수 이후 [쇼츠 재검 범위](../docs/rules/16-shorts-style.md#쇼츠-재검-범위)를 따른다. 명령만으로 통과를 선언하지 않는다. [커밋·푸시](../docs/rules/10-git-workflow.md)와 [업로드](../docs/rules/12-youtube-video.md#순서) 권한은 별도로 확인한다.
 

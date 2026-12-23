@@ -9,12 +9,16 @@ import { pathToFileURL } from 'node:url';
 
 const series = '쿠팡 물류센터';
 const steps = ['question', 'principle', 'script', 'script-review', 'scenes', 'scene-review', 'script-approval'];
+const discovery = '더 먼 선반을 골라도 전체 이동 거리는 줄어요.';
+const scriptText = `첫 질문\n${discovery}\n마지막 답`;
+const reason = `- 시청 이유 | 한 곳에 모으면 빠르다 | 여러 곳에 나누면 덜 걷는다 | 가장 가까운 선반이 항상 유리할까? | ${discovery} | 다음 상품이 어디 있느냐에 따라 고르는 선반이 바뀌어.`;
 const review = `- 첫 대사 | 첫 질문 | 왜 나눌까?
+${reason}
 - 흐름 | 왜 나눌까? | 동선 분리 | 덜 걷는다 | 선반을 비교한다
 - 연결 1-2 | 한 곳에 몰리면? | 동선을 나눈다.
 - 마지막 대사 | 마지막 답 | 도입의 사례로 돌아간다.
 판정: 통과`;
-const scenes = '> 첫 질문\n화면 설명\n> 마지막 답';
+const scenes = `> 첫 질문\n화면 설명\n> ${discovery}\n> 마지막 답`;
 const sceneReview = '- 장면 대조 | 선반에서 두 갈래로 나누는 장면\n판정: 통과';
 const evidence = `- 유튜브 댓글 | https://youtu.be/sample | 한 상품을 여러 곳에 두면 더 헷갈리지 않나요?
 - 블로그 댓글 | 미확인 | 로그인 필요
@@ -60,7 +64,7 @@ function fixture(t) {
     writeFileSync(file, text);
     return file;
   }
-  const defaults = {script:'첫 질문\n마지막 답', 'script-review':review, scenes, 'scene-review':sceneReview};
+  const defaults = {question:`question 인계 원문\n${reason}`, script:scriptText, 'script-review':review, scenes, 'scene-review':sceneReview};
   function handoff(step, text = defaults[step] ?? `${step} 인계 원문`) {
     const author = step.endsWith('-review') ? '검수자' : step === 'script-approval' ? '사용자' : '기획자';
     ok('handoff', step, author, draft(text));
@@ -165,10 +169,30 @@ test('다른 세션에서 재개하면 이전 목차 대신 재검토 사유를 
   for (const file of files) assert.ok(existsSync(join(planning, file)));
 });
 
+test('시청 이유 다섯 항목과 새 발견을 보여 주는 대본 원문이 필요하다', t => {
+  const { todo, start, ok, fail, draft, handoff } = fixture(t);
+  todo(outline);
+  start();
+  ok('resume', '승인');
+  for (const body of ['질문만', reason.replace(discovery, ''), reason.replace('한 곳에 모으면 빠르다', '여러 곳에 나누면 덜 걷는다')]) {
+    assert.match(fail('handoff', 'question', '기획자', draft(body)), /시청 이유/);
+  }
+  for (const step of steps.slice(0, 3)) handoff(step);
+  for (const body of [review.replace(reason, ''), review.replace(discovery, '없는 대사'), review.replace(discovery, '마지막 답')]) {
+    assert.match(fail('handoff', 'script-review', '검수자', draft(body)), /시청 이유/);
+  }
+  handoff('script-review');
+});
+
 test('본편 하이라이트 부분만 요청한 쇼츠도 단편 기획과 검수를 거친다', t => {
-  const { ok, fail, blocked } = fixture(t);
+  const { ok, fail, blocked, handoff } = fixture(t);
   fail('flow', '--single', '1', '하이라이트 쇼츠 시리즈로 만들어줘');
   assert.match(ok('flow', '--single', '1', '하이라이트 부분만 쇼츠로 만들어줘.'), /다음 단계 approve/);
+  ok('resume', '승인');
+  handoff('question', '원곡 구간');
+  handoff('principle');
+  handoff('script');
+  handoff('script-review', review.replace(reason, ''));
   blocked();
 });
 
@@ -237,13 +261,13 @@ test('대사 재인계는 이전 기록을 보존하고 대사 검수부터 다�
   for (const step of steps) handoff(step);
   const original = records().map(path => [path, readFileSync(path, 'utf8')]);
   assert.equal(original.length, 6 + steps.length);
-  assert.equal(ok('read', 'script').trim(), '첫 질문\n마지막 답');
-  handoff('script', '첫 질문\n대사 수정본');
+  assert.equal(ok('read', 'script').trim(), scriptText);
+  handoff('script', scriptText.replace('마지막 답', '대사 수정본'));
   assert.equal(records().length, original.length + 1);
   for (const [path, text] of original) assert.equal(readFileSync(path, 'utf8'), text);
   const index = readFileSync(join(planning, 'index.md'), 'utf8');
   for (const path of records()) assert.ok(index.includes(basename(path)));
-  assert.equal(ok('read', 'script').trim(), '첫 질문\n대사 수정본');
+  assert.equal(ok('read', 'script').trim(), scriptText.replace('마지막 답', '대사 수정본'));
   fail('read', 'script-review');
   fail('read', 'script-approval');
   assert.match(ok('status'), /다음 단계 script-review/);
@@ -284,8 +308,8 @@ test('AI 뉴스 회차, 공개 승인, 당일 출처, 최종본 변경을 새 �
   index(2);
   assert.match(ok('save'), /AI 뉴스 2편/);
   ok('resume','웅');
-  fail('handoff','question','기획자',draft('AI 뉴스 1편'));
-  handoff('question','AI 뉴스 2편');
+  fail('handoff','question','기획자',draft('AI 뉴스 1편\n' + reason));
+  handoff('question','AI 뉴스 2편\n' + reason);
   for (const step of steps.slice(1)) handoff(step);
   const {requireRelease, packageHash, requirePlan} = await import(pathToFileURL(join(cwd,'scripts/shorts-plan.mjs')));
   const files = ['video.mp4', 'youtube.md', 'thumbnail.png', slug + '.srt'];
@@ -304,6 +328,11 @@ test('AI 뉴스 회차, 공개 승인, 당일 출처, 최종본 변경을 새 �
   fail('release', hash, '업로드', facts.replace('https://',''));
   ok('release', hash, '업로드', facts);
   assert.equal(verify(), 2);
+  const approvedThumbnail = readFileSync(join(dir, 'thumbnail.png'));
+  put('thumbnail.png', '수정');
+  assert.equal(requireRelease(dir, ...data(), approvedThumbnail), 2);
+  put('thumbnail.png');
+  assert.throws(() => requireRelease(dir, ...data(), Buffer.from('수정')), /업로드 파일/);
   assert.match(ok('status'), /공개 승인 기록/);
   for (const name of files) {
     put(name, '수정');

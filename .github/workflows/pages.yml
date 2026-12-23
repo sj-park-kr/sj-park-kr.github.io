@@ -19,6 +19,7 @@ jobs:
         with:
           submodules: false
           fetch-depth: 0
+          persist-credentials: false
       - name: Check product design before publishing
         env:
           BEFORE: ${{ github.event.before }}

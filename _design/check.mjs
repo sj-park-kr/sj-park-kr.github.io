@@ -8,8 +8,10 @@ const read = p => readFileSync(p, 'utf8').replaceAll('\r\n', '\n');
 const git = (...args) => execFileSync('git', args, {encoding:'utf8'}).trim();
 const reference = '_posts/tinder/2026-12-18-tinder-nearby.md';
 const sheet = 'assets/css/product.css';
+const componentPaths = ':(glob)_includes/product-*';
 const components = readdirSync('_includes').filter(n => n.startsWith('product-')).map(n => '_includes/'+n);
 const shared = [sheet, ...components];
+const productUi = '^product_ui: true$';
 const css = read(sheet);
 const tokens = Object.fromEntries([...css.matchAll(/--ui-([\w-]+):\s*([^;]+);/g)].map(m => [m[1],m[2]]));
 const theme = dark => Object.fromEntries(Object.entries(tokens).map(([k,v]) => {
@@ -145,7 +147,7 @@ if(mode==='--install') {
 } else {
   let posts=args;
   if(mode==='--ci') {
-    posts=git('grep','-l','^product_ui: true$','--','_posts/**/*.md').split('\n');
+    posts=git('grep','-l',productUi,'--','_posts/**/*.md').split('\n');
     if(args[0] && !/^0+$/.test(args[0])) {
       const added=git('-c','core.quotepath=false','diff','--name-only','--diff-filter=A',args[0],'HEAD','--','_posts').split('\n');
       posts.push(...added.filter(p=>/\d{4}-\d\d-\d\d-.+\.md$/.test(p)));
@@ -156,9 +158,18 @@ if(mode==='--install') {
     const added=git('-c','core.quotepath=false','diff','--cached','--name-only','--diff-filter=A').split('\n');
     posts=changed.filter(p=>/^_posts\/.+\d{4}-\d\d-\d\d-.+\.md$/.test(p) &&
       (added.includes(p)||p===reference||/^product_ui: true$/m.test(read(p))||/^product_ui: true$/m.test(git('show','HEAD:'+p))));
-    if(changed.some(p=>shared.includes(p))) posts.push(reference);
+    const sharedChanged=git('diff','--cached','--no-renames','--name-only','--',sheet,componentPaths);
+    if(sharedChanged) {
+      try {
+        posts.push(...git('grep','--cached','-l','-z',productUi,'--','_posts/**/*.md').split('\0').filter(Boolean));
+      } catch(error) {
+        if(error.status!==1) throw error;
+      }
+    }
     if(!posts.length) process.exit(0);
-    for(const p of [...shared,...posts]) assert.equal(git('show',':'+p).replaceAll('\r\n','\n'),read(p).trim(),p+' 작업본과 스테이지 불일치');
+    const stagedComponents=git('ls-files','-z','--',componentPaths).split('\0').filter(Boolean);
+    assert.deepEqual(stagedComponents.sort(),[...components].sort(),'공통 부품 작업본과 스테이지 불일치');
+    for(const p of [...shared,...posts]) assert.equal(git('rev-parse',':'+p),git('hash-object',p),p+' 작업본과 스테이지 불일치');
   } else assert(['--check','--review','--verify'].includes(mode) && args.length,'_design/index.md 참조');
   if(mode==='--review') {
     assert(args[1],'독립 검수자와 장면 기록 필요');

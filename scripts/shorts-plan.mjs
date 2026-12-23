@@ -164,9 +164,9 @@ export function subtitlePath(dir) {
   return existsSync(join(lab, name)) ? join(lab, name) : path;
 }
 
-export function packageHash(dir, plan, video, markdown) {
+export function packageHash(dir, plan, video, markdown, thumbnail = readFileSync(join(dir, 'thumbnail.png'))) {
   const hash = createHash('sha256').update(JSON.stringify(plan.done));
-  for (const content of [video, markdown, readFileSync(join(dir, 'thumbnail.png'))]) hash.update(digest(content));
+  for (const content of [video, markdown, thumbnail]) hash.update(digest(content));
   if (narration(plan)) hash.update(digest(readFileSync(subtitlePath(dir))));
   return hash.digest('hex');
 }
@@ -178,16 +178,25 @@ function checkFacts(facts) {
     'AI 뉴스 공식 자료 재확인 필요: ' + today + ' | https://공식자료 | 출시·가격·이용 조건 확인 결과');
 }
 
-export function requireRelease(dir, video, markdown) {
+export function requireRelease(dir, video, markdown, thumbnail) {
   const slug = basename(resolve(dir));
   assert.equal(resolve(dir), join(root, '_motion', slug), '업로드 폴더는 _motion/<슬러그>여야 합니다');
   const plan = requirePlan(dir);
   assert(plan.release, '최종본 공개 승인 기록 필요: shorts-plan.mjs ' + slug + ' release');
   const [hash, facts] = readStep(slug, plan.release).split('\n');
-  assert.equal(hash, packageHash(dir, plan, video, markdown), '승인한 쇼츠와 업로드 파일이 다릅니다');
+  assert.equal(hash, packageHash(dir, plan, video, markdown, thumbnail), '승인한 쇼츠와 업로드 파일이 다릅니다');
   const episode = newsEpisode(slug);
   if (episode) checkFacts(facts);
   return episode;
+}
+
+function checkViewingReason(lines, script) {
+  const rows = lines.filter(line => /^- 시청 이유 *\|/.test(line));
+  const fields = rows[0]?.split('|').slice(1).map(s => s.trim());
+  assert(rows.length === 1 && fields.length === 5 && fields.every(Boolean),
+    '시청 이유 한 줄 필요: - 시청 이유 | 예상 | 실제 | 첫 답 뒤의 의문 | 새 발견 | 친구에게 전할 한 문장');
+  assert(fields[0] !== fields[1], '시청 이유에서 예상과 실제의 차이를 짚으세요');
+  if (script) assert(script.slice(1, -1).includes(fields[3]), '시청 이유의 새 발견은 도입과 결말 사이 대사 원문 한 줄로 쓰세요');
 }
 
 function checkHandoff(slug, p, step, author, body) {
@@ -196,8 +205,9 @@ function checkHandoff(slug, p, step, author, body) {
   if (step === 'question') {
     const n = newsEpisode(slug);
     if (n || /AI (뉴스|소식) \d+편/.test(body)) assert(n && body.includes('AI 뉴스 ' + n + '편'), '질문 선정의 AI 뉴스 회차를 영상 목록과 맞추세요');
+    if (narration(p)) checkViewingReason(lines);
   }
-  if (step === 'script') assert(lines.length > 1, '전환을 대조할 수 있게 대사를 줄마다 나누세요');
+  if (step === 'script') assert(lines.length >= (narration(p) ? 3 : 2), '도입·중간·결말을 대조할 수 있게 대사를 줄마다 나누세요');
   if (step.endsWith('-review')) {
     assert(lines.at(-1) === '판정: 통과' && lines.filter(s => s.startsWith('판정:')).length === 1,
       '독립 검수 마지막 줄에 판정: 통과 필요. 반려는 note로 기록하세요');
@@ -219,6 +229,7 @@ function checkHandoff(slug, p, step, author, body) {
     const prefix = '- ' + label + ' | ' + line + ' | ';
     assert(lines.some(s => s.startsWith(prefix) && s.slice(prefix.length).trim()), '대본 원문과 검수 근거 필요: ' + prefix);
   }
+  if (narration(p)) checkViewingReason(lines, script);
   if (narration(p)) assert(lines.some(s => {
     const parts = s.split('|').map(v => v.trim());
     return parts[0] === '- 흐름' && parts.length === 5 && parts.every(Boolean);

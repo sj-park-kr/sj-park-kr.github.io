@@ -141,12 +141,6 @@ layout: default
   const links = document.querySelectorAll('.story-intro a, .upcoming a, #latest-posts h3 a');
   function showResults() {
     const query = search.value.trim().toLowerCase();
-    const url = new URL(location.href);
-    if (query) url.searchParams.set('q', search.value.trim());
-    else url.searchParams.delete('q');
-    url.hash = '';
-    history.replaceState(null, '', url);
-    window.scrollTo({ top: 0, behavior: 'instant' });
     document.getElementById('home-content').hidden = !!query;
     results.hidden = !query;
     if (!query) return;
@@ -164,12 +158,30 @@ layout: default
       list.append(item);
     }
     results.querySelector('h2').textContent = list.childElementCount ? '검색 결과 ' + list.childElementCount + '건' : '검색 결과가 없어요.';
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
-  search.addEventListener('input', showResults);
+  function updateSearch() {
+    const url = new URL(location.href);
+    const query = search.value.trim();
+    if (query) url.hash = new URLSearchParams({ q: query });
+    else if (url.hash.startsWith('#q=')) url.hash = '';
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+    showResults();
+  }
+  function restoreSearch() {
+    search.value = location.hash.startsWith('#q=') ? new URLSearchParams(location.hash.slice(1)).get('q') : '';
+    showResults();
+  }
+  search.addEventListener('input', updateSearch);
   search.form.addEventListener('submit', event => {
     event.preventDefault();
-    showResults();
+    updateSearch();
   });
-  search.value = new URLSearchParams(location.search).get('q') || '';
-  if (search.value) showResults();
+  document.querySelector('.skip-link').addEventListener('click', event => {
+    if (results.hidden) return;
+    event.preventDefault();
+    document.getElementById('main').focus();
+  });
+  window.addEventListener('hashchange', restoreSearch);
+  restoreSearch();
 </script>

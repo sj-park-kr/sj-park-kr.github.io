@@ -31,6 +31,9 @@ wide: true
     {% endfor %}
   </tbody>
 </table>
+<div class="post-pager">
+  <button type="button" id="post-stats-more" hidden>글 더 불러오기</button>
+</div>
 <script src="{{ '/assets/js/post-stats.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 {% else %}
 <p>아직 표시할 방문 통계가 없어요.</p>

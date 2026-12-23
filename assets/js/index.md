@@ -8,6 +8,5 @@
 - [post-pager.js](post-pager.js): post-pager
 - [post-stats.js](post-stats.js): post-stats
 - [post-toc.js](post-toc.js): post-toc
-- [series-carousel.js](series-carousel.js): series-carousel
 - [theme.js](theme.js): theme
 - [visitor-counter.js](visitor-counter.js): visitor-counter

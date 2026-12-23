@@ -2,6 +2,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <script>
+    // Preserve old search links before third-party scripts read the URL.
+    {
+      const url = new URL(location.href);
+      const query = url.searchParams.get('q');
+      if (query !== null) {
+        url.searchParams.delete('q');
+        {% if page.layout == 'home' %}
+        if (query && !url.hash.startsWith('#q=')) url.hash = new URLSearchParams({ q: query });
+        {% endif %}
+        history.replaceState(history.state, '', url);
+      }
+    }
+  </script>
   <script src="{{ '/assets/js/theme.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   {% if site.naver_site_verification and site.naver_site_verification != "" %}<meta name="naver-site-verification" content="{{ site.naver_site_verification | escape }}">{% endif %}
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8845312669733965" crossorigin="anonymous"></script>
