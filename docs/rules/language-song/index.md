@@ -1,13 +1,13 @@
-# 언어별 노래 · 단계별 프롬프트
+# Language songs · Stage prompts
 
-[메인의 진행 규칙](../22-language-song.md) · [곡별 결과물](../../../_songs/index.md)
+[Main workflow](../22-language-song.md) · [Song files](../../../_songs/index.md)
 
-담당자는 배정받은 항목 하나만 읽는다. 아래 파일은 지침이다. 같은 이름의 결과 기록은 `_songs/<곡>/`에 쓴다.
+Read only the assigned stage. The files below are instructions. Save results under the same filenames in `_songs/<곡>/`.
 
-- [00 실제 사용자 반응 조사](00-research.md)
-- [01 언어의 특징·인물·음악 방향](01-concept.md)
-- [02 작사·Suno 입력문과 해석](02-song.md)
-- [03 음원 생성·선택·확인](03-audio.md)
-- [04 전곡 뮤직비디오](04-video.md)
-- [05 독립 검수와 재검](05-review.md)
-- [06 썸네일·설명·하이라이트·게시](06-release.md)
+- [00 Actual user reaction research](00-research.md)
+- [01 Language features, character, and musical direction](01-concept.md)
+- [02 Lyrics, Suno inputs, and interpretation](02-song.md)
+- [03 Generate, select, and verify audio](03-audio.md)
+- [04 Full-song music video](04-video.md)
+- [05 Independent review and recheck](05-review.md)
+- [06 Thumbnail, description, highlight, and publication](06-release.md)

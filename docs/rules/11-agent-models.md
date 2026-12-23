@@ -1,31 +1,35 @@
-## 11. 오케스트레이션과 작업별 모델
-Claude와 Codex는 공통 작성 프롬프트와 검토 절차를 따른다. 서브에이전트를 띄울 때는 실행 중인 공급자에 맞춰 `model` 파라미터를 명시한다.
+## 11. Orchestration and model assignments
 
-### 큰 작업과 규칙 문서
+Claude and Codex share authoring prompts and review procedures. When spawning a subagent, set the provider's `model` parameter explicitly.
 
-- 여러 단계에 걸친 기획은 담당자가 초안·검토 결과·최종 결정을 각각 마치는 즉시 프로젝트의 Markdown에 저장한다. 결과와 근거, 미확정 사항, 다음 작업을 남긴다. 메인은 채팅 요약만으로 다음 단계를 시작하지 않는다. 저장본을 읽고 담당자에게 경로를 전달한다. 쇼츠는 [단계별 기록](16-shorts-planning.md#단계별-기록)을 따른다.
+<a name="큰-작업과-규칙-문서"></a>
 
-- 메인은 독립적으로 검증할 수 있는 결과가 여럿이면 작업을 나눠 서브에이전트에 맡긴다. 담당마다 읽을 기준, 수정할 파일과 완료 조건을 명시한다. 겹치지 않는 작업은 동시에 진행하고 앞 단계의 결과가 필요한 작업은 인계를 확인한 뒤 시작한다.
-- 긴 규칙 문서에 서로 다른 단계나 담당의 절차가 섞이면 해당 분야 담당자가 단계별 문서로 분리한다. 공통 기준과 진입 링크는 원래 문서에 유지한다. 메인은 폴더 색인, 기존 참조와 앵커, 빠진 기준과 충돌을 확인한다.
+### Multi-stage work and rule documents
 
-### Codex 오케스트레이션
+- In multi-stage planning, each owner saves their draft, review, or decision in project Markdown as soon as the stage finishes. Record the result, reasoning, open issues, and next work. The main session reads the saved file before moving on and gives the next owner its path. For Shorts, follow [stage records](16-shorts-planning.md#stage-records).
+- Delegate independently verifiable deliverables. Give each subagent its required reading, files to edit, and completion criteria. Run independent work in parallel and confirm handoffs for dependent work.
+- When a long rules file mixes procedures for different stages or owners, have their domain owner split it by stage. Keep shared rules and entry links in the original file. The main session verifies the folder index, existing references and anchors, coverage, and consistency.
 
-- 쇼츠는 메인과 모든 서브에이전트에 [쇼츠 제작의 역할 나누기](16-shorts-style.md#역할-나누기)를 우선 적용한다. 그 밖의 작업은 아래 기준을 따른다.
-- 일반 작업의 메인 세션은 Astra(`gpt-6.3-astra`, effort `medium`)를 기본으로 한다.
-- 자료 조사, 단순 수정, 반복 작업은 Sol(`gpt-6.2-sol`)에 맡긴다.
-- 기획, 설계, 글 작성, 복잡한 문제 해결, 최종 판단은 메인 Astra가 맡는다. 별도 워커에 위임할 때도 Astra를 쓴다.
-- Orca 워커를 띄울 때는 `orchestration` 스킬을 따르고 `--model`로 배정한 모델을 지정한다.
+<a name="codex-오케스트레이션"></a>
 
-| 작업 | Claude `model` | Codex `model` | 비고 |
+### Codex orchestration
+
+- For Shorts, the [Shorts role assignments](16-shorts-style.md#role-assignments) take precedence for the main session and all subagents. Use the defaults below for other work.
+- Use Astra (`gpt-6.3-astra`, effort `medium`) for the main session.
+- Assign research, simple edits, and repetitive tasks to Sol (`gpt-6.2-sol`).
+- Keep planning, design, writing, complex problem-solving, and final decisions with the main Astra. Use Astra if delegating any of these tasks.
+- For Orca workers, follow the `orchestration` skill and pass the assigned model through `--model`.
+
+| Task | Claude model | Codex model | Scope |
 |---|---|---|---|
-| 글 작성·판단이 필요한 수정 | `opus` (Opus 5.5, effort `high`) | `gpt-6.3-astra` | 본문 구성, 비유, 슬라이드 문장, 검토 의견 반영 포함 |
-| 자료 조사 | `sonnet` | `gpt-6.2-sol` | [사실 확인](07-fact-checking.md)에 따라 공식 출처와 함께 보고 |
-| 양식 검토 | `sonnet` | `gpt-6.2-sol` | [양식 검토](08-review.md#8-0-양식-검토-초보자-검토-전) |
-| 초보자 페르소나 검토 | `sonnet` | `gpt-6.2-sol` | [초보자 페르소나 검토](08-review.md#8-초보자-페르소나-검토) |
-| SEO 검토 | `sonnet` | `gpt-6.2-sol` | [SEO 검토](08-review.md#8-2-seo-검토-초보자-검토-뒤) |
+| Article writing or judgment-heavy revisions | `opus` (Opus 5.5, `high`) | `gpt-6.3-astra` | Structure, analogies, slide copy, and review revisions |
+| Research | `sonnet` | `gpt-6.2-sol` | Report official sources per [fact-checking](07-fact-checking.md) |
+| Format review | `sonnet` | `gpt-6.2-sol` | [Format review](08-review.md#8-0-format-review-before-beginner-review) |
+| Beginner persona review | `sonnet` | `gpt-6.2-sol` | [Beginner review](08-review.md#8-beginner-persona-review) |
+| SEO review | `sonnet` | `gpt-6.2-sol` | [SEO review](08-review.md#8-2-seo-review-after-beginner-review) |
 
-- Claude의 글 작성·수정은 반드시 Opus 5.5, effort `high`로 한다(2026-12-19 사용자 지시, Codex의 Astra에 대응). 서브에이전트나 워커를 띄울 때 모델과 effort를 모두 명시한다.
-- 메인 세션이 표의 글 작성 모델이면(Claude는 effort도 `high`일 때) 직접 써도 된다. 그 외에는 해당 모델의 서브에이전트에 글 작성을 맡긴다. 사용자가 서브에이전트를 요청하면 직접 작성할 수 있는 경우에도 위임한다.
-- Claude에서는 오탈자나 한두 단어 수준의 수정은 메인이 직접 해도 된다.
-- 글 작성 서브에이전트는 [먼저 볼 기준](index.md#먼저-볼-기준), [공통 디자인](../../_design/index.md), [글 작업에 해당하는 규칙](index.md#글)을 읽고 시작한다.
-- 글 검토의 순서·담당 분리·예외는 [검토 규칙](08-review.md)을 따른다. 실제로 다른 모델을 썼다면 모델과 이유를 완료 보고에 적는다.
+- Claude article writing and revisions require Opus 5.5 at `high` effort (user instruction, 2026-12-19, equivalent to Astra on Codex). Specify both model and effort for subagents and workers.
+- The main session may write if it meets the table's requirements, including Claude's effort. Otherwise delegate to the assigned model. Delegate when the user requests a subagent.
+- Claude's main session may fix typos or change one or two words.
+- Writing subagents start with the [shared quality bar](index.md#shared-quality-bar), [shared design](../../_design/index.md), and [article rules](index.md#articles).
+- Use the [review rules](08-review.md) for review order, separation of roles, and exceptions. Report any model substitution and its reason.

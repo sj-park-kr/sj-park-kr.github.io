@@ -1,42 +1,44 @@
-## 12. 유튜브 업로드와 공개 확인
+## 12. YouTube upload and publication verification
 
-[제작·검수 순서](12-youtube-video.md#순서)에 따라 최종본 공개 승인을 받은 뒤 업로드한다. [업로드 폴더](12-youtube-video.md#폴더와-파일)를 준비하고 [비밀 파일 보호](#비밀-파일-보호)를 지킨다. 시리즈 합본은 [롱폼 제작과 공개](21-longform.md)를 따른다.
+Upload after the user approves the final video for publication under the [production and review workflow](12-youtube-video.md#workflow). Prepare the [upload folder](12-youtube-video.md#folders-and-files) and follow the [secret file rules](#protecting-secret-files). For series compilations, follow [long-form production and publication](21-longform.md).
 
-### 업로드
+<a name="업로드"></a>
 
-- 새 쇼츠는 [최종 검토](12-youtube-video.md#순서) 때 저장한 공개 승인용 SHA-256과 실제 업로드 요청 원문을 `node scripts/shorts-plan.mjs <슬러그> release <해시> "승인 원문"`으로 기록한다. 이미 받은 승인을 사용한다. 대본 승인을 대신 쓰지 않는다. 이 명령은 기록만 남긴다.
-- AI 뉴스는 업로드 직전에 [공식 자료](07-fact-checking.md)에서 출시 상태·가격·이용 조건을 다시 확인하고 위 명령 끝에 `"YYYY-MM-DD | https://공식자료 | 확인 결과"`를 붙인다. 날짜는 한국 시각 당일이다. 확인 결과가 달라졌으면 해당 내용을 수정·재검하고 변경본을 승인받는다. 날짜만 바뀌면 다시 확인한 근거와 기존 승인을 기록한다.
-- 새 쇼츠 업로드는 아래 명령으로 실행한다. 업로드 전에 디자인·영상 검사를 다시 실행하고 현재 인계 기록·MP4·내레이션 SRT·썸네일·`youtube.md`가 승인본과 일치하는지 대조한다. 기존 ID 확인과 글 연결은 다시 승인받지 않는다.
+### Upload
+
+- For a new Short, record the publication approval SHA-256 saved during [final review](12-youtube-video.md#workflow) and the exact upload request using `node scripts/shorts-plan.mjs <슬러그> release <해시> "승인 원문"`. Use the approval already given for publication. Script approval does not qualify. This command only records approval.
+- For AI news, recheck launch status, price, and availability against [official sources](07-fact-checking.md) immediately before upload. Append `"YYYY-MM-DD | https://공식자료 | 확인 결과"` to the command above, using today's date in Korea. If the facts change, edit, re-review, and get approval for the revised version. If only the date changes, record the updated evidence and existing approval.
+- Upload a new Short with the command below. Rerun design and video checks before upload. Verify the current handoff record, MP4, narration SRT, thumbnail, and `youtube.md` against the approved versions. Checking an existing ID and linking an article require no repeat approval.
 
 ```
 node scripts/youtube-upload.mjs _motion/<슬러그> public
 ```
 
-- **[AI 뉴스](02-series-files.md#편수와-진행-순서의-예외)는 새 `public` 업로드 시 자동으로 즉시 공개한다.** 모드를 생략해도 같다. 사용자가 지정한 시각·공개 범위와 기존 예약은 유지한다. 다른 영상도 바로 공개하라고 하면 `now`를 쓴다.
-- 나머지 영상은 기본값 `public`으로 예약한다. 처리 완료 후 썸네일을 적용하고 비공개 상태로 예약 시각을 기다린다. `private`·`unlisted`는 사용자가 요청할 때만 쓰며 글 경로를 넣지 않는다. 단독 쇼츠는 모든 모드에서 글 경로를 생략한다.
-- 기본 예약은 한국 시각 **16:00, 18:00, 19:00** 중 지금부터 10분 넘게 남은 첫 빈자리다. 오늘 자리가 없으면 다음 날부터 찾는다. `scripts/publish-slot.mjs`는 `_motion/*/youtube-upload.json`의 `publishAt`을 기준으로 계산한다. 스튜디오에서 직접 예약하거나 옮긴 시간은 반영되지 않는다.
-- 여러 편을 예약할 때는 [시리즈 공개 순서](02-series-files.md#진행-순서)대로 실행하고 실제 예약 시각을 대조한다.
-- 사용자가 시각을 지정하면 글 경로를 빼고 `public` 자리에 미래 ISO 시각을 넣는다. `node scripts/youtube-upload.mjs _motion/<슬러그> YYYY-MM-DDTHH:mm:ss+09:00`. 기존 예약의 변경 요청은 스튜디오에서 해당 ID만 수정한다. 즉시 공개로 바꾸면 `status`로 실제 공개를 확인한 뒤 해당 기록의 `publishAt`을 지우고 `public`으로 재생과 썸네일을 확인한다.
-- 첫 실행과 권한 변경 시 브라우저 로그인이 필요하다. 대기가 있으므로 백그라운드로 실행하고 사용자가 채널 소유 계정으로 로그인하게 한다. 이후 저장된 토큰을 쓴다.
-- 글 경로와 `public`을 주면 스크립트가 글 연결 뒤 시리즈 재생 목록에 영상을 자동 추가한다. 이름은 글의 `series`에 해당하는 `_data/series.yml`의 `title`이다. 같은 이름이 없으면 공개로 새로 만들고, 이미 들어 있으면 건너뛴다. `youtube` 권한이 필요하다.
+- **[AI news](02-series-files.md#exceptions-to-episode-count-and-order) publishes immediately on new `public` uploads**, including when the mode is omitted. Keep user-specified times and visibility and existing schedules. Use `now` when asked to publish another video immediately.
+- Schedule all other videos with the default `public` mode. Apply the thumbnail once processing finishes and keep the video private until its scheduled time. Use `private` or `unlisted` only on request and omit the article path. Omit the article path for standalone Shorts in every mode.
+- The default schedule is the first free slot at **16:00, 18:00, or 19:00 Korea time** more than 10 minutes away. Start looking the next day if no slot remains today. `scripts/publish-slot.mjs` uses `publishAt` from `_motion/*/youtube-upload.json` and excludes schedules set or moved directly in Studio.
+- For multiple scheduled videos, follow the [series release order](02-series-files.md#production-and-publication-order) and verify the actual scheduled times.
+- If the user specifies a time, omit the article path and replace `public` with a future ISO timestamp. Run `node scripts/youtube-upload.mjs _motion/<슬러그> YYYY-MM-DDTHH:mm:ss+09:00`. For a change to an existing schedule, edit only the specified ID in Studio. When switching to immediate release, confirm publication with `status`, remove `publishAt` from that record, then check playback and the thumbnail with `public`.
+- The first run and permission changes require browser login. Run the command in the background so the user can sign in as the channel owner. Later runs use the saved token.
+- With an article path and `public`, the script links the article and adds the video to its series playlist. It uses the `title` in `_data/series.yml` for the article's `series`. It creates a public playlist if the name is missing and skips already added videos. This requires the `youtube` permission.
 
-#### 확인과 복구
+#### Verification and recovery
 
-- 업로드 성공 시 `youtube-upload.json`에 ID가 기록된다. 처리나 썸네일 반영이 늦어지면 같은 ID에서 이어간다. 예약 공개 뒤에는 `public`으로 확인한다.
-- 로그인 없이 쇼츠 페이지를 읽어 해당 ID의 재생 상태가 `OK`이고 길이가 0보다 큰지 확인한다. 공개 영상은 채널 쇼츠 카드의 표시 이미지와 쇼츠 페이지의 `og:image`를 맞춤 썸네일 주소와 대조한다. 일부 공개 영상은 링크 미리보기만 확인한다. API가 세로 이미지 주소를 생략하면 `sardefault.jpg` 경로를 확인한다. oEmbed(`/oembed`)는 처리 중인 영상도 200을 주므로 재생 확인에 쓰지 않는다.
-- 직후 `UNPLAYABLE`과 길이 0이 보이면 잠시 기다렸다가 다시 확인한다. 공개가 계속 안 되면 사용자에게 실제 공개 상태 확인을 요청한다. 미인증 API 프로젝트의 비공개 잠금이면 API 검수 또는 수동 업로드가 필요하다.
-- 썸네일이 계속 영상 장면으로 보이면 스크립트가 안내한 스튜디오 세부정보에서 `thumbnail.png`를 지정하고 다시 확인한다. [썸네일 API](https://developers.google.com/youtube/data/reference/rest/v3/thumbnails/set)
-- **`409 Requested entity already exists`**이면 이미 올라갔을 수 있다. 사용자에게 스튜디오 콘텐츠 탭 확인을 요청한다. 길이 0초로 처리 중인 항목도 임의 삭제하거나 중복 업로드하지 않는다. 새로 올리기 전 사용자 확인을 받는다.
-- **사용자가 삭제를 요청했을 때만** `node scripts/youtube-upload.mjs _motion/<슬러그> delete`를 쓴다. 해당 폴더의 `youtube-upload.json`에 적힌 영상을 API로 영구 삭제한다. 글에 `youtube:` 줄이 있으면 따로 지운다.
-- 업로드 한도는 사용 중인 API 프로젝트의 할당량과 잔여량으로 확인한다.
+- A successful upload writes the ID to `youtube-upload.json`. Continue with that ID if processing or thumbnail registration is delayed. After a scheduled release, verify with `public`.
+- Without signing in, read the Shorts page and verify playback status `OK` and duration greater than zero for the ID. For public videos, match the channel's Shorts card and the Shorts page's `og:image` to the custom thumbnail URL. For unlisted videos, check only the link preview. Skip oEmbed (`/oembed`) for playback verification because it can return 200 during processing. If the API omits the portrait image URL, check the `sardefault.jpg` path.
+- If a new upload shows `UNPLAYABLE` and zero duration, wait and retry. If it still fails to become public, ask the user to verify its visibility. A private lock on an unverified API project requires API review or manual upload.
+- If the thumbnail still shows a video frame, set `thumbnail.png` on the Studio details screen identified by the script and verify again. [Thumbnail API](https://developers.google.com/youtube/data/reference/rest/v3/thumbnails/set)
+- On **`409 Requested entity already exists`**, the video may already be uploaded. Ask the user to check the Studio Content tab. Leave zero-duration entries that are still processing in place and avoid duplicate uploads. Get user confirmation before uploading again.
+- Use `node scripts/youtube-upload.mjs _motion/<슬러그> delete` **only when the user requests deletion**. It permanently deletes the video identified by that folder's `youtube-upload.json` via the API. Remove the article's `youtube:` line separately if present.
+- Check upload limits against the API project's quota and remaining units.
 
-### 비밀 파일 보호
-- `_motion/`의 OAuth 클라이언트 JSON(이름이 `client_`로 시작해 `secret`이 이어지는 파일)과 로그인 토큰 파일은 **Claude가 읽지 않는다.** `.claude/hooks/block-secrets.mjs` 훅이 이 이름이 든 도구 호출을 막고, 스크립트가 직접 파일을 읽는다.
-- 그래서 스크립트와 명령, 문서에는 비밀 파일 이름을 그대로 쓰지 못한다. 스크립트는 이름을 조각내 조합한다. 이 구조를 바꾸지 않는다.
-- 비밀 파일을 열어 보거나 출력하는 명령을 만들지 않는다. 오류가 나도 파일 내용을 확인하려 하지 않고, 사용자에게 알린다.
+### Protecting secret files
+- **Claude must never read** the OAuth client JSON under `_motion/` (its name starts with `client_` followed by `secret`) or login tokens. The `.claude/hooks/block-secrets.mjs` hook blocks tool calls containing these names. Scripts read the files directly.
+- Keep exact secret filenames out of scripts, commands, and docs. Preserve the existing logic that assembles names from fragments.
+- Do not create commands that read or print secret files. If a command fails, report the error to the user without inspecting file contents.
 
-### 글에 영상 붙이기
-- 글 파일명은 연결할 쇼츠 폴더와 같은 슬러그를 쓴다. 공개 재생과 썸네일 확인 뒤 `youtube-upload.json`의 ID가 해당 쇼츠와 일치하는지 확인한다. 기록이 없으면 기존 업로드부터 확인하고 중복 업로드하지 않는다.
-- `node scripts/youtube-upload.mjs _motion/<슬러그> public _posts/<시리즈>/YYYY-MM-DD-<슬러그>.md`로 기존 영상에 이어서 처리한다. 연결 전에는 `youtube:`를 생략하고, 실행 뒤 front matter의 `youtube: <영상 ID>`와 재생 목록을 확인한다.
-- [글 레이아웃](../../_layouts/post.html)이 머리글 바로 뒤에 쇼츠를 표시한다. 야간 서재에서는 리드와 시리즈·날짜 아래, 기존 레이아웃에서는 한 줄 요약 위다. 같은 쇼츠를 본문에 iframe으로 다시 넣지 않는다.
-- 글 맨 위 영상 칸(`.post-video`)은 16:9라서 세로 영상은 양옆이 비어 보인다. 영상 칸 모양을 바꿀 때는 사용자와 먼저 상의한다.
+### Linking a video to an article
+- The article filename uses the Short folder's slug. After checking public playback and the thumbnail, match the ID in `youtube-upload.json` to the Short. If the record is missing, find the existing upload before taking any action that could duplicate it.
+- Run `node scripts/youtube-upload.mjs _motion/<슬러그> public _posts/<시리즈>/YYYY-MM-DD-<슬러그>.md` to link the existing video. Omit `youtube:` before linking. Verify the resulting front matter entry `youtube: <영상 ID>` and the playlist.
+- The [post layout](../../_layouts/post.html) displays the Short after the header. In Night Library it appears below the lead, series, and date. In the legacy layout it appears above the one-line summary. Keep a single embed.
+- The top video container (`.post-video`) has a 16:9 aspect ratio, which leaves space on either side of portrait videos. Discuss changes to the container shape with the user first.

@@ -1,7 +1,9 @@
-## 10. 브랜치와 커밋
-새 글과 product_ui 적용 글은 [_design/index.md](../../_design/index.md) 검수 및 pre-commit 통과 필수. 우회 금지.
-- **예외 없이 `main`에서만 작업·커밋·푸시한다.** 다른 브랜치를 만들거나 사용하지 않는다. 별도 worktree도 만들지 않는다.
-- 작업 시작 전과 커밋·푸시 직전에 `git branch --show-current`로 `main`을 확인한다. 다른 브랜치이거나 HEAD가 분리된 상태라면 기존 커밋과 미커밋 변경을 보존할 수 있는지 확인하고 `main`으로 돌아온 뒤 진행한다. 강제 전환하지 않는다.
-- 커밋과 push는 사용자가 요청할 때만 한다.
-- 커밋에는 **내가 바꾼 파일만** 파일 이름으로 지정해서 담는다. `git add docs/`나 `git add .`처럼 폴더 통째로 담지 않는다. 작업 전부터 있던 사용자의 미커밋 변경이 함께 들어가기 때문이다. 한 파일 안에 내 변경과 남의 변경이 섞이면 내 변경만 골라 담고, 어렵다면 사용자에게 묻는다.
-- 커밋한 뒤 `git show --stat`로 의도한 파일만 들어갔는지 확인한다.
+## 10. Branches and commits
+
+New articles and articles using product_ui require [design review](../../_design/index.md) and a passing pre-commit hook. Never bypass these checks.
+
+- Work, commit, and push only on `main`. Use the existing worktree.
+- Run `git branch --show-current` before starting and immediately before committing or pushing. If on another branch or detached HEAD, verify that existing commits and uncommitted changes will survive before switching to `main`. Never force the switch.
+- Commit and push only when the user asks.
+- Stage only your own changes by naming files individually. Directory-wide commands like `git add docs/` or `git add .` can take the user's work with yours. If a file mixes your changes with existing edits, stage only your hunks. Ask if you cannot isolate them.
+- After committing, use `git show --stat` to verify the file list.

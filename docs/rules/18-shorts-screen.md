@@ -1,67 +1,79 @@
-## 18. 쇼츠 화면·타이밍·자막
+## 18. Shorts visuals, timing, and subtitles
 
-**실제 발화에 화면과 동작을 맞춘다.** 제목·설명·자막은 말하는 문장을 그대로 보여 준다. 소리를 꺼도 원인과 결과가 보이는지 [독립 검수](16-shorts-style.md#독립-검수)에서 확인한다.
+**Sync the visuals and actions to the actual speech.** Titles, descriptions, and subtitles reproduce the spoken lines. During [independent review](16-shorts-style.md#independent-review), check that cause and effect are visible with the sound off.
 
-### 예시 일러스트
+<a name="예시-일러스트"></a>
 
-- 쇼츠·롱폼에서 직접 만드는 가상 상황과 비유는 시안부터 [공통 코드](../video-templates/index.md#예시-일러스트)를 쓴다. 새 주제에서는 [새 장면 만들기](../video-templates/index.md#새-장면-만들기)에 따라 소품과 동작을 구성한다. 예시 영상의 배치·소재·길이는 고정하지 않는다. 실제 대상을 보여 주는 사진·앱 화면·지도는 [원본 기준](16-shorts-style.md#쇼츠-필수-기준)을 지킨다. 실사에서 가상 사례로 넘어갈 때는 예시임을 표시한다.
-- **직접 만드는 예시 속 물체는 첫 시안부터 [썸네일](17-thumbnail.md)의 클레이 질감으로 통일한다.** 소품과 건물·도로 같은 구조물에 둥근 모서리, 은은한 지점토 결, 부드러운 명암을 준다. 굵은 외곽선은 쓰지 않는다. 배경은 단순하게 두고 자막·그래프·수치·화살표·점선 위치 표시는 평면으로 유지한다.
-- 편마다 주제와 분위기에 맞춰 배경색·글자색·강조색을 고른다. 템플릿의 색과 인물 자세를 관성적으로 반복하지 않는다. 한 편 안에서는 같은 대상과 판정에 같은 색을 쓴다.
-- 누가 누구의 정보를 봤는지처럼 사람과 행동이 핵심이면 같은 얼굴과 소품으로 끝까지 추적한다. 같은 표에서 이름과 상태만 바꿔 가며 설명하면 반려한다. 인물은 무엇을 보고 어떻게 반응하는지 잘 보이는 방향으로 배치한다. 표정이 중요하면 정면이나 사선, 이동이 중요하면 동선을 읽기 쉬운 방향을 택한다. 물건을 주고받는 장면에서 시선이 대상을 따라가고 손과 물건이 자연스럽게 맞닿는지 확인한다.
-- 장소를 알아볼 단서만 남긴다. 통로는 여백으로 두고 출발점과 목적지를 고정한다. 구도는 설명에 맞춰 정하고 그림체를 조정해도 위치 관계는 유지한다. 휴대폰 크기에서 설명할 변화보다 소품·강조 표시·전환 효과가 먼저 눈에 띄면 덜어낸다. 전체 그림의 양끝 여백과 제목·자막 중심을 실제 프레임에서 확인한다.
-- 장면 기획 때 [공통 컴포넌트 목록](../video-templates/index.md#공통-컴포넌트-목록)에서 물건 이름과 용도를 먼저 검색한다. 장면마다 고정 배경·이동 대상·경로·글자를 구분하고, 재사용할 코드와 새로 필요한 그림, 동작 전후 위치를 기록한다.
-- [공용 클레이 소품](../video-templates/clay/index.md)을 여러 편에서 재사용한다. 없는 물체는 투명 배경으로 만들고 회전·점등·열림 등 따로 움직이는 부품을 분리한다. 각 편에서는 위치·크기·상태와 동작 순서를 정한다. SVG로 배경·경로·글자와 소품을 조합한다. 한 장으로 합친 생성 이미지를 이동하거나 확대해 동작을 대신하지 않는다.
-- 첫 시안에서 핵심 동작 하나를 끝까지 무음으로 본다. 동선이면 가까운 곳과 먼 곳을 구분할 수 있는지, 물건이 선반에서 손으로 옮겨 가는 동안 글자를 가리거나 원위치로 튀지 않는지 확인한다.
-- 그림체 검수는 공용 클레이 소품과 새 장면의 시작·이동 중·도착 프레임을 같은 화면 크기로 대조한다. 질감과 빛 방향, 팔레트, 선 굵기, 인물과 소품의 비율, 접지와 부품 연결, 좌우 여백을 확인한다. 의도 없이 달라지면 해당 시각과 항목을 기록하고 수정한다. 통과한 새 소품은 구현자가 영상별 대사·좌표·타이밍을 분리해 공통 템플릿에 넣고 목록에 이름·용도·소스·호출법을 등록한다.
+### Example illustrations
 
-### 반복 계산과 저장 정보
+- Use the [shared code](../video-templates/index.md#example-illustrations) from the first draft for original hypothetical scenarios and analogies in Shorts and long-form videos. Follow [creating a new scene](../video-templates/index.md#creating-a-scene) to build props and actions for a new topic. Adapt the sample video's layout, materials, and length. Use the [source requirements](16-shorts-style.md#shorts-requirements) for photos, app screens, and maps that depict real subjects. Label the example when moving from live footage to a hypothetical case.
+- **From the first draft, render objects in original examples with the clay texture used for [thumbnails](17-thumbnail.md).** Give props, buildings, roads, and similar structures rounded corners, subtle clay texture, and soft shading. Avoid thick outlines. Keep backgrounds simple and subtitles, charts, numbers, arrows, and dotted position markers flat.
+- Choose background, text, and highlight colors for the episode's subject and tone. Vary template colors and character poses. Use the same color for the same subject or decision within an episode.
+- When people and actions are central, such as showing who saw whose information, keep the same faces and props throughout. Reject scenes that only swap names and statuses in the same table. Orient characters so the viewer can see what they look at and how they react. Use a front or three-quarter view for facial expressions and an angle that makes paths clear for movement. In handoffs, check that eyes follow the object and that hands make natural contact.
+- Keep only the details that establish the setting. Leave routes open and anchor the departure point and destination. Choose the composition to fit the explanation and preserve spatial relationships when adjusting the style. At phone size, remove props, highlights, or transitions that draw attention away from the change being explained. Check both side margins and the alignment of titles and subtitles in rendered frames.
+- During planning, search the [shared component list](../video-templates/index.md#shared-components) for names and uses first. Identify the fixed background, moving objects, paths, and text in each scene. Record reusable code, new artwork, and positions before and after the action.
+- Reuse [shared clay props](../video-templates/clay/index.md) across episodes. Make missing objects on transparent backgrounds and separate independently moving parts for rotation, lighting, opening, and other actions. Set position, size, state, and action order for each episode. Use SVG to combine backdrops, paths, and text with the props. Animate the parts directly.
+- Watch one complete core action from the first draft with the sound off. For movement along a path, check that near and far locations are distinct. When an object moves from a shelf to a hand, check for obscured text and unexpected jumps back to its starting point.
+- Review the visual style at the same display size using shared clay props and the new scene's start, in-motion, and arrival frames. Check texture, light direction, palette, line weight, character and prop proportions, contact with the ground, part connections, and side margins. If anything changes unintentionally, record the timestamp and issue and fix it. After a new prop passes, the implementer separates episode-specific lines, coordinates, and timing, adds the prop to the shared template, and lists its name, purpose, source, and usage.
 
-- 같은 계산을 반복할 때는 원래 값과 위치를 유지하고, 기준점과 비교 범위를 한 단계씩 함께 옮긴다. 방향을 바꾸거나 가장자리에 닿아도 같은 범위를 쓰면 화면을 넓혀 전체를 보여 준다. 실제 규칙이 달라질 때만 범위를 바꾸고 이유를 짚는다.
-- 선택되거나 제외되는 순간에 판단을 가른 상대와 값을 함께 표시한다. 탈락한 값도 다음 비교에 쓰이면 지우지 않는다.
-- 점·선·테두리가 관계를 설명하는 표시라면 무엇을 뜻하는지 밝힌다. 표시를 걷어 내고 실제로 남기는 값과 다음 단계에서 그 값을 쓰는 모습을 보여 준다. 예를 들어 두 점을 잇던 선을 지우고 두 주파수와 시간 간격을 녹음에서 얻은 값과 대조한다.
+<a name="반복-계산과-저장-정보"></a>
 
-### 정지와 겹침
+### Repeated calculations and stored information
 
-- [나레이션](../tts.md)을 먼저 편집한다. 문장마다 실제 발화 시작과 끝을 재고, 각 동작은 해당 구절에 맞춘다. 도착을 말할 때 물체가 목적지에 닿아야 한다. 시안이 있으면 `SHOTS`와 장면 안 동작 시점을 다시 잡는다.
-- **앞 발화 끝부터 다음 발화 시작까지** 같은 장면은 18f(0.6초), 장면이 바뀌면 24f(0.8초)가 기본이다. 문장 길이와 호흡에 따라 15~30f 안에서 조절한다. 핵심 정보를 읽는 시간은 대사와 겹쳐 두고 매번 말 뒤에 정지를 덧붙이지 않는다.
-- 장면 경계는 새 장면 첫 발화 3f 전이다. 시간은 `src/timeline.ts`의 `SHOTS`·`VO`·`SUBS`에서 관리한다. 효과음과 자막은 `SHOTS.<장면>.from + 오프셋`으로 쓰고 절대 프레임 번호를 쓰지 않는다. [편집한 나레이션을 영상에 합친다](../tts.md#편집한-나레이션과-영상-합치기).
-- 충격 뒤 여파가 끝나면 모든 픽셀이 멈추는 구간을 둔다. 스프링은 임계감쇠로 끝낸다. 화면 전체 흔들림·플래시는 합쳐서 3번 이하로 쓴다. 마지막 발화 뒤 정지와 로고 정지는 [공통 엔딩](16-shorts-style.md#채널-공통-엔딩)을 따른다.
-- 구현자는 정지 구간을 프레임 차이로, 겹침을 수치로 확인한다. 움직이는 요소가 읽어야 할 글자를 가리지 않게 경로를 잡고 [모션 검수](20-shorts-motion.md#모션-검수)로 이동과 정착을 확인한다.
+- For repeated calculations, preserve the original values and positions. Move the reference point and comparison range together in steps. When reversing direction or reaching an edge, widen the view to show the full range if the range stays the same. Change it only when the actual rule changes and explain why.
+- At the moment of selection or exclusion, show the comparison item and the deciding value. Keep rejected values visible if they take part in the next comparison.
+- Explain what any dots, lines, or borders used to mark relationships mean. Remove the markers to show what values are actually kept and how the next step uses them. For example, erase the line between two points and compare the two frequencies and time interval with values from the recording.
 
-### 자막 (Netflix 한국어 가이드)
+<a name="정지와-겹침"></a>
 
-#### 나레이션과 화면 문장
+### Holds and overlaps
 
-- 제목은 장면의 첫 문장, 아래 설명은 둘째 문장이다. 끝 카드까지 본편의 각 문장은 TTS 대본에서 그대로 가져와 **해당 발화가 시작하는 프레임**에 한 문장씩 보여 준다. 말하지 않는 문장은 추가하지 않는다.
-- 화면 문장·실제 발화·자막은 조사·어미·낱말까지 일치해야 한다. 허용하는 차이는 영어·숫자의 발음 표기(`Service`와 `서비스`, `10.0.1.5`와 `십 점 영 점 일 점 오`), 쉼표·마침표, 줄바꿈뿐이다. 화면이 `주소는 그대로`이고 음성이 `주소는 그대로예요`이면 고친다.
-- 카드 안의 이름표·코드·IP 같은 그림 요소와 공통 엔딩의 명령어·채널명은 본편 문장에 포함하지 않는다.
+- Edit the [narration](../tts.md) first. Measure the actual start and end of each sentence and sync actions with the corresponding phrase. An object should reach its destination when the narrator says it arrives. Update `SHOTS` and the action times inside each scene if a draft exists.
+- Measure **from the end of one utterance to the start of the next**. Use 18f (0.6 seconds) by default within a scene and 24f (0.8 seconds) across scenes. Adjust within 15–30f for sentence length and breathing. Let key information stay readable during speech and add pauses only where needed.
+- Set a scene boundary 3f before the next scene's first utterance. Manage timing in `SHOTS`, `VO`, and `SUBS` in `src/timeline.ts`. Place effects and subtitles using `SHOTS.<장면>.from + 오프셋` and avoid absolute frame numbers. [Combine the edited narration with the video](../tts.md#mix-narration-and-video).
+- Hold every pixel still after the impact and its aftermath. Use critical damping for springs. Limit full-screen shakes and flashes to three combined. Use the [shared outro](16-shorts-style.md#shared-channel-outro) for the hold after the final line and the logo hold.
+- The implementer checks holds using frame differences and measures overlaps. Route moving elements around required text and use [motion review](20-shorts-motion.md#motion-review) to check movement and settling.
 
-#### SRT와 영상에 넣는 자막
+### Subtitles (Netflix Korean guide)
 
-- **SRT에는 본편 나레이션 전체를 담는다.** `SUBS`에서 `subs/<슬러그>.srt`를 만든다. 같은 시점에 화면 문장이 해당 발화를 이미 보여 주면 영상에는 자막을 중복해서 넣지 않는다.
-- 쇼츠와 롱폼 모두 자막 뒤에 카드, 상자, 띠 같은 배경 도형을 쓰지 않는다. 글자는 장면 위에 직접 놓고, 대비가 부족하면 글자에만 얇은 외곽선을 준다.
-- 자막은 가로 중앙에 정렬하고 첫 줄의 위쪽 위치를 고정한다. 두 줄이 되면 둘째 줄만 아래에 추가한다. 실제 렌더에서 한 줄과 두 줄이 바뀌는 프레임을 대조해 첫 줄이 움직이지 않는지 확인한다.
-- 쇼츠는 [영상 글꼴](../../_design/index.md#영상-글꼴) 72px, 줄 높이 90px, 첫 줄 영역의 위쪽 y=1260을 시작값으로 쓴다. 기본은 흰 글자이고 밝은 바탕에서는 해당 템플릿의 어두운 글자색을 쓴다. 두 줄의 글자와 외곽선이 [안전선](#화면-규격과-안전-영역)(y=1440) 안에 들어가는지 확인한다. 필요하면 영상 전체의 첫 줄 위치를 같은 값으로 조정한다.
-- 각 자막은 시작할 때 문구 전체를 보여 준다. 단어별 흐림 효과는 넣지 않는다.
+#### Narration and on-screen sentences
 
-Netflix Korean Timed Text Style Guide(2025-07-07 변경 기록 기준)와 일반 요구사항의 타이밍을 적용한다. 다시 받아 읽지 않고 아래 요약을 쓴다.
+- Use the scene's first sentence for the title and the second for the description below. Through the final card, take each sentence in the main video verbatim from the TTS script. Show one sentence at a time **on the frame where its speech begins**. Include only spoken sentences.
+- Match on-screen sentences, actual speech, and subtitles down to particles, endings, and words. Differences are limited to pronunciation spellings for English and numbers (`Service` and `서비스`, `10.0.1.5` and `십 점 영 점 일 점 오`), commas and periods, and line breaks. Correct a screen that says `주소는 그대로` when the audio says `주소는 그대로예요`.
+- Exclude visual elements such as labels, code, and IP addresses inside cards and the shared outro's command and channel name from the main video's sentences.
 
-- 한 줄 16자 이하. 라틴 문자·숫자·공백·문장부호는 0.5자로 센다. 16자 이내라도 글자가 안전 영역을 넘으면 뜻이 이어지는 어절끼리 두 줄로 나눈다. 두 줄이면 아래 줄을 길게 쓴다. 두 줄로도 넘치면 발화 구절에 맞춰 자막을 나눈다.
-- 읽기 속도는 초당 14자 이하(한국어 콘텐츠 기준), 목표 12자 이하.
-- 줄 끝에 마침표·쉼표를 쓰지 않는다. 한 자막 안의 두 문장은 쉼표로 나눈다. 말줄임은 `…`(U+2026) 한 글자이고, 여러 자막에 걸친 문장에는 말줄임·대시를 쓰지 않는다. 이탤릭은 쓰지 않는다. 숫자는 아라비아 숫자로 써도 된다.
-- 해당 구절의 발화 시작 프레임에 표시한다. 한 자막은 25f(5/6초) 이상 7초 이하, 자막 사이 간격은 2f 이상이다.
+<a name="srt와-영상에-넣는-자막"></a>
 
-### 장면 전환
+#### SRT and in-video subtitles
 
-- 첫 프레임에 빈 배경만 보이지 않게 한다. 같은 공간에서는 배경과 유지할 물체의 상대 위치를 고정한다. 대상이나 동작이 이어지면 [전환 선택](20-shorts-motion.md#전환-선택)에 따라 연결한다. 같은 대상에 카드 교차 전환을 중복 적용하지 않는다.
-- 일반 카드 교체는 [공통 전환 기준](20-shorts-motion.md#전환-선택)을 따른다. 본편 끝 카드로 넘어갈 때는 직전 그림이 10f 동안 남아 사라진다.
-- 모든 전환에서 새 문장은 발화 시작 전까지 보이지 않게 하고 글자가 겹치지 않는지 본다.
-- 대상을 나누거나 확대할 때 원래 형태와 기준점을 함께 남긴다. 지도를 접는 장면에서는 해안선과 위치 핀을 같은 좌표계로 확대한다. 경계선과 숫자만 남아 위치를 놓치지 않는지 각 단계 전후의 렌더 프레임으로 확인한다.
+- **Include all main narration in the SRT.** Generate `subs/<슬러그>.srt` from `SUBS`. Omit an in-video subtitle when the on-screen sentence already shows the line at the same time.
+- Place subtitles directly over the scene in Shorts and long-form videos. Avoid background cards, boxes, and strips. Apply a thin outline to the letters if they need more contrast.
+- Center subtitles horizontally and keep the top of the first line fixed. Add any second line below it. Compare rendered frames where subtitles switch between one and two lines to check that the first line stays put.
+- For Shorts, start with the [video font](../../_design/index.md#video-fonts) at 72px, 90px line height, and y=1260 for the top of the first line area. Use white text by default and the template's dark text color on light backgrounds. Check that both lines, including outlines, stay within the [safe line](#frame-specifications-and-safe-areas) (y=1440). If needed, adjust the first line position by the same amount throughout the video.
+- Show each subtitle in full from its start. Avoid word-by-word blur.
 
-### 화면 규격과 안전 영역
+Apply the Netflix Korean Timed Text Style Guide (2025-07-07 changelog) and timing from its general requirements. Use this summary in place of fetching the guides again.
 
-- 화면 크기·프레임률·길이는 [쇼츠 규격](12-youtube-video.md#쇼츠-규격)을 따른다.
-- 유튜브 UI를 피해 **자막과 핵심 그림**은 위 약 15%, 아래 약 25%, 오른쪽 약 10%를 비워 중앙에 배치한다. **읽어야 하는 모든 글자**는 위 220px, 아래 400px, 오른쪽 140px 영역에 들어가면 안 된다. 두 기준이 겹치면 더 넓은 여백을 쓴다. 장식 선은 오른쪽 x=940까지 허용한다.
-- 설명 장면의 배치·여백과 흰 바탕에서의 자막 색은 [쇼츠 설명 장면](../video-templates/index.md#쇼츠-설명-장면)을 따른다. 자막 위치와 크기에는 위의 [자막 기준](#srt와-영상에-넣는-자막)을 적용한다.
-- [공통 디자인 기준](../../_design/index.md)의 토큰·인물·상태를 유지한다. 본편과 엔딩 배경에 그라데이션을 쓰지 않는다.
-- 렌더는 결정적으로 한다. `Math.random()`·`Date.now()`를 쓰지 않고, 무늬·파편은 고정 시드(`src/lib/helpers/rand.ts`의 mulberry32)로 만든다.
+- Keep each line to 16 characters or fewer. Count Latin letters, digits, spaces, and punctuation as half a character. If a line still exceeds the safe area, break it into two lines at a meaningful word boundary. Make the second line longer. If two lines still overflow, split the subtitle at a spoken phrase boundary.
+- Keep the reading speed at or below 14 characters per second for Korean content. Aim for 12 or fewer.
+- Omit periods and commas at line endings. Separate two sentences in one subtitle with a comma. Use the single ellipsis character `…` (U+2026). Omit ellipses and dashes in sentences spanning several subtitles. Avoid italics. Arabic numerals are allowed.
+- Show each subtitle on the first spoken frame of its phrase. Keep each on screen for at least 25f (5/6 seconds) and at most 7 seconds. Leave at least 2f between subtitles.
+
+<a name="장면-전환"></a>
+
+### Scene transitions
+
+- Show more than a blank background on the first frame. Keep the relative positions of the background and recurring objects fixed within the same space. Follow [choosing a transition](20-shorts-motion.md#transition-selection) for subjects and actions that carry over. Avoid adding a card crossfade to the same subject.
+- Use the [shared transition rules](20-shorts-motion.md#transition-selection) for standard card changes. Keep the previous illustration visible as it fades over 10f when moving to the final card of the main video.
+- Keep each new sentence hidden until speech starts and check for overlapping text in every transition.
+- Preserve the original form and reference point when splitting or enlarging an object. For a map fold, scale shorelines and location pins in the same coordinate system. Check rendered frames before and after each step to make sure boundaries and numbers alone do not leave the viewer disoriented.
+
+<a name="화면-규격과-안전-영역"></a>
+
+### Frame specifications and safe areas
+
+- Use the [Shorts specifications](12-youtube-video.md#shorts-specifications) for frame size, frame rate, and duration.
+- Center **subtitles and key visuals** in the space left after reserving about 15% at the top, 25% at the bottom, and 10% at the right for YouTube UI. Keep **all required text** out of the top 220px, bottom 400px, and rightmost 140px. Where both rules apply, use the larger margin. Decorative lines may extend to x=940 on the right.
+- Follow [Shorts explainer scenes](../video-templates/index.md#shorts-explainer-scenes) for explainer layout, spacing, and subtitle color on white. Use the [subtitle rules](#srt-and-in-video-subtitles) above for subtitle position and size.
+- Preserve tokens, characters, and states from the [shared design rules](../../_design/index.md). Use backgrounds without gradients in the main video and outro.
+- Render deterministically. Avoid `Math.random()` and `Date.now()`. Use a fixed seed for patterns and fragments (mulberry32 in `src/lib/helpers/rand.ts`).

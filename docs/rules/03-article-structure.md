@@ -1,43 +1,45 @@
-## 3. 글 구성: 동화책 페이지
+## 3. Storybook article structure
 
-### 읽는 순서 (묶음 짜기)
+### Reading order and groups
 
-[먼저 볼 기준](index.md#먼저-볼-기준)에 따라 **독자가 첫 장에서 궁금해할 질문 한 줄**과 **마지막에 설명할 결과**를 정한다. 그 사이를 페이지 제목으로 먼저 이어 본다. 각 묶음은 질문 하나, 각 페이지는 누가 무엇을 해서 어떻게 됐는지 답 한 문장이다. 쉬운 말로 답이 안 나오면 자료를 더 조사한다.
+Use the [shared standards](index.md#shared-quality-bar) to define **the question readers will ask on the first page** and **the result they can explain at the end**. Connect them through page titles first. Each group addresses one question. Each page answers in one sentence who does what and with what result. Research further if the answer is hard to express in plain language.
 
-- **서비스 편**은 사용자가 본 결과의 이유를 밝힌다. 어떤 화면에서 무엇을 조작했나? 예상과 달리 무엇이 보였나? 같은 대상이 서버에서 어떻게 처리됐나? 어느 값에서 결과가 갈렸나? 마지막에 첫 화면으로 돌아가 그 결과를 설명한다. 실제 제품 동작과 설계 예시는 구분한다.
-- **개념 편**은 도구나 원리가 필요한 조건을 밝힌다. 이게 없으면 뭐가 불편한가? 무엇을 해 주나? 어떻게 동작하나? 비슷한 방법과 어디서 갈리나? 마지막에는 언제 쓰고 언제 피할지, 무엇을 조심할지 보여 준다. [비유](04-slides-writing.md#비유)는 도움이 될 때만 쓴다.
-- 개념 시리즈 첫 편은 전체를 훑는다. 개념 하나에 한 장을 쓰고 자세한 내용은 해당 편으로 연결한다. 이후 편도 문제부터 보여 준다. [시리즈별 예외](02-series-files.md)를 확인한다.
-- 비교가 필요하면 해당 원리 바로 뒤에서 [같은 기준으로 한 장에 비교한다](05-svg.md#나란히-비교-전후두-방식-비교). 비교만으로 묶음을 채우지 않는다.
+- **Service articles** explain what produced the result a user saw. What did the user do and on which screen? What did they see that they did not expect? How did the server handle the same object? Which value made the results diverge? Return to the first screen at the end and explain the result. Distinguish real product behavior from design examples.
+- **Concept articles** explain when a tool or principle is needed. What becomes harder without it? What does it do? How does it work? Where does it differ from similar approaches? End with when to use it, when to avoid it, and what to watch for. Use an [analogy](04-slides-writing.md#analogies) when it helps.
+- The first episode of a concept series gives an overview. Use one page per concept and link to the relevant episode for details. Start later episodes with the problem, too. Check [series exceptions](02-series-files.md).
+- Place a needed comparison immediately after the principle it explains. [Compare cases on one page using the same baseline](05-svg.md#side-by-side-comparisons). Each group needs more than comparisons.
 
-설계 예시로 결제를 두 번 눌렀는데 승인 내역이 한 줄인 상황을 다룬다고 하자. 두 요청에 같은 재시도 키가 붙고 서버가 그 키로 첫 승인 기록을 찾는 과정을 보여 준다. 마지막 화면의 주문번호와 승인번호가 앞의 기록과 맞아야 한다.
+Suppose a design example starts with someone pressing Pay twice and seeing one authorization. Show both requests carrying the same retry key and the server using it to find the first authorization. The order and authorization numbers on the final screen must match the earlier records.
 
-### 아키텍처 편
+<a name="아키텍처-편"></a>
 
-서비스의 구조를 다룰 때는 **해야 할 일, 단순한 설계, 막히는 지점, 해결과 대가** 순으로 사용자의 결과까지 잇는다. 아래 장수는 예시다.
+### Architecture articles
 
-1. 요구(2~3장). 사용자가 기대한 동작과 어려운 조건을 수치로 보여 준다. 기능 3~4개, 그 서비스에서 특히 어려운 비기능 요구 2~3개만 고른다.
-2. 설계(2~3장). 가장 단순한 방법으로 요청 하나를 처리해 본다. 예를 들어 새 글이 있는지 계속 묻는 방식과 연결을 열어 두는 방식을 비교한다.
-3. 병목(3~4장). 접속자가 늘면 누가 몇 건을 처리해야 하는지 보여 준 뒤 담당을 나누는 이유를 설명한다. 새 구성 요소마다 앞에 나온 문제와 해결할 요구가 있어야 한다.
-4. 결과(2장). 첫 요청을 끝까지 따라가고 해결마다 남는 비용·제약을 보여 준다.
+Connect the user's result through **requirements, simple design, bottleneck, and resolution with trade-offs**. The page counts below are examples.
 
-- 공식 자료에서 대표 기능별로 서로 다른 기술 문제와 규모를 감당하는 방법을 조사한다. 서비스 하나를 시리즈 하나로 묶고 문제에 따라 편수를 정한다. 기술이 바뀌면 해당 시기의 편에서 다룬다.
-- 회사가 공개한 구조·수치와 설명을 위한 가정·계산을 구분한다. 공개 자료가 없는 설계는 "이렇게 설계할 수 있어요"라고 밝힌다. [사실 확인](07-fact-checking.md)을 따른다.
-- 조사 중 영상에서 발견한 사용자 행동·예상 밖 결과·원인 질문은 구분해 기록한다. 영상의 비유를 그대로 가져오지 않는다.
-- "이번 편"에 넣고 뺄 내용 목록, 데이터 모델(엔터티)·API 페이지는 만들지 않는다.
+1. Requirements (2–3 pages). Quantify the behavior users expect and the demanding conditions. Pick 3–4 features and 2–3 nonfunctional requirements that are particularly difficult for the service.
+2. Design (2–3 pages). Handle one request with the simplest approach. For example, compare repeatedly asking whether there are new posts with keeping a connection open.
+3. Bottleneck (3–4 pages). Show how many operations each component must handle as traffic grows. Explain why the responsibilities need to be divided. Tie each new component to an earlier problem and requirement.
+4. Result (2 pages). Follow the original request to completion and show the cost and limits that remain after each solution.
 
-### 페이지를 둘지 정하기
+- Use official sources to research the distinct engineering problems of representative features and how each handles its scale. Make one series per service and set the episode count by problem. Cover technology changes in the episodes for the corresponding periods.
+- Distinguish published architecture and figures from illustrative assumptions and calculations. Introduce a design without a public source with "이렇게 설계할 수 있어요". Follow [fact-checking](07-fact-checking.md).
+- During research, separately record the user action, unexpected result, and question about its cause that you find in the video. Develop the article's explanation independently of the video's analogy.
+- Omit "이번 편" lists of what is in or out of scope, data model (entity) pages, and API pages.
 
-**한 장을 빼 봤을 때 다음 장에서 무엇을 이해할 수 없게 되는가?** 답이 없다면 덜어 낸다. 결론을 바꾸는 조건은 그 조건을 쓰는 페이지에 남긴다.
+### Deciding whether to keep a page
 
-- 순서 그림에 보이는 구성 요소를 다시 나열하지 않는다. 다른 편에서 이미 그린 원리는 꼭 필요한 낱말만 설명하고 `p.more`로 잇는다.
-- 앞의 문제와 무관한 원리, 독자의 판단이나 결과에 영향 없는 자동 처리·개발자 설정, 한쪽을 허술하게 그려야 차이가 나는 비교는 뺀다.
-- 운영 최적화가 핵심이면 하지 않았을 때 생기는 손해부터 보여 준다. 대책이나 주변 이야기가 주제 설명보다 많아지지 않게 한다.
-- N+1처럼 일부러 만들지 않을 문제는 도구의 목적, 평소 동작, 예상 밖의 결과, 해결 순서로 설명한다.
-- 같은 설명을 늘리기보다 실제 값으로 중간 계산을 보여 준다. 한 페이지에 두 가지 생각이 있거나 조건이 한 줄에 다 안 들어가면 나눈다.
+**What would readers fail to understand on the next page if you removed this one?** Cut the page if there is no answer. Keep any condition that changes the conclusion on the page where it applies.
 
-### 전체 틀
+- Avoid listing components already visible in a sequence diagram. For a principle illustrated in another episode, explain only the terms needed here and link through `p.more`.
+- Cut principles unrelated to the opening problem, automatic processing and developer settings that affect neither the reader's decision nor the result, and comparisons that require weakening one side to show a difference.
+- When operational optimization is the subject, start with what it costs to go without it. Keep countermeasures and side topics shorter than the main explanation.
+- For a problem nobody would deliberately create, such as N+1, explain the tool's purpose, normal behavior, unexpected result, and solution in that order.
+- Show intermediate calculations with concrete values. Split the page if it contains two ideas or its conditions cannot fit on one line.
 
-**묶음 3개 이상, 묶음마다 2장 이상**이다. 설명에 필요한 만큼 늘린다. 분량 상한은 없다.
+### Overall markup
+
+Use **at least 3 groups and at least 2 pages per group**. Add as many as the explanation needs. There is no maximum.
 
 ```html
 <div class="lesson lesson-hierarchy storybook">
@@ -48,10 +50,10 @@
   </div>
 </div>
 ```
-- `intro`, "30초 요약", "한눈에 다시 보기", 탭은 넣지 않는다. 한 줄 요약은 front matter `summary`가 맡는다.
-- 묶음 제목은 `짧은 이름: 설명` 꼴로 쓴다. 예를 들어 `기록: 읽어도 지우지 않아요`에서 오른쪽 목차에는 `기록`만 나온다. 제목 번호는 직접 붙이지 않는다.
+- Omit `intro`, "30초 요약", "한눈에 다시 보기", and tabs. The front matter `summary` supplies the one-line summary.
+- Use the format `짧은 이름: 설명` for group titles. For example, only `기록` from `기록: 읽어도 지우지 않아요` appears in the right-hand table of contents. Leave numbering to the site.
 
-### 페이지 한 장
+### A single page
 ```html
 <section class="slide">
 <h3>서버가 앞선 승인번호를 돌려줘요</h3>       <!-- 이 페이지의 답 한 문장 -->
@@ -63,14 +65,14 @@
 <p class="more">기록을 보관하는 기간은 <a href="…">3편</a>에서 봐요</p>   <!-- 선택 -->
 </section>
 ```
-- 순서는 **제목, 그림, 번호 줄(0~3개), 더 보기(선택)**다. `p.point`, `p.explain`, 표, 문단은 쓰지 않는다.
-- [페이지 문장](04-slides-writing.md)과 [SVG 규칙](05-svg.md)을 따른다. 공식 예시 화면과 영상은 [시리즈별 조건](02-series-files.md)을 확인한다.
+- Use this order: **title, illustration, numbered lines (0–3), optional further reading**. Omit `p.point`, `p.explain`, tables, and paragraphs.
+- Follow [page copy](04-slides-writing.md) and the [SVG rules](05-svg.md). Check [series-specific requirements](02-series-files.md) for official screenshots and videos.
 
-### 더 알아보기 (선택)
-- 누가, 언제, 왜 만들었는지는 `<details class="origin">`으로 접어 첫 묶음 끝에 하나만 둔다. summary는 `더 알아보기: 누가 왜 만들었을까?`다.
-- 안에는 `<p>` 두세 개와 `참고:` 출처 줄만 쓴다. 본문을 이해하는 데 꼭 필요한 내용은 여기에 숨기지 않는다.
+### Optional origin note
+- Use one collapsed `<details class="origin">` block at the end of the first group to explain who made it, when, and why. Use `더 알아보기: 누가 왜 만들었을까?` for the summary.
+- Use only two or three `<p>` elements and a `참고:` source line inside. Keep essential information in the article body.
 
-### HTML 주의
-- `<section>`과 `<details>` 안에는 **빈 줄을 넣지 않는다.** kramdown이 마크다운으로 해석해 HTML이 깨진다.
-- 그 안에서는 마크다운 문법(`**`, 표, `-` 목록)을 쓰지 않고 HTML(`<b>`, `<ol>`, `<a>`)을 쓴다.
-- 다른 편 링크는 `{{ '/YYYY/MM/DD/<슬러그>/' | relative_url }}`로 쓴다. 슬러그는 파일 이름에서 날짜를 뺀 부분이다.
+### HTML requirements
+- **Avoid blank lines** inside `<section>` and `<details>`. Kramdown interprets them as Markdown and breaks the HTML.
+- Use HTML (`<b>`, `<ol>`, `<a>`) inside these elements. Markdown syntax (`**`, tables, `-` lists) is unsupported there.
+- Link to another episode with `{{ '/YYYY/MM/DD/<슬러그>/' | relative_url }}`. The slug is the part of the filename after the date.

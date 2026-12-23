@@ -1,98 +1,98 @@
-## 13. 독자가 실제로 막힌 이유
+## 13. Where readers actually got stuck
 
-### 검토할 때 확인할 것
+### What to check during review
 
-**독자가 멈춘 지점에서 빠진 정보나 구분을 찾는다.** 같은 표현을 썼는지보다 같은 오해가 생기는지 본다. [검토 순서](08-review.md#검토-순서와-예외)에 따라 페이지마다 P1~P10을 확인한다. 보고할 때는 유형 번호, 페이지 제목, 막힌 문장이나 그림, 이유와 고칠 방향을 함께 적는다.
+**Find the missing information or distinction where the reader stopped.** Look for the same misunderstanding even when the wording differs. Apply P1–P10 to each page in [review order](08-review.md#review-order-and-exceptions). Report the pitfall number, page title, confusing sentence or image, reason, and direction for the fix.
 
-- [P1~P5 사례](13-reader-examples.md#p1-비유가-실물을-가린다) — 실제로 무엇을 골라야 하는지, 누가 언제 왜 하는지, 처음 본 말이 무엇을 가리키는지 설명할 수 있는가?
-- [P6~P7 사례](13-reader-examples.md#p6-그림이-차이를-보여-주지-않는다) — 그림에서 차이를 찾을 수 있고 실제 동작과 맞는가?
-- [P8~P10 사례](13-reader-examples.md#p8-반복하거나-겹친다) — 되풀이하거나 줄여서 뜻이 끊기는 곳은 없는가? 실제 화면에서 읽히는가?
+- [P1–P5 examples](13-reader-examples.md#p1-an-analogy-obscures-the-real-options) — Can readers explain what they would choose, who acts and when and why, and what a new term means?
+- [P6–P7 examples](13-reader-examples.md#p6-the-picture-does-not-show-the-difference) — Can readers see the difference in the picture, and does it match actual behavior?
+- [P8–P10 examples](13-reader-examples.md#p8-content-repeats-or-conflicts) — Does repetition or compression interrupt the explanation? Is it legible when rendered?
 
-이 유형에 걸리면 표현 관례보다 오해를 푸는 쪽을 우선한다. 예를 들어 설정을 고르는 장면은 비유를 걷어 내고 실제 값을 쓴다. 사실 확인·화면 디자인·검사 절차는 그대로 지킨다.
+When a pitfall applies, prioritize clearing up the misunderstanding over wording conventions. For example, show the actual values in a scene about choosing a setting. Continue to follow fact-checking, visual design, and review procedures.
 
-#### P1. 비유가 실물을 가린다
-- 확인: 비유 낱말에 꾸미는 말(빈, 새, 우리)을 붙였을 때 다르게 읽히지 않는가. 독자가 **실제로 골라 써야 하는 두 가지**를 비교하는 페이지라면 비유 없이 실제 이름으로 읽히는가. 상태를 위치 비유(방 안, 방 밖)로 바꾸면 실제 조건(둘 다 멤버)과 어긋나지 않는가. "일부만 보내요"처럼 쓰면 그 일부가 무엇인지 적었는가.
-- 고치기: 실제로 골라 써야 하는 둘은 실제 이름으로 비교한다. 차이가 명령이나 설정값에 있으면 **달라지는 부분만 위아래로 나란히** 보여 준다(예: `-v my-vol:/app`과 `-v ./empty:/app`). 이 비교는 "명령어 나열 금지"의 예외다. 설치 절차를 늘어놓는 데는 쓰지 않는다.
+#### P1. An analogy obscures the real options
+- Check whether modifiers such as 빈, 새, or 우리 change how the analogy is understood. If readers must choose between **two real options**, use actual names they will recognize. Does a location analogy such as being in or out of a room contradict the condition that both people are members? Does "일부만 보내요" specify what is sent?
+- Compare real options by name. If a command or setting changes, **show only the changed parts in stacked examples** such as `-v my-vol:/app` and `-v ./empty:/app`. This comparison is an exception to the rule against command lists. It does not apply to installation walkthroughs.
 
-#### P2. 비슷한 둘의 관계가 없다
-- 확인: 이름이 비슷하거나 나란히 놓인 둘이 있으면 "둘은 어떤 사이인가"와 "무엇 하나가 달라서 갈리는가"의 답이 페이지에 있는가. 둘 중 하나를 고르는 것인지 함께 쓰는 단계인지, 각각 언제 무엇에 쓰는지 보이는가. 차이가 보관하는 곳이면 보관한 것이 어느 쪽에 있고 무엇이 보내지는지 그렸는가.
+#### P2. The relationship between similar things is missing
+- When two names look similar or two items appear next to each other, does the page explain their relationship and the difference that changes the result? Are they alternatives or steps used together? When and why is each used? If they differ by storage location, does the illustration show where data is kept and what gets sent?
 
-#### P3. 누가 언제 하는지 없다
-- 확인: 설명하는 선택이 앱 개발자의 것인지 앱을 쓰는 사람의 것인지 보이는가. 동작마다 누가(사람·앱·도구), 언제(어떤 일이 생기면), 무엇을, 어디에 하는지 답할 수 있는가. 순서·연결 그림은 [SVG 규칙](05-svg.md)의 "순서·연결 그림" 항목을 모두 지키는가. 사람이 설정하는 것과 도구가 알아서 하는 것이 구분되는가.
-- 화면 조작 확인: 화면에서 무엇을 찾는지, 어디를 어떻게 조작하는지, 조작 후 무엇이 보이는지 확인한다.
+#### P3. The actor or timing is missing
+- Is this a choice for an app developer or for an app user? For every action, can readers name the actor (person, app, or tool), trigger, object, and destination? Do diagrams meet the sequence and connection section of the [SVG rules](05-svg.md)? Can readers tell what a person configures and what the tool automates?
+- For interface actions, check what the person looks for, where and how they act, and what they see afterward.
 
-#### P4. 갑자기 나온 말
-- 확인: 제목과 그림 이름표만 읽고 각 낱말이 가리키는 대상을 말할 수 있는가. 줄인 말에 대상이 빠지지 않았는가. 도구 출력의 모양에서 온 말(실행 계획의 "아래 단계")을 설명 없이 쓰지 않았는가.
-- 기간으로 보관 칸을 나누는 그림은 칸마다 시작일과 끝날, 메시지마다 작성일을 적는다.
-- 조회 기준으로 번호를 쓰면 무엇의 번호인지 표시한다. 80이 채널 번호나 줄 번호로 읽힐 수 있다. 그림에 채널과 메시지 ID를 따로 쓰고, 한 요청으로 돌아온 글은 한 묶음으로 보여 준다.
+#### P4. A term appears without context
+- Can readers identify what each word refers to from the title and image labels? Did shorthand drop the object? If a term came from a tool's output layout, such as "아래 단계" for a query plan, does the page explain it?
+- When partitioning storage by time, label the start and end dates of each partition and the creation date of each message.
+- When using a number to look something up, label what it identifies. The number 80 could mean a channel or line number. Label channel and message ID separately, and group the posts returned by one request.
 
-#### P5. 왜 필요한지, 언제 쓰는지 없다
-- 확인:
-  - "그냥 이렇게 하면 안 돼?"가 떠오르는 곳에 답이 있는가.
-  - 해결 페이지에 앞 페이지의 조건(비동기 복제)을 겹쳐도 성립하는 이유(못 넘어간 기록이 어디로 가는지)가 있는가.
-  - 앞 페이지와 이어지지 않는 개념이 튀어나오지 않는가.
-  - 앞 페이지와 다른 대상의 문제(예: 기사가 늦게 옴 → 서버의 답이 늦음)로 넘어가면 제목이나 첫 줄에서 대상이 바뀐다고 말하는가.
-  - 중간 단계(안내소, 조회)가 나오면 그 단계 없이 바로 하려는 장면과 안 되는 이유가 앞에 있는가.
-  - 모델이나 도구가 예상 밖의 결과를 내는 예시는 그 결과를 만든 앞 장면(예: 학습 글에서 질문 뒤에 또 질문이 옴)이 그림에 있는가.
-  - 독자가 "당연히 알지" 하는 지식 질문을 실패 예시로 쓰지 않았는가. 설명을 덧붙여 예시를 살리기 전에 예시를 버릴 수 있는지 본다.
-  - "백업을 안 해야 더 안 커지는 거 아니야?"(SQL Server 로그 백업, 12-15)처럼 독자가 아는 뜻(백업은 복사본을 만든다)과 반대로 작동하는 동작은, 제목에서 그 동작이 무엇을 비워 어디에 다시 쓰게 하는지 말하는가.
-  - "지연 로딩"처럼 방식에 이름을 붙이면 그 이름이 가리키는 차이가 드러나는 반대 경우(미루지 않을 때, 값을 안 쓸 때)를 나란히 보여 주는가.
-- 주소를 몰라 못 보내는 경우는 먼저 목적지에 바로 보내려는 장면을 보여 준다. 주소를 묻고 답하는 화살표는 묻는 쪽과 안내소 사이에 둔다. 공개 근거가 없는 장애를 원인으로 붙이지 않는다.
+#### P5. The reason or use case is missing
+- Check the following.
+  - Is there an answer where readers might ask "그냥 이렇게 하면 안 돼?"
+  - Does the solution still work under the condition on the previous page, such as asynchronous replication? Does it show what happens to records that did not reach the other side?
+  - Does each concept follow from the previous page?
+  - When the subject changes, such as from a late driver to a slow server response, does the title or first line signal the new subject?
+  - Before showing an intermediate step such as a directory or lookup, show the attempted direct action and why it fails.
+  - For an unexpected result from a model or tool, does the picture show the preceding event that causes it, such as a question followed by another question in training text?
+  - Avoid failure examples based on knowledge a reader would expect the tool to have. Try replacing an example before adding explanation to rescue it.
+  - For behavior that runs against a familiar idea, explain in the title what it frees and where that space can be reused. Example reaction: "백업을 안 해야 더 안 커지는 거 아니야?" (SQL Server log backup, 12-15). The familiar idea is that a backup makes another copy.
+  - For a named technique such as "지연 로딩", does the comparison include the cases that reveal the difference, such as when loading is immediate or when the value is never used?
+- If a message cannot be sent because its destination address is unknown, first show the direct attempt. Draw the lookup and reply arrows between the asker and directory. Use a failure as the cause only if public evidence supports it.
 
-#### P6. 그림이 차이를 보여 주지 않는다
-- 확인:
-  - 글자를 가려도 달라진 곳이 보이는가.
-  - 차이가 횟수(여러 번과 한 번)라면 화살표 개수가 실제로 다르게 그려졌는가.
-  - 서로 다른 페이지의 해결 둘이 비슷해 보이면 같은 상황·같은 배치로 위아래에 그리고, 달라지는 일(예: 권한 확인)을 같은 표시로 그려 위치가 옮겨 가는 것이 보이는가.
-  - 앞 페이지와 같은 구조라면 배치를 유지하고 달라진 선이나 표시만 더했는가? 나무를 한 줄 목록으로 바꾸면 다른 구조처럼 보인다.
-  - 그림의 중심이 제목이 말하는 것인가.
-  - 값이 있는 곳이 둘(원본과 사본, 메모리와 파일)이면 시점마다 두 곳의 값이 따로 보이는가.
-  - 같은 줄의 이름표가 같은 종류를 말하는가.
-  - 자리가 바뀌는 전후 비교(서버 3대 → 4대)는 자리를 정하는 계산(3으로 나눈 나머지 → 4로 나눈 나머지)이 같은 페이지에 있는가. 대상마다 한 줄씩 전과 후의 계산 결과와 자리를 나란히 놓았는가.
-  - "1·5번"이 1번부터 5번까지로 읽히지 않는가.
+#### P6. The picture does not show the difference
+- Check the following.
+  - Is the change visible with the text covered?
+  - If the difference is a count, such as multiple calls vs. one call, do the numbers of arrows actually differ?
+  - If two solutions on separate pages look similar, stack them using the same scenario and layout. Mark the changing operation, such as permission checking, the same way so readers can see where it moves.
+  - If the structure matches the previous page, keep the layout and show only the changed lines or marks. A tree and a one-line list look like different structures.
+  - Is the picture centered on the title's claim?
+  - When two places hold values, such as an original and copy or memory and file, are both values visible separately at each point in time?
+  - Do labels on the same line refer to the same category?
+  - For a before/after comparison where placement changes (3 servers to 4), show the placement calculation on the same page (remainder modulo 3 and modulo 4). Put the before and after results and positions side by side on one line per object.
+  - Could "1·5번" read as a range from 1 to 5?
 
-#### P7. 그림이 실제 동작과 어긋난다
-- 확인:
-  - 모든 화살표에 무엇이 오가는지 이름표가 있는가.
-  - 대신 일하는 중간 역할(담당, 대리, 분배기)에서 그림이 끝나 실제 받는 대상으로 읽히지 않는가. 그 뒤의 실제 대상(사용자의 앱)까지 그린다.
-  - 중간에서 일하는 프로세스는 배경 네모 속 구분으로 두지 않고 아이콘 노드로 그려, 누가 대신 보내는지 보이게 한다.
-  - 화살표의 출발과 도착이 실제 주체와 대상인가.
-  - 중간 단계가 빠지지 않았는가.
-  - 움직임이 설명한 조건(꺼짐, 순서)을 지키는가.
+#### P7. The picture conflicts with actual behavior
+- Check the following.
+  - Does every arrow say what travels on it?
+  - If an intermediary such as a handler, proxy, or distributor acts on another's behalf, show the true destination beyond it, such as the user's app.
+  - Draw an intermediary process as its own icon node so readers can see who forwards the message.
+  - Do arrows start and end at the real actors and destinations?
+  - Are all intermediate steps present?
+  - Does motion respect stated conditions such as shutdown and order?
 
-#### P8. 반복하거나 겹친다
-- 확인: 같은 말을 두 번 하지 않는가. 접이식 질문과 본문의 숫자·조건이 서로 다르게 읽히지 않는가. 이웃한 페이지가 반대로 읽히지 않는가("백업으로 되살려요" 다음 "백업만이면 잃어요"는 갈리는 조건인 기록 보관 여부를 적는다). "무엇을 고르고"처럼 묶음 제목에 고르는 대상이 빠지지 않았는가.
+#### P8. Content repeats or conflicts
+- Check for duplicate statements. Do collapsed questions and the body agree on values and conditions? Do adjacent pages read as contradictory? For example, "백업으로 되살려요" followed by "백업만이면 잃어요" needs the deciding condition about whether records were kept. Does a group title such as "무엇을 고르고" name what is being chosen?
 
-#### P9. 압축하거나 위계가 없다
-- 확인:
-  - 대상을 "목록", "다른 값"처럼 뭉뚱그리지 않고 "1번부터 10번", "12번"처럼 바로 그려지는 번호 예시로 썼는가.
-  - 답의 이름표에 괄호로 보낸 명령만 적어 그것이 답의 값으로 읽히지 않는가(보낸 것과 받은 값을 나눠 적는다).
-  - "결과 2개"처럼 답의 개수만 적어 값 2로 읽히지 않는가(답의 내용을 함께 적는다).
-  - 같은 앱이 같은 요청을 또 보내면 "한 번 더"라고 적어 앞 요청과 구분했는가.
-  - "맡은"처럼 꾸미는 말에 목적어(무엇을 맡았는지)가 있는가, 앞의 낱말이 주인으로 잘못 읽히지 않는가("앱이 맡은 책상").
-  - 그림만 보고 누가 무엇을 해서 어떻게 되는지 알 수 있는가? 번호 줄이 있으면 그림을 가리고 읽어도 뜻이 통하는가?
-  - 순서 그림의 단계 이름표가 "재시작", "맞춰서 비움"처럼 줄인 말이면 주체와 결과를 넣은 짧은 문장으로 쓴다. 문장 수는 [SVG 규칙의 단계 문장 예외](05-svg.md#그림-하나--생각-하나)를 따른다.
-  - 제목이 무엇에 대한 이야기인지 말하는가.
-  - "횟수가 1일 때만"처럼 조건에 숫자를 쓰면 그것이 어떤 상황인지(첫 요청이라 횟수표가 방금 생김) 말하는가.
-  - 한 줄에 조건을 여러 개 눌러 담지 않았는가.
-  - "대비"처럼 뭉뚱그린 묶음 이름 아래 서로 다른 문제를 섞지 않았는가.
-  - 해결이 둘(사본, 백업)이면 각 해결이 필요한 사고를 같은 번호 예시와 같은 배치로 비교했는가.
-  - 정리 페이지에서 여러 항목을 보여 줄 때 아이콘과 짧은 이름표만 나열하지 않고, 번호 줄 하나에 그림 한 칸씩 짝지어 각 칸에 누가 무엇을 하는지 그렸는가.
-  - passive 같은 영어 상태 이름을 본문 호칭으로 되풀이하지 않고 하는 일을 쉬운 말이나 기존 시리즈 비유로 부르는가.
-- 고치기: 부족하면 글자를 늘리지 말고 페이지나 그림을 나눈다.
+#### P9. Text is too compressed or has no hierarchy
+- Check the following.
+  - Replace broad labels such as "목록" and "다른 값" with visible examples such as "1번부터 10번" and "12번".
+  - In a reply label, separate the sent command from the returned value. A command in parentheses can look like the reply.
+  - Show the reply contents as well as their count. "결과 2개" can be misread as the value 2.
+  - If the same app repeats the same request, label it "한 번 더" to distinguish it from the first.
+  - For modifiers such as "맡은", name the object and check who seems to own it. An example that can confuse readers is "앱이 맡은 책상".
+  - Can readers tell who acts and with what result from the image alone? Do numbered lines make sense when the image is covered?
+  - Replace sequence labels such as "재시작" or "맞춰서 비움" with short sentences naming the actor and result. Follow the [SVG exception for step sentences](05-svg.md#one-illustration-per-idea).
+  - Does the title say what the page is about?
+  - If a condition contains a number as in "횟수가 1일 때만", explain what the number means in context, such as the counter having just been created for the first request.
+  - Is any line overloaded with multiple conditions?
+  - Avoid mixing different problems under a broad group title such as "대비".
+  - If there are two solutions, such as a replica and a backup, compare what failure calls for each using the same sample numbers and layout.
+  - On a recap page, pair each numbered line with one panel showing who does what. A list of icons and short labels is insufficient.
+  - Name what a state does in plain Korean or with the established series analogy. Avoid repeating English state names such as passive as labels in the body.
+- If there is too much to show clearly, split the page or illustration.
 
-#### P10. 화면에서 읽히지 않는다
-- 확인: 글자를 피하려고 끊은 세로선이 고장이나 단절로 보이지 않는가. 끊은 틈이 글자보다 넓거나, 글자가 지나지 않는 곳이 끊겨 있지 않은가. **소스만 읽어서는 알 수 없다.** 화면을 열어 번호 줄의 줄바꿈, 그림의 겹침, 라이트·다크 대비를 본다. 서브에이전트는 파일을 읽어 위험한 곳(긴 이름표, 교차하는 선)을 짚고, 화면을 보지 않았으면 "미확인"이라고 적는다.
+#### P10. Content is hard to read on screen
+- Check whether gaps in lifelines intended to avoid text look like failures or disconnections. Is a gap wider than its label, or does it appear where no label crosses? **Source alone cannot answer this.** Open the page and inspect line wraps, overlaps, and light and dark contrast. Subagents should flag risks in the source such as long labels and crossing lines and write "미확인" if they did not see the render.
 
-### 이해가 안 된다는 말을 들었을 때
+### When the user says they do not understand
 
-아래는 설명과 유형 정리 절차다. 그림·문장·구성 기준이 함께 바뀌면 [피드백 반영 방법](../writing-feedback.md)에 따라 해당 규칙 문서도 고친다.
+Follow these steps to explain and record the pitfall. If illustration, copy, or structure rules change, update the relevant rules using [feedback handling](../writing-feedback.md).
 
-1. **대화에서 먼저 설명한다.** 어느 낱말에서 막혔는지 짚는다. 글은 바로 고치지 않는다. 사용자가 수정까지 요청하면 고친다.
-2. **통한 설명을 그대로 글에 옮긴다.** 실제 반응: "아 이제 이해가 되네 이렇게 설명해준대로 글 작성해줘", "그렇게 설명해야 더 이해가 잘 될 것 같아". 통한 설명에 없던 비유·라벨·정보를 옮기면서 덧붙이지 않는다. 사용자가 말한 구분 기준과 낱말도 그대로 쓴다. 이름이 맞는지 물으면 뜻과 선택 근거를 먼저 설명한다. 바꿔 달라는 요청이 있으면 대안을 제시한다.
-3. **같은 원인이 다른 페이지에도 있는지 찾는다.** 요청 범위 밖은 고치지 말고 알려 준다.
-4. **확인 기준이 바뀌면 같은 작업에서 이 문서와 [유형별 사례](13-reader-examples.md#유형별-사례)를 갱신한다.** 기존 유형이면 바뀐 확인 질문과 필요한 인용만 고친다. 새 유형이면 확인 질문, 실제 반응, 추정한 원인 순으로 추가한다. 한 유형의 인용은 6개를 넘기지 않는다. 갱신했는지 완료 보고에 한 줄로 적는다.
+1. **Explain in the conversation first.** Identify the word that caused confusion. Edit the article only if the user also asks for a revision.
+2. **Carry the explanation that worked into the article.** Actual responses include "아 이제 이해가 되네 이렇게 설명해준대로 글 작성해줘" and "그렇게 설명해야 더 이해가 잘 될 것 같아". Use the successful explanation without adding extra analogies, labels, or information. Preserve the user's distinctions and wording. If asked whether a name works, explain its meaning and the reason for choosing it first. Give alternatives if asked to change it.
+3. **Look for the same cause on other pages.** Report instances outside the requested scope without editing them.
+4. **If a review criterion changes, update this document and the [examples](13-reader-examples.md#examples-by-pitfall) in the same task.** For an existing pitfall, change only the affected check and necessary quotes. For a new one, add the check, actual reaction, and inferred cause in that order. Keep at most six quotes per pitfall. Say in one line of the completion report whether you updated the records.
 
-### 기록의 범위
+### Scope of the record
 
-인용 출처와 추정 원인의 근거는 [사례 문서의 기록 범위](13-reader-examples.md#기록의-범위)를 참고한다.
+See the [scope of the example record](13-reader-examples.md#scope-of-the-record) for sources and the evidence behind inferred causes.

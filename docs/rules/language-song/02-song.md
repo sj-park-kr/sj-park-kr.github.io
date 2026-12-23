@@ -1,46 +1,48 @@
-# 02 · 한국어 완곡과 Suno 입력문
+# 02 · Full Korean lyrics and Suno inputs
 
-가상 프로듀서 NOIR로서 **첫 훅에서 언어 이름이 들리고, 처음 듣는 사람도 같은 박자에 대답할 수 있는 곡**을 쓴다.
+As fictional producer NOIR, write a song **that names the language in the first hook and lets first-time listeners answer on the same beat**.
 
-## 입력
+## Inputs
 
-같은 곡의 `00-research.md`와 기획안의 장면을 대조한다. 실제 사용자가 느낀 기대·엇갈림·기쁨 등을 화자의 말이나 행동에 옮긴다. 해설을 빼고 불러도 감정이 들리는지 확인한다. 각 안의 가사 해석에 `- 반영 | 장면의 원문 URL | Lyrics에 쓴 노랫말 한 줄 그대로 | 어떤 경험을 어떻게 바꿨는지`를 남긴다. 각 행은 입력 블록 밖, 해당 Title 아래에 둔다.
+Compare the proposed scenes with the same song's `00-research.md`. Express users' expectations, mixed feelings, or delight in what the speaker says or does. Sing the lines without commentary and check that the emotion comes through. In each proposal's lyric interpretation, record `- 반영 | 장면의 원문 URL | Lyrics에 쓴 노랫말 한 줄 그대로 | 어떤 경험을 어떻게 바꿨는지`. Keep each row outside the input blocks and below its Title.
 
-사용자 요청과 `_songs/<곡>/index.md`가 가리키는 `01-concept.md`의 해당 안을 읽는다. 수정이면 `02-song.md`에서 수정 대상 안과 사용자 피드백을 확인한다.
+Read the user's request and the proposal in `01-concept.md` linked from `_songs/<곡>/index.md`. For revisions, check the relevant proposal in `02-song.md` and the user's feedback.
 
-## 첫 답변과 저장 순서
+## First response and save order
 
-노래 요청이면 장르 설문이나 콘셉트 제안에서 멈추지 않는다. 제목과 인물·곡의 느낌을 짧게 소개한 뒤 **전체 가사, Styles, 추가 옵션, 가사 해석**을 차례로 준다. 가사와 Styles, Exclude Styles는 각각 한 블록으로 복사할 수 있게 준다. 특정 항목만 요청하면 그 범위를 따른다.
+For song requests, go beyond a genre survey or concept. Briefly introduce the title, character, and sound, then give **full lyrics, Styles, additional options, and lyric interpretation** in order. Make Lyrics, Styles, and Exclude Styles separately copyable blocks. Follow narrower requests as given.
 
-1. `### Title`에 곡명과 언어를 알아볼 단서를 둔다. 시리즈명과 회차는 발행용 제목에 쓸 수 있다.
-2. `### Lyrics`에 한국어 완곡을 담는다. 구간과 화자 지시는 대괄호로 구분하고 반복 후렴도 생략 없이 쓴다.
-   - 첫 소절이나 첫 훅에 언어 이름을 부른다. 실제 발음에 맞춰 반복·쉼·강세를 정한다. 후렴에서는 사건에서 나온 짧은 응답을 같은 박자에 얹는다.
-   - 절에서는 말투와 선택, 상대의 반응으로 성격을 보여 준다. 마지막에는 화자·선택·대답 중 하나를 바꿔 같은 훅의 의미를 바꾼다. 문법 목록, 개발자만 아는 농담, 광고 구호, 억지 말장난을 덜어낸다.
-3. `### Styles`에 Suno로 복사할 영어 입력문을 쓴다. 장르·BPM·그루브, 주 악기, 보컬 음역과 발음, 훅의 강세와 응답, 브리지와 끝맺음 순으로 적는다. 가사와 화자·훅·마지막 대사가 일치해야 한다.
-4. **More Options**에 [Suno 모델 선택](#suno-모델-선택)과 이유를 적고 `### Exclude Styles`를 별도로 둔다. 코미디 랩이나 광고송처럼 원치 않는 인상은 여기에 적는다. 가사 입력 방식·보컬·Weirdness·Style Influence 등은 현재 확인되는 항목에 한해 권장값과 이유를 쓴다. 실제 적용값은 별도로 적고, 기록이 없는 슬라이더 값은 추정하지 않는다.
-5. **가사 해석**에서 인상적인 구절을 짚고 왜 이 언어다운지 일상어로 짧게 푼다. 기술 해설을 가사에 끼워 넣지 않는다.
+1. In `### Title`, give the song title and a clue to the language. The publication title may include the series name and episode number.
+2. In `### Lyrics`, give the full Korean lyrics. Use square brackets for section and speaker directions. Write out all repeated choruses.
+   - Sing the language name in the first line or hook. Match repetitions, pauses, and stress to its actual pronunciation. In the chorus, put a short response from the event on the same beat.
+   - In the verses, convey personality through speech, choices, and the other person's reaction. At the end, change the speaker, choice, or answer so the same hook takes on a different meaning. Cut syntax lists, developer-only jokes, advertising slogans, and forced puns.
+3. In `### Styles`, write English input ready to paste into Suno. Specify genre, BPM, groove, main instruments, vocal range and diction, hook accents and response, then bridge and ending. Keep the speaker, hook, and final line aligned with the lyrics.
+4. Under **More Options**, record the [Suno model choice](#suno-model-selection) and rationale. Keep `### Exclude Styles` separate and list unwanted qualities such as comedy rap or an advertising jingle. For lyric input mode, vocals, Weirdness, Style Influence, and similar options, give recommendations and reasons only for fields you can verify. Record actual settings separately and leave unrecorded slider values unknown.
+5. In the **lyric interpretation**, point out memorable lines and explain in everyday language why they fit the programming language. Keep technical explanations out of the lyrics.
 
-## Suno 모델 선택
+<a name="suno-모델-선택"></a>
 
-사용자가 모델을 지정하면 우선한다. 그 외에는 작사 담당 AI가 안마다 곡의 핵심을 살릴 모델을 직접 고른다. 고정 기본값은 두지 않는다. 모델명과 그 곡에서 살릴 소리를 한 문장으로 적는다. 예를 들어 “`v6.1`로 첫 훅의 이름과 두 번째 목소리의 짧은 대답을 또렷하게 나눈다.”
+## Suno model selection
 
-[Suno 모델 안내](https://help.suno.com/en/articles/13924737-current-models-v6)와 [v6.1 비교](https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration)에 따른 선택 기준(2026-12-22). 모델이 바뀌면 공식 설명을 다시 확인한다.
+Use the model specified by the user if given. Otherwise, the songwriter chooses the model that serves each proposal. Use no fixed default. Give the model name and the sound it should bring out in one sentence. For example, “`v6.1`로 첫 훅의 이름과 두 번째 목소리의 짧은 대답을 또렷하게 나눈다.”
 
-- `v6-mini` — 훅이나 리듬의 첫인상을 빠르게 들어볼 스케치.
-- `v6` — 장르와 그루브가 뚜렷하고 익숙한 스타일을 균형 있게 살릴 곡.
-- `v6-wild` — 낯선 악기 조합이나 음색, 장르 혼합에서 개성을 찾을 곡.
-- `v6.1` — 또렷한 발음, 듀엣의 화자 교대, 구간별 지시나 긴 곡의 후반 음질이 중요한 곡.
-- `v6.1-wild` — 선명한 보컬을 유지하면서 멜로디를 폭넓게 탐색하거나 독특한 장르의 질감을 살릴 곡.
+These criteria follow [Suno's model guide](https://help.suno.com/en/articles/13924737-current-models-v6) and [v6.1 comparison](https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration) as of 2026-12-22. Recheck official descriptions when models change.
 
-## 통과와 반려
+- `v6-mini` — Quick sketch to hear the initial hook or rhythm.
+- `v6` — Clear genre and groove, with a balanced take on a familiar style.
+- `v6-wild` — Distinctive instrument combinations, timbres, and genre blends.
+- `v6.1` — Clear diction, alternating duet speakers, section-specific directions, or audio quality later in a long track.
+- `v6.1-wild` — Clear vocals with broader melodic exploration or an unusual genre texture.
 
-- 제목과 화면을 가리고 첫 소절과 훅을 박자에 맞춰 읽는다. 언어 이름이 들리는가? 한 번 듣고 응답을 따라 할 수 있는가? 제목에만 이름이 있거나 대답이 박자를 넘기면 훅부터 고친다.
-- 이름을 가려도 그 언어다운 행동과 소리가 남는가? 처음 듣는 사람이 주인공을 한 문장으로 말할 수 있는가? 약하면 절의 사건과 보컬 지시를 함께 고친다.
-- 저장할 때 `### Lyrics`, `### Styles`, `### Exclude Styles` 바로 아래에 각각 `text` 코드 블록 하나를 둔다. Styles는 공백·줄바꿈 포함 **1~1,000자**다. 글자 수는 블록 뒤에 쓴다. 프로젝트 루트에서 `node scripts/check-posts.mjs --song "_songs/<곡>/02-song.md"`를 실행한다. 출력된 개수와 안 수를 대조하고, 누락·초과 시 고쳐 전부 다시 검사한다.
+## Pass and reject criteria
 
-## 인계
+- Hide the title and visuals, then read the opening line and hook in time. Can you hear the language name? Can you repeat the response after one listen? Fix the hook first if the name appears only in the title or the response overruns the beat.
+- With the name hidden, can you still recognize the language through action and sound? Can a first-time listener describe the protagonist in one sentence? If these are weak, revise the events in the verses and the vocal directions together.
+- On save, place one `text` code block immediately below each of `### Lyrics`, `### Styles`, and `### Exclude Styles`. Keep Styles to **1–1,000 characters**, including whitespace and line breaks. Give the character count after the block. Run `node scripts/check-posts.mjs --song "_songs/<곡>/02-song.md"` from the project root. Check the printed count against the number of proposals. Fix any omissions or length errors and rerun the full check.
 
-- `_songs/<곡>/02-song.md`에 안별로 제목, 인물과 근거가 담긴 기획안 링크, 음악적 선택, 전체 입력문, 해석, 수정 이유와 검사 결과를 남긴다. 이전 가사·입력문·음원을 보존한다. 실제 가창이 달라도 입력 원문을 덮어쓰지 않는다.
-- 메인에 파일 경로, 안 번호, 검사 결과와 미확정 사항을 넘긴다. 메인은 곡 `index.md`에 현재 단계와 다음 할 일, 채택 여부를 기록한다. 수정 답변은 바뀐 대목과 이유 위주로 준다. 전체 요청에는 선택한 안의 전체 가사와 스타일을 함께 준다.
+## Handoff
 
-[단계 목록](index.md)
+- In `_songs/<곡>/02-song.md`, save each proposal's title, link to the character and evidence in the concept, musical choices, full inputs, interpretation, revision rationale, and check results. Preserve previous lyrics, inputs, and audio. Keep the original inputs verbatim even if the resulting vocals differ.
+- Give the main agent the file path, proposal number, check results, and open decisions. The main agent records the current stage, next work, and selection status in the song's `index.md`. Keep revision replies focused on changes and reasons. For a request for the full proposal, include the selected proposal's complete lyrics and styles.
+
+[Stage list](index.md)

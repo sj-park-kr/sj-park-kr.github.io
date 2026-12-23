@@ -1,36 +1,38 @@
-# 22. IF CODE WAS HUMAN · 메인 진행 규칙
+# 22. IF CODE WAS HUMAN · Main workflow
 
-프로그래밍 언어가 사람이 된다면 어떻게 말하고 행동할까? 그 선택이 노래와 장면에 들리고 보여야 한다.
+If a programming language were a person, how would they speak and act? Make their choices audible in the song and visible in the scenes.
 
-## 요청을 받으면
+## When a request comes in
 
-- 메인은 [곡 목록](../../_songs/index.md)에서 폴더명을 확인하고 루트에서 [하네스](../../scripts/language-song.mjs)를 실행한다. 새 곡은 `node scripts/language-song.mjs flow <곡> "요청 원문"`으로 폴더와 색인을 만든다. 제목이나 채택안이 바뀌어도 폴더를 유지한다.
-- 기존 곡은 `node scripts/language-song.mjs status <곡>`으로 진행 상황을 확인한다. 이어서 만들 때는 `node scripts/language-song.mjs resume <곡>`을 실행한다. 완료한 단계를 수정할 때만 먼저 `reopen`으로 돌아간다. 1편 폴더가 있으면 `python`과 `python-keep-it-simple`이 같은 곡이다.
-- **진행하는 단계마다 반드시 새 서브에이전트 세션을 연다.** 같은 세션에서 두 단계를 실행하지 않는다. 새 단계·반려 후 재진입·독립 재검은 대화 이력을 물려주지 않는다. Codex에서는 `fork_turns="none"`을 쓴다.
-- 담당자에게 사용자 요청 중 관련 부분, [단계별 프롬프트](language-song/index.md) 한 파일의 경로, 꼭 필요한 입력과 저장 경로, 승인 범위만 준다. 여섯 문서 전체나 다른 곡의 제작 이력을 넘기지 않는다. 05에는 검수 기준과 대상 파일만 준다.
-- 담당자는 결과와 근거, 보류 사항, 다음 작업을 `_songs/<곡>/<단계 파일명>`에 저장한다. 메인은 저장본을 검토하고 아래 인계를 실행한다. 통과하면 곡 `index.md`에 현재 단계·버전·남은 일을 갱신하고 다음 세션을 연다.
+- The main agent checks the folder name in the [song index](../../_songs/index.md) and runs the [harness](../../scripts/language-song.mjs) from the repo root. For a new song, run `node scripts/language-song.mjs flow <곡> "요청 원문"` to create the folder and index. Retain the folder when the title or selected proposal changes.
+- For an existing song, check progress with `node scripts/language-song.mjs status <곡>`. To continue, run `node scripts/language-song.mjs resume <곡>`. Use `reopen` first only to revise a completed stage. If the original episode folder exists, `python` and `python-keep-it-simple` refer to the same song.
+- **Open a fresh subagent session for every stage.** Never run two stages in one session. Start new stages, rejected-stage retries, and independent rechecks without inherited history. In Codex, use `fork_turns="none"`.
+- Give the assignee the relevant part of the user's request, the path to one [stage prompt](language-song/index.md), essential inputs and output paths, and the approval scope. Withhold the full set of six documents and production history for other songs. For 05, provide only the criteria and file to review.
+- Each assignee saves results, evidence, pending decisions, and next work in `_songs/<곡>/<단계 파일명>`. The main agent reviews the saved result and performs the handoff below. On pass, update the current stage, version, and remaining work in the song's `index.md`, then open the next session.
 
-## 실행과 인계
+<a name="실행과-인계"></a>
 
-아래 명령 앞에 `node scripts/language-song.mjs`를 붙인다. 단계 번호는 두 자리, 세션 ID는 실제로 새로 연 세션의 고유 ID다. 실행기는 다음 지시를 출력하고 인계를 검사한다. 세션은 메인이 연다.
+## Execution and handoff
 
-- [실제 사용자 반응 조사](language-song/00-research.md)는 별도 조사 담당자가 맡는다. `research <곡> <세션ID>`로 원문·감정·공식 근거·선정 이유를 검사한 뒤 01을 연다. 조사 수정과 조사 없는 기존 기획의 재작사는 `reopen <곡> 01 "수정 이유"`부터 진행한다. 이전 조사 원본을 보존한다.
-- `resume <곡>`은 현재 한 단계의 지침·입력·저장 경로를 출력한다. 03·04·06은 해당 요청이 있을 때 `resume <곡> <단계> "요청 범위"`로 연다. 이미 받은 요청을 재사용한다. 범위가 없으면 대기한다.
-- `handoff <곡> <단계> <세션ID>`로 01·02 결과를 순서대로 인계한다. 02는 안별 제목·가사·Styles·제외 항목을 검사한다. 첫 답변은 02까지 한 번에 준다.
-- 03은 인계 명령 끝에 선택한 음원 경로, 04는 전곡 MP4 경로를 붙인다. 경로는 `_motion/<폴더>/<파일>`이다. 음원이 미확정이면 03에 머문다.
-- 04는 장면 제안 후 제작 전, 06은 외부 게시 전에만 `approve <곡> <단계> "승인 원문"`으로 기록한다. 메인이 사용자 답변과 대상 버전을 대조한다. [화면 오류 수정](language-song/04-video.md#화면-오류-수정)으로 04를 다시 열면 기존 제작 승인 범위를 확인하고 해당 승인 원문을 다시 기록한다. 승인된 렌더·게시 명령은 `run <곡> <단계> <실행파일> [인수...]`로 호출한다. 성공 후 실제 결과를 확인하고 인계한다. 04 승인을 06에 쓰지 않는다.
-- 05는 [가사와 화면 대조 기록](language-song/05-review.md#판정과-인계)을 검토하고 인계 끝에 `pass` 또는 `reject`를 붙인다. 반려 시 04로 돌아간다. 원인이 앞 단계면 그 단계부터 다시 연다. 06은 자료만 준비하면 `prepare`, 게시 또는 예약을 확인하면 `publish`를 붙인다.
-- 수정 **전** `reopen <곡> <단계> "수정 이유"`를 실행한다. `language-song.json`에 해당 단계부터 기존 인계와 본문을 보존하고 이후 승인·인계를 초기화한다. 원본은 별도 이름으로 보존한다. `status`와 `resume`은 유효한 문서와 미디어 해시를 확인한다. 복구할 때 외부 실행을 반복하기 전에 기존 결과와 게시 ID를 확인한다.
+Prefix these commands with `node scripts/language-song.mjs`. Use a two-digit stage number and the unique ID of the fresh session. The runner prints the next instructions and checks the handoff. The main agent opens sessions.
 
-## 시작할 단계
+- Assign [actual user reaction research](language-song/00-research.md) to a dedicated researcher. Use `research <곡> <세션ID>` to check original sources, emotions, official evidence, and reasons for selection, then open 01. For revisions to research or new lyrics based on an existing plan without research, begin with `reopen <곡> 01 "수정 이유"`. Preserve the previous research record.
+- `resume <곡>` prints the instructions, inputs, and output paths for the current stage only. Open 03, 04, or 06 on request with `resume <곡> <단계> "요청 범위"`. Reuse an existing request. Wait if there is no scope.
+- Use `handoff <곡> <단계> <세션ID>` for stages 01 and 02 in order. Stage 02 checks the Title, Lyrics, Styles, and exclusions for each proposal. Deliver the first reply after 02.
+- For stage 03, append the selected audio path to the handoff command. For 04, append the full-song MP4 path. Use paths of the form `_motion/<폴더>/<파일>`. Stay in 03 while audio selection is pending.
+- Record 04 approval after the scene proposal and before production, and 06 approval before external publication, using `approve <곡> <단계> "승인 원문"`. The main agent matches the user's reply to the version. If reopening 04 for [visual corrections](language-song/04-video.md#visual-corrections), verify the scope of the existing production approval and record the same approval text again. Run approved render and publication commands with `run <곡> <단계> <실행파일> [인수...]`. Verify the actual result after success and hand it off. Stage 04 approval does not apply to 06.
+- In 05, check the [lyrics-to-picture review record](language-song/05-review.md#decision-and-handoff) and append `pass` or `reject` to the handoff. On rejection, return to 04 or reopen the earliest stage that caused the issue. For 06, append `prepare` when only preparing materials and `publish` after verifying publication or scheduling.
+- Before editing, run `reopen <곡> <단계> "수정 이유"`. This keeps previous handoffs and document contents from that stage onward in `language-song.json` and resets later approvals and handoffs. Preserve originals under separate names. `status` and `resume` verify document and media hashes. During recovery, check existing results and publication IDs before repeating external operations.
 
-- **새 노래** — [00 반응 조사](language-song/00-research.md), [01 인물과 음악 방향](language-song/01-concept.md), [02 전체 가사와 Suno 입력문](language-song/02-song.md)을 별도 세션에서 순서대로 마친다. 인계마다 선정한 원문의 감정이 장면과 실제 노랫말에 이어지는지 확인한다.
-- **음원 생성·선택·교체** — [03 음원 확인](language-song/03-audio.md). 곡 선택이 끝나고 제작 요청 범위에 뮤비가 포함되면 이어 간다.
-- **전곡 제작·장면 수정** — [04 연출과 렌더](language-song/04-video.md) 후 [05 독립 검수](language-song/05-review.md). 반려하면 원인이 있는 단계에서 고쳐 재검한다.
-- **썸네일·설명·쇼츠·게시** — [06 요청한 항목](language-song/06-release.md)만 진행한다. 음악 하이라이트는 06에서 [쇼츠 하네스](02-series-files.md#쇼츠-기획-실행)의 `flow`로 기획을 시작한다. 쇼츠 검수 결과와 경로를 곡의 `06-release.md`에 남기고 인계한다. 게시 권한은 요청별로 확인한다.
+## Where to start
 
-## 규칙을 바꿀 때
+- **New song** — Complete [00 reaction research](language-song/00-research.md), [01 character and musical direction](language-song/01-concept.md), and [02 full lyrics and Suno inputs](language-song/02-song.md) in order, each in its own session. At each handoff, check that the selected source's emotion appears in the scenes and the sung lines.
+- **Generate, select, or replace audio** — Start with [03 audio verification](language-song/03-audio.md). Continue when the song is selected and the production request covers a music video.
+- **Produce a full-song video or revise scenes** — Complete [04 direction and render](language-song/04-video.md), then [05 independent review](language-song/05-review.md). On rejection, fix the stage that caused the issue and re-review.
+- **Thumbnail, description, Shorts, or publication** — Complete only the [requested stage 06 items](language-song/06-release.md). Plan a music highlight from 06 using the [Shorts harness](02-series-files.md#run-shorts-planning) `flow`. Record the Shorts review result and paths in the song's `06-release.md` before handoff. Verify publication authorization for each request.
 
-실행기와 단계별 지침을 함께 점검한다. 저장소 루트에서 `node --test scripts/language-song.test.mjs scripts/shorts-plan.test.mjs`와 `node scripts/check-posts.mjs --self-test`를 실행한다. 규칙 변경을 커밋할 때는 실행기·테스트·지침·색인이 포함됐는지 확인한다. 곡별 작업 기록과 원본은 규칙 변경에서 분리한다.
+## Changing the rules
 
-사용자에게는 요청한 결과와 확인이 필요한 점만 보여 준다. 단계 목록과 내부 지시문을 매번 출력하지 않는다.
+Check the runner and stage instructions together. From the repo root, run `node --test scripts/language-song.test.mjs scripts/shorts-plan.test.mjs` and `node scripts/check-posts.mjs --self-test`. When committing rule changes, check that the runner, tests, instructions, and indexes are included. Keep song records and source assets separate from rule changes.
+
+Show the user the requested results and decisions that need confirmation. Keep stage lists and internal prompts out of routine replies.

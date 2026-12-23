@@ -1,70 +1,74 @@
-## 20. 쇼츠·롱폼 공통 모션 그래픽
+## 20. Shared motion graphics for Shorts and long-form videos
 
-두 형식에서 같은 사건은 같은 장면 코드와 동작을 쓴다. 이동 방향·순서·이징·강조 시점·정착 기준을 유지한다. 화면 비율이 바뀌면 그림의 좌표·크기·경로를 다시 맞춘다. 자막과 챕터는 카메라 움직임에서 분리한다.
+Reuse scene code and motion for the same event in both formats. Preserve direction, order, easing, highlight timing, and settling criteria. Adjust coordinates, sizes, and paths for the new aspect ratio. Keep subtitles and chapters independent of camera motion.
 
-시청자가 따라갈 대상과 동작 뒤에 확인할 결과를 먼저 정한다. 한 화면에서 둘 다 보이면 카메라를 고정하고 물체만 움직인다. 참고 자료에서 가져오는 범위는 움직임과 전환에 한정한다. 화면 디자인은 [공통 디자인](../../_design/index.md)을 따른다.
+Identify what viewers should follow and what result they should see after the action. If both fit in one frame, lock the camera and move only the object. Borrow only motion and transitions from references. Follow the [shared design rules](../../_design/index.md) for screen design.
 
-### 장면별 기획
+### Scene planning
 
-- [제작 순서](16-shorts-style.md#순서) 3단계에서 추적할 대상·기준점, 카메라 기법, 다음 장면에 이어질 대상·방향과 전환 방식을 고른다. 합본의 도입·연결·마무리도 같은 기준으로 설계한다.
-- 6단계에서 `SPEC.md` §4의 장면별 타임라인에 시작·끝 좌표와 배율, 이동 구간, 이징, 최고 속도 구간, 정착 프레임을 적는다. 좌표는 원점과 단위를 밝히고 시간은 장면 시작 기준으로 쓴다. 고정 카메라는 ‘고정’으로 적고 이동 수치를 생략한다.
-- 아래 수치는 30fps 시안의 시작값이다. 이동 거리와 실제 발화에 맞춰 조절한다. [발화·정지·장면 경계](18-shorts-screen.md#정지와-겹침), [자막](18-shorts-screen.md#자막-netflix-한국어-가이드), [공통 엔딩](16-shorts-style.md#채널-공통-엔딩)을 우선한다.
+- In step 3 of [production order](16-shorts-style.md#production-order), choose the tracking subject and reference point, camera technique, subject and direction carried into the next scene, and transition. Apply the same criteria to a compilation's opening, connections, and closing.
+- In step 6, record start and end coordinates and scale, movement interval, easing, peak-speed interval, and settling frame in the scene timeline in `SPEC.md` §4. Specify the coordinate origin and units. Measure time from the scene start. Mark a locked camera as ‘고정’ and omit motion values.
+- The values below are starting points for a 30fps draft. Adjust to distance and actual speech. Give priority to [speech, holds, and scene boundaries](18-shorts-screen.md#holds-and-overlaps), [subtitles](18-shorts-screen.md#subtitles-netflix-korean-guide), and the [shared outro](16-shorts-style.md#shared-channel-outro).
 
-### 카메라 선택
+### Camera selection
 
-- **접근·후퇴(Push-in / Pull-out)**. 특정 값에 접근하거나 뒤로 물러나 전체 구조를 공개한다. 평면 UI는 기준점 중심의 확대·축소(Zoom), 깊이에 따라 물체의 상대 위치가 바뀌는 공간은 카메라 전후 이동(Dolly)을 쓴다.
-- **좌우·상하 이동(Truck / Pedestal)**. 나란히 놓인 서버나 위아래 계층을 따라 카메라 위치를 옮긴다. 한자리에서 시선만 좌우·상하로 돌릴 때는 팬·틸트(Pan / Tilt)를 쓴다.
-- **추적(Follow)**. 이동하는 요청을 따라간다. 진행 방향에 해당 화면 축 길이의 15–25%를 여유로 두고 목적지가 보이면 카메라를 먼저 감속한다.
-- **회전·통과(Orbit / Fly-through)**. 가려진 면을 보여 주거나 구조 내부로 들어갈 때 쓴다. 회전·통과 중에도 출발 위치를 알아볼 표식을 남긴다.
-- **초점 이동(Rack Focus)**. 깊이가 다른 두 대상 사이에서 초점을 옮긴다. 읽어야 할 숫자와 문장은 선명하게 유지한다.
+- **Push-in / Pull-out.** Move closer to a specific value or pull back to reveal the full structure. Zoom around a reference point for flat UI. Dolly in or out in spaces where relative object positions change with depth.
+- **Truck / Pedestal.** Move the camera along adjacent servers or stacked layers. Use pan or tilt to turn the view from a fixed position.
+- **Follow.** Track a moving request. Reserve 15–25% of the frame along the axis of travel as lead room and slow the camera first once the destination appears.
+- **Orbit / Fly-through.** Reveal a hidden side or enter a structure. Keep a marker that identifies the starting position during the move.
+- **Rack focus.** Shift focus between subjects at different depths. Keep required numbers and sentences sharp.
 
-### 좌표와 시선
+<a name="좌표와-시선"></a>
 
-- 같은 공간의 배경과 물체는 공통 좌표계에 놓는다. 가상 카메라의 중심과 배율을 한 번에 적용한다. 제목·설명·자막은 화면 좌표에 둔다. 확대 기준점(Anchor Point)은 설명 중인 대상에 잡는다.
-- 시차(Parallax)는 깊이가 다른 층에만 준다. 가로 이동량은 전경·중경·원경 1.0·0.6·0.3부터 시험한다. 지도와 핀처럼 붙어 있어야 하는 요소는 같은 층에 묶는다.
-- 시선 연결(Eye Trace)을 위해 같은 대상을 매치 컷으로 이을 때 컷 전후 중심 간 거리를 화면 너비의 5% 이내(1080px에서 54px)로 먼저 맞춘다. 이동 중 컷에서는 진행 방향(Screen Direction)과 속도를 잇는다. 방향이 바뀌면 반환·반송 등 원인이 먼저 보여야 한다.
+### Coordinates and eye trace
 
-### 속도와 정착
+- Place the background and objects in a common coordinate system for the same space. Apply camera center and scale together. Keep titles, descriptions, and subtitles in screen coordinates. Use the current subject as the zoom anchor point.
+- Apply parallax only to layers at different depths. Start with horizontal travel ratios of 1.0, 0.6, and 0.3 for foreground, midground, and background. Group elements that must stay attached, such as a map and its pins, in the same layer.
+- In a match cut on the same subject, start with centers within 5% of the frame width (54px at 1080px) across the cut. Carry screen direction and speed across cuts during motion. Show the cause of any reversal first, such as a return or reroute.
 
-- 카메라는 18–36프레임 동안 `cubic-bezier(0.33, 0, 0.12, 1)`로 움직이며 길게 감속한다. 결과가 화면에 나타나기 3–6프레임 전에 카메라를 멈춘다. 물체 도착과 값 변경은 해당 발화에 맞춘다.
-- 여러 지점을 지날 때 구간마다 이징을 새로 시작하면 경유지에서 멈춘다. 한 경로의 진행률에 이징을 한 번 적용하거나, 같은 방향의 키프레임을 단조 3차 보간으로 잇는다. 경유점 양쪽의 속도를 맞추고 반전하는 축은 속도를 0까지 낮춘 뒤 반대로 가속한다. 카메라에 반동을 주지 않는다.
-- 빠르게 진입해 감속한 뒤 다시 가속하는 속도 변화(Speed Ramp)는 다음 동작으로 이어질 때 쓴다. 읽거나 비교하는 동안에는 정지(Hold)를 확보한다. 실사 자료를 확대할 때는 3–5초에 한 방향으로 5% 이내부터 시험한다.
-- 휩 팬(Whip Pan)은 멀리 떨어진 사건을 빠르게 연결할 때 6–9f로 시험한다. 모션 블러(Motion Blur)는 빠른 구간의 이동 방향에만 짧게 적용하고 정착 전에 걷는다. 자막에는 적용하지 않는다.
+### Speed and settling
 
-### 요소의 동작
+- Move the camera over 18–36 frames with `cubic-bezier(0.33, 0, 0.12, 1)` for a long deceleration. Stop it 3–6 frames before the result appears. Align object arrival and value changes with the corresponding speech.
+- Restarting easing on every leg causes a stop at each waypoint. Apply easing once to progress along the path, or connect keyframes traveling in the same direction with monotone cubic interpolation. Match speed on both sides of each waypoint. Decelerate a reversing axis to zero before accelerating in the opposite direction. Avoid camera bounce.
+- Use a speed ramp with a fast entry, slowdown, and renewed acceleration when the motion leads into another action. Hold the view for reading or comparison. For zooms on live footage, start with up to 5% in one direction over 3–5 seconds.
+- Try a 6–9f whip pan to connect distant events quickly. Apply motion blur briefly along the direction of fast movement and remove it before settling. Keep subtitles sharp.
 
-- 새 쇼츠에서 요소를 등장·강조·교체할 때는 [장면별 템플릿](../video-templates/index.md)의 타이밍을 쓴다. 발화 시점과 정지 구간은 [쇼츠 화면](18-shorts-screen.md#정지와-겹침)을 따른다.
-- 일반 장면의 그림 요소는 등장할 때 감속(Ease-out, 18–27f), 퇴장할 때 가속(Ease-in, 9–15f)한다. 묶음을 재배치할 때는 부모 좌표를 16–18f 동안 `cubic-bezier(0.45, 0, 0.25, 1)`로 옮긴다. 화면 문장과 자막에는 이 시간을 적용하지 않는다.
-- 순차 처리되는 항목은 1–3f 간격으로 시작한다(Stagger). 동시에 처리되는 사건에 가짜 순서를 만들지 않는다. 선 끝과 이동점은 같은 경로 길이 비율로 계산한다.
-- 출발을 예고할 때 짧은 준비 동작(Anticipation)을 둔다. 연결된 부분이 뒤따라 정착하면 후속 동작(Follow-through), 앞 동작이 끝나기 전에 다음 동작이 시작되면 동작 겹치기(Overlapping Action)를 쓴다. 클릭·도착 등 원인보다 결과가 먼저 보이지 않게 한다.
+### Element motion
 
-### 숫자와 통계
+- For new Shorts, use [scene template](../video-templates/index.md) timing when elements appear, receive emphasis, or get replaced. Follow [Shorts visuals](18-shorts-screen.md#holds-and-overlaps) for speech timing and holds.
+- Ease out on entry (18–27f) and ease in on exit (9–15f) for standard scene graphics. When moving a group, move its parent coordinates over 16–18f with `cubic-bezier(0.45, 0, 0.25, 1)`. Use separate timing for on-screen sentences and subtitles.
+- Stagger sequential items by 1–3f. Keep simultaneous events simultaneous. Calculate line endpoints and moving points with the same proportion of total path length.
+- Use brief anticipation to signal departure. Use follow-through when connected parts settle later. Use overlapping action when the next action begins before the previous one ends. Show causes such as clicks and arrivals before their results.
 
-장면을 기획할 때 시청자가 기억할 **값이나 관계 하나**를 먼저 고른다. 숫자를 바꾸는 방법과 그림으로 차이를 보여 주는 방법을 견줘 본다. 아래는 선택 예시다. 정확한 값을 나란히 읽는 게 목적이면 표를 그대로 둬도 된다.
+<a name="숫자와-통계"></a>
 
-- **얼마나 많나** · [CountUp.js](https://inorganik.github.io/countUp.js/)처럼 0부터 빠르게 세다가 끝에서 감속한다. 단위와 오른쪽 끝을 고정하고, 총량을 말하는 순간에 멈춘다.
-- **어디가 바뀌었나** · [NumberFlow](https://number-flow.barvian.me/)의 자릿수 전환처럼 바뀐 자리만 넘긴다. 한 건씩 처리하는 장면이면 물건이 도착할 때마다 1씩 올린다.
-- **몇 배인가** · 기준 막대를 남겨 두고 같은 영점과 눈금에서 비교 막대를 늘린다. 기준 길이마다 눈금을 짚으면 몇 배인지 보인다. [D3 막대 예시](https://observablehq.com/@d3/bar-chart-race)에서 막대 끝과 값이 함께 움직이는 방식을 참고한다.
-- **전체 중 얼마인가** · [Flourish 그림 문자](https://flourish.studio/blog/pictogram-isotype/)처럼 전체를 같은 크기의 점이나 사물로 보여 준 뒤 해당하는 부분만 채운다. 한 개가 뜻하는 수와 전체 개수를 유지한다.
-- **언제 달라졌나** · [D3 선 그래프](https://observablehq.com/@d3/learn-d3-animation)처럼 시간순으로 선을 드러내고 흐름이 꺾인 지점에서 멈춘다. 두 기간의 합계만 있으면 그 사이의 추세를 그리지 않는다.
+### Numbers and statistics
 
-연속된 통계 장면에서 질문이 달라지면 같은 표의 숫자만 갈아 끼우지 않는다. 예를 들어 ‘거의 네 배’는 길이로 비교하고, 이어지는 ‘그중 몇 곳’은 전체 안에서 해당 대상을 짚는다.
+Choose **one value or relationship** for viewers to remember per scene. Compare animating the number with depicting the difference visually. Use a table when viewers need exact values side by side.
 
-카운터의 중간값이 실제 관측값처럼 보이면 최종 숫자는 고정하고 그림만 움직인다. 휴대폰 크기에서 무음으로 한 번 보고 핵심 관계를 말할 수 있는지, 멈춘 뒤 기간·단위·최종값과 ‘약’ 같은 한정 표현까지 읽히는지 확인한다.
+- **How many?** Count up quickly from zero and slow near the end, as with [CountUp.js](https://inorganik.github.io/countUp.js/). Fix the unit and right edge. Stop when the narrator says the total.
+- **What changed?** Animate only the changing digits, as in [NumberFlow](https://number-flow.barvian.me/). For individually processed items, increment by one on each arrival.
+- **How many times as much?** Keep the reference bar and grow the comparison bar from the same zero and scale. Mark intervals equal to the reference length to show the ratio. Use the [D3 bar example](https://observablehq.com/@d3/bar-chart-race) for how the bar endpoint and value move together.
+- **How much of the whole?** Show the total as equal-sized dots or objects, then fill the relevant portion, as in [Flourish pictograms](https://flourish.studio/blog/pictogram-isotype/). Preserve the value per icon and the total count.
+- **When did it change?** Reveal a line in chronological order and stop where the trend changes, as in the [D3 line chart](https://observablehq.com/@d3/learn-d3-animation). Avoid drawing a trend between two periods when only their totals are known.
 
-### 전환 선택
+When successive statistics scenes ask different questions, change the visual approach. For example, use length to compare ‘거의 네 배’, then show which members of the whole account for ‘그중 몇 곳’.
 
-- 일반 카드에서 바뀌는 그림만 10f 동안 교차 전환한다. 기존 그림은 위로 10px, 새 그림은 아래 14px에서 제자리로 옮기는 값부터 시험한다. 같은 위치의 이름·숫자·상태는 한 프레임에 한 값만 보이게 교체한다. 글자가 겹치면 해당 요소를 컷으로 바꾼다.
+If intermediate counter values look like observations, keep the final number fixed and animate the illustration. Watch at phone size with sound off. Check that the main relationship is clear and that the hold leaves the period, unit, final value, and qualifiers like ‘약’ readable.
 
-- 같은 공간에서 다음 대상을 찾을 때는 카메라 이동(Camera Move)으로 잇는다. 별개 사건을 즉시 구분할 때는 하드 컷(Hard Cut), 시간 경과를 보여 줄 때는 교차 디졸브(Cross Dissolve)를 쓴다.
-- **매치 컷(Match Cut)**은 위치·형태를 맞춰 장면을 바꾼다. **동작 중 컷(Cut on Action)**은 한 동작의 도중에 잘라 다음 공간에서 나머지를 이어 보여 준다. 빠른 이동은 최고 속도 부근에서 컷을 시험한다.
-- **모프(Morph)**는 하나의 대상이 다른 형태로 바뀌는 과정을 보여 준다. **마스크 리빌(Mask Reveal)**은 윤곽 안쪽을 열어 내부를 공개한다. 물체가 화면을 가리는 동안 장면을 교체하면 **오브젝트 와이프(Object Wipe)**다. 윤곽을 화면까지 넓힐 때는 14f, `cubic-bezier(0.55, 0, 0.9, 0.4)`로 가속해 본다.
-- **줌 전환(Zoom Transition)**은 전체와 세부를 같은 기준점으로 잇는다. 화면 속 콘텐츠로 진입할 때(Screen Push-in)는 안쪽 화면의 기준점과 다음 장면 첫 프레임을 맞춘다.
+### Transition selection
 
-예를 들어 예매 요청을 서버까지 추적하다가 오른쪽으로 이동하는 도중에 컷한다. 서버 안에서도 같은 요청 번호가 오른쪽으로 움직인다. 대기열에 닿는 프레임에 순번을 표시하고, 카메라를 뒤로 빼 전체 대기열에서 그 요청의 위치를 보여 준다.
+- In standard card changes, crossfade only the changing illustrations for 10f. Start by moving the outgoing illustration up 10px and the incoming one from 14px below its final position. For names, numbers, and states sharing a position, display one value per frame. Cut directly for any text that would overlap.
 
-### 모션 검수
+- Use a camera move to find the next subject in the same space. Use a hard cut to distinguish separate events immediately and a cross dissolve to show time passing.
+- Use a **match cut** to align position or shape across a scene change. **Cut on action** to split an action across spaces and resume it in the next. For fast movement, try cutting near peak speed.
+- Use a **morph** to show one subject changing form. Use a **mask reveal** to open a silhouette and reveal its interior. Use an **object wipe** to change scenes while an object covers the frame. When expanding an outline to fill the frame, try accelerating over 14f with `cubic-bezier(0.55, 0, 0.9, 0.4)`.
+- Use a **zoom transition** to connect a whole and a detail around the same reference point. For a screen push-in, align the reference point in the embedded screen with the first frame of the next scene.
 
-- 구현자는 프레임별 카메라 중심과 배율의 차이로 이동 속도(px/f)와 배율 변화량을 각각 확인한다. 속도 그래프에서 경유점의 뜻밖의 정지, 급가속·반전, 정착 뒤 잔여 이동을 찾는다. 컷 경계를 연속 이동으로 계산하지 않는다.
-- 독립 검수자는 정상 속도에서 같은 대상을 따라갈 수 있는지 본다. 전환과 정착 구간을 0.5배속과 프레임 단위로 다시 확인한다. 컷은 직전·직후, 연속 전환은 시작·중간·끝을 비교한다.
-- 대상이 튀거나 사라짐, 글자의 1px 계단식 떨림(Subpixel Jitter), 연결선과 끝점 이탈, 빈 화면 가장자리, 발화와 다른 결과 시점은 해당 프레임을 적어 수정하고 다시 확인한다. 이동 중에도 [세로 화면 안전 영역](18-shorts-screen.md#화면-규격과-안전-영역) 또는 [가로 화면 배치](21-longform.md#화면과-자막)를 지킨다.
+For example, track a booking request to the server and cut while it travels right. The same request number continues right inside the server. Show its queue position on arrival, then pull back to reveal where it sits in the full queue.
+
+### Motion review
+
+- The implementer measures movement speed (px/f) and change in scale from consecutive camera centers and scales. Check the speed graph for unexpected stops at waypoints, abrupt acceleration or reversal, and residual movement after settling. Exclude cuts from the continuous motion calculation.
+- The independent reviewer checks that viewers can follow the subject at normal speed. Review transitions and settling at 0.5× speed and frame by frame. Compare the frames immediately before and after cuts and the start, middle, and end of continuous transitions.
+- Record frames with jumps or disappearances, 1px text movement (subpixel jitter), detached line endpoints, blank frame edges, or result timing that differs from speech. Fix and recheck. Preserve the [vertical safe area](18-shorts-screen.md#frame-specifications-and-safe-areas) or [horizontal layout](21-longform.md#picture-and-subtitles) during motion.

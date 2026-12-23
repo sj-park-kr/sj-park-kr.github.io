@@ -1,56 +1,59 @@
-# docs/rules: 작업별 규칙
+# Task rules
 
-## 먼저 볼 기준
+Write internal production rules, templates, and workflow notes in concise English. Write user replies, published blog prose, and all Shorts copy in Korean, including narration, captions, titles, descriptions, and text in the video or thumbnail. Keep product names, code, exact format literals, and Korean examples as needed.
 
-**유튜브는 일상에서 쓰는 서비스가 어떻게 작동하는지 궁금한 일반 시청자를 위한 채널이다.** 개발 지식 없이도 떠올릴 수 있는 질문에서 시작한다. 기술 용어와 작동 원리는 [쇼츠 대본 기준](16-shorts-planning.md#대본과-흐름)에 따라 사례로 풀어 설명한다. [블로그](01-blog-identity.md)는 같은 사례를 초보 개발자의 관점에서 더 깊게 다룬다.
+<a name="먼저-볼-기준"></a>
 
-**처음 보는 사람이 잘 만들었다고 느끼고, 다음 페이지나 장면을 계속 보고 싶어야 한다.** 글·롱폼·쇼츠를 기획할 때와 완성본을 처음부터 끝까지 볼 때 같은 기준으로 판단한다.
+## Shared quality bar
 
-- **시작** — 첫 화면에서 내가 겪을 법한 일과 궁금한 점이 보이는가?
-- **흐름** — 지금 본 결과에서 다음 질문이 생기는가? 다음 페이지나 장면에서 그 답을 보여 주는가?
-- **완성도** — 휴대폰에서도 핵심 대상과 바뀐 부분이 바로 눈에 들어오는가? 글자는 읽기 쉽고 정렬과 여백은 고른가? 색과 움직임은 변화를 짚어 주는가?
-- **끝** — 처음 품었던 질문에 자기 말로 답할 수 있는가? 무엇이 결과를 바꿨는지 짚을 수 있는가?
+**The YouTube channel is for people curious about how everyday services work.** Start with a question anyone could ask. Explain technical terms and mechanisms through examples using the [Shorts script rules](16-shorts-planning.md#script-and-flow). The [blog](01-blog-identity.md) explores the same cases in more depth for beginning developers.
 
-늘어지는 곳은 그 대목을 빼고 다시 본다. 이해에 차이가 없으면 덜어낸다. 설명이 끊기면 빠진 원인이나 동작을 보여 준다.
+**A first-time reader or viewer should find the work polished and want to keep going.** Apply the same checks during planning and when reviewing the finished article, long-form video, or Short from start to finish.
 
-## 항상 읽기
+- **Opening.** Does the first screen show a familiar situation and raise a question?
+- **Flow.** Does each result prompt a question the next page or scene answers?
+- **Finish.** Can viewers spot the main subject and what changed on a phone? Check legibility, alignment, spacing, and whether color and motion direct attention to the change.
+- **Ending.** Can viewers answer the opening question in their own words and name what changed the outcome?
 
-- 작업을 시작하거나 커밋할 때: [브랜치와 커밋](10-git-workflow.md)
-- 코드나 문서를 바꾸기 전: [작업 원칙](00-working-principles.md)
-- 메인 세션과 작업 위임 기준: [오케스트레이션과 작업별 모델](11-agent-models.md)
-- 새 글·그림·쇼츠의 화면을 기획·구현·검수할 때는 [공통 디자인](../../_design/index.md)을 읽는다. 화면 규칙이 충돌하면 이 문서를 우선한다.
+Try cutting slow passages. Keep the cut if comprehension holds. Where the explanation jumps, show the missing cause or action.
 
-## 글
+## Always read
 
-- 새 글 작성·기존 글 수정 (동화책 형식). 새 글은 [작성 템플릿](../../_drafts/index.md)도 확인: [블로그 정체성](01-blog-identity.md), [글 구성](03-article-structure.md), [페이지 문장](04-slides-writing.md)
-- 글 파일·시리즈 생성, 메타데이터 수정, 주제 진행 순서: [시리즈와 파일 구조](02-series-files.md)
-- 그림 생성·수정: [SVG 규칙](05-svg.md)
-- 움직임 추가·수정 (위젯은 만들지 않음): [애니메이션 규칙](06-animation.md)
-- 글 디자인(야간 서재)·레이아웃·`night.css` 수정, 새 글의 형태 확인: [야간 서재 디자인](15-night-design.md)
-- 기술적 주장·날짜·버전·기본값 작성: [사실 확인](07-fact-checking.md)
-- 작성자 질문 추가·수정: [작성자 질문](09-author-questions.md)
-- 글 작성·수정과 양식 검토에는 [독자가 막힌 이유](13-reader-pitfalls.md)를 읽는다. [초보자 검토자](08-review.md#8-초보자-페르소나-검토)는 1차 보고를 다 쓴 뒤에만 읽는다. 사용자가 이해하기 어렵다고 하면 [유형별 사례](13-reader-examples.md)를 확인하고 갱신한다.
-- 글 작성·수정 후 검증과 게시 준비는 [검토 순서와 예외](08-review.md#검토-순서와-예외), [독립 디자인 검수](../../_design/index.md#검수와-차단)를 확인한다.
-- 새 글을 push한 뒤(반드시 실행), 구글 색인 생성을 요청할 때: [구글 색인 생성 요청](14-google-indexing.md)
+- Before starting or committing, read [branches and commits](10-git-workflow.md).
+- Before editing code or docs, read [working principles](00-working-principles.md).
+- For the main session and delegation, read [orchestration and model assignments](11-agent-models.md).
+- Before planning, implementing, or reviewing visuals for new articles, illustrations, or Shorts, read the [shared design guide](../../_design/index.md). It takes precedence when visual rules conflict.
 
-## 음악과 뮤직비디오
+## Articles
 
-- 언어별 노래·뮤비·하이라이트는 메인이 [음악 하네스](22-language-song.md)의 `flow`(새 곡) 또는 `status`(기존 곡)부터 실행한다. 서브에이전트는 [자신의 단계](language-song/index.md)만 읽는다. 가사·원곡·엔딩·썸네일은 해당 단계의 음악 기준을 우선한다.
+- For new or revised storybook-style articles, read [blog identity](01-blog-identity.md), [article structure](03-article-structure.md), and [slide writing](04-slides-writing.md). Use the [article template](../../_drafts/index.md) for new articles.
+- For article and series files, metadata, and topic order, read [series and file structure](02-series-files.md).
+- For illustrations, read the [SVG rules](05-svg.md).
+- For motion, read the [animation rules](06-animation.md). Skip widgets.
+- For Night Library layouts, article appearance, or changes to `night.css`, read the [Night Library design guide](15-night-design.md).
+- Verify claims, dates, versions, and defaults with [fact-checking](07-fact-checking.md).
+- For author questions, read [author questions](09-author-questions.md).
+- For writing, edits, and format review, read [reader pitfalls](13-reader-pitfalls.md). The [beginner reviewer](08-review.md#8-beginner-persona-review) reads it only after finishing the initial report. Consult and update [examples by type](13-reader-examples.md) when the user finds an explanation hard to follow.
+- After writing or editing, follow the [review order and exceptions](08-review.md#review-order-and-exceptions) and [independent design review](../../_design/index.md#review-and-release-gates).
+- After pushing a new article, always [request Google indexing](14-google-indexing.md). Use the same guide for other indexing requests.
 
-## 영상
+## Songs and music videos
 
-- **쇼츠 기획의 첫 명령**은 [시리즈 기획 실행](02-series-files.md#쇼츠-기획-실행)의 `flow`다. 음악 하이라이트는 [음악 하네스 06](22-language-song.md#시작할-단계)에서 이 절차를 시작한다. 회차를 기획자에게 맡기기 전에 5단계 결과를 확인한다.
+- For language songs, full-length videos, and highlights, the main session runs `flow` for a new song or `status` for an existing one in the [music workflow](22-language-song.md). Each worker reads only their [assigned stage](language-song/index.md). Use the stage's music-specific rules for lyrics, the original track, the ending, and the thumbnail.
 
-- 쇼츠·롱폼 모두 [영상 글꼴](../../_design/index.md#영상-글꼴)과 [모션 그래픽](20-shorts-motion.md)을 적용한다.
-- 시리즈 전체 기획과 제작·공개 순서: [시리즈 진행 순서](02-series-files.md#진행-순서)
-- 시리즈 완결 후 쇼츠를 한 편으로 엮어 제작·검수·게시: [롱폼](21-longform.md)
-- [기획 단계와 작성 틀](16-shorts-planning.md#기획-단계) · [예시 일러스트 기준](18-shorts-screen.md#예시-일러스트) · [그림 템플릿](../video-templates/index.md#예시-일러스트)
-- 쇼츠 요청을 받으면 [쇼츠 필수 기준](16-shorts-style.md#쇼츠-필수-기준)부터 읽고 [제작 순서](16-shorts-style.md#순서)와 [담당 배정](16-shorts-style.md#역할-나누기)을 따른다. [대본 검수](16-shorts-planning.md#대본-독립-검수), [완성본 검수](16-shorts-style.md#독립-검수), [수정본 재검](16-shorts-style.md#쇼츠-재검-범위)을 구분한다.
-- [영상 제작과 공개 승인](12-youtube-video.md) · [유튜브 업로드·예약과 글 연결](12-youtube-upload.md)
-- [인스타그램·Threads 업로드와 인스타그램 캡션](12-social-upload.md)
-- 쇼츠 썸네일·채널 배너를 만들거나 고칠 때: [썸네일](17-thumbnail.md)
-- 쇼츠 타임라인·장면 구현·검수(화면 규격, 정지와 겹침, 자막): [쇼츠 화면](18-shorts-screen.md)
-- 쇼츠 효과음·BGM·렌더·음량: [쇼츠 소리](19-shorts-sound.md)
-- 유튜브 시청 지속 분석, 댓글 답글, 채널 점검, 인기 영상 조사, 업로드 일정: [`yt-*` 스킬 적용](16-shorts-style.md#yt--스킬-적용)
+## Video
 
-[상위 문서 목록](../index.md)
+- **Start Shorts planning** with `flow` from [series planning](02-series-files.md#run-shorts-planning). For a music highlight, enter from [music workflow stage 06](22-language-song.md#where-to-start). Check the results of all five steps before assigning an episode to the planner.
+- Apply [video fonts](../../_design/index.md#video-fonts) and [motion graphics](20-shorts-motion.md) to both Shorts and long-form video.
+- For series planning, production, and release order, read the [series workflow](02-series-files.md#production-and-publication-order).
+- Once a series is complete, assemble and publish its Shorts using the [long-form guide](21-longform.md).
+- Use the [planning stages and templates](16-shorts-planning.md#planning-stages), [example illustration rules](18-shorts-screen.md#example-illustrations), and [illustration templates](../video-templates/index.md#example-illustrations).
+- For any Short, start with the [required criteria](16-shorts-style.md#shorts-requirements), then follow the [production order](16-shorts-style.md#production-order) and [role assignments](16-shorts-style.md#role-assignments). Follow the distinct checks for [scripts](16-shorts-planning.md#independent-script-review), [finished videos](16-shorts-style.md#independent-review), and [revisions](16-shorts-style.md#shorts-re-review-scope).
+- Follow the [production and release approvals](12-youtube-video.md) and [upload, scheduling, and article links](12-youtube-upload.md).
+- For Instagram and Threads uploads and Instagram captions, see [social uploads](12-social-upload.md).
+- For Shorts thumbnails and channel banners, see [thumbnails](17-thumbnail.md).
+- For timelines, scene implementation and review, screen dimensions, pauses and overlaps, and captions, see [Shorts visuals](18-shorts-screen.md).
+- For sound effects, music, rendering, and loudness, see [Shorts audio](19-shorts-sound.md).
+- For retention, replies to comments, channel audits, popular videos, and upload schedules, use the [yt-* skills](16-shorts-style.md#using-yt--skills).
+
+[Back to docs](../index.md)

@@ -1,46 +1,50 @@
-# 피드백 반영 방법
+# Incorporating feedback
 
-**실행 기준은 링크한 규칙 문서를 따른다.** 서브에이전트는 맡은 작업의 규칙 문서를 읽는다.
+**Follow the linked rule documents for execution.** Subagents read the rules for their assigned work.
 
-## 작성자 취향
+<a name="작성자-취향"></a>
 
-- 모바일 앱 장면은 앱 화면을 휴대폰 외형 안에 담은 구도를 선호한다. 토스 송금 1편에서 이 구도가 더 좋게 느껴졌다. 시안을 고를 때 참고하는 개인 취향이다.
+## Author preferences
 
-## 피드백을 받으면
+- For mobile app scenes, the author prefers the app screen inside a phone outline. They preferred this composition in Toss Transfers episode 1. Consider it when choosing between drafts.
 
-작성자 피드백이 이후 작업의 순서, 역할, 판단 기준, 검수 방법을 바꾸면 같은 작업에서 반영한다.
+<a name="피드백을-받으면"></a>
 
-1. **다음 작업이 실제로 달라지는지 본다.** 단순 요청, 일회성 비교 조건, 승인, 특정 결과물의 수정은 해당 작업에서 처리하고 이력에 남기지 않는다. 남은 글 수정은 [글 점검](todo.md#글-점검)에 둔다.
-2. **해당 규칙 문서를 고친다.**
-   - 비슷한 규칙이 있으면 새 줄을 더하지 않고 그 줄을 고친다.
-   - 새 피드백이 옛 규칙과 부딪히면 옛 규칙을 지운다. 어느 쪽이 맞는지 분명하지 않으면 사용자에게 묻는다.
-   - 규칙은 한 곳에만 쓴다. 다른 문서에는 링크만 둔다.
-   - 특정 편이나 시안을 보고 따라 하라는 지시 대신 그 결과물에서 유지할 특징, 만드는 순서, 통과·반려 조건을 해당 규칙에 직접 쓴다. 예시를 빼고 읽어도 같은 판단을 할 수 있어야 한다.
-   - 작성자의 말에서 확인되는 만큼만 쓴다. 특정 글의 사정은 빼고, 짧은 예시 하나만 남긴다.
-3. **기계로 셀 수 있으면 검사로 만든다.** 글자 수, 개수, 금지어는 `scripts/check-posts.mjs`에, 그림의 겹침과 간격은 `scripts/check-diagrams.mjs`에 넣고 `--self-test`를 돌린다.
-4. **[피드백 변경 이력](archive/writing-feedback-history.md)에 한 줄을 추가한다.** 날짜, 변경 이유, 바뀐 작업 방식과 규칙 링크를 적는다. 요청 원문은 옮기지 않는다.
-5. 완료 보고에 고친 규칙 문서를 한 줄로 적는다.
+## When receiving feedback
 
-| 피드백 | 고칠 문서 |
+If author feedback changes the order, roles, decision criteria, or review method for future work, reflect it in the same task.
+
+1. **Check whether future work will change.** Handle ordinary requests, one-off comparison criteria, approvals, and changes to a specific deliverable in that task. Leave them out of the feedback history. Track outstanding article edits under [article checks](todo.md#글-점검).
+2. **Edit the relevant rules.**
+   - If a similar rule exists, revise it in place.
+   - Remove an old rule if new feedback supersedes it. Ask the user if it is unclear which guidance to follow.
+   - State each rule in one place and link to it from other documents.
+   - Write the traits to preserve, production order, and pass or reject conditions directly in the rule. A reader should be able to make the same decision without seeing the episode or draft the feedback referred to.
+   - Limit the rule to what the author's words support. Omit circumstances specific to one article and keep one short example.
+3. **Automate countable rules.** Put length, counts, and banned words in `scripts/check-posts.mjs`, and illustration overlap and spacing in `scripts/check-diagrams.mjs`. Run `--self-test`.
+4. **Add one line to the [feedback change history](archive/writing-feedback-history.md).** Include the date, reason for the change, new working method, and rule link. Omit the original request text.
+5. Name the updated rules in one line of the completion report.
+
+| Feedback | Rule to edit |
 |---|---|
-| 글과 쇼츠의 공통 목표·흐름 | [먼저 볼 기준](rules/index.md#먼저-볼-기준) |
-| 시리즈, 글 제목, 로고, AI 스킬·AI 뉴스 글 | [02 시리즈와 파일 구조](rules/02-series-files.md) |
-| 페이지가 필요한지, 순서, 분량 | [03 글 구성](rules/03-article-structure.md) |
-| 제목, 번호 줄, 예시, 용어, 비유 | [04 페이지 문장](rules/04-slides-writing.md) |
-| 그림, 비교, 순서 그림, 색, 아이콘 | [05 SVG 규칙](rules/05-svg.md) |
-| 움직이는 점, 속도 | [06 애니메이션](rules/06-animation.md) |
-| "이해가 안 돼" | [13 독자가 막힌 이유](rules/13-reader-pitfalls.md#이해가-안-된다는-말을-들었을-때) |
-| 언어별 노래, Suno 입력, 전곡 뮤비와 하이라이트 | [22 IF CODE WAS HUMAN](rules/22-language-song.md) |
-| 업로드, 글 연결 | [12 유튜브 업로드](rules/12-youtube-upload.md) |
-| 인스타그램 캡션·Threads 게시 | [인스타그램과 Threads 업로드](rules/12-social-upload.md) |
-| 썸네일, 채널 그림 | [17 썸네일](rules/17-thumbnail.md) |
-| 쇼츠 기획과 대본 검수 | [기획 단계](rules/16-shorts-planning.md#기획-단계) |
-| 쇼츠 순서, 역할 | [16 쇼츠 제작](rules/16-shorts-style.md) |
-| 쇼츠 화면, 타이밍, 자막 | [18 쇼츠 화면](rules/18-shorts-screen.md) |
-| 나레이션 생성, 발화 간격 편집 | [나레이션 TTS](tts.md) |
-| 효과음, BGM, 렌더 | [19 쇼츠 소리](rules/19-shorts-sound.md) |
-| 쇼츠·롱폼 카메라, 이징, 전환, 프레임 검수 | [20 공통 모션 그래픽](rules/20-shorts-motion.md) |
-| 시리즈 합본, 가로 배치, 챕터, 롱폼 게시 | [21 롱폼](rules/21-longform.md) |
-| 쇼츠·롱폼 글꼴과 굵기 | [영상 글꼴](../_design/index.md#영상-글꼴) |
-| 글·쇼츠 디자인, 독립 검수 | [공통 디자인](../_design/index.md) |
-| 글 레이아웃 | [15 야간 서재](rules/15-night-design.md) |
+| Shared goals and flow for articles and Shorts | [Shared standards](rules/index.md#shared-quality-bar) |
+| Series, blog titles, logos, AI Skill and AI News articles | [02 Series and file structure](rules/02-series-files.md) |
+| Page purpose, order, and length | [03 Article structure](rules/03-article-structure.md) |
+| Titles, numbered lines, examples, terms, and analogies | [04 Page copy](rules/04-slides-writing.md) |
+| Illustrations, comparisons, sequence diagrams, colors, and icons | [05 SVG rules](rules/05-svg.md) |
+| Moving dots and speed | [06 Animation](rules/06-animation.md) |
+| "이해가 안 돼" | [13 Reader pitfalls](rules/13-reader-pitfalls.md#when-the-user-says-they-do-not-understand) |
+| Language songs, Suno inputs, full music videos, and highlights | [22 IF CODE WAS HUMAN](rules/22-language-song.md) |
+| Uploads and article links | [12 YouTube uploads](rules/12-youtube-upload.md) |
+| Instagram captions and Threads posts | [Instagram and Threads publishing](rules/12-social-upload.md) |
+| Thumbnails and channel art | [17 Thumbnails](rules/17-thumbnail.md) |
+| Shorts planning and script review | [Planning stages](rules/16-shorts-planning.md#planning-stages) |
+| Shorts workflow and roles | [16 Shorts production](rules/16-shorts-style.md) |
+| Shorts visuals, timing, and captions | [18 Shorts visuals](rules/18-shorts-screen.md) |
+| Narration generation and timing edits | [Narration TTS](tts.md) |
+| Sound effects, background music, and rendering | [19 Shorts audio](rules/19-shorts-sound.md) |
+| Shorts and long-form cameras, easing, transitions, and frame review | [20 Shared motion graphics](rules/20-shorts-motion.md) |
+| Series compilations, horizontal layout, chapters, and long-form publishing | [21 Long-form](rules/21-longform.md) |
+| Shorts and long-form typefaces and weights | [Video fonts](../_design/index.md#video-fonts) |
+| Article and Shorts design and independent review | [Shared design](../_design/index.md) |
+| Article layout | [15 Night Library](rules/15-night-design.md) |

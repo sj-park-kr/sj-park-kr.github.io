@@ -1,12 +1,12 @@
-# scripts/shorts-style: 쇼츠 렌더러
+# Shorts renderer
 
-위 단계: [scripts/](../index.md). 규칙은 [쇼츠 제작](../../docs/rules/16-shorts-style.md).
+[Back to scripts](../index.md). Follow the [Shorts production rules](../../docs/rules/16-shorts-style.md).
 
-## 하위 폴더
+## Folders
 
-- [example/](example/index.md): 입력 예시
+- [example/](example/index.md) contains sample inputs.
 
-## 파일
+## Files
 
-- [render.mjs](render.mjs): `spec.json`과 `art.js`가 있는 폴더를 영상으로 렌더
-- [template.html](template.html): 렌더 화면 틀
+- [render.mjs](render.mjs) renders a folder containing `spec.json` and `art.js` as video.
+- [template.html](template.html) defines the render layout.

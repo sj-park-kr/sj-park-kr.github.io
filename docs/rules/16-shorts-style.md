@@ -1,144 +1,164 @@
-## 16. 쇼츠 제작 (video-shotcraft)
+## 16. Shorts production (video-shotcraft)
 
-[먼저 볼 기준](index.md#먼저-볼-기준)대로 첫 장면에서 궁금해진 일을 끝까지 설명한다. 앞 편과 글을 모르는 시청자도 **무엇이 왜 달라졌는지** 보고 말할 수 있어야 한다.
+Follow the [first principles](index.md#shared-quality-bar) and fully explain the question raised by the opening scene. Viewers unfamiliar with earlier episodes or the article should be able to see and say **what changed and why**.
 
-### 쇼츠 필수 기준
+<a name="쇼츠-필수-기준"></a>
 
-**실속 있는 내용을 예쁘게 만든다.** 매 편 첫 기획부터 적용한다. 대본을 읽으면 원리가 이해되고, 소리를 꺼도 그 원리가 작동하는 과정이 보여야 한다.
+### Shorts requirements
 
-- **기술 원리.** 모든 쇼츠에 결과를 결정하는 알고리즘이나 처리 원리를 담는다. 기획자는 대본을 쓰기 전에 첫 질문에서 시스템이 내려야 할 판단을 뽑고, 한 사례의 입력 → 중간 계산이나 상태 변화 → 판정 기준 → 결과를 `SPEC.md`에 적는다. 각 단계를 대사와 동작으로 짝짓고 조건이 달라지면 어디서 결과가 갈리는지 보여 준다. 여러 후보 중 하나를 고르는 이야기라면 같은 조건에서 후보별로 무엇을 비교해 어느 쪽을 고르는지 보여 준다. 예를 들어 두 선반에 모두 재고가 있는 상태에서 소금까지의 총거리를 각각 더해 짧은 경로를 고른다. [공개된 동작과 설명용 예시](07-fact-checking.md)를 구분한다. 내부 계산법이 비공개면 일반 원리를 설명용 예시로 밝히고 실제 구현과 구분한다.
-- **서비스 UI.** 사용 조건을 확인한 공식 앱 배포 이미지나 공식 시연에서 실제 화면을 확보한다. 필요한 화면이 없으면 공개 가능한 예시로 직접 캡처한다. 구현 전 원본에서 상단 바·탭·입력창 등 고정 영역을 먼저 따서 본편의 바탕으로 쓴다. 장면마다 바뀌는 문구·목록·숫자·버튼 상태를 별도 레이어로 얹고, 실제 앱에 없는 계산 표시와 강조선은 해설 레이어에 둔다. 세로 영상에 맞출 때는 화면 전체의 크기와 위치를 먼저 조정하고, 앱 안의 메뉴·아이콘·버튼 배치, 크기 비율, 문구, 색, 간격을 가능한 한 유지한다. 탭·스크롤 전후 선택 상태, 화면 이동, 결과 알림도 실제 동작에 맞춘다. 합성 장면에는 재현 표시를 남긴다. 타인의 캡처를 무단으로 붙이거나 닉네임·워터마크만 가려 쓰지 않는다.
-- **실사.** 실제 매물·게시물·제품과 프로필은 사용 가능한 원본 사진을 해당 UI 안에 넣는다. 사진 한 장으로 앱 장면을 대신하거나 실물을 임의로 그리지 않는다. 같은 인물의 얼굴과 프로필을 유지한다. 출처와 사용 조건을 확인하고 인용 장면에 출처를 남긴다. 개인정보는 노출하지 않는다.
-- **직접 만드는 예시.** 가상 상황과 비유의 인물·물건·공간은 [예시 일러스트](18-shorts-screen.md#예시-일러스트)로 통일한다. 원본을 구하지 못해 예시로 바꾸는 경우 대본 검토 때 대체 범위를 밝힌다.
-- **지도.** 지도가 나오는 모든 장면에 실제 장소의 **네이버 지도만** 쓴다. 직접 그린 지도나 다른 지도 서비스로 대체하지 않는다. 동네 이야기라면 거리와 주변 건물이 보이는 배율로 시작한다. 앱 조작부터 계산까지 같은 지역과 좌표를 유지하고 확대·이동할 때 핀과 경계를 지도에 맞춰 움직인다. 출처를 표시하고 설명에 필요한 점·선·경계·수치만 얹는다. 지도를 확보할 수 없으면 대본 검토 때 지도 없이 설명할 구성을 제안한다.
-- **화면 완성도.** 처음 고른 대상이 처리 과정과 마지막 결과까지 이어지게 한다. 휴대폰 크기에서 핵심 대상과 바뀐 값이 먼저 보이도록 크기·여백·정렬·대비를 맞춘다. [자막과 안전 영역](18-shorts-screen.md#화면-규격과-안전-영역)을 지키고 원인과 결과를 가리는 장식을 덜어낸다.
+**Make substantive content visually appealing.** Apply this from the first planning pass. The script should explain the principle on its own. The visuals should show how it works with the sound off.
 
-예를 들어 동네 인증은 같은 자전거 매물에서 출발한다. 인증 버튼을 누르면 실제 동네 지도가 열린다. 계산 예시에서는 집과 회사의 위치에서 각각 오른쪽으로 선을 뻗고 경계를 지날 때마다 수를 올린다. 집은 두 번이라 바깥, 회사는 한 번이라 안쪽이다. 다시 앱에서 인증 결과를 보여 준다.
+- **Technical principle.** Include the algorithm or process that determines the outcome. Before drafting, identify what the system has to decide in response to the first question. In `SPEC.md`, write out one case from input through intermediate calculations or state changes to the decision rule and outcome. Pair each step with speech and action. Show where a change in conditions changes the result. If the system chooses from candidates, compare each under the same conditions and show why one wins. For example, when both shelves have stock, total each path to the salt and pick the shorter one. Distinguish [publicly documented behavior and illustrative examples](07-fact-checking.md). If the internal calculation is private, identify any general principle as an example and distinguish it from the actual implementation.
+- **Service UI.** Obtain actual frames from official app distribution images or demos after checking usage terms. Capture the missing views yourself using an example that can be published. Before implementation, extract fixed areas such as the top bar, tabs, and inputs from the original and use them as the base. Put changing text, lists, numbers, and button states on separate layers, and keep calculation labels and highlights absent from the app on an explanatory layer. Fit the whole screen to the vertical frame first. Preserve the app's menu, icon, and button placement, proportions, copy, colors, and spacing as much as possible. Match tab and scroll selection states, navigation, and alerts to actual behavior. Mark composites as reconstructions. Obtain permission for others' screenshots. Covering a username or watermark alone is insufficient.
+- **Real imagery.** Use permitted original photos for actual listings, posts, products, and profiles within their corresponding UI. Avoid replacing an app scene with a single photo or inventing the appearance of a real object. Keep the same person's face and profile throughout. Verify sources and usage terms and cite sources in the relevant scenes. Keep personal information private.
+- **Original examples.** Use [example illustrations](18-shorts-screen.md#example-illustrations) for people, objects, and places in hypothetical cases and analogies. If source material is unavailable and an example replaces it, state the scope of the substitution during script review.
+- **Maps.** Use **Naver Map only** for actual locations in all map scenes. Avoid hand-drawn maps and other map services. For a neighborhood story, start at a scale that shows streets and nearby buildings. Preserve the same area and coordinates from the app interaction through the calculation. Keep pins and boundaries aligned while zooming or panning. Credit the source and layer only the points, lines, boundaries, and figures needed for the explanation. If the map cannot be obtained, propose a map-free treatment during script review.
+- **Visual quality.** Keep the initial subject visible through the process and final result. Adjust size, margins, alignment, and contrast so viewers notice the subject and changed value first at phone size. Follow [subtitles and safe areas](18-shorts-screen.md#frame-specifications-and-safe-areas) and remove decorations that obscure cause and effect.
 
-[기획 단계](16-shorts-planning.md#기획-단계)와 [작성 틀](16-shorts-planning.md#단계별-작성-틀), [대본과 흐름](16-shorts-planning.md#대본과-흐름), [대본 독립 검수](16-shorts-planning.md#대본-독립-검수)는 별도 문서에서 확인한다.
+For example, start neighborhood verification on the same bike listing. Tapping the verification button opens a real neighborhood map. In the calculation example, draw a line to the right from each of the home and work locations and increment the count at each boundary crossing. Home crosses twice and is outside. Work crosses once and is inside. Return to the app to show the verification result.
 
-### 독립 검수
+See the separate [planning stages](16-shorts-planning.md#planning-stages) and [templates](16-shorts-planning.md#stage-templates), [script and flow](16-shorts-planning.md#script-and-flow), and [independent script review](16-shorts-planning.md#independent-script-review).
 
-구현에 참여하지 않은 영상 검수자가 새 맥락에서 완성본 전체를 **1회** 검수한다. 제작 과정이나 의도는 설명하지 않는다. 쇼츠 수정본은 [재검 범위](#쇼츠-재검-범위)를 따른다.
+<a name="독립-검수"></a>
 
-1. **완성본부터 본다.** 기획서를 열기 전에 최종 MP4를 끝까지 보고 첫 질문과 결론을 한 문장으로 요약한다. 전환마다 확인한 사실과 남은 질문을 적고 다음 장면에서 답했는지 본다. [이해 확인 질문](16-shorts-planning.md#이해-확인-질문)에 영상 속 근거와 시각을 들어 답한다. 계산의 목적이 늦게 나오거나, 다른 주제로 끊기거나, 결론이 첫 질문을 놓치면 시각과 빠진 연결을 적어 반려한다.
-2. **소리를 끄고 본다.** 완성본의 첫 장면과 설명 장면에서 무엇이 왜 달라졌는지 화면으로 짚는다. 자막 교체·장면 전환·확대만으로 설명하면 다시 만든다. [반복 계산과 저장 정보](18-shorts-screen.md#반복-계산과-저장-정보)를 확인한다. [의도한 정지](18-shorts-screen.md#정지와-겹침)와 공통 엔딩은 유지한다. 처음·중간·끝, 모든 전환 직전·중간·직후의 대상과 값은 [공통 디자인 기준](../../_design/index.md)으로 확인한다. [모션 검수](20-shorts-motion.md#모션-검수)로 시선과 동작이 이어지는지 확인한다.
-3. **[필수 기준](#쇼츠-필수-기준)을 대조한다.** 결과를 가른 처리 단계와 그 장면의 시각을 짚는다. 검수할 때 서비스의 첫 등장과 핵심 조작 전후 프레임을 원본과 대조하고, 비교한 프레임과 출처를 기록한다. 직접 그린 장면은 [예시 일러스트의 그림체 검수](18-shorts-screen.md#예시-일러스트) 결과를 기록한다. 사진·지도 출처, 같은 인물과 위치가 이어지는지 확인하고, 이전 시안의 캡처·계정명·워터마크가 전환 중에도 남지 않았는지 본다. 적용되는 항목이 하나라도 빠지면 해당 시각과 이유를 적어 반려한다.
-4. **기획서와 대조한다.** `SPEC.md`, `ref/final-review.md`, `ref/aesthetic-rules.md`, 장면 카드와 demo 코드를 확인한다. 대본과 최종 MP4의 화면 문구·실제 발화·SRT를 [문장별로 대조](18-shorts-screen.md#자막-netflix-한국어-가이드)한다. 누락·반복·조사나 어미 변경·어색한 줄바꿈·타이밍 오류는 프레임 또는 시각을 적는다. 전사·파형으로 확인한 범위와 직접 들은 범위를 구분한다.
+### Independent review
 
-### 쇼츠 재검 범위
+A reviewer who did not implement the video watches the full final cut **once** with fresh context. Keep production history and intent out of the briefing. For revisions, follow the [Shorts re-review scope](#shorts-re-review-scope).
 
-- **초검·재검 공통.** 사용자 요청과 목차를 기준으로 기획서와 공개 문안의 회차를 확인한다. 일반 회차는 공통 엔딩 직전에 이번 편의 답과 다음 편 예고가 차례로 나오는지 확인하고 예고 시각을 기록한다. 예고가 빠지면 대본 단계로 돌려보낸다. 단편·마지막 회차는 생략 근거를 기록한다.
+1. **Watch the final cut first.** Before opening the plan, watch the entire final MP4 and summarize the opening question and conclusion in one sentence. At each transition, note the fact established and question left open, then check whether the next scene answers it. Answer the [comprehension checks](16-shorts-planning.md#comprehension-checks) using evidence and timestamps from the video. Reject it with a timestamp and the missing link if the calculation's purpose arrives late, the topic breaks the flow, or the conclusion misses the opening question.
+2. **Watch with sound off.** In the opening and explanatory scenes, point to what changed and why using the visuals. Redo scenes where subtitle changes, transitions, or zooming do all the explaining. Check [repeated calculations and stored information](18-shorts-screen.md#repeated-calculations-and-stored-information). Preserve [intentional holds](18-shorts-screen.md#holds-and-overlaps) and the shared outro. Check subjects and values at the start, middle, and end, and just before, during, and after every transition against the [shared design rules](../../_design/index.md). Use [motion review](20-shorts-motion.md#motion-review) to check continuity of attention and action.
+3. **Check the [requirements](#shorts-requirements).** Identify the processing step that determines the result and its timestamp. Compare the service's first appearance and frames before and after the key interaction with the original. Record the frames and sources used. Record [style review for example illustrations](18-shorts-screen.md#example-illustrations) for original artwork. Check photo and map sources, continuity of people and locations, and whether old screenshots, account names, or watermarks persist even during transitions. Reject any missed requirement with the timestamp and reason.
+4. **Compare with the plan.** Check `SPEC.md`, `ref/final-review.md`, `ref/aesthetic-rules.md`, shot cards, and demo code. [Compare line by line](18-shorts-screen.md#subtitles-netflix-korean-guide) across script, screen text in the final MP4, actual speech, and SRT. Record frames or timestamps for omissions, repetition, changed particles or endings, awkward line breaks, or timing errors. Distinguish what you checked in the transcript or waveform from what you heard.
 
-- **부분 수정**은 기존 영상 검수자가 수정 구간과 영향을 받은 장면만 다시 본다. 앞뒤 전환, 같은 요소가 다시 나오는 장면, 바뀐 발화·자막·효과음의 동기화까지 포함한다. 예를 들어 버튼 위치를 옮겼다면 탭 위치와 다음 화면 전환도 확인한다.
-- **전체 재검은 대규모 변경에만** 한다. 이야기 구조나 장면 순서를 전면 개편하거나, 공통 레이아웃·나레이션 교체로 영상 전반의 배치나 타이밍이 달라진 경우다. 다시 렌더했다는 이유만으로 전체 검수를 반복하지 않는다.
-- 재검 기록에는 초검과 구분해 실제로 다시 본 구간과 결과를 적는다. [파일 해시 대조와 규격 검사](12-youtube-video.md#순서)는 매번 최종 파일 전체에 적용한다.
+<a name="쇼츠-재검-범위"></a>
 
-### 순서
+### Shorts re-review scope
 
-먼저 [시리즈 기획 실행](02-series-files.md#쇼츠-기획-실행)의 5단계 결과를 확인한다. 메인은 저장된 이번 질문과 다음 질문을 회차 기획자에게 전달한다.
+- **Initial review and re-review.** Check the episode number in the plan and public copy against the user request and outline. For regular episodes, ensure the answer comes just before the shared outro, followed by the next episode tease. Record the tease timestamp. Send a missing tease back to scripting. Document the reason for omitting it in a standalone or final episode.
 
-[역할 나누기](#역할-나누기)에 따라 배정한다. 기획·구현·검수 프롬프트에 [먼저 볼 기준](index.md#먼저-볼-기준), [쇼츠 필수 기준](#쇼츠-필수-기준), [공통 디자인 기준](../../_design/index.md)과 이번 편의 원고 경로를 명시한다. [대사 검토](16-shorts-planning.md#대본-독립-검수)에는 원고에서 대사만 추려 보내고 기획서와 해설은 전달하지 않는다. 승인 시점과 업로드는 [영상 제작과 유튜브 업로드](12-youtube-video.md#순서)를 따른다.
+- **Partial revisions** go to the original video reviewer for the revised sections and affected scenes only. Include neighboring transitions, later appearances of shared elements, and synchronization of changed speech, subtitles, and effects. For example, if a button moves, check the tap position and following transition too.
+- **Re-review the entire video only after major changes.** Examples include a complete rework of story structure or scene order, or replacement of shared layout or narration that changes placement or timing throughout the video. A fresh render alone does not require a full review.
+- Record the sections actually rechecked and the result separately from the initial review. Always run [hash and specification checks](12-youtube-video.md#workflow) on the full final file.
 
-1. **대본과 장면 계획.** [기획 단계](16-shorts-planning.md#기획-단계)를 순서대로 진행한다.
-2. **시각 방향.** [필수 기준](#쇼츠-필수-기준)에 맞춰 구도 후보 3개와 선택 이유, 토큰과 자료 출처를 적는다. 수치는 제공 데이터를 우선하고 별도 실험은 조건을 밝혀 제품 실측값과 구분한다.
-   - 가상 상황 속 계산과 변화는 [예시 일러스트](../video-templates/index.md#예시-일러스트), 수치와 기록만 비교하는 장면은 [쇼츠 설명 장면](../video-templates/index.md#쇼츠-설명-장면)의 구도를 적용한다.
-   - 서비스 화면이 나오면 [서비스 UI 기준](#쇼츠-필수-기준)에 따라 원본 프레임을 먼저 확보하고, 그대로 쓸 영역과 장면마다 바꿀 요소를 정한다.
-   - 도입은 대표 장면 하나를 조작과 결과가 보일 만큼 길게 유지한다. 같은 기능을 보여 주려고 여러 시연을 빠르게 바꾸거나 확대·축소를 반복하지 않는다. 핵심 대상이 작으면 [고정 구도와 강조 표시](20-shorts-motion.md#카메라-선택)부터 검토한다.
-   - 기업·서비스를 다루면 공식 사이트에서 로고를 찾아 도입이나 관련 동작 옆에 배치하고 출처를 기록한다. 글자와 동작을 가리지 않게 한다. 재구성 화면에는 표시를 남기고, 사칭 장면처럼 공식 안내로 오인할 수 있는 곳에는 넣지 않는다.
-   - 장면마다 강조할 특징과 덜어낼 장식, 다음 장면까지 유지할 물체와 값을 정한다. 시안과 완성본에서 이름을 가려도 사물과 동작으로 서비스가 떠오르는지, 강조색이 원인과 결과를 가리지 않는지 확인한다.
-   - 개발 주제는 실제 터미널·IDE·코드 실행 결과 중 설명을 가장 잘 보여 주는 화면을 우선한다. 주제와 무관한 생성 이미지나 장식용 가짜 코드는 배경에 넣지 않는다.
-   - 장소가 중요한 장면은 그 공간의 풍경과 사물을 배경에 쓴다. 공항이라면 하늘·구름·관제탑으로 장소와 깊이를 보여 준다. 장식용 점·격자·네온을 여러 장면에 반복하지 않는다.
-3. **변화와 동작.** [사건과 동작](#사건과-동작)에 따라 원리를 보여 줄 이동·누적·분리·상태 변화를 정한다. [장면별 기획](20-shorts-motion.md#장면별-기획)에 따라 카메라와 전환 방식을 고른다. 구현 전에 첫 동작의 전·중·후에 무엇을 이해해야 할지 적는다.
-4. **장면 카드(镜头卡) 선택.** `references/shots/*/`의 frontmatter를 훑고 장면마다 카드 이름과 변형, demo 파일 경로를 적는다. 같은 기법은 한 장면에서만 주된 연출로 쓴다.
-5. **세팅과 TTS(서브, 동시).** 프로젝트에 [영상 글꼴](../../_design/index.md#영상-글꼴)과 로고를 넣는다. 나레이션 생성·간격 편집은 [나레이션 TTS](../tts.md)를 따른다.
-6. **타임라인 확정.** 기획자는 실제 발화 시작·끝으로 `SHOTS`·`VO`·`SUBS`를 프레임 단위로 정해 [장면별 모션 수치](20-shorts-motion.md#장면별-기획)와 함께 `SPEC.md` §4에 적는다. [정지와 겹침](18-shorts-screen.md#정지와-겹침)과 [공통 엔딩](#채널-공통-엔딩) 시간을 포함한다.
-7. **장면 구현과 효과음 후보 생성(병행).**
-   - 구현자는 장면마다 카드 문서와 demo TSX를 순서대로 끝까지 읽고 코드를 조정한다. 카드의 命门·已知坑 값은 낮추지 않는다. `src/`에 공통 레이아웃, 색과 글꼴, 주요 사물의 배치를 잡고 [상태와 동작](#상태와-동작-연결)을 연결한다.
-   - 새 쇼츠는 첫 장면과 최종본을 렌더하기 전에 선택한 [템플릿의 검사](../video-templates/index.md)를 진행한다.
-   - **첫 장면은 구현자가 자체 검수한다.** 첫 조작과 반응까지 짧게 렌더해 정상 속도와 무음으로 본다. 서비스 화면의 배치·표시·동작을 원본과 대조한다. 대비·구도·동작·발화 시점을 확인하고 사용자에게 앞부분을 먼저 보여 준다. 추가 승인 요청 없이 제작을 이어 간다. 구현한 장면마다 `npx remotion still`로 검수 프레임 2장을 뽑아 직접 본다.
-   - 효과음은 [쇼츠 소리](19-shorts-sound.md)에 따라 만든다.
-8. **효과음·BGM 결정.** 기획자는 후보의 길이·피크 시점·LUFS를 보고 고른 뒤 효과음 배치표(钉帧표)를 `SPEC.md` §6에 적는다.
-9. **소리 적용·렌더.** 배치표를 `src/sfx.ts`에 넣고 BGM 포함본과 무BGM본에 같은 엔딩을 붙인다. [출력 지연·음량·형식](19-shorts-sound.md#렌더와-음량)을 측정하고 보정한다.
-10. **[독립 검수](#독립-검수).** 최종 MP4와 SRT를 넘겨 흐름·화면·발화 일치를 각각 판정한다.
-11. **수정과 재검.** 메인이 [재검 범위](#쇼츠-재검-범위)를 정하고 기존 담당자가 고친다. 통과 보고에는 최종 MP4 경로와 SHA-256, 검수자, 실제 확인한 장면을 적는다. [검수 기록](12-youtube-video.md#순서)은 업로드 사본을 준비한 뒤 남긴다.
-12. **최종 점검.** 메인은 ffmpeg로 프레임 15장 안팎을 한 장에 모아 직접 본다. 귀로 확인하지 못한 음성 자연스러움, BGM 분위기, 효과음 질감은 최종 보고에서 구분한다.
+<a name="순서"></a>
 
-### 사건과 동작
+### Production order
 
-- **첫 질문을 화면에서 보여 준다.** 조작 전 상태를 먼저 보여 주고 사용자가 누르거나 옮긴 대상과 그 직후 달라진 결과를 같은 화면에서 확인하게 한다.
-- **원인과 결과를 구분한다.** 장면마다 이전 상태, 변화의 원인, 동작 뒤 상태, 숫자·라벨이 바뀌는 시점을 적는다. 물체가 이동하면 출발점과 경로, 속도 변화, 도착 프레임과 도착 직후의 반응, 정지 시간을 정한다. 예를 들어 빈자리를 감지하면 해당 칸을 강조하고, 새 물체가 그 칸에 닿는 순간 개수를 올린다.
-- **바뀐 곳에 시선이 가게 한다.** 배경과 변하지 않은 대상의 위치를 유지한다. 사라진 자리나 새 대상에만 강조색과 움직임을 준다. 두 집단이 번갈아 움직이면 위치를 나누고 어느 쪽이 먼저 움직이는지 정한다.
-- **짧은 무음 목업은 핵심 사건 하나를 끝까지 보여 준다.** 시작 상태에서 원인과 동작을 거쳐 결과가 보이는 데까지 시간을 배정한다. 반복 동작은 이해에 필요한 만큼 보여 준다. 검수할 때 소리 없이 보고 무엇이 바뀌었고 왜 바뀌었는지 화면에서 짚을 수 있는지 확인한다.
+First check the five-stage result from [series planning](02-series-files.md#run-shorts-planning). The lead gives the saved current and next questions to the episode planner.
 
-### 상태와 동작 연결
+Assign roles using [role assignments](#role-assignments). Cite the [first principles](index.md#shared-quality-bar), [Shorts requirements](#shorts-requirements), [shared design rules](../../_design/index.md), and the episode manuscript path in prompts for planning, implementation, and review. For [dialogue review](16-shorts-planning.md#independent-script-review), send only the dialogue. Follow [video production and YouTube upload](12-youtube-video.md#workflow) for approval timing and uploads.
 
-- 하나의 사건에서 대상의 표시 여부, 개수, 숫자 색과 강조 상태를 함께 계산한다. 물체를 운반할 때는 운반 도구와 물체의 위치를 같은 이동값으로 계산한다.
-- 배경과 대상은 따로 그린다. 입체감이 필요하면 면별 명암을 달리한다. 빈자리 강조는 비어 있는 동안 해당 영역에만 표시하고, 새 대상은 들어온 순간 구별할 수 있게 한다.
-- [시간 기준](18-shorts-screen.md#정지와-겹침)에 따라 상대 프레임을 계산한다. 핵심 사건 전후에 실제 물체와 숫자·라벨이 일치하는지 확인한다.
+1. **Script and scene plan.** Follow the [planning stages](16-shorts-planning.md#planning-stages) in order.
+2. **Visual direction.** Record three composition options, the rationale for the choice, tokens, and sources, following the [requirements](#shorts-requirements). Prefer provided data. Disclose the conditions of separate experiments and distinguish them from product measurements.
+   - Use [example illustrations](../video-templates/index.md#example-illustrations) for calculations and changes in hypothetical scenarios. Use [Shorts explainer scenes](../video-templates/index.md#shorts-explainer-scenes) for scenes comparing values and records alone.
+   - If the service UI appears, obtain original frames first under the [service UI requirements](#shorts-requirements). Decide what to preserve and what changes in each scene.
+   - Hold one representative opening shot long enough for the interaction and result to register. Avoid rapid demo swaps or repeated zooms for the same feature. For a small subject, consider [a fixed camera and highlights](20-shorts-motion.md#camera-selection) first.
+   - For a company or service, source its logo from the official site, place it in the opening or by the relevant action, and record the source. Keep text and actions clear. Label reconstructions. Omit the logo where the scene could be mistaken for official guidance, such as in an impersonation example.
+   - For each scene, choose features to emphasize, decorations to remove, and objects and values to carry forward. In both draft and final versions, cover the name and check that the scene still evokes the service through objects and actions. Check that highlight colors leave cause and effect clear.
+   - For development topics, prioritize the terminal, IDE, or actual code output that best supports the explanation. Keep unrelated generated images and decorative fake code out of the background.
+   - Where the location matters, use recognizable scenery and objects. For an airport, use a sky, clouds, and control tower to show location and depth. Avoid repeating decorative dots, grids, and neon across scenes.
+3. **Changes and actions.** Under [events and actions](#events-and-actions), choose movement, accumulation, separation, and state changes that show the principle. Choose camera and transition techniques in [scene planning](20-shorts-motion.md#scene-planning). Record what viewers should understand before, during, and after the first action before implementing it.
+4. **Shot card selection (镜头卡).** Skim frontmatter in `references/shots/*/`. Record each scene's card name, variant, and demo path. Use each technique as the main treatment in only one scene.
+5. **Setup and TTS (parallel delegation).** Add the [video font](../../_design/index.md#video-fonts) and logo. Follow [narration TTS](../tts.md) to generate narration and edit pauses.
+6. **Finalize timing.** The planner sets `SHOTS`, `VO`, and `SUBS` to frame precision from actual speech boundaries. Record them with [scene motion values](20-shorts-motion.md#scene-planning) in `SPEC.md` §4. Include [holds and overlaps](18-shorts-screen.md#holds-and-overlaps) and [shared outro](#shared-channel-outro) timing.
+7. **Implement scenes and generate candidate effects in parallel.**
+   - For each scene, the implementer reads the full card document and demo TSX in that order and adapts the code. Do not lower the card's 命门 or 已知坑 values. Set the shared layout, colors, fonts, and main object placement in `src/` and [connect states and actions](#connecting-states-and-actions).
+   - For new Shorts, run the selected [template checks](../video-templates/index.md) before rendering the opening scene and final cut.
+   - **The implementer checks the opening scene.** Render through the first interaction and response, then watch at normal speed and with sound off. Compare service UI layout, labels, and behavior with the original. Check contrast, composition, motion, and speech timing. Show the user the opening and keep producing without a separate approval request. For every implemented scene, extract two review frames with `npx remotion still` and inspect them.
+   - Create effects using [Shorts audio](19-shorts-sound.md).
+8. **Select effects and BGM.** The planner selects candidates based on duration, peak time, and LUFS, and records the effects cue sheet (钉帧표) in `SPEC.md` §6.
+9. **Apply audio and render.** Put the cue sheet in `src/sfx.ts` and use the same outro in both BGM and no-BGM versions. Measure and adjust [output delay, loudness, and format](19-shorts-sound.md#rendering-and-loudness).
+10. **[Independent review](#independent-review).** Hand off the final MP4 and SRT for separate judgments of flow, visuals, and speech alignment.
+11. **Revision and re-review.** The lead sets the [re-review scope](#shorts-re-review-scope) and the original assignee fixes the issues. Record the approved final MP4 path, SHA-256, reviewer, and scenes actually checked. Save the [review record](12-youtube-video.md#workflow) once the upload copy is ready.
+12. **Final check.** The lead uses ffmpeg to assemble a contact sheet of about 15 frames and inspects it. Identify in the final report any vocal naturalness, BGM mood, and effects texture that was not checked by ear.
 
-### 채널 공통 엔딩
+<a name="사건과-동작"></a>
 
-- 모든 새 쇼츠에 [공통 템플릿](../../_motion/channel/index.md)을 적용한다. 기획서에 마지막 장면의 배경, 글자색, 강조색, 진행 바 빈칸 색을 기록하고 엔딩에 이어 쓴다. 사진·일러스트는 본편 글자와 도형을 뺀 배경을 쓰고 필요하면 명암을 조절한다. 검은 터미널 기본본은 본편과 어울릴 때만 쓴다.
-- 고정 연출은 타건음과 함께 `$ devbyte install -y` 입력 → 8칸 채우기 → 완료음과 함께 체크 표시와 `개발 한 입` 등장. 화면용 가상 명령이므로 실행하지 않는다.
-- 마지막 발화와 자막 중 늦게 끝난 시점부터 **27f(0.9초)** 동안 본편을 유지한다. [BGM](19-shorts-sound.md#bgm)이 끝나면 **72f(2.4초)** 엔딩을 한 번 재생한다. 30fps 기준 총 99f(3.3초)를 확보한다.
-- 최종본에서 27f 간격과 엔딩 마지막 30f 이상의 완전 정지를 잰다. 전환 전후를 나란히 보고 배경과 색이 이어지는지, 본편 글자가 사라지고 명령어와 채널명이 선명한지 확인한다.
+### Events and actions
 
-### 역할 나누기
-- 메인은 [대본 검수](16-shorts-planning.md#대본-독립-검수)와 [완성본 검수](#독립-검수)를 각각 독립된 서브에이전트에 맡긴다. 재검은 같은 담당자에게 변경점과 확인할 구간을 전달한다.
-- 목차를 정하기 전 [시청자 질문 조사](16-shorts-planning.md#시청자-질문-조사)를 기획자와 별도인 전담 서브에이전트에 맡긴다.
-- **Codex 쇼츠 자료 조사는 `gpt-6.2-sol`, 그 외 역할은 `gpt-6.3-astra`를 쓴다.** 모두 effort `high`를 쓴다. 서브에이전트마다 모델과 effort를 명시한다. 메인 설정이 다르면 실제 설정을 알리고 제작과 검수는 지정 모델에 맡긴다.
-- Codex는 편마다 기획과 코드를 별도 서브에이전트에 맡긴다. 기획자(1~4, 6, 8)는 대본, 화면 문구와 줄바꿈, 구도, 동작, 소리를 `SPEC.md`에 확정해 넘긴다. 문구 변경은 기획자가 먼저 기획서에 반영하고 화면·자막·TTS를 맞춘다. 메인은 배정, 인계 확인, 수정 범위 결정과 최종 점검을 맡는다.
-- Claude는 메인이 기획과 최종 점검을 맡는다. 제품 브리프, 시각 방향, 장면 카드와 콘티, 프레임 타임라인, 자막 문구, 효과음 선택·배치와 BGM을 정한다.
-- Claude는 세팅·TTS·효과음 생성에 Sonnet(`model: "sonnet"`)을 쓴다. 코드 구현과 독립 검수는 메인과 같은 모델을 쓴다.
-- 프로젝트 세팅, TTS 생성, 효과음 생성, 장면 구현, 렌더, 측정은 서브에이전트에 맡긴다. 서로 독립적인 작업은 동시에 진행한다.
-- 같은 서브에이전트에 수정을 이어 맡길 때는 `SendMessage`로 이어서 맥락을 다시 읽히지 않는다.
+- **Show the opening question on screen.** Show the state before the interaction, then show what the user taps or moves and the immediate result in the same frame.
+- **Distinguish cause and effect.** For every scene, note the prior state, cause of change, state after the action, and when numbers or labels change. When an object moves, set its start, path, speed changes, arrival frame, immediate response, and hold. For example, highlight a slot when the system detects it is empty and increase the count the instant a new object reaches it.
+- **Draw attention to the change.** Keep the background and unchanged objects in place. Limit highlight color and motion to the emptied position or new subject. If two groups alternate, give them separate positions and establish which moves first.
+- **Show one core event in full in the short silent mockup.** Allocate time for the initial state, cause, action, and result. Repeat an action only as often as needed for understanding. During review, watch without sound and point to what changed and why.
 
-### 지정 도구
+<a name="상태와-동작-연결"></a>
 
-| 역할 | 도구 | 위치 |
+### Connecting states and actions
+
+- For one event, calculate object visibility, count, number color, and highlight state together. When carrying an object, calculate the carrier and object's positions from the same movement value.
+- Draw the background and subjects separately. Vary shading by face to create depth. Highlight an empty position only while it is empty and make the new object distinct on arrival.
+- Calculate relative frames using the [timing rules](18-shorts-screen.md#holds-and-overlaps). Check that the actual objects, numbers, and labels agree before and after the key event.
+
+<a name="채널-공통-엔딩"></a>
+
+### Shared channel outro
+
+- Use the [shared template](../../_motion/channel/index.md) for every new Short. Record the last scene's background, text color, highlight color, and empty progress bar color in the plan and carry them into the outro. Use photos or illustrations with main-video text and shapes removed, and adjust contrast if needed. Use the default black terminal only if it fits the main video.
+- The fixed sequence shows `$ devbyte install -y` being typed with keystroke audio, fills eight slots, then displays a checkmark and `개발 한 입` with a completion sound. The command is fictional and for display only.
+- Hold the main video for **27f (0.9 seconds)** after the later of the final speech or subtitle. Once [BGM](19-shorts-sound.md#bgm) ends, play the **72f (2.4 seconds)** outro once. Reserve 99f (3.3 seconds) total at 30fps.
+- In the final cut, measure the 27f hold and at least 30f of complete stillness at the end of the outro. Compare before and after the transition for continuity in background and colors. Check that main-video text is gone and the command and channel name are clear.
+
+<a name="역할-나누기"></a>
+
+### Role assignments
+
+- The lead delegates [script review](16-shorts-planning.md#independent-script-review) and [final-video review](#independent-review) to separate independent subagents. For re-review, brief the original reviewer on changes and the sections to check.
+- Before settling the outline, delegate [viewer question research](16-shorts-planning.md#viewer-question-research) to a dedicated subagent separate from the planner.
+- **Use `gpt-6.2-sol` for Codex Shorts research and `gpt-6.3-astra` for all other roles.** Use `high` effort throughout. Specify model and effort for each subagent. If the lead has different settings, disclose the actual settings and use designated models for production and review.
+- Codex delegates each episode's planning and coding to separate subagents. The planner (steps 1–4, 6, and 8) finalizes the script, on-screen text and line breaks, composition, motion, and audio in `SPEC.md`. Enter wording changes in the plan first, then sync visuals, subtitles, and TTS. The lead handles assignments, handoffs, revision scope, and final checks.
+- In Claude, the lead plans and runs the final check. It sets the product brief, visual direction, shot cards and storyboard, frame timeline, subtitle wording, effect selection and placement, and BGM.
+- In Claude, use Sonnet (`model: "sonnet"`) for setup, TTS, and effect generation. Use the lead's model for coding and independent review.
+- Delegate project setup, TTS and effect generation, scene implementation, rendering, and measurement. Run independent tasks in parallel.
+- Use `SendMessage` to assign further revisions to the same subagent without making it reread the context.
+
+### Required tools
+
+| Task | Tool | Location |
 |---|---|---|
-| 영상 제작 | video-shotcraft 스킬(Remotion 4.0.484) | `C:\Users\PC001\develop\_ext\shotcraft\repo\SKILL.md` |
-| 효과음 | earshot(코드로 렌더하는 효과음) | `earshot` 명령(`uv tool install`로 설치됨), 문서 `C:\Users\PC001\develop\_ext\earshot\repo\docs\MAKE.md` |
-| 자막 | Netflix Korean Timed Text Style Guide | [쇼츠 화면의 자막](18-shorts-screen.md#자막-netflix-한국어-가이드)에 요약 |
-| 나레이션 | Gemini TTS API | [나레이션 TTS 호출 방법](../tts.md) |
-| 제목·문안 | `yt-*` 스킬 | 아래 [`yt-*` 스킬 적용](#yt--스킬-적용) |
+| Video production | video-shotcraft skill (Remotion 4.0.484) | `C:\Users\PC001\develop\_ext\shotcraft\repo\SKILL.md` |
+| Sound effects | earshot (code-rendered sound effects) | `earshot` command (installed with `uv tool install`), docs in `C:\Users\PC001\develop\_ext\earshot\repo\docs\MAKE.md` |
+| Subtitles | Netflix Korean Timed Text Style Guide | [Shorts subtitle summary](18-shorts-screen.md#subtitles-netflix-korean-guide) |
+| Narration | Gemini TTS API | [Narration TTS invocation](../tts.md) |
+| Titles and copy | `yt-*` skills | [Using `yt-*` skills](#using-yt--skills) below |
 
-- `_ext/` 두 저장소는 내려받은 그대로 두고 읽기만 한다. 그 안에서 스크립트나 `npm`을 실행하지 않고, 필요한 파일을 작업 프로젝트로 복사해 쓴다.
-- [대본 사전 검토](12-youtube-video.md#대본-사전-검토) 뒤 video-shotcraft의 **자율 창작 모드(自主自由创作)**(`references/pipeline.md`)로 승인받은 내용을 제작한다.
-- 효과음은 Freesound 대신 earshot으로 만든다. video-shotcraft의 `sfx-source.py`는 쓰지 않는다.
+- Treat both `_ext/` repositories as read-only after download. Copy required files to the working project before running scripts or `npm`.
+- After [script approval](12-youtube-video.md#script-review-before-production), produce the approved content in video-shotcraft's **autonomous creative mode (自主自由创作)** (`references/pipeline.md`).
+- Use earshot for effects in place of Freesound. Skip video-shotcraft's `sfx-source.py`.
 
-### 폴더
-- `C:\Users\PC001\develop\shorts-lab\<슬러그>\`에 작업 폴더를 만든다. 새 쇼츠는 같은 상위 폴더에서 지정한 Remotion 버전과 호환되는 공용 코드와 검수 문서만 재사용한다. 롱폼은 [시리즈 진행 순서](02-series-files.md#진행-순서)를 따른다.
-- 복사 대상은 `src/lib/`, `src/fonts.ts`, `src/Subtitles.tsx`, [음성 생성·믹싱 스크립트](../tts.md#전체-대본-한-번에-생성), `scripts/measure_out_offset.py`, `public/fonts/`, `ref/final-review.md`, `ref/aesthetic-rules.md`다. 복사한 글꼴 로더·자막·장면의 서체와 굵기를 [공통 기준](../../_design/index.md#영상-글꼴)에 맞춘다. `src/timeline.ts`는 구조만 가져온다. `out/`, `public/audio/`, `node_modules/`는 복사하지 않는다.
-- 장면 카드 문서와 demo TSX는 그 영상에 쓰는 것만 `ref/cards/`, `src/demos/`로 복사한다. demo를 미리보기 Composition으로 등록하거나 still을 뽑지 않는다.
-- 업로드할 파일은 [폴더와 파일](12-youtube-video.md#폴더와-파일)에 맞춰 복사한다.
+### Folders
 
-### `yt-*` 스킬 적용
-해당 작업을 시작하기 전에 `.claude/skills/yt-*/`의 스킬을 호출한다. 후보 수·채점 도구·`voice.md`·사용자에게 보여 줄 내용까지 절차를 모두 따른다. 저장소의 다른 규칙과 다르면 스킬이 우선한다. 단, 쇼츠 제작 중 마지막 확인 질문(`ship it, or change it?`)은 [공개 전 검토](12-youtube-video.md#순서)에 모으고, 썸네일 문구 예외는 아래를 따른다.
+- Create a working folder at `C:\Users\PC001\develop\shorts-lab\<슬러그>\`. For new Shorts, reuse only common code and review docs compatible with the specified Remotion version from the same parent folder. For long-form, follow the [series workflow](02-series-files.md#production-and-publication-order).
+- Copy `src/lib/`, `src/fonts.ts`, `src/Subtitles.tsx`, [voice generation and mixing scripts](../tts.md#generate-the-full-script), `scripts/measure_out_offset.py`, `public/fonts/`, `ref/final-review.md`, and `ref/aesthetic-rules.md`. Match the typeface and weight in the copied font loader, subtitles, and scenes to the [shared font rules](../../_design/index.md#video-fonts). Take only the structure of `src/timeline.ts`. Skip `out/`, `public/audio/`, and `node_modules/`.
+- Copy only the shot card documents and demo TSX files used in the video to `ref/cards/` and `src/demos/`. Skip preview Compositions and stills for demo files.
+- Copy upload files according to [folders and files](12-youtube-video.md#folders-and-files).
 
-제작할 때마다 쓰는 스킬
+### Using `yt-*` skills
 
-| 언제 | 스킬 |
+Invoke the relevant skill from `.claude/skills/yt-*/` before starting. Follow the full procedure, including candidate counts, scoring tools, `voice.md`, and what to show the user. The skill takes precedence in a conflict. Save the final Shorts production question (`ship it, or change it?`) for [prepublication review](12-youtube-video.md#workflow) and follow the thumbnail text exception below.
+
+Skills for every production
+
+| When | Skill |
 |---|---|
-| 기획에서 대본을 쓰기 전 | `yt-script` |
-| 대본을 쓴 뒤, 썸네일을 만들기 전. 제목이나 썸네일 문구를 고칠 때 | `yt-package` |
-| `youtube.md`의 제목과 설명란을 쓰거나 고칠 때 | `yt-seo` |
+| Before drafting the script during planning | `yt-script` |
+| After scripting and before creating the thumbnail, or when revising a title or thumbnail text | `yt-package` |
+| When writing or updating the title and description in `youtube.md` | `yt-seo` |
 
-쇼츠 썸네일 문구와 구도는 [썸네일 규칙](17-thumbnail.md#썸네일-구도와-장면-반드시-지킨다)을 따른다. `yt-package`의 3단어 상한과 `title.py`의 해당 경고는 이 경우 적용하지 않는다.
+Follow the [thumbnail rules](17-thumbnail.md#thumbnail-composition-and-scene-requirements) for Shorts thumbnail copy and layout. The `yt-package` three-word cap and corresponding `title.py` warning are waived here.
 
-사용자가 요청할 때 쓰는 스킬
+Skills for user requests
 
-| 요청 | 스킬 |
+| Request | Skill |
 |---|---|
-| 시청자가 어디서 나가는지 분석 (스튜디오의 시청 지속 CSV 필요) | `yt-retention` |
-| 댓글 답글 초안 | `yt-comment` |
-| 채널 전체 점검 | `yt-audit` |
-| 같은 분야에서 잘되는 영상 조사 | `yt-viral` |
-| 업로드 일정 계획 | `yt-plan` |
-| 긴 영상에서 쇼츠 잘라내기, 녹화본 편집, 챕터 | `yt-shorts`, `yt-edit`, `yt-chapters` |
+| Analyze where viewers leave (requires the retention CSV from Studio) | `yt-retention` |
+| Draft comment replies | `yt-comment` |
+| Audit the full channel | `yt-audit` |
+| Research well-performing videos in the same field | `yt-viral` |
+| Plan an upload schedule | `yt-plan` |
+| Cut Shorts out of a long video, edit recordings, or add chapters | `yt-shorts`, `yt-edit`, `yt-chapters` |
 
-스킬의 Python 도구는 `uv run --no-project python -X utf8 <도구 경로>`로 실행한다(Windows 기본 인코딩 cp949로는 한글 파일을 못 읽는다).
+Run the skills' Python tools with `uv run --no-project python -X utf8 <도구 경로>`. The Windows default encoding, cp949, cannot read these Korean files.
 
-### 토큰 아끼기
-- 선택한 장면 카드와 demo는 7단계에서 읽는다. 나머지는 [화면](18-shorts-screen.md)·[소리](19-shorts-sound.md)·[모션](20-shorts-motion.md)과 이번 편의 `SPEC.md`·`ref/`를 사용한다. Netflix 가이드와 shotcraft 전체 문서를 다시 읽지 않는다.
+### Saving tokens
+
+- Read the selected shot cards and demos in step 7. For the rest, use [visuals](18-shorts-screen.md), [audio](19-shorts-sound.md), [motion](20-shorts-motion.md), and the episode's `SPEC.md` and `ref/`. Skip rereading the full Netflix guide and shotcraft documentation.

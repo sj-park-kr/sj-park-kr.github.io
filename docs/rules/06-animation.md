@@ -1,27 +1,27 @@
-## 6. 움직임 규칙
+## 6. Animation rules
 
-**먼저 멈춘 그림을 본다.** 이동 방향과 전후의 차이, 판정 기준과 결과를 짚을 수 있어야 한다. 움직임을 켰을 때 어느 경로로 전달되는지, 언제 상태가 갈리는지 더 잘 보일 때만 쓴다.
+**Review the still image first.** Readers should be able to identify direction, what changes, the decision rule, and the result. Add animation only when it clarifies the route or when a state changes.
 
-- 한 그림에 움직임은 한 종류, 움직이는 요소는 최대 4개다. 모든 페이지에 넣지 않는다. JS는 쓰지 않는다.
-- 비교가 핵심이면 차이가 갈리는 지점에서 1초쯤 멈추고 그때의 상태를 글자로 보여 준다. 같은 내용의 정지 칸을 겹쳐 두지 않는다.
-- 동작 줄이기(`prefers-reduced-motion: reduce`)에서 공통 CSS는 `packet`을 숨기고 `blink`를 멈춘다. 새 CSS 애니메이션은 `@media (prefers-reduced-motion: no-preference)` 안에만 둔다.
+- Use one kind of movement and at most 4 animated elements per image. Reserve animation for pages that need it. Avoid JavaScript.
+- If the comparison is the point, pause for about 1 second at the difference and label the state. Avoid duplicate static panels showing the same content.
+- With reduced motion (`prefers-reduced-motion: reduce`), the shared CSS hides `packet` and stops `blink`. Put new CSS animations only inside `@media (prefers-reduced-motion: no-preference)`.
 
-**소품의 동작**. 지도 접기나 카드 넣기처럼 실제 소품을 움직인다. 변화 전후를 읽을 시간을 준다.
+**Prop movement.** Move a real prop by folding a map or inserting a card, for example. Allow time to read both states.
 
-**흐름: 선을 따라 움직이는 점** (`packet`). 메시지가 어디서 어디로 가는지 보여 줄 때 쓴다.
+**Flow shown by a moving dot** (`packet`). Use it to show where a message starts and ends.
 ```html
 <circle class="packet" r="5"><animateMotion dur="1.6s" begin="0.4s" repeatCount="indefinite" path="M104,130 L146,130"/></circle>
 ```
-- 한 주기를 끝까지 보고 꺼진 곳이나 끊긴 선을 통과하지 않는지, 마지막 수신자까지 도달하는지 확인한다.
-- 독립된 한 구간은 `path`에 같은 그림 연결선의 `d` 값을 그대로 복사한다.
-- 순서가 있는 한 흐름(①→②→③)은 점 하나가 화살표를 차례로 지나가게 한다. 단계마다 점을 따로 두고 `begin`만 어긋나게 하지 않는다.
-- 보내는 방식의 차이(하나씩, 한꺼번에)를 비교할 때는 점이 실제 순서대로 오가게 하고 두 칸의 속도와 반복 주기를 같게 한다.
-- 서로 독립된 흐름(예: 맡기기 ①~③과 가져가기 ④⑤)은 각각 점 하나씩 둔다.
+- Watch one full cycle. Check that the dot reaches the final recipient without passing through a stopped component or broken connection.
+- For an independent segment, copy the connection line's `d` value from the same image into `path` unchanged.
+- For one ordered flow (①→②→③), move one dot through the arrows in sequence. Separate dots with staggered `begin` values cannot represent one traversal.
+- When comparing delivery patterns, such as one at a time and all at once, move the dots in the actual order. Use the same speeds and cycle lengths in both panels.
+- Use one dot per independent flow, such as drop-off ①–③ and pickup ④–⑤.
 
-**상태 강조: 깜빡임** (`blink`). 고장 난 곳이나 지금 볼 곳에 쓴다.
+**State emphasis by blinking** (`blink`). Use it for a fault or the part readers should look at now.
 ```html
 <rect class="bad blink" .../>
 ```
 
-### 직접 해 보기 위젯은 만들지 않는다
-- 버튼을 번갈아 눌러야 보이는 차이는 [한 그림 안에서 나란히 비교한다](05-svg.md#나란히-비교-전후두-방식-비교).
+### No interactive demo widgets
+- [Compare both cases in one image](05-svg.md#side-by-side-comparisons) when a switch or buttons would otherwise be needed to see the difference.

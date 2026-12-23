@@ -1,33 +1,35 @@
-# Remotion 공통 영상 템플릿
+# Shared Remotion video templates
 
-## 예시 일러스트
+<a name="예시-일러스트"></a>
 
-공통 템플릿은 [MintScene.tsx](MintScene.tsx)와 [illustration.ts](illustration.ts) 두 파일이다. Remotion 4 프로젝트의 `src/templates/`에 복사한다. [설치와 검사](#설치와-검사) 2~4단계에 따라 글꼴과 토큰을 준비하고 부모에서 `ui.light.font`를 적용한다.
+## Example illustrations
 
-### 공통 컴포넌트 목록
+Copy the two shared files, [MintScene.tsx](MintScene.tsx) and [illustration.ts](illustration.ts), to `src/templates/` in the Remotion 4 project. Prepare fonts and tokens using steps 2–4 of [Installation and checks](#installation-and-checks), then apply `ui.light.font` in the parent.
 
-기본 두 파일과 필요한 소품 파일만 같은 폴더에 둔다. [설계·재사용·검수·등록 순서](../rules/18-shorts-screen.md#예시-일러스트)를 따른다.
+### Shared components
 
-- 인물·이동 [MintScene.tsx](MintScene.tsx) — 사람 `<Person step={step}/>`, 물건 이동 `<Transfer from={[0,0]} to={[100,0]} progress={t}><Oil/></Transfer>`
-- 정면 인물·가게 [PaperShop.tsx](PaperShop.tsx)와 [크림색 팔레트](paper-palette.ts) — `<FrontPerson name="민지" look={-1} blink={1} reach={[1,0]}/>`의 기준점은 두 눈 사이. 시선은 왼쪽 −1~오른쪽 1, 눈과 두 팔은 0~1. 편지를 받을 때 인물 위에 `<Envelope socks={false}/>`와 `<Grip/>`을 같은 그룹으로 얹는다. 왼손 쪽은 손가락을 좌우 반전한다.
-- 같은 파일의 `<Shop name="신발" socks={false}/>`, `<Product socks={true}/>`, `<Desk title="상담업체 A" incident="사고 1회"/>`는 가게·상품·상담 창구다. 부모 SVG 그룹에서 위치와 시간을 정한다.
-- 클레이 도서관·기록 [ClayLibrary.tsx](ClayLibrary.tsx)는 영상 프로젝트의 `src/templates/`에, [좌표 파일](../../_data/clay_library.json)은 프로젝트 루트의 `_data/`에, [두 시트](clay/index.md#도서관)는 `public/clay/`에 복사한다. SVG 안에서 `<ClayLibrary kind="book" width={120}/>`처럼 쓴다. 원점은 밑면 중앙이고 높이를 생략하면 원본 비율을 유지한다.
-- 클레이 가게·상담 창구 [ClayShop.tsx](ClayShop.tsx)를 `src/templates/`에, [소품 시트](clay/shops.png)를 `public/clay/`에 복사한다. SVG에서 `<ClayShop kind="shoe"/>`의 `kind`는 운동화 가게 `shoe`, 양말 가게 `socks`, 상담원 `agent`, 열린 봉투 `letter`다. 원점은 밑면 중앙이다. `<ClaySlip color={p.blue}/>`는 중앙이 원점인 202×72 문의지다. 글자와 동작은 부모가 정한다.
-- 같은 파일의 `<ClayCustomer kind="book"/>`에는 [두 손님과 장부, 닫힌 봉투](clay/customers.png)를 `public/clay/`에 복사한다. 정면 손님 `minji`, 안경 쓴 손님 `other`, 장부 `book`, 닫힌 봉투 `closed`의 원점은 밑면 중앙이다.
-- 창고 [Warehouse.tsx](Warehouse.tsx) — 작업자 `<Picker step={step}/>`, 선반·상자 `<Rack><Carton/></Rack>`, 통로 `<Route y={800}/>`, 거리 `<Distance name="식용유" meters={8}/>`
-- 식용유·소금 [Warehouse.tsx](Warehouse.tsx) — `<Oil/>`, `<Salt/>`
-- 승용차·터널·도로 [Road.tsx](Road.tsx)와 [도로 팔레트](road-palette.ts) — `<Car/>`는 주황색 실차, `<Car color={roadInk.jade} brake/>`는 정차한 앞차, `<Car color={roadInk.blue} outline/>`은 점선 위치 표시다. 바퀴 접지선 중앙이 원점이고 `rotation`으로 바퀴 회전각을 도 단위로 준다. `<Tunnel width={700} height={300}/>`과 `<Road width={780}/>`은 노면 왼쪽 끝을 원점으로 쓴다.
-- 클레이 승용차·터널·도로 [ClayRoad.tsx](ClayRoad.tsx)와 [투명 소품 8개](clay/index.md) — TSX는 `src/templates/`, PNG는 `public/clay/`에 복사한다. SVG 안에서 `<ClayCar rotation={angle} brake={stopped}/>`를 쓰고 청록 차는 `variant="teal"`로 고른다. 바퀴 접지선 중앙을 기준으로 움직이며 각도는 도 단위다. `<ClayTunnel/>`, `<ClayRoad/>`, `<ClaySlope/>`의 원점은 노면 왼쪽 끝이다.
-- 클레이 요금소·안테나·단말기·선불카드·통행권·나무 [투명 소품 6개](clay/index.md#요금소와-통행료)는 필요한 PNG만 `public/clay/`에 복사한다. [ClayRoad.tsx](ClayRoad.tsx)의 `Layer`를 SVG 안에서 `<Layer src="clay/gate.png" x={0} y={0} width={460} height={660}/>`처럼 쓴다. 원점은 PNG의 왼쪽 위다.
-- 김·라면·참치캔·과자·생수 [Foods.tsx](Foods.tsx) — `<Food kind="라면"/>`의 kind에 앞 네 이름 중 하나를 넣는다. 생수는 `<WaterBottle/>`을 쓴다.
+Keep the two core files and the props you need in the same folder. Follow the [design, reuse, review, and registration workflow](../rules/18-shorts-screen.md#example-illustrations).
 
-### 새 장면 만들기
+- People and movement [MintScene.tsx](MintScene.tsx) — Person `<Person step={step}/>` and moving object `<Transfer from={[0,0]} to={[100,0]} progress={t}><Oil/></Transfer>`.
+- Front-facing people and shops [PaperShop.tsx](PaperShop.tsx) and [cream palette](paper-palette.ts) — `<FrontPerson name="민지" look={-1} blink={1} reach={[1,0]}/>` anchors between the eyes. Gaze runs from −1 (left) to 1 (right). Eye and arm values run from 0 to 1. To receive a letter, overlay `<Envelope socks={false}/>` and `<Grip/>` in the same group over the person. Mirror the fingers for the left hand.
+- The same file provides `<Shop name="신발" socks={false}/>`, `<Product socks={true}/>`, and `<Desk title="상담업체 A" incident="사고 1회"/>` for a shop, product, and service counter. Set position and timing in the parent SVG group.
+- Clay library and records — Copy [ClayLibrary.tsx](ClayLibrary.tsx) to the video project's `src/templates/`, the [coordinates](../../_data/clay_library.json) to `_data/` at the project root, and the [two sheets](clay/index.md#library) to `public/clay/`. Use `<ClayLibrary kind="book" width={120}/>` in SVG. The origin is at the bottom center. Omit the height to retain the original aspect ratio.
+- Clay shop and service counter — Copy [ClayShop.tsx](ClayShop.tsx) to `src/templates/` and the [prop sheet](clay/shops.png) to `public/clay/`. In SVG, use `<ClayShop kind="shoe"/>`. Valid kinds are sneaker shop `shoe`, sock shop `socks`, agent `agent`, and open envelope `letter`. The origin is at the bottom center. `<ClaySlip color={p.blue}/>` is a 202×72 inquiry slip with a centered origin. Set text and movement in the parent.
+- For `<ClayCustomer kind="book"/>` in the same file, copy [two customers, a ledger, and a closed envelope](clay/customers.png) to `public/clay/`. The front-facing customer `minji`, customer with glasses `other`, ledger `book`, and closed envelope `closed` all use the bottom center as origin.
+- Warehouse [Warehouse.tsx](Warehouse.tsx) — Picker `<Picker step={step}/>`, shelf and carton `<Rack><Carton/></Rack>`, aisle `<Route y={800}/>`, and distance `<Distance name="식용유" meters={8}/>`.
+- Cooking oil and salt [Warehouse.tsx](Warehouse.tsx) — `<Oil/>` and `<Salt/>`.
+- Cars, tunnel, and road [Road.tsx](Road.tsx) and [road palette](road-palette.ts) — `<Car/>` renders an orange car, `<Car color={roadInk.jade} brake/>` a stopped lead car, and `<Car color={roadInk.blue} outline/>` a dashed position marker. The origin is the midpoint of the tire contact line. Set `rotation` in degrees. `<Tunnel width={700} height={300}/>` and `<Road width={780}/>` use the left edge of the road surface as origin.
+- Clay cars, tunnel, and road [ClayRoad.tsx](ClayRoad.tsx) and [eight transparent props](clay/index.md) — Copy the TSX to `src/templates/` and PNGs to `public/clay/`. Use `<ClayCar rotation={angle} brake={stopped}/>` in SVG and `variant="teal"` for a teal car. Move it from the midpoint of the tire contact line and set angles in degrees. `<ClayTunnel/>`, `<ClayRoad/>`, and `<ClaySlope/>` use the left edge of the road surface as origin.
+- Clay toll gate, antenna, transponder, prepaid card, ticket, and tree [six transparent props](clay/index.md#toll-gates-and-tolls) — Copy only the required PNGs to `public/clay/`. Call `Layer` from [ClayRoad.tsx](ClayRoad.tsx) within SVG, for example `<Layer src="clay/gate.png" x={0} y={0} width={460} height={660}/>`. The origin is the top-left corner of the PNG.
+- Seaweed, ramen, canned tuna, snacks, and bottled water [Foods.tsx](Foods.tsx) — Pass one of the first four Korean names to `kind` as in `<Food kind="라면"/>`. Use `<WaterBottle/>` for bottled water.
 
-- [클레이 제작·검수 기준](../rules/18-shorts-screen.md#예시-일러스트)에 맞춰 [공용 소품](clay/index.md)부터 찾는다. [ClayRoad.tsx](ClayRoad.tsx)처럼 SVG 그룹의 (0, 0)을 접지점이나 회전축에 맞춘다. 기존 평면 예시는 배치와 동작을 참고한다.
-- `MintScene`의 기본 배경은 `ink.mint`다. [편별 색과 인물 방향](../rules/18-shorts-screen.md#예시-일러스트)에 맞춰 작업 폴더의 `illustration.ts`와 인물 컴포넌트를 조정한다. 가운데 제목은 1080×1920에서 x=540, 그림 하단 y=1244, 1920×1080에서 x=960, 그림 하단 y=780이다.
-- `Person`은 160×200 비율의 뒷모습이다. `step`은 한 걸음 주기 0~1이며 멈추면 0이다. 필요한 소품만 `held`로 손에 넣는다. `phase`는 일정한 속도, `motion`은 출발과 도착이 부드러운 진행률을 반환한다. `Transfer`는 임의의 SVG 그룹을 두 좌표 사이로 옮긴다. `lift`는 들어 올리는 높이다.
+### Creating a scene
 
-아래처럼 새 장면 파일에서 필요한 요소를 조합한다. 예시는 편지를 전달하는 세로 장면이다.
+- Under the [clay production and review rules](../rules/18-shorts-screen.md#example-illustrations), look through [shared props](clay/index.md) first. Place SVG group origin (0, 0) at the contact point or pivot, as in [ClayRoad.tsx](ClayRoad.tsx). Use the existing flat illustrations as references for placement and movement.
+- `MintScene` defaults to `ink.mint`. Adjust the working folder's `illustration.ts` and person components under the [episode colors and character direction rules](../rules/18-shorts-screen.md#example-illustrations). The centered title uses x=540 and illustration bottom y=1244 at 1080×1920, or x=960 and illustration bottom y=780 at 1920×1080.
+- `Person` is a back view with a 160×200 aspect ratio. One step cycle spans `step` from 0 to 1. Use 0 while stationary. Pass held props through `held`. `phase` returns linear progress and `motion` eases the start and finish. `Transfer` moves any SVG group between two points. `lift` sets lift height.
+
+Combine the components in a new scene file as shown in this portrait example of passing a letter.
 
 ```tsx
 import {useCurrentFrame} from 'remotion';
@@ -49,14 +51,14 @@ export function Letter() {
 }
 ```
 
-### 창고 사용 예시
+### Warehouse example
 
-- 창고 동작을 재현할 때만 공통 두 파일 옆에 [창고 소품과 장면](Warehouse.tsx), [6초 무음 실행 예시](WarehouseDemo.tsx)를 추가한다.
-- 본편에서 `import {Warehouse} from './templates/Warehouse'` 후 `<Sequence from={0} durationInFrames={180}><Warehouse/></Sequence>`로 호출한다. 부모에서 `loadFonts()`를 한 번 실행하고 `ui.light.font`를 상속한다. `registerRoot`가 있는 실행 예시는 별도 진입점으로만 쓴다.
-- 새 장면은 같은 파일의 SVG 부품만 골라 쓴다. `<Rack><Carton/></Rack>`은 상자가 있는 선반, `<Rack/>`은 짧은 선반이다. 같은 `<Oil/>`을 두 위치에 놓고 `<Salt/>`는 건너편에 놓는다. `<Picker step={step}/>`은 0에서 멈추고 0~1이 한 걸음 주기다. 이동 중에만 16프레임마다 한 주기를 반복한다. `Route` 끝과 작업자 중심은 같은 y를 받는다. `Distance`의 `pick`은 상품 이동률과 맞춰 집는 동안 글자를 숨긴다.
-- 예시 좌표는 1080×1920, 30fps, 중앙 x=540, 선반 바깥 여백 양쪽 56px, y=1000−52×거리(m)다. 위쪽이 앞이다. 자막은 y=1260~1440을 비워 두고 별도로 얹는다. 소재를 바꾸면 배치와 시점을 실제 설명에 맞춘다.
+- Add the [warehouse props and scene](Warehouse.tsx) and [six-second muted demo](WarehouseDemo.tsx) alongside the two shared files only when recreating warehouse actions.
+- In the main video, use `import {Warehouse} from './templates/Warehouse'` and render `<Sequence from={0} durationInFrames={180}><Warehouse/></Sequence>`. Run `loadFonts()` once in the parent and inherit `ui.light.font`. Use the demo with `registerRoot` only as a separate entry point.
+- Select individual SVG parts from the same file for new scenes. `<Rack><Carton/></Rack>` is a rack with a carton and `<Rack/>` a short rack. Place the same `<Oil/>` in two positions and put `<Salt/>` across the aisle. `<Picker step={step}/>` stops at 0 and takes one step over 0–1. Repeat a cycle every 16 frames while moving. Give the end of `Route` and the picker center the same y value. Match `Distance`'s `pick` with the item's progress to hide the label while picking.
+- The example uses 1080×1920, 30fps, center x=540, 56px outside each rack, and y=1000−52×distance(m). The front is at the top. Keep y=1260–1440 clear and overlay subtitles separately. Adapt layout and viewpoint to the actual explanation when changing the subject.
 
-영상 프로젝트에서 PowerShell로 실행한다.
+Run PowerShell from the video project.
 
 ```powershell
 npx tsc --noEmit
@@ -67,37 +69,39 @@ $v = $video.streams[0]
 if ($v.width -ne 1080 -or $v.height -ne 1920 -or $v.r_frame_rate -ne '30/1' -or $v.nb_frames -ne 180) { throw '렌더 규격 오류' }
 ```
 
-180프레임을 무음으로 확인한다. 0f에 양쪽 선반과 출발점이 보이고, 15~79f에 8m 전진한다. 79~95f에 앞쪽 병만 집고 95~127f에 병을 들고 2m 더 간다. 127~143f에 소금을 담는다. 뒤쪽 병은 끝까지 제자리에 있고, 143~179f에 두 상품과 합계 10m가 정지해 있어야 한다.
+Review the 180 frames muted. Both racks and the starting point are visible at 0f. Advance 8m over 15–79f. Pick up only the front bottle over 79–95f, then carry it another 2m over 95–127f. Collect the salt over 127–143f. The rear bottle stays put throughout. Both products and the total of 10m hold still from 143–179f.
 
-## 쇼츠 설명 장면
+<a name="쇼츠-설명-장면"></a>
 
-**한 화면에서 한 가지 변화만 추적한다.** 수치가 핵심이면 [숫자와 통계](../rules/20-shorts-motion.md#숫자와-통계)에서 표현을 고른다. 맨 위에 상황을 작게 쓰고 왼쪽 두 줄 제목에서 바뀌는 말만 강조한다. 행으로 비교할 때는 이름을 왼쪽, 숫자를 오른쪽에 맞춘다. 판정 뒤에도 기준이 된 값은 제자리에 남기고 결과를 한 줄로 보여 준다.
+## Shorts explainer scenes
 
-- 새 쇼츠의 수치·기록·상태 설명은 [Editorial.tsx](Editorial.tsx)를 쓴다. 사진·지도·제품·공식 앱 화면은 원래 구도와 조작을 살린다. 휴대폰 틀과 실제 앱의 버튼·카드는 허용한다. 원리 설명을 앱 안에 새 UI로 그려 넣지 않는다. 공간이나 경로 자체가 원리인 장면은 위치 관계를 유지하고 아래 색·정렬·동작 기준을 적용한다.
-- 흰 바탕, 먹색 본문, 서비스 강조색 한 가지. [공통 토큰](../../assets/css/product.css)과 [영상 글꼴](../../_design/index.md#영상-글꼴)을 쓴다. 강조색은 바뀐 값과 결과에 쓴다. 색을 빼도 문구와 위치로 판정이 읽혀야 한다. 설명용 카드·배지·색면·둥근 테두리·그림자·발광·그라데이션은 쓰지 않는다. 행은 가는 가로선과 여백으로 구분한다.
-- 1080×1920, 30fps. x=118~930, 상단 y=300부터 시작한다. 맥락 46px, 행 이름 50px, 제목 112px, 숫자 116~152px. 자막 영역 y=1260~1440을 비운다. 무음 시안에서만 `silent`로 제목 144px, 숫자 최대 202px까지 키운다. 긴 문구는 뜻 단위로 나눈다. 글자 폭을 누르거나 임의로 축소하지 않는다.
-- 고정 카메라에서 변하는 값만 진입·교체·강조한다. [editorialAt](layout.ts)은 장면 안의 `enter`(진입 시작, 기본 5f)와 `decide`(판정, 기본 43f)를 받는다. 두 시점은 실제 발화에 맞춘다. 진입 10f, 중복 행 접기 12f, 판정 3f 뒤 결과 등장 11f, 이후 정지. 판정 전후 문구는 한 프레임에 교체한다. 곡선은 cubic-bezier(.62, 0, .17, 1). 무관한 흔들림·회전은 넣지 않는다.
-- 검수할 때 진입 전·두 값이 보일 때·판정 직전과 직후·정착 후를 휴대폰 크기에서 무음으로 본다. 중복과 서로 다른 값을 구별할 수 있는지, 숫자가 포개지거나 결과가 먼저 뜨지 않는지, 자막과 겹치지 않는지 확인한다. 실패하면 원인과 시점을 적고 수정한다.
+**Track a single change per screen.** When numbers are central, choose a display from [numbers and statistics](../rules/20-shorts-motion.md#numbers-and-statistics). Put a small context line on top and emphasize only the changed wording in the left-aligned two-line title. In comparison rows, align names left and numbers right. Keep the reference values in place after the decision and show the result on one line.
 
-### 장면 선택
+- Use [Editorial.tsx](Editorial.tsx) to explain figures, records, or states in new Shorts. Preserve the original composition and interactions for photos, maps, products, and official app screens. Phone frames and real app buttons or cards are allowed. Keep explanatory graphics outside the app UI. If spatial relationships or paths explain the principle, retain their positions and apply the color, alignment, and motion rules below.
+- Use a white background, ink text, and one service accent color with the [shared tokens](../../assets/css/product.css) and [video fonts](../../_design/index.md#video-fonts). Reserve the accent for changed values and results. Make the decision clear through text and placement alone. Omit explanatory cards, badges, color blocks, rounded borders, shadows, glows, and gradients. Separate rows with thin horizontal rules and whitespace.
+- Use 1080×1920 at 30fps. Content spans x=118–930 and starts at y=300. Use 46px for context, 50px for row labels, 112px for the title, and 116–152px for numbers. Reserve y=1260–1440 for subtitles. Only in silent previews, use `silent` for 144px titles and numbers up to 202px. Break long copy at meaningful boundaries and keep natural glyph widths and sizes.
+- Keep the camera fixed. Animate only the entry, replacement, and emphasis of changed values. [editorialAt](layout.ts) takes scene-relative `enter` (entry start, default 5f) and `decide` (decision, default 43f). Match both to actual speech. Entry takes 10f and folding a duplicate row takes 12f. The result enters 3f after the decision over 11f, then holds. Replace pre- and post-decision text on one frame. Use cubic-bezier(.62, 0, .17, 1). Omit unrelated shake and rotation.
+- Review at phone size without sound before entry, while both values are visible, just before and after the decision, and after settling. Check that duplicates and distinct values are distinguishable, numbers stay separate, the result appears on cue, and subtitles stay clear. Record the cause and timestamp of failures and fix them.
 
-[호출 예시](Examples.tsx)를 보고 `src/explain/*.tsx`에서 `import {Editorial} from '../templates/Editorial'`로 직접 호출한다. 시각 속성은 공통 파일에서 관리한다. `context`는 상황, `before`와 `after`는 제목 두 줄, `result`는 결과 이름과 값이다. `accent`에 등록된 이름을 쓴다. 새 서비스는 공통 색 토큰과 허용 이름에 함께 추가한다.
+### Choosing a scene
 
-- `merge` · 같은 요청이 두 번 온 경우에만 쓴다. `row` 한 쌍을 두 번 보여 주고 두 번째 행을 접는다. 서로 다른 요청을 합치지 않는다.
-- `compare` · `rows` 두 쌍을 남겨 차이를 읽게 한다. 결과는 아래 한 줄에 표시한다.
-- `change` · `label` 위치를 고정하고 `values`의 이전 값을 다음 값으로 바꾼다.
-- 카운터는 장면 프레임에 따라 계산한 문자열을 `values`나 `rows`에 전달할 수 있다. 막대·점·선처럼 새 도형이 필요한 연출은 공통 `Editorial`에 해당 동작을 추가한 뒤 사용한다.
-- `unruled`는 구분선을 뺀다. 값이나 결과 이름을 기다리는 동안 빈 문자열을 쓰면 자리표시가 없다. `compare`에서 `valueFrames={[첫째, 둘째]}`를 지정하면 두 항목명은 처음부터 보이고 각 값은 지정한 장면 프레임부터 10f에 걸쳐 나타난다.
+See [usage examples](Examples.tsx) and call the component directly in `src/explain/*.tsx` with `import {Editorial} from '../templates/Editorial'`. Keep visual settings in shared files. Use `context` for the setup, `before` and `after` for the two title lines, and `result` for the outcome label and value. Pass a registered name in `accent`. Add each new service to the shared color tokens and allowed names together.
 
-자막은 `cues` 또는 외부 자막 중 한 곳에서만 그린다. 흰 설명 화면에서는 먹색 자막을 쓴다. `Editorial`은 자동 적용하고 외부 자막은 `<Subtitles cues={SUBS} ink/>`로 지정한다. 장면을 `Sequence`로 감싸서 상대 프레임 0부터 시작한다. 예시 90f는 시안 길이다. 본편은 [발화와 정지](../rules/18-shorts-screen.md#정지와-겹침)에 맞춰 결과를 읽을 시간을 둔다.
+- `merge` — Use only if the same request arrives twice. Show the `row` pair twice and fold the second row. Keep different requests separate.
+- `compare` — Keep both `rows` pairs visible so viewers can read the difference. Show the result on one line below.
+- `change` — Keep `label` in place and replace the previous value with the next one in `values`.
+- For counters, pass a string calculated from the scene frame to `values` or `rows`. For new shapes such as bars, dots, or lines, add the motion to the shared `Editorial` before use.
+- `unruled` removes dividers. Pass an empty string when waiting for a value or result label so there is no placeholder. In `compare`, `valueFrames={[첫째, 둘째]}` shows both labels from the start and reveals each value over 10f from its specified scene frame.
 
-## 설치와 검사
+Draw subtitles once with `cues` or external subtitles. Use ink subtitles on white explainer screens. `Editorial` applies them automatically. For external subtitles, use `<Subtitles cues={SUBS} ink/>`. Wrap the scene in a `Sequence` so it starts at relative frame 0. The example's 90f is for the preview. In the main video, leave time to read the result under the [speech and holds rules](../rules/18-shorts-screen.md#holds-and-overlaps).
 
-1. Remotion 4 프로젝트의 `src/templates/`에 [Scene.tsx](Scene.tsx), [layout.ts](layout.ts), [Editorial.tsx](Editorial.tsx), [테스트](layout.test.mjs)를 복사한다. 갤러리를 실행하려면 [Demo.tsx](Demo.tsx)도 같은 경로에 두고 [Examples.tsx](Examples.tsx)는 `src/explain/`에 둔다.
-2. [영상 글꼴 기준](../../_design/index.md#영상-글꼴)에 따라 `LINESeedKR-Rg.woff2`와 `LINESeedKR-Bd.woff2`를 `public/fonts/`에 넣는다. `src/fonts.ts`에 400·700을 등록하고 로딩을 기다리는 `loadFonts()`가 없으면 [fonts.ts](fonts.ts)를 참고한다. 새 프로젝트에서는 이 파일을 `src/fonts.ts`로 복사한다.
-3. dev-log 루트에서 `node _design/check.mjs --tokens <프로젝트 경로>`로 프로젝트 루트의 `product-tokens.ts`를 생성한다.
-4. 첫 장면과 최종본 렌더 전 dev-log 루트에서 `node _design/check.mjs --check-shorts <프로젝트 경로>`를 실행한다. 실패하면 수정 후 렌더한다. `--review-video`도 같은 검사를 한다. 전체 TSX의 직접 색상·장식, `src/explain/` 하위 TSX의 직접 호출·스타일 우회·공통 파일 일치를 검사한다. 폴더 밖 장면의 용도와 동적 생성 코드는 자동으로 판별하지 못하므로 검수자가 확인한다.
-5. 아래 명령은 영상 프로젝트 루트에서 실행한다. 검사 환경은 Node 26(ES 모듈), TypeScript 6, Remotion 4.0.484다.
+## Installation and checks
+
+1. Copy [Scene.tsx](Scene.tsx), [layout.ts](layout.ts), [Editorial.tsx](Editorial.tsx), and the [test](layout.test.mjs) to `src/templates/` in the Remotion 4 project. To run the gallery, copy [Demo.tsx](Demo.tsx) there too and put [Examples.tsx](Examples.tsx) in `src/explain/`.
+2. Follow the [video font rules](../../_design/index.md#video-fonts) and put `LINESeedKR-Rg.woff2` and `LINESeedKR-Bd.woff2` in `public/fonts/`. Register weights 400 and 700 in `src/fonts.ts`. If `loadFonts()` is missing, see [fonts.ts](fonts.ts) for how to wait until fonts load. For a new project, copy that file to `src/fonts.ts`.
+3. From the dev-log root, run `node _design/check.mjs --tokens <프로젝트 경로>` to generate `product-tokens.ts` in the project root.
+4. Before rendering the first scene or final video, run `node _design/check.mjs --check-shorts <프로젝트 경로>` from the dev-log root. Fix failures before rendering. `--review-video` runs the same check. It checks hardcoded colors and decoration in all TSX, and direct calls, style bypasses, and shared file consistency in TSX under `src/explain/`. The reviewer verifies scenes outside that folder by purpose and checks dynamically generated code.
+5. Run the commands below from the video project's root. The test environment uses Node 26 (ES modules), TypeScript 6, and Remotion 4.0.484.
 
 ```sh
 npx tsc --noEmit
@@ -107,9 +111,9 @@ npx remotion render src/templates/Demo.tsx PairShort PairShort.mp4 --muted
 npx remotion render src/templates/Demo.tsx PairLong PairLong.mp4 --muted
 ```
 
-## 장면에서 호출
+## Calling from scenes
 
-[실행 예시](Demo.tsx)의 갤러리는 중복·비교·변경을 3초씩 보여 준다. PairShort·PairLong은 두 대상의 배치와 카메라 이동 확인용이다. 사진을 쓸 때는 `public/left.jpg`와 `public/right.jpg`를 준비하고 `src/`의 장면에서 아래처럼 호출한다.
+The [demo](Demo.tsx) gallery shows merge, comparison, and change for three seconds each. PairShort and PairLong demonstrate placement and camera movement for two objects. For photos, prepare `public/left.jpg` and `public/right.jpg` and call the components from a scene in `src/` as follows.
 
 ```tsx
 import {staticFile} from 'remotion';
@@ -126,14 +130,14 @@ export function Comparison() {
 }
 ```
 
-## 기존 규칙과 코드 대응
+## Mapping rules to code
 
-- [18장 자막](../rules/18-shorts-screen.md) · `Scene cues={SUBS}` 또는 `<Subtitles cues={SUBS}/>` 중 하나만 쓴다. `[from, to)`에 한두 줄을 표시한다. 발화 전체가 화면에 있으면 `shownInScene: true`로 영상 자막만 숨기고 SRT에는 남긴다.
-- 쇼츠 1080×1920은 x=500, 첫 줄 위 y=1260, 흰색 72px, 줄 높이 90px다. 두 줄 하단 y=1440, 폭 880px다. 두 형식 모두 배경 도형 없이 첫 줄을 고정한다. 흰 캔버스에서 쇼츠만 글자 외곽선을 기본 적용한다. 장면 대비에 맞춰 각 자막의 `outline`을 지정한다. 켜면 양쪽 2px씩을 제외한 실제 글자 폭을 검사한다.
-- [20장 이동과 배치](../rules/20-shorts-motion.md) · `pairAt(format, 'right', frame - focusAt)`의 각 `{left, width}`만 가져와 두 UI를 배치할 수 있다. `equal`은 1대1, `left`·`right`는 18프레임에 걸쳐 한쪽을 키운다. 3대2는 템플릿 기본값이다. `PhotoPair`는 각 칸에 사진을 채우므로 가장자리가 잘릴 수 있다.
-- `Scene`의 `move`를 생략하면 고정이다. `start`에서 `end`까지 `x, y, zoom`을 한 경로로 보간한다. 해당 장면 좌표가 세로 (500, 760), 가로 (960, 410)에 온다. 기본 이동은 30프레임이다. 결과 3~6프레임 전에 멈춘다. 자막과 `overlay`는 화면에 고정한다.
-- `<CardChange from={30} previous={a} next={b} labels={[oldText, newText]}/>`는 그림만 10프레임 교체한다. 같은 자리의 글자와 숫자는 `labels`로 분리해 시작 프레임에 한 번 교체한다.
-- [21장 가로 자막·챕터](../rules/21-longform.md) · 1920×1080은 x=960, 첫 줄 위 y=803·중심 y=840, 잉크색 62px, 줄 높이 74px, 두 줄 하단 y=951, 폭 1728px다. `<Chapters items={chapters} end={outroFrom}/>`은 진행선 y=962, 챕터명 y=1010이다. 본편 전체에서 한 번만 그린다. 데모의 짧은 두 구간은 동작 확인용이다.
-- 기존 구현은 [공통 엔딩](../rules/16-shorts-style.md#채널-공통-엔딩)과 [TTS·믹싱](../tts.md#전체-대본-한-번에-생성)을 참조한다. 로컬 `scripts/check-posts.mjs`는 렌더 파일 규격을 검사한다. `_motion/ui-plus-comparison/instagram.html`은 한 상태로 그림·개수·강조를 갱신하는 실행 예시다. `../shorts-lab/toss-transfer-01/scripts/subs.mjs`는 해당 대본과 자막을 대조하고 줄 길이, 14자/초 상한, 25프레임~7초 표시, 2프레임 이상 간격을 검사한다.
+- [Section 18 subtitles](../rules/18-shorts-screen.md) — Use one of `Scene cues={SUBS}` and `<Subtitles cues={SUBS}/>`. Display one or two lines over `[from, to)`. If the full spoken line is already on screen, `shownInScene: true` hides the video subtitle while keeping it in the SRT.
+- For 1080×1920 Shorts, subtitles use x=500, first line top y=1260, white 72px type, and 90px line height. The second line ends at y=1440 and the width is 880px. Both formats keep the first line fixed without a background shape. On a white canvas, only Shorts use text outlines by default. Set `outline` for each cue based on scene contrast. When enabled, subtract 2px on each side when checking actual text width.
+- [Section 20 movement and placement](../rules/20-shorts-motion.md) — Use the individual `{left, width}` values from `pairAt(format, 'right', frame - focusAt)` to position two interfaces. `equal` is 1:1. `left` and `right` enlarge one side over 18 frames. The default ratio is 3:2. `PhotoPair` fills both slots, so photo edges may be cropped.
+- `Scene` stays fixed when `move` is omitted. It interpolates `x, y, zoom` from `start` to `end` along one path. The target scene coordinates map to (500, 760) in portrait and (960, 410) in landscape. The default move is 30 frames. Stop 3–6 frames before the result. Keep subtitles and `overlay` fixed to the screen.
+- `<CardChange from={30} previous={a} next={b} labels={[oldText, newText]}/>` changes the illustration over 10 frames. Pass text and numbers occupying the same position in `labels` so they swap once at the start frame.
+- [Section 21 landscape subtitles and chapters](../rules/21-longform.md) — At 1920×1080, use x=960, first line top y=803 and center y=840, ink 62px type, 74px line height, second line bottom y=951, and width 1728px. `<Chapters items={chapters} end={outroFrom}/>` draws the progress line at y=962 and chapter labels at y=1010. Draw chapters once for the full main video. The demo's two short segments illustrate behavior.
+- For existing implementations, see the [shared outro](../rules/16-shorts-style.md#shared-channel-outro) and [TTS and mixing](../tts.md#generate-the-full-script). The local `scripts/check-posts.mjs` validates render specs. `_motion/ui-plus-comparison/instagram.html` demonstrates updating art, count, and emphasis from one state. `../shorts-lab/toss-transfer-01/scripts/subs.mjs` checks subtitles against the script, line length, a maximum of 14 characters per second, a display duration of 25 frames to 7 seconds, and gaps of at least 2 frames.
 
-실제 발화 일치·읽기 속도는 영상별로 검사한다. 한 줄과 두 줄의 전환, 최대 이동·확대 때의 잘림과 겹침, 글자 대비와 장면의 완성도는 최종 렌더로 확인한다. 여러 경유점, 3D 이동, 매치 컷은 장면별로 구현한다.
+Verify actual speech alignment and reading speed for each video. In the final render, check transitions between one and two lines, cropping and overlap at maximum movement and zoom, text contrast, and scene polish. Implement multi-point paths, 3D motion, and match cuts per scene.

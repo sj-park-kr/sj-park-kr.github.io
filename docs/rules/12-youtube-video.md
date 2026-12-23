@@ -1,57 +1,66 @@
-## 12. 영상 제작과 유튜브 업로드
+## 12. Video production and YouTube upload
 
-시리즈 합본은 [롱폼 제작과 공개](21-longform.md)를 따른다. 아래 세로 규격·길이·`#Shorts`·쇼츠 목록 확인·개별 글 연결은 쇼츠에만 적용한다.
+Follow [long-form production and publication](21-longform.md) for series compilations. The rules below for portrait dimensions, duration, `#Shorts`, Shorts listing, and individual article linking apply only to Shorts.
 
-**[시리즈 진행 순서](02-series-files.md#진행-순서)에 따라 대본 승인 뒤 제작하고, 최종본 공개 승인 뒤 업로드한다.**
+**Follow the [series workflow](02-series-files.md#production-and-publication-order). Get script approval before production and final publication approval before upload.**
 
-### 대본 사전 검토
+<a name="대본-사전-검토"></a>
 
-- 쇼츠·롱폼 첫 제안에서는 전체 대본과 장면 계획을 보여 준다. 장면별로 참고할 실제 화면·사진과 구현할 동작·계산을 함께 적는다. 쇼츠는 [필수 기준](16-shorts-style.md#쇼츠-필수-기준)에 따라 첫 질문의 답을 어느 장면에서 어떻게 보여 줄지 짚는다.
-- **수정안은 바뀐 대사와 장면만 간략히 보여 준다.** 사용자가 요청할 때만 전체를 다시 출력한다. 화면만 수정할 때는 승인된 대본과 음성을 유지한다. 첫 제안과 수정안 모두 제작 전에 승인을 기다린다. 단, 승인된 전곡 뮤비의 [화면 오류 수정](language-song/04-video.md#화면-오류-수정)은 해당 절차를 우선한다.
-- 승인 전에는 조사와 제안까지만 한다. 기존 대본·영상 원본을 바꾸거나 TTS·이미지 생성, 장면 구현, 렌더를 시작하지 않는다. 승인 뒤 대사를 바꿔야 하면 수정안을 다시 보여 주고 승인받는다. 대본 승인은 공개 승인과 별개다.
+### Script review before production
 
-### 순서
+- Present the full script and scene plan in the initial proposal for a Short or long-form video. For each scene, include the real interface or photo reference and the actions or calculations to implement. For Shorts, follow the [required standards](16-shorts-style.md#shorts-requirements) and identify where and how the opening question is answered.
+- **Keep revisions brief and show only changed lines and scenes.** Repeat the full proposal only on request. For visual-only edits, preserve the approved script and voice track. Get approval on the initial or revised proposal before starting production. Follow the dedicated [visual corrections workflow](language-song/04-video.md#visual-corrections) for approved full-song music videos.
+- Before approval, limit work to research and proposals. Wait before changing scripts or source videos, generating TTS or images, implementing scenes, or rendering. If approved dialogue needs revision, present the changes and get approval again. Script approval and publication approval are separate.
 
-1. **기획 확인.** 시리즈는 전체 기획에서 이번 질문·답을 확인하고 [근거 자료](07-fact-checking.md)를 대조한다. 단독 쇼츠는 해당 주제의 기획부터 시작한다.
-2. **영상 제작.** [대본과 화면 동작](16-shorts-planning.md#대본과-흐름)을 근거 자료와 대조한다. 쇼츠는 [대본 독립 검수](16-shorts-planning.md#대본-독립-검수)를 먼저 거친다. [사용자 승인](#대본-사전-검토) 뒤 [쇼츠 제작 순서](16-shorts-style.md#순서) 또는 [롱폼 제작 순서](21-longform.md#제작과-소리)에 따라 공개 전 검토까지 진행한다.
-3. **최종본과 문안.** [독립 검수](16-shorts-style.md#독립-검수)를 통과한 최종 MP4를 업로드 폴더로 복사한다. 별도 요청이 없으면 [공통 엔딩](16-shorts-style.md#채널-공통-엔딩)을 붙인 최신 BGM 포함본을 쓴다. [`yt-package`·`yt-seo`](16-shorts-style.md#yt--스킬-적용)로 제목·썸네일 문구·`youtube.md`를 만든다.
-4. **썸네일.** [구도·생성·검수 기준](17-thumbnail.md)에 따라 `thumbnail.png`를 만든다.
-5. **검수 기록과 검사.** [공통 디자인의 사본 해시 대조](../../_design/index.md#검수와-차단)를 통과한 뒤 저장소 루트에서 아래 순서로 실행한다.
-   - 검사기는 경로 문자열도 해시에 넣는다. `<MP4>`에는 업로드 스크립트의 `join(dir, videos[0])`과 같은 상대경로를 쓴다. Windows에서는 `_motion\<슬러그>\<슬러그>.mp4`, macOS·Linux에서는 `_motion/<슬러그>/<슬러그>.mp4`다.
-   - `node _design/check.mjs --review-video <MP4> <쇼츠프로젝트> "검수자와 실제 확인한 장면"`으로 사본에 기록하고 `node _design/check.mjs --video <MP4>`로 같은 경로에서 확인한다.
-   - `node scripts/check-posts.mjs --video _motion/<슬러그>`로 영상 규격·문안·썸네일을 검사한다. 글 작성 전인 시리즈 쇼츠와 글이 없는 단독 쇼츠는 명령 끝에 `--standalone`을 붙인다. 오류를 고치며 다시 렌더했다면 [재검](16-shorts-style.md#순서) 후 사본과 기록을 갱신한다.
-   - 쇼츠는 [최종 음량](19-shorts-sound.md#렌더와-음량)과 내레이션 [SRT](18-shorts-screen.md#srt와-영상에-넣는-자막)의 대본 일치·길이·속도·간격·엔딩 여백도 검사한다. 원곡 하이라이트는 내레이션 검사를 생략한다. 통과 시 출력한 공개 승인용 SHA-256을 검토본과 함께 기록한다.
-6. **공개 전 검토.** 검수한 최신 전체 영상 링크 하나를 맨 앞에 둔다. 이전 시안과 구별되는 파일명을 쓰고 수정한 장면의 재생 시각을 짚는다. 썸네일·제목·설명란과 훅·제목 후보 및 점수를 함께 보여 준다. **승인 전에는 업로드하지 않는다.**
-7. **업로드.** 업로드 폴더의 MP4와 승인한 최종본의 해시를 대조한다. 최신 수정·BGM·엔딩, `thumbnail.png`와 `youtube.md`의 1번 제목·설명이 승인 내용과 일치하면 [업로드](12-youtube-upload.md#업로드)한다. 예약한 경우에만 예약 시각을 보고한다.
-8. **[공개 확인](12-youtube-upload.md#확인과-복구).** 예약한 경우에만 공개 시각이 지난 뒤 `public`으로 다시 실행한다. 아직 쓰지 않은 글의 경로는 생략한다. 즉시 공개는 같은 실행에서 처리한다. 공개 재생과 채널 쇼츠 목록 등재를 확인하고 썸네일을 적용한다.
-9. **썸네일 확인.** 채널의 쇼츠 카드와 개별 쇼츠 링크 미리보기에서 모두 맞춤 썸네일이 확인돼야 글을 연결한다.
-10. **결과 보고.** `https://www.youtube.com/shorts/<ID>`를 보고한다. [글 연결](12-youtube-upload.md#글에-영상-붙이기)은 해당 글의 검토가 끝났을 때 진행한다.
+<a name="순서"></a>
 
-### 폴더와 파일
-업로드할 파일은 Git에서 제외한 `_motion/<슬러그>/`에 둔다. Remotion 프로젝트·음성·효과음·`SPEC.md`는 [제작 원본 폴더](16-shorts-style.md#폴더)에 둔다.
+### Workflow
 
-| 파일 | 내용 |
+1. **Planning.** For a series, confirm this episode's question and answer against the overall plan and [supporting sources](07-fact-checking.md). For a standalone Short, start with a plan for the topic.
+2. **Production.** Check the [script and on-screen actions](16-shorts-planning.md#script-and-flow) against the sources. For Shorts, complete [independent script review](16-shorts-planning.md#independent-script-review) first. After [user approval](#script-review-before-production), follow the [Shorts workflow](16-shorts-style.md#production-order) or [long-form workflow](21-longform.md#production-and-sound) through pre-publication review.
+3. **Final video and copy.** Copy the final MP4 that passed [independent review](16-shorts-style.md#independent-review) to the upload folder. Unless requested otherwise, use the latest version with BGM and the [shared outro](16-shorts-style.md#shared-channel-outro). Use [`yt-package` and `yt-seo`](16-shorts-style.md#using-yt--skills) to prepare the title, thumbnail copy, and `youtube.md`.
+4. **Thumbnail.** Make `thumbnail.png` under the [composition, generation, and review rules](17-thumbnail.md).
+5. **Review record and checks.** Once the [shared-design copy hashes match](../../_design/index.md#review-and-release-gates), run these steps in order from the repo root.
+   - The checker includes the path string in the hash. For `<MP4>`, use the same relative path as `join(dir, videos[0])` in the upload script. Use `_motion\<슬러그>\<슬러그>.mp4` on Windows or `_motion/<슬러그>/<슬러그>.mp4` on macOS and Linux.
+   - Record the copy with `node _design/check.mjs --review-video <MP4> <쇼츠프로젝트> "검수자와 실제 확인한 장면"`. Verify the same path with `node _design/check.mjs --video <MP4>`.
+   - Check video specs, copy, and thumbnail with `node scripts/check-posts.mjs --video _motion/<슬러그>`. Append `--standalone` for series Shorts whose article is pending and standalone Shorts with no article. If a fix required rerendering, [re-review](16-shorts-style.md#production-order) before updating the copy and record.
+   - For Shorts, check the [final audio levels](19-shorts-sound.md#rendering-and-loudness) and narration [SRT](18-shorts-screen.md#srt-and-in-video-subtitles) for script alignment, duration, reading speed, gaps, and space before the outro. Skip narration checks for highlights using the original song. Save the printed publication approval SHA-256 with the reviewed version after the checks pass.
+6. **Pre-publication review.** Start with one link to the latest reviewed full video. Use a filename that distinguishes it from previous drafts and give timestamps for revised scenes. Include the thumbnail, title, description, hook and title candidates, and scores. **Wait for approval before uploading.**
+7. **Upload.** Match the MP4 hash in the upload folder to the approved final. Verify the latest edits, BGM, outro, `thumbnail.png`, and first title and description in `youtube.md` against the approved material, then [upload](12-youtube-upload.md#upload). Report a release time only for scheduled videos.
+8. **[Publication verification](12-youtube-upload.md#verification-and-recovery).** For scheduled videos only, rerun with `public` after the scheduled time. Omit the path for articles that have not been written. Immediate publication is handled in the same run. Verify that the video plays publicly and appears in the channel's Shorts list, then apply the thumbnail.
+9. **Thumbnail verification.** Check the custom thumbnail on both the channel's Shorts card and the link preview before linking the article.
+10. **Report.** Give the user `https://www.youtube.com/shorts/<ID>`. [Link the article](12-youtube-upload.md#linking-a-video-to-an-article) once the article passes review.
+
+<a name="폴더와-파일"></a>
+
+### Folders and files
+Keep upload files in the Git-ignored `_motion/<슬러그>/` folder. Store the Remotion project, voice tracks, effects, and `SPEC.md` in the [production source folder](16-shorts-style.md#folders).
+
+| File | Contents |
 |---|---|
-| `<슬러그>.mp4` | 폴더 안에 업로드할 MP4 하나만 둔다 |
-| `<슬러그>.srt` | 내레이션 전체 자막. 기존 영상은 폴더 색인에 연결된 제작본 자막이나 제작 원본의 `subs/<슬러그>.srt`도 확인한다 |
-| `youtube.md` | 업로드 문안. 아래 형식을 지킨다 |
-| `thumbnail.png` | 쇼츠 미리보기에 쓸 9:16 썸네일 |
-| `thumbnail-prompt.txt` | 썸네일 지시서 |
+| `<슬러그>.mp4` | The only upload MP4 in the folder |
+| `<슬러그>.srt` | Full narration subtitles. For existing videos, also check production subtitles linked from the folder index or `subs/<슬러그>.srt` in the production source |
+| `youtube.md` | Upload copy in the format below |
+| `thumbnail.png` | 9:16 thumbnail for the Shorts preview |
+| `thumbnail-prompt.txt` | Thumbnail prompt |
 
-업로드 스크립트가 읽는 `youtube.md` 형식
-- 제목 후보를 `1. **제목**` 형태의 번호 목록으로 쓴다. **1번이 올라간다.** 100자를 넘기지 않는다.
-- 설명란은 ` ``` ` 코드블록 **하나**로 쓴다. 이 블록이 설명으로 올라간다.
-- 기존 글이 있는 경우에만 설명란에 해당 글의 정확한 주소(`https://sj-park-kr.github.io/YYYY/MM/DD/<파일명 슬러그>/`)를 넣는다.
-- 쇼츠와 롱폼의 해시태그는 [시청자](index.md#먼저-볼-기준)가 쓰는 서비스명과 일상 표현을 앞에 둔다. 영상에서 실제로 설명한 기술명은 뒤에 덧붙일 수 있다. 쇼츠만 맨 끝에 `#Shorts`를 붙인다. 예시 `#배민 #치킨주문 #주문알림 #메시지큐 #Shorts`.
+The upload script reads `youtube.md` in this format.
 
-#### 기존 클로바더빙 음성 재사용
+- List title candidates in the form `1. **제목**`. **The first title is uploaded.** Keep titles within 100 characters.
+- Put the description in **one** ` ``` ` code block. The script uploads this block as the description.
+- Include the exact article URL (`https://sj-park-kr.github.io/YYYY/MM/DD/<파일명 슬러그>/`) only if the article already exists.
+- Start Shorts and long-form hashtags with service names and everyday phrases the [audience](index.md#shared-quality-bar) uses. Add technical terms only if the video actually explains them. Append `#Shorts` only for Shorts. Example `#배민 #치킨주문 #주문알림 #메시지큐 #Shorts`.
 
-- 클로바더빙 음성이 들어간 영상을 다시 올리거나 해당 음성을 재사용하면 [네이버 출처 표기 안내](https://help.naver.com/service/23823/contents/12465?lang=ko&osType=COMMONOS)에 따라 설명란에 서비스명, 사용한 AI 보이스명 해시태그와 서비스 링크를 적고, 영상 제목·워터마크·시작 자막 중 하나에도 안내에 맞게 표기한다. 보이스명을 모르면 사용자에게 확인한다. 적용되는 이용 조건도 확인한다.
+#### Reusing existing CLOVA Dubbing audio
 
-### 쇼츠 규격
+- When reuploading a video with CLOVA Dubbing audio or reusing its audio, follow [Naver's attribution instructions](https://help.naver.com/service/23823/contents/12465?lang=ko&osType=COMMONOS). Include the service name, the AI voice name as a hashtag, and the service link in the description. Also add attribution to the title, watermark, or opening subtitle as specified. Ask the user if the voice name is unknown and check the applicable terms.
 
-- **세로 1080×1920(9:16), 30fps, H.264(`yuv420p`) + AAC, `-movflags +faststart`**. Remotion 렌더 뒤 [색상 범위와 픽셀 형식](19-shorts-sound.md#렌더와-음량)을 확인한다.
-- 공통 엔딩 포함 **1분 초과, 3분 이내**를 목표로 한다. 대본이 1분 이하로 예상되면 같은 질문으로 이어지는 두 편을 한 편으로 묶는 방안을 먼저 검토한다.
-- 내용이 짧아 자연스럽게 묶기 어려울 때만 1분 이하를 허용한다. 반복이나 긴 쉼으로 시간을 채우지 않는다. **최종 영상이 30초 이하면 예외 없이 반려한다.**
-- 쇼츠 분류는 유튜브가 결정하며 스크립트에 별도 설정은 없다.
-- 자막과 핵심 그림의 위치는 [화면 규격과 안전 영역](18-shorts-screen.md#화면-규격과-안전-영역), 문구·타이밍은 [자막](18-shorts-screen.md#자막-netflix-한국어-가이드)을 따른다.
+<a name="쇼츠-규격"></a>
+
+### Shorts specifications
+
+- **Portrait 1080×1920 (9:16), 30fps, H.264 (`yuv420p`) + AAC, `-movflags +faststart`**. Check the [color range and pixel format](19-shorts-sound.md#rendering-and-loudness) after rendering in Remotion.
+- Target **over 1 minute and at most 3 minutes**, including the shared outro. If the script will run for 1 minute or less, first consider combining two episodes that address the same question.
+- Allow 1 minute or less only when the topic is too short to combine naturally. Avoid padding with repetition or long pauses. **Reject any final video of 30 seconds or less.**
+- YouTube determines Shorts classification. The script has no dedicated setting.
+- Follow the [frame specs and safe area](18-shorts-screen.md#frame-specifications-and-safe-areas) for subtitle and illustration placement, and the [subtitle guide](18-shorts-screen.md#subtitles-netflix-korean-guide) for text and timing.

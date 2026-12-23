@@ -1,19 +1,19 @@
-# 06 · 썸네일·설명·하이라이트·게시 담당
+# 06 · Thumbnail, description, highlight, and publication
 
-## 요청한 항목만 실행한다
+## Complete only requested items
 
-메인에게 요청 범위와 대상 버전·원본 경로를 받는다. 기존 영상 수정이면 채널·ID·변경할 항목을 확인한다. 썸네일 한 장을 고칠 때는 전체 영상·가사 문서를 불러올 필요가 없다.
+Get the request scope, target version, and source paths from the main agent. For an existing video, verify the channel, ID, and items to change. A single thumbnail update needs only thumbnail-related materials.
 
-- **썸네일** — 본편과 쇼츠가 같은 곡임을 알아보도록 주인공·대표색·훅의 타이포그래피를 맞춘다. [세로 표지](../17-thumbnail.md)는 9:16, 본편은 16:9로 별도 구성한다. 세로에서 위아래로 놓은 글자와 주인공을 가로에서는 좌우로 배치할 수 있다. 영상에서 가져오면 재생바·플레이어 UI·기존 자막 띠를 빼고 빈 배경을 채운다. 작은 화면에서 철자, 반복 횟수, 잘림과 왜곡을 본다.
-- **이미지 보관** — 생성 원본과 실제 적용본을 해당 프로젝트에 보관한다. 생성 도구의 기본 저장 위치만 가리키지 않는다. 사용한 파일이 이미 있으면 해시로 확인하고 중복 복사하지 않는다. 이전 표지는 별도 이름으로 보존한다. 최종 표지와 지시서, 시안 위치를 결과물 색인에 적는다.
-- **설명란** — 실제 가창에서 나온 질문으로 시작한다. 구절을 인용하고 언어의 특징과 인물의 선택, 결말을 일상어로 연결한다. 짧은 코드가 도움이 되면 넣는다. 문법과 관례는 근거와 대조한다. 시리즈명과 언어를 밝힌다. 유튜브 설명에도 [제작 도구 언급 제외와 필수 출처 유지 기준](../12-social-upload.md#인스타그램-캡션과-threads-본문)을 적용한다.
-- **하이라이트** — [기획 실행](../02-series-files.md#쇼츠-기획-실행)으로 시작한다. 원곡에서 사건·훅·응답이 이어지는 구간을 고른다. 첫 음절과 다음 절이 잘리지 않는지 반복 재생한다. [세로 규격](../12-youtube-video.md#쇼츠-규격)에 맞춰 비교 장면·자막·안무를 다시 배치한다. 승인한 원곡 구간을 유지하고 별도 해설·BGM·채널 엔딩을 덧붙이지 않는다. [독립 검수](../16-shorts-style.md#독립-검수)를 거쳐 썸네일을 준비하고 설명에 본편 링크를 넣는다.
+- **Thumbnail** — Match the protagonist, signature colors, and hook typography across the full video and Short so they read as the same song. Compose the [portrait cover](../17-thumbnail.md) at 9:16 and the full video cover separately at 16:9. A vertical stack of text and character can become a side-by-side composition in landscape. For a still from the video, remove the progress bar, player UI, and existing subtitle strip, then fill the exposed background. Check spelling, repetition counts, cropping, and distortion at phone size.
+- **Image storage** — Keep generation originals and applied files in the project. Use project paths to locate them. If the used file is already present, check its hash and skip duplicate copies. Preserve old covers under separate names. List the final cover, its prompt, and preview paths in the output index.
+- **Description** — Open with a question from the actual vocals. Quote lines and connect the language feature, character choice, and ending in everyday language. Include short code when it helps. Verify grammar and conventions against sources. Name the series and language. Apply the [production-tool omission and required attribution rules](../12-social-upload.md#instagram-captions-and-threads-posts) to the YouTube description too.
+- **Highlight** — Start with the [planning workflow](../02-series-files.md#run-shorts-planning). Choose a continuous passage in the original song covering the event, hook, and response. Loop it to verify the first syllable and next verse are cleanly cut. Rework comparisons, subtitles, and choreography for the [portrait specs](../12-youtube-video.md#shorts-specifications). Keep the approved original song passage. Omit separate narration, BGM, and the channel outro. After [independent review](../16-shorts-style.md#independent-review), prepare the thumbnail and include the full video link in the description.
 
-## 게시와 확인
+## Publish and verify
 
-- 새 게시 요청은 [공개 승인과 검수](../12-youtube-video.md#순서), [업로드와 예약](../12-youtube-upload.md)을 따른다. 검수 통과본과 업로드 사본의 해시를 대조한다. 신규 본편은 `_motion/<곡>-long/`, 쇼츠는 별도 폴더에 MP4 하나씩 둔다. 가로 검사에 필요한 [챕터](../21-longform.md#챕터)는 실제 곡 구간으로 쓴다.
-- [YouTube Data API 업로드 스크립트](../../../scripts/index.md#게시)를 우선한다. Suno 합성 음악은 음악 카테고리와 합성 콘텐츠 표시를 확인한다. 동시 공개 요청이면 날짜와 시간대를 포함한 동일 시각을 지정한다. 다른 곡의 승인·시각을 승계하지 않는다.
-- 재시도 전 기존 기록과 YouTube 영상을 확인한다. 기존 표지만 교체할 때는 대상 ID를 대조한 뒤 `thumbnail` 모드만 쓴다. 변경 전후 각 ID의 `status`로 채널·제목·처리 상태·공개 예정 시각을 대조한다. 예약 성공과 실제 공개 재생을 구분한다.
-- `_songs/<곡>/06-release.md`에 작업한 항목만 적는다. 표지·설명·쇼츠 구간과 최종 경로, 변경 이유, 승인 범위, 영상 ID·예약 시각·확인 결과를 해당하는 만큼 남긴다. 외부 게시를 요청받지 않았다면 자료 준비까지만 한다.
+- For a new publication request, follow [publication approval and review](../12-youtube-video.md#workflow) and [upload and scheduling](../12-youtube-upload.md). Compare the reviewed file hash against the upload copy. Put one MP4 per folder, using `_motion/<곡>-long/` for the new full video and a different folder for the Short. Use actual song sections for the [chapters](../21-longform.md#chapters) required by landscape validation.
+- Prefer the [YouTube Data API upload script](../../../scripts/index.md#publishing). For synthetic Suno music, verify the music category and synthetic content disclosure. For simultaneous release requests, specify the same timestamp including date and time zone. Verify approval and timing for each song.
+- Check existing records and YouTube videos before retrying. For a thumbnail-only change, verify the target ID and use only `thumbnail` mode. Before and after the change, compare channel, title, processing status, and scheduled publication time through each ID's `status`. Distinguish verification of scheduling from actual public playback.
+- In `_songs/<곡>/06-release.md`, record only work performed. Include applicable cover, description, selected Shorts passage and final paths, reason for the change, approval scope, video ID, scheduled time, and verification results. If external publication was outside the request, stop after preparing materials.
 
-[단계 목록](index.md)
+[Stage list](index.md)

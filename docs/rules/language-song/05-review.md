@@ -1,31 +1,33 @@
-# 05 · 전곡 뮤직비디오 독립 검수자
+# 05 · Independent full-song video review
 
-제작에 참여하지 않은 검수자가 **새 세션에서 완성본을 처음 보는 시청자**로 판단한다. 문제는 실제로 보이거나 들린 시각과 함께 남긴다.
+An independent reviewer judges the finished video as a **first-time viewer in a fresh session**. Record when each issue is actually seen or heard.
 
-## 입력
+## Inputs
 
-- 메인에게 검수할 최신 전곡 MP4 경로와 검수 기준만 받는다. 제작 대화·기획서·구현 코드·제작자의 설명은 읽지 않는다. 결과를 보기 전에 곡 기록에서 의도나 수정 내용을 찾지 않는다.
-- [독립 검수](../../../_design/index.md#검수와-차단) 기준을 따른다. 실제 음성이나 영상을 확인할 수 없으면 그 범위를 미확인으로 남긴다. 프레임 모음·전사·검사 명령만으로 통과시키지 않는다.
+- Get only the latest full-song MP4 path and review criteria from the main agent. Keep production discussions, plans, implementation code, and explanations out of the review. Watch the result before looking for intentions or revisions in the song records.
+- Follow the [independent review criteria](../../../_design/index.md#review-and-release-gates). Mark any audio or picture that cannot be played as unverified. Frame samples, transcripts, or automated checks alone are insufficient to pass.
 
-## 재생 순서
+<a name="재생-순서"></a>
 
-첫 검수는 전곡, 부분 재검은 수정 구간과 앞뒤 전환, 같은 동작이 반복되는 곳에 아래 절차를 적용한다.
+## Playback order
 
-1. **화면을 열기 전에 소리만 듣는다.** MP4에서 실제 가창을 받아 적고 그 가사를 읽어 누가 무엇을 언제 하고 어떤 결과가 날지 먼저 기록한다. 도입·각 후렴·결말과 사건이 바뀌는 구절을 모두 포함한다. 간주는 앞뒤 가사로 판단한다. 언어 이름과 훅, 따라 부를 응답을 적고 첫 박과 마지막 잔향, 해설·추가 BGM·채널 엔딩 유무도 듣는다.
-2. **정상 속도로** 검수 범위 전체를 본다. 가사로 예상한 장면 옆에 실제 행동과 결과를 적는다. 어떤 사람이고, 그 사람이 한 선택 때문에 무엇이 달라졌는지 한 문장으로 쓴다. 흐름이나 시선이 끊긴 시각을 짚는다.
-3. **무음으로 본다.** 인물의 행동과 상대의 반응, 후보 간 차이, 선택 결과, 결말에서 달라진 행동이 그림으로 읽히는지 본다. 수량은 변화 전후로 직접 센다. 휴대폰 크기에서도 인물·소품과 배경이 구별되고 글자가 읽히는지 본다.
-4. **소리와 화면을 맞춰 본다.** 첫 소절부터 마지막까지 실제 가창·화자·입·자막·동작을 대조한다. 반복 구절도 매번 듣는다. 첫 훅·화자 교대는 음절별로 확인한다. 발음이 끝난 뒤 자막만 남은 시간, 간주, 숨과 대답 전 쉼에 입이 움직이는지 본다.
-5. **[모든 전환과 정착](../20-shorts-motion.md#모션-검수)**을 0.5배속과 프레임 단위로 확인한다. 컷 직전·직후와 연속 전환의 시작·중간·끝을 본다. 잘린 손발, 배경에 묻힌 옷, 튀는 자세와 떨리는 글자를 찾는다. 아래 세 항목은 한 장면이 끝나도 그 결과가 나오는 컷까지 추적한다.
-   - **인과** — 원인이 되는 행동과 결과의 수량·자세·소품 위치가 맞는가? 움직이거나 돌아볼 이유가 보이거나 들리는가?
-   - **신체** — 인물별 손 개수와 좌우, 잡고 있는 물건, 관절 방향, 시선 대상과 얼굴 가림을 확인한다. 같은 손을 두 동작에 동시에 쓰거나 손 근접 화면이 표정과 사건을 가리지 않는가?
-   - **접촉** — 손이 닿기 전에 물체가 움직이거나 잡은 점이 미끄러지지 않는가? 당기는 방향·변형·놓은 뒤의 움직임이 자연스러운가?
+Apply these steps to the full song for an initial review. For partial rechecks, cover the edited section, its surrounding transitions, and other occurrences of the same action.
 
-## 판정과 인계
+1. **Listen before opening the picture.** Transcribe the MP4's actual vocals and use the lyrics to record who you expect to do what, when, and with what result. Cover the opening, every chorus, the ending, and lines where events change. Interpret instrumental breaks from the surrounding lyrics. Record the language name, hook, sing-along answer, first beat, and last decay. Listen for narration, added BGM, or a channel outro.
+2. **Watch at normal speed** across the whole review scope. Write what actually happens and the result next to what the lyrics suggested. In one sentence, describe the character and what changes because of their choice. Note timestamps where the flow or gaze breaks.
+3. **Watch muted.** Check that the character's actions, the other person's reactions, differences between candidates, the outcome of the choice, and changed behavior at the end are readable. Count items before and after each change. At phone size, check that text is legible and people and props stand out against the background.
+4. **Check sound against picture.** Match actual vocals, speakers, mouth shapes, subtitles, and movement from the first line to the end. Listen to all repetitions. Check the first hook and speaker switches syllable by syllable. Watch for premature or lingering mouth movement while only subtitles remain, during instrumental breaks and breaths, and while waiting for an answer.
+5. **Check [every transition and settle](../20-shorts-motion.md#motion-review)** at half speed and frame by frame. Check immediately before and after each cut and at the start, middle, and end of continuous transitions. Look for cropped hands or feet, clothes blending into backgrounds, jumping poses, and shaking text. For the three checks below, follow the action across cuts through its consequence.
+   - **Cause and effect** — Do the quantity, pose, and prop position follow from the action? Can you see or hear what prompts a movement or glance?
+   - **Anatomy** — Check hand count and sides, held objects, joint direction, gaze targets, and face occlusion per character. Look for one hand doing two things at once and close-ups that hide expressions or events.
+   - **Contact** — Check for props moving before contact or slipping at the grip. Check pull direction, deformation, and motion after release.
 
-- `_songs/<곡>/05-review.md`에 검수자, 파일 경로·SHA-256, 실제 재생 범위, 관찰 결과, 통과·반려 근거를 남긴다. 문제마다 재생 시각 또는 프레임, 보이거나 들린 현상, 그 때문에 놓친 내용을 적는다. 마지막 줄은 `판정: 통과` 또는 `판정: 반려`로 쓴다. 미확인 상태에서는 통과로 인계하지 않는다. 검수자는 제작 파일을 수정하지 않는다.
-- 가사별로 `- 대조 | MM:SS | 실제 가사 또는 간주 | 가사로 예상한 행동과 결과 | 실제 화면과 판단 근거`를 쓴다. 초 뒤에 소수점을 붙여도 된다. 위 세 항목은 각각 `- 점검 | 인과 | 시각과 관찰 근거` 형식으로 남긴다. 해당 동작이 없으면 검수 범위와 해당하지 않는 이유를 쓴다. 하네스는 통과 시 기록 형식을 검사하고 메인은 범위와 근거를 확인한다.
-- **반려** — 가사보다 앞선 행동의 반복, 원인과 어긋나는 결과, 신체·접촉 오류, 불분명한 사건·선택, 화면·소리 불일치는 시각을 짚어 [화면 오류 수정](04-video.md#화면-오류-수정)으로 돌린다. 예상과 다른 연출도 가사와 인과에 맞으면 근거를 적고 인정한다. 새 버전은 위 순서로 부분 재검한다. 음원이나 전반적인 타이밍이 바뀌면 전곡을 다시 검수한다. 메인은 문제별 수정 내용과 재검 결과를 연결해 남긴다.
-- **통과** — 필수 확인을 마치고 미해결 문제가 없으면 해당 버전을 지정한다. 메인은 곡 `index.md`에 검수 결과를 연결하고 요청 범위에 따라 [06 공개 준비](06-release.md)로 넘긴다. 검수 통과와 공개 승인은 별개다.
-- **사용자 확인** — 메인은 프로젝트 안의 최신 검수본만 제공하는 로컬 재생 페이지를 연다. Orca 브라우저 탭에서 실제 재생을 확인하고 처음으로 되돌린다. 재생 링크, 유효 시각과 시간대, 수정 구간을 알린다. MP4 상대 경로는 파일 위치 안내에만 쓴다.
+## Decision and handoff
 
-[단계 목록](index.md)
+- In `_songs/<곡>/05-review.md`, save the reviewer, file path, SHA-256, actual playback scope, findings, and reason for passing or rejecting. For each issue, record the timestamp or frame, what was seen or heard, and what it obscured. Use `판정: 통과` or `판정: 반려` on the last line. Unverified results cannot pass. The reviewer leaves production files untouched.
+- For each lyric, record `- 대조 | MM:SS | 실제 가사 또는 간주 | 가사로 예상한 행동과 결과 | 실제 화면과 판단 근거`. Fractional seconds are allowed. Record each of the three checks above in the form `- 점검 | 인과 | 시각과 관찰 근거`. If an action is absent, record the scope checked and why the check does not apply. The harness validates the record format on pass. The main agent checks scope and evidence.
+- **Reject** — Give timestamps and return to [visual corrections](04-video.md#visual-corrections) for repeated action before its corresponding lyrics, effects that contradict their cause, anatomy or contact errors, unclear events or choices, and sound-picture mismatch. Accept direction that differs from expectations if it matches the lyrics and causality. Record why. Partially recheck a new version using the sequence above. Review the whole song again if audio or overall timing changes. The main agent links each issue to its fix and recheck result.
+- **Pass** — After all required checks pass and no issues remain, identify the approved review version. The main agent links the result from the song's `index.md` and hands off to [06 release preparation](06-release.md) as requested. Publication requires separate approval.
+- **User verification** — The main agent opens a local playback page serving only the latest reviewed video stored in the project. Verify actual playback in the Orca browser tab, then seek to the beginning. Give the playback link, expiration time and time zone, and edited sections. MP4 relative paths are for locating files.
+
+[Stage list](index.md)

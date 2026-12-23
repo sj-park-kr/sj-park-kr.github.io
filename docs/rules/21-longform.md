@@ -1,34 +1,38 @@
-## 21. 시리즈 롱폼
+## 21. Long-form series compilations
 
-[시리즈 진행 순서](02-series-files.md#진행-순서)에 따라 완결한 쇼츠를 한 편으로 엮는다. 처음 보는 사람도 하나의 사례를 끝까지 따라가며 첫 질문에 답할 수 있게 한다.
+Combine the completed Shorts into one video following the [series workflow](02-series-files.md#production-and-publication-order). A first-time viewer should be able to follow one example through the video and answer the opening question.
 
-### 제작과 소리
+<a name="제작과-소리"></a>
 
-- [역할 분리](16-shorts-style.md#역할-나누기)에 따라 합본 전체를 먼저 기획하고 [대본 사전 검토](12-youtube-video.md#대본-사전-검토)를 거친다. 승인 뒤 `../shorts-lab/<시리즈>-long/`에 별도 프로젝트를 만든다. 쇼츠 원본은 보존한다. 회차별로 나눠 작업해도 최종 시간표·자막·소리는 한 프로젝트에서 합친다.
-- `SPEC.md`에 첫 질문, 계속 추적할 대상, 회차별 답과 다음 질문을 적는다. 장면 코드·나레이션·효과음을 재사용한다. 반복 도입·예고·편별 엔딩은 걷어낸다. 흐름이 끊기는 곳만 짧게 연결하고 마지막에 첫 질문에 답한다. 파일명·수치·사례가 달라지면 그림과 대사도 맞춘다.
-- **회차 사이를 하나의 이야기로 잇는다.** 쇼츠에서 설명한 기술 원리와 사례를 살리고, 앞 편의 결과에서 다음 편의 질문이 자연스럽게 나오도록 연결한다. 예를 들어 가게가 주문을 접수하면 같은 주문 화면에 뜬 ‘35분’을 보여 주며 예상 시간을 어떻게 계산했는지 묻는다.
-- 음성·효과음을 분리해 배치한다. 편별 BGM을 빼고 본편 전체에 **한 곡**을 이어 깐다. 챕터에서 곡을 다시 시작하거나 페이드하지 않는다. 곡을 반복할 때는 박자를 맞추고 이음새를 들어 본다. 마지막에만 [BGM을 줄이고](19-shorts-sound.md#bgm) [채널 엔딩](16-shorts-style.md#채널-공통-엔딩)을 한 번 붙인다.
-- 가로 프로젝트의 마지막 `Sequence`에 `DevByteOutro`를 넣어 본편과 같은 해상도로 렌더한다. 명령어·진행 바·채널명을 가로 화면 중앙에 맞추고 엔딩 시작에 타건음을 맞춘다. 세로 전용 `append-outro.mjs`는 쓰지 않는다.
+### Production and sound
 
-### 화면과 자막
+- Plan the entire compilation under the [role assignments](16-shorts-style.md#role-assignments) and complete [script review before production](12-youtube-video.md#script-review-before-production). After approval, create a separate project in `../shorts-lab/<시리즈>-long/`. Keep the original Shorts. Assemble the final timeline, subtitles, and audio in one project even if production is divided by episode.
+- In `SPEC.md`, record the opening question, the object tracked throughout, and each episode's answer and follow-up question. Reuse scene code, narration, and sound effects. Remove repeated openings, teasers, and episode outros. Add brief transitions where needed and answer the opening question at the end. Update art and dialogue when filenames, numbers, or examples change.
+- **Link episodes into one story.** Keep the technical principles and examples from the Shorts. Let each episode's outcome raise the next question. For example, when the shop accepts an order, show ‘35분’ on the same order screen and ask how the estimate was calculated.
+- Place narration and effects on separate tracks. Replace episode BGM with **one continuous track** throughout the main video. Keep it playing through chapter transitions without restarts or fades. For loops, align the beat and listen to the seam. [Lower the BGM](19-shorts-sound.md#bgm) at the end and play the [channel outro](16-shorts-style.md#shared-channel-outro) once.
+- Place `DevByteOutro` in the horizontal project's last `Sequence` and render it at the video resolution. Center the command, progress bar, and channel name in the landscape frame and align the typing sound with the outro start. Reserve `append-outro.mjs` for portrait videos.
 
-- 1920×1080, 30fps, H.264 yuv420p, AAC 48kHz, faststart. [영상 글꼴](../../_design/index.md#영상-글꼴)과 [모션 그래픽](20-shorts-motion.md)은 쇼츠와 같다. 기존 영상에 자막·글꼴이 박혀 있으면 해당 장면을 원본 코드에서 다시 렌더한다.
-- 쇼츠 그림의 상대 배치를 살려 가로 중앙에 크게 놓는다. 가장 멀리 움직이는 물체까지 보이도록 배율을 잡는다. 같은 대상이 회차마다 갑자기 작아지지 않는지 확인한다. 여백을 채우는 왼쪽 설명 패널이나 고정 목차는 두지 않는다.
-- 그림 아래 **한 곳**에 현재 발화만 표시한다. 상단 제목·기존 쇼츠 자막과 중복하지 않는다. 그림 안에는 대상명과 상태·수치만 남긴다. [공통 자막 모양·첫 줄 고정](18-shorts-screen.md#srt와-영상에-넣는-자막)과 [발화 일치·SRT·읽기 속도](18-shorts-screen.md#자막-netflix-한국어-가이드)를 따른다.
-- 1080p 시안은 첫 줄 영역의 중심 y=840, 글자 62px, 줄 높이 74px, 진행선 y=962, 챕터명 중심 y=1010·32px에서 시작한다. 실제 글꼴로 두 줄 자막이 진행선과 겹치지 않는지 확인한다. 긴 문장, 가장 좁은 챕터, 그림의 최대 이동 범위를 확인한 뒤 전체에 같은 배치를 적용한다.
+<a name="화면과-자막"></a>
 
-### 챕터
+### Picture and subtitles
 
-- 최종 편집본에서 각 주제가 시작하는 프레임을 한 번 정한다. 도입은 첫 장, 새 질문을 던지는 연결부는 다음 장, 요약은 마지막 장에 넣는다. 공통 엔딩은 진행 시간에서 뺀다.
-- 자막 아래에 재생 시간에 비례한 구간과 짧은 주제명을 둔다. 현재 주제만 색과 굵기로 강조한다. 본편 첫 프레임부터 마지막 프레임까지 진행선과 끝점에 같은 시간 비율을 사용한다. 구간마다 초기화하거나 감속하지 않는다. 엔딩에서는 숨긴다.
-- 같은 시작 프레임을 초로 바꾸고 소수점 아래를 버려 `chapters.txt`와 `youtube.md` 설명란에 넣는다. 첫 항목은 `00:00`, 3개 이상, 마지막까지 각 10초 이상. 짧은 구간은 관련 주제와 묶고 화면에도 같은 구분을 쓴다. 편집이 바뀌면 두 목록을 함께 갱신한다.
+- Use 1920×1080, 30fps, H.264 yuv420p, AAC 48kHz, and faststart. Follow the Shorts rules for [video fonts](../../_design/index.md#video-fonts) and [motion graphics](20-shorts-motion.md). Rerender scenes from source if subtitles or fonts are baked into the footage.
+- Preserve the Shorts illustrations' relative positions and enlarge them around the center of the landscape frame. Set the scale to accommodate the widest motion. Check that the same object does not suddenly shrink between episodes. Leave side space free of explanation panels and fixed contents lists.
+- Show only the current speech in **one position** under the illustration. Avoid duplicating it in a top heading or the original Shorts subtitles. Keep object names, states, and numbers in the illustration. Follow [shared subtitle styling and fixed first line](18-shorts-screen.md#srt-and-in-video-subtitles) and [speech alignment, SRT, and reading speed](18-shorts-screen.md#subtitles-netflix-korean-guide).
+- For a 1080p draft, start with the first line centered at y=840, 62px type, 74px line height, the progress line at y=962, and 32px chapter names centered at y=1010. Check two subtitle lines against the progress line using the actual font. Check the longest sentences, the narrowest chapter segment, and the widest illustration movement before applying the layout throughout.
 
-### 검수와 공개
+### Chapters
 
-- [독립 검수](16-shorts-style.md#독립-검수)에서 전체 영상을 보고 회차 경계 양쪽을 듣는다. 앞 장면을 보고 다음 질문이 왜 나왔는지 설명하기 어려운 구간은 연결을 고친다. 잘린 음절·중복 대사·BGM 끊김·음량 차이를 확인한다. [모션 검수](20-shorts-motion.md#모션-검수)에 자막 교체, 이전 글자 잔상, 챕터 강조와 끝점 위치를 포함한다.
-- `_motion/<시리즈>-long/`에 최종 MP4 한 개, 전체 SRT, 챕터, 업로드 문안, 썸네일과 지시서를 둔다. 검토할 때 **전체 영상 링크**를 먼저 준다. 짧은 미리보기는 챕터 전환을 포함해 함께 제공한다.
-- 제목·그림은 시리즈 전체를 대표한다. 서비스 합본은 왼쪽 두 줄 제목, 오른쪽 서비스 상징 위에 깃발을 꽂는 탐험가를 기본 구도로 삼는다. [점토 질감과 모바일 검수](17-thumbnail.md)를 따르고 가로 16:9 PNG를 2MB 미만으로 만든다.
-- [검수 기록과 업로드](12-youtube-video.md#순서)의 사본 해시·공개 승인·예약 기준을 따른다. 설명란에 `#Shorts`를 붙이지 않는다. 개별 글의 쇼츠 링크는 유지한다. 폴더명 끝의 `-long`이 가로 영상 검사와 일반 영상 공개 확인을 선택한다.
-  - 검사 `node scripts/check-posts.mjs --video _motion/<시리즈>-long --standalone`
-  - 승인 뒤 `node scripts/youtube-upload.mjs _motion/<시리즈>-long public`. 즉시 공개 요청에만 `now`를 쓴다. 예약 시각이 지나면 같은 `public` 명령을 글 경로 없이 다시 실행한다. 기존 업로드 기록의 ID로 공개 재생을 확인한다.
-- 공개 후 로그인 없이 `https://www.youtube.com/watch?v=<ID>`에서 재생 상태·길이·제목·챕터 이동을 확인한다. 채널 동영상 탭과 링크 미리보기의 실제 썸네일을 대조한다. 확인한 공개 링크를 전달한다.
+- Set each topic's start frame once in the final edit. Put the introduction in the first chapter, transitions that raise a new question in the next chapter, and the recap in the last chapter. Exclude the shared outro from chapter progress.
+- Place short topic labels and segments proportional to playback time below the subtitles. Color and bold only the current topic. Use the same time ratio for the progress line and its endpoint from the first through last frame of the main video. Keep progress continuous and linear. Hide it during the outro.
+- Convert the same start frames to seconds, round down, and write them to `chapters.txt` and the `youtube.md` description. Start with `00:00`. Use at least three chapters lasting at least 10 seconds each, including the last. Merge short segments with related topics and use the same divisions on screen. Update both lists after edits.
+
+### Review and publication
+
+- During [independent review](16-shorts-style.md#independent-review), watch the full video and listen on both sides of each episode boundary. Fix transitions where the preceding scene fails to explain the next question. Check for cut-off syllables, duplicated dialogue, BGM gaps, and volume differences. Include subtitle switches, lingering text, chapter highlighting, and the progress endpoint in [motion review](20-shorts-motion.md#motion-review).
+- Put one final MP4, full SRT, chapters, upload copy, thumbnail, and thumbnail prompt in `_motion/<시리즈>-long/`. Lead with the **full video link** for review. Include a short preview with a chapter transition.
+- Choose a title and illustration that represent the whole series. For a service compilation, start with a two-line title on the left and an explorer planting a flag on a service symbol on the right. Follow the [clay texture and mobile review rules](17-thumbnail.md) and export a landscape 16:9 PNG under 2 MB.
+- Follow [review records and upload](12-youtube-video.md#workflow) for copy hashes, publication approval, and scheduling. Omit `#Shorts` from the description. Preserve existing Shorts links in articles. The `-long` folder suffix selects landscape validation and standard video publication checks.
+  - Check with `node scripts/check-posts.mjs --video _motion/<시리즈>-long --standalone`.
+  - After approval, run `node scripts/youtube-upload.mjs _motion/<시리즈>-long public`. Use `now` only for requested immediate publication. After the scheduled time, rerun the same `public` command without an article path. Use the ID from the existing upload record to check public playback.
+- After release, open `https://www.youtube.com/watch?v=<ID>` without signing in and check playback state, duration, title, and chapter navigation. Check the actual thumbnails on the channel's Videos tab and link preview. Share the verified public link.

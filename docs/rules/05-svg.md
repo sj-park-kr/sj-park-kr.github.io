@@ -1,94 +1,96 @@
-## 5. 그림 규칙 (인라인 SVG)
+## 5. Illustration rules (inline SVG)
 
-**번호 줄을 가리고 첫 그림과 다음 그림을 나란히 본다.** 같은 대상이 어디 있고 무엇이 달라졌는지 짚을 수 있어야 한다. 제목의 답이 되는 값·동작에 시선이 먼저 가게 한다. 설명과 관계없는 테두리·소품·색은 뺀다.
+**Cover the numbered lines and compare the first picture with the next one.** Readers should see where the same object is and what changed. Draw the eye first to the value or action that answers the title. Remove frames, props, and colors unrelated to the explanation.
 
-### 미니어처 장면
+<a name="미니어처-장면"></a>
 
-- **서비스 편**은 사용자가 실제로 조작하는 버튼, 프로필, 목록 같은 단서로 시작한다. 쇼츠와 같은 사진·이름·상태를 쓴다. 인물이 필요하면 성인 독자에게 자연스러운 비율과 표정의 실사풍 프로필을 쓴다. 과장된 아기 얼굴이나 장난감 장식은 피한다.
-- **개념 편**은 값이 들어가는 곳과 바뀌는 기준을 그린다. 예를 들어 기록을 읽으면 목록에 남는 행과 다음에 읽을 위치를 함께 표시한다. 원리와 관계없는 인물·휴대폰 틀은 뺀다.
-- **중간과 끝**에서도 같은 대상의 식별자·위치·색을 유지한다. 위치가 바뀌는 원리라면 이동 전후와 계산을 연결한다. 지도에서 후보를 찾았다면 각 후보의 실제 거리와 거리 조건을 통과한 결과까지 보여 준다.
-- 새 글은 [공통 부품과 디자인 토큰](../../_design/index.md)을 우선한다. 배경은 단순하게 두고 그래프·숫자·화살표·위치 표시는 평면으로 그린다. 입체 받침·장식용 그라데이션·이중 테두리는 금지한다. 반복되는 대상은 공통 부품이나 SVG 심벌로 재사용한다.
-- [움직임](06-animation.md)은 원리를 보여 줄 때만 쓴다. 공식 화면·영상은 [시리즈별 규칙](02-series-files.md)을 따른다.
+### Miniature scenes
 
-### 그림 하나 = 생각 하나
-- 한 그림에는 그 페이지 제목이 말하는 것 하나만 그린다. 두 가지를 말하고 싶으면 페이지를 나눈다.
-- **글자는 이름표 위주로 쓴다.** 아이콘 아래 `big` 이름표(2~4글자)나 `chip` 라벨 한두 마디가 기본이다. 그림 안의 문장형 글자(`small`·`alert`)는 그림 하나에 1~2개까지만 둔다. 아래 "순서·연결 그림"의 단계 문장은 이 개수 제한의 예외다.
-- 같은 것이 여럿이면 이름표 하나로 묶지 않고 하나씩 붙인다(예: `접속자 1`, `접속자 2`, `접속자 3`). 그린 것보다 더 많으면 설명 글자 없이 `⋮`만 둔다. 번호가 사람·기기·연결 중 무엇을 세는지 이름표와 아이콘이 같은 뜻이 되게 한다.
-- 숫자 아래에는 공개 연도가 아니라 그 숫자가 무엇인지 적는다. 연도와 출처는 `p.more`에 둔다.
-- 비유 이름이 먼저고 실제 용어는 그 아래 `small`로 작게 붙인다. 예: `big` "가게" + `small` "프로듀서".
-- 비유에 쓰는 인물·소품·구조물은 [쇼츠와 같은 클레이 기준](18-shorts-screen.md#예시-일러스트)을 따른다. [공용 소품](../video-templates/clay/index.md)을 먼저 쓰고, 새 소품은 움직일 부분과 글자를 분리해 두 매체에서 같은 원본을 쓴다. 보조 기호에는 아래 아이콘 규칙을 쓴다.
+- **Service articles** start with recognizable controls such as buttons, profiles, and lists. Use the same photos, names, and states as the Shorts. If people appear, use realistic profiles with proportions and expressions suited to adult readers. Avoid exaggerated baby faces and toy decorations.
+- **Concept articles** show where values go and what rule changes them. For example, when a record is read, show both the row that remains and where the next read begins. Omit people and phone frames unrelated to the principle.
+- **Keep object identifiers, locations, and colors consistent in the middle and at the end.** If the principle changes locations, connect the calculation to the before and after positions. If candidates were found on a map, show their actual distances and which candidates passed the distance condition.
+- Prioritize [shared components and design tokens](../../_design/index.md) in new articles. Keep the background simple and use flat charts, numbers, arrows, and markers. Avoid raised bases, decorative gradients, and double borders. Reuse shared components or SVG symbols for recurring objects.
+- Use [motion](06-animation.md) only when it shows how something works. Follow [series-specific rules](02-series-files.md) for official images and videos.
 
-### 나란히 비교 (전후·두 방식 비교)
-- **비교할 두 가지는 반드시 한 그림 안에 나란히 그린다.** 페이지를 나눠 따로 그리거나 버튼으로 바꿔 보게 하지 않는다.
-- 위아래 두 카드(시간 흐름 비교) 또는 좌우 두 카드(성질 비교)로 그린다. 카드는 `<rect class="line" rx="12"/>`, 카드 제목은 `class="label center"`로 카드 안 가운데에 둔다.
-- 두 카드는 **같은 기준**으로 그린다. 시간 비교라면 같은 시간 축(같은 x 위치에서 시작), 성질 비교라면 같은 대상과 배치에서 시작한다. 횟수가 차이라면 화살표 개수를 바꾼다. 색을 지워도 달라진 값·위치·기호로 차이가 보여야 한다.
-- **전·후 비교**의 이름표에는 무엇이 생기기 전과 후인지 적는다. 같은 사람들을 같은 자리에 두고, 원래 있던 것은 후 장면에도 남긴다.
-- 두 카드의 이름표와 문장은 같은 꼴로 쓴다. 예: `로테르담(네덜란드)`과 `레이캬비크(아이슬란드)`, `누가 어디에 써요`.
-- 두 방법을 비교하기 전에 각 방법이 무엇으로 동작하는지 보여 주고, 언제 무엇에 쓰는지가 그림에 드러나게 한다. 검색·선택 비교는 같은 후보 여러 개를 놓고 무엇을 골랐는지 그린다.
-- 암호화처럼 데이터가 바뀌는 차이는 선 이름표로만 말하지 않고 구간마다 데이터가 어떻게 보이는지 그린다.
-- 예: `직접 부르면 느린 곳을 기다려요`(위아래 시간 막대), `두 번째 요청에서 승인번호가 달라져요`(좌우 카드), `이럴 때 써요, 이럴 땐 안 써요`(좌우 목록 카드).
+### One illustration per idea
+- Draw the single idea expressed by the page title. Split the page if it needs to convey two ideas.
+- **Use text mainly for labels.** Use a `big` label of 2–4 characters below an icon or a brief `chip` label. Limit full sentences in `small` or `alert` to 1–2 per illustration, except for step sentences in sequence and connection diagrams below.
+- Label each of several equivalent objects individually, as in `접속자 1`, `접속자 2`, and `접속자 3`. If more exist than shown, use `⋮` alone. Make the label and icon agree on what the number counts, such as people, devices, or connections.
+- Label what a figure measures beneath it. Put the publication year and source in `p.more`.
+- Put the analogy name first and the real term below in `small`. Example: `big` "가게" + `small` "프로듀서".
+- Follow the [same clay illustration standards as Shorts](18-shorts-screen.md#example-illustrations) for people, props, and structures in analogies. Use [shared props](../video-templates/clay/index.md) first. Separate moving parts and text in new props so both media can reuse the same source. Apply the icon rules below to supporting symbols.
 
-### 순서·연결 그림 (그림만 봐도 이해되게)
-시간 순서, 전달, 장애처럼 "누가 무엇을 해서 어떻게 되는지"를 보여 주는 그림은 번호 줄 없이 읽어도 뜻이 통해야 한다.
+### Side-by-side comparisons
+- **Always show both cases together in one illustration.** Readers should see both without changing pages or pressing a button.
+- Use two stacked cards for comparing timing or two side-by-side cards for comparing characteristics. Draw cards with `<rect class="line" rx="12"/>` and center titles inside them with `class="label center"`.
+- **Use the same baseline for both cards.** Start timing comparisons at the same x position on the same time axis. Start other comparisons with the same objects and layout. If the count differs, change the arrow count. Differences in values, positions, and symbols should remain visible without color.
+- Label before and after states with what appeared between them. Keep the same people in the same positions and retain the items already present in the after scene.
+- Use parallel wording for labels and sentences across cards. Examples: `로테르담(네덜란드)` and `레이캬비크(아이슬란드)`, or `누가 어디에 써요`.
+- Before comparing two methods, show what each uses to operate. Draw when and for what they are used. For search or selection, start with the same set of candidates and show what was picked.
+- When the data changes, as in encryption, draw how the data looks in each segment. A line label alone cannot show the change.
+- Examples: `직접 부르면 느린 곳을 기다려요` (stacked timelines), `두 번째 요청에서 승인번호가 달라져요` (side-by-side cards), and `이럴 때 써요, 이럴 땐 안 써요` (side-by-side list cards).
 
-- **단계 이름표는 주체와 결과가 있는 짧은 문장으로 쓴다.** "재시작", "복사 전 멈춤", "맞추며 지움"처럼 줄이지 않는다. 예: `③ 지킴이가 알기 전에 서버가 바로 다시 켜요`.
-- **번호 하나에 사건 하나만 둔다.** "꺼졌다가 다시 켜짐", "고장 나서 못 보냄"은 두 단계로 나눈다. 한 흐름의 번호는 처음부터 끝까지 한 번씩만 쓰고, 상태를 다시 보여 주는 줄에는 번호를 붙이지 않는다.
-- **실행 순서가 중요하면 순서 그림으로 그린다.** 참여자마다 점선 세로선을 긋는다. 두 방식의 순서를 비교할 때도 좌우 목록 대신 같은 배치의 순서 그림 둘을 위아래에 둔다.
-- **이어지는 상태는** 순서 그림의 세로선 옆에 시작부터 끝까지 띠로 더한다. 시점마다 값이 바뀌면 시점마다 칸을 나눈다.
-- **사람이 시작하는 일은 사람에게서 출발하는 화살표로 그린다.** 사람이 한 말도 카드 제목이 아니라 그 화살표에 적는다.
-- **옮겨 가는 것은** 출발점을 왼쪽, 도착점을 오른쪽에 둔다. 갈수록 쌓이는 전달은 처음과 다음을 함께 그리고, 보내는 내용은 그 화살표 바로 아래에 둔다.
-- **상태 이름은 그 상태인 주체에 붙인다.** 예: 모임을 안 열어 본 것은 담당이 아니라 사람이다.
-- 개념을 이해하는 데 필요 없는 답과 화살표는 뺀다.
-- **값이 바뀌거나 지워지면 어느 곳의 어떤 기록인지 쓴다.** 예: `옛 대표: 대출 기록 지움`.
-- **일어나지 못한 전달은** 보내는 쪽에서 출발해 ✕에서 끊기는 선으로 그리고 보내려던 내용을 적는다.
-- **받는 쪽에 닿았지만 거절되는 요청은** 받는 대상까지 화살표를 긋고 선 중간에 ✕를 표시한다. 예: DB가 옛 번호의 저장을 거절한다. 무엇 때문에 거절하는지(예: 외래 키 등록)와 허용했다면 어떻게 깨지는지도 그린다.
-- **선은 받는 대상을 향해 긋는다.** 대상이 다른 높이에 있으면 사선으로 긋는다. 빈 곳을 향해 수평으로 긋지 않는다.
-- **연결 관계를 보여 주는 그림에서는 앱을 선 없이 두지 않는다.** 아직 요청을 보내기 전인 앱도 평소 연결선을 긋는다.
-- **화살표마다 무엇이 오가는지 이름표를 붙인다.** 감시, 승격, 복제처럼 뜻이 다른 선을 이름 없이 섞지 않는다.
-- **세로선은 끊지 않는다.** 참여자의 점선 세로선이 중간에 비면 단절로 보인다. 글자가 선에 걸리면 선 옆으로 글자를 옮기거나 두 줄로 나눈다. 단계 이름표는 앞 화살표보다 자기 화살표에 훨씬 가깝게 둔다.
-- **연결이 끊기는 이야기는** 평소의 연결선을 모두 그린 `끊기기 전`과 `끊긴 뒤`를 위아래 두 칸으로 그린다. 대상은 두 칸의 같은 자리에 두고 끊긴 선에만 ✕를 표시한다. 요청을 보내는 앱도 그린다. 앱이 어느 쪽에 남았는지가 보여야 한다.
-- **장애 이야기는** 고장 난 뒤의 요청이 어디로 가는지까지 그린다.
-- **저장 이야기는** 데이터가 들어가는 곳(DB 테이블과 그 안의 파티션)을 도형으로 그리고, 나누는 기준이 되는 대상과 그 안에 든 것을 함께 보여 준다.
+### Sequence and connection diagrams
+Illustrations of timing, delivery, or failures should explain who does what and what happens without the numbered lines.
 
-### 기본
-- 프로필 사진은 공통 부품 또는 SVG image로 넣고, 기술 도식은 본문에 `<svg class="dg" viewBox="0 0 400 H" role="img" aria-label="그림 내용을 문장으로">`를 넣는다. 가로는 400 기준으로 그리고 높이(H)는 내용에 맞춘다(보통 170~310). 표시 너비는 [기본 CSS](../../assets/css/style.css), [야간 서재](../../assets/css/night.css), [새 글 디자인](../../assets/css/product.css)에서 적용 중인 값을 확인한다.
-- `aria-label`에는 그림이 보여 주는 내용 전체를 문장으로 쓴다. 설명용 숫자면 "시간은 설명용 예시다"처럼 밝힌다.
-- 텍스트 도식(ASCII)은 쓰지 않는다.
-- **그림은 모두 네모 안에 둔다.** 아이콘·글자·화살표가 카드(`<rect class="line" rx="12"/>`) 밖에 나오지 않게 한다. 카드가 둘 이상이면 각 카드 안에 담고, 밖에 남는 것이 있으면 그림 전체를 감싸는 카드를 둔다. 야간 글의 [카드 테두리와 구분선](15-night-design.md#글쓴이가-지킬-것)을 확인한다.
+- **Write step labels as short sentences with an actor and result.** Avoid fragments like "재시작", "복사 전 멈춤", or "맞추며 지움". Example: `③ 지킴이가 알기 전에 서버가 바로 다시 켜요`.
+- **Use one event per number.** Split "꺼졌다가 다시 켜짐" and "고장 나서 못 보냄" into two steps each. Use numbers once in a flow, from start to finish. Leave repeated state lines unnumbered.
+- **Use sequence diagrams when execution order matters.** Draw one dashed lifeline per participant. Compare the order of two methods with two stacked sequence diagrams in the same layout.
+- **Draw a continuing state** as a band next to the lifeline from start to finish. Divide the band when the value changes.
+- **Start human actions at the person.** Label what a person says on the outgoing arrow.
+- **Put the origin of a transfer on the left and its destination on the right.** For deliveries that accumulate, show both the first and next ones. Label the payload immediately below its arrow.
+- **Attach state names to the affected object or person.** For example, the person has never hosted a meeting.
+- Remove replies and arrows that readers do not need to understand the concept.
+- **When a value changes or is deleted, name the location and record.** Example: `옛 대표: 대출 기록 지움`.
+- **For a delivery that never reaches its destination**, draw a line from the sender ending at ✕ and label the intended payload.
+- **For a request that reaches the receiver and is rejected**, draw the arrow all the way to the receiver with ✕ midway. For example, a DB rejects a write with an old number. Show why it rejects it (such as a foreign key constraint) and what would break if it accepted it.
+- **Point lines at the recipient.** Use a diagonal line for objects at different heights. Avoid horizontal lines that end in empty space.
+- **Show each app's connections in a connection diagram.** Include its normal connections before it sends a request.
+- **Label what travels on every arrow.** Distinguish monitoring, promotion, and replication.
+- **Keep lifelines continuous.** A gap in a dashed lifeline reads as a disconnection. Move an overlapping label beside the line or wrap it into two lines. Put each step label much closer to its own arrow than to the preceding one.
+- **For a broken connection**, draw `끊기기 전` and `끊긴 뒤` in stacked panels and include all normal connections. Keep objects in the same places and mark only broken lines with ✕. Include the requesting app and show which side it remains on.
+- **For failures**, show where requests go after the failure.
+- **For storage**, draw the destination (DB tables and partitions inside them) as shapes. Show the partitioning key or object and the contents.
 
-### 색 (클래스로만 지정)
+### Basics
+- Add profile photos through shared components or SVG image. Embed technical diagrams as `<svg class="dg" viewBox="0 0 400 H" role="img" aria-label="그림 내용을 문장으로">`. Draw at width 400 and choose H to suit the content, typically 170–310. Check the active display width in [base CSS](../../assets/css/style.css), [Night Library CSS](../../assets/css/night.css), and [new article CSS](../../assets/css/product.css).
+- In `aria-label`, describe the full illustration in sentences. Identify illustrative numbers with phrasing like "시간은 설명용 예시다".
+- Avoid ASCII diagrams.
+- **Contain each illustration in a rectangle.** Keep icons, text, and arrows inside the card (`<rect class="line" rx="12"/>`). For multiple cards, keep content inside the individual cards and add an outer card if content remains outside. See [card edges and dividers](15-night-design.md#rules-for-writers) for Night Library articles.
 
-새 글의 일반 SVG는 `product-art` 그룹에서 `surface`, `highlight`, `selected`, `white`를 쓴다. 새 색과 공통 효과는 `product.css`에 정의한다. 아래는 기존 도식의 역할별 클래스다.
+### Color through classes only
 
-| 클래스 | 용도 |
+For ordinary SVG in new articles, use `surface`, `highlight`, `selected`, and `white` inside a `product-art` group. Define new colors and shared effects in `product.css`. Existing diagrams use these classes by role.
+
+| Class | Role |
 |---|---|
-| `kafka` | 주인공·좋은 쪽(노란색) |
-| `bad` | 문제가 생긴 곳·느린 곳(빨간색). 정상인데 요청만 받는 대상은 `box`로 둔다 |
-| `box` | 중립 |
-| `me` | 나(사용자, 파란색). 컴퓨터 같은 중립 사물과 구분 |
-| `new` | 새로 생긴 것·보관한 것(초록 점선) |
-| `line` / `line dash` | 연결선·카드 테두리 / 점선 |
-| `mark` | 위치 표시 삼각형 |
-| `big` | 아이콘 아래 이름표(17px 굵게) |
-| `chip` | 작은 라벨 |
-| `small` | 보조 글씨(회색) |
-| `alert` | 빨간 보조 글씨 |
-| `label` | 왼쪽 정렬 소제목, `class="label center"`면 가운데 |
-| `ic` | 아이콘 선 스타일(`<use class="ic">`) |
-| `mono` | 코드·주소 글씨 |
+| `kafka` | Main subject or positive case (yellow) |
+| `bad` | Fault or slowdown (red). Use `box` for a working component that only receives a request |
+| `box` | Neutral |
+| `me` | User (blue), distinct from neutral objects such as computers |
+| `new` | New or retained item (green dashed line) |
+| `line` / `line dash` | Connection or card outline / dashed line |
+| `mark` | Position marker triangle |
+| `big` | Label under an icon (17px bold) |
+| `chip` | Small label |
+| `small` | Secondary text (gray) |
+| `alert` | Secondary text (red) |
+| `label` | Left-aligned subheading. Use `class="label center"` to center it |
+| `ic` | Icon line styling (`<use class="ic">`) |
+| `mono` | Code and address text |
 
-- 색을 직접 쓰지 않는다(다크 모드 때문). 한 글에서 같은 뜻에는 같은 색을 쓴다. 짝이 되는 둘은 같은 아이콘에 구분할 이름표를 붙인다. 역할이 다른 둘은 그 역할(나누기, 확인)을 나타내는 서로 다른 아이콘을 쓴다.
+- Avoid hard-coded colors for dark mode support. Use the same color for the same meaning within an article. Distinguish a pair with labels on the same icon. Use different icons for different roles such as splitting and verifying.
 
-### 보조 아이콘으로 그리기
-- **스프라이트**: 글 맨 위(`<div class="lesson …">` 바로 안)에 숨긴 `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>…</defs></svg>`를 두고 `<symbol id="i-이름" viewBox="0 0 24 24">`로 그 글에서 쓰는 아이콘만 정의한다. 빈 줄을 넣지 않는다. 첫 줄 주석에 원본 주소·버전·라이선스와 이름이 다른 아이콘의 대응(예: `i-check=circle-check`)을 적는다.
-- **가져오기**: [Lucide](https://lucide.dev)(ISC)에서 `https://cdn.jsdelivr.net/npm/lucide-static@<버전>/icons/<이름>.svg`의 `<path>` 값을 옮긴다. 버전을 고정하고(현재 1.25.0) `latest`는 쓰지 않는다. 쓸 만한 보조 아이콘이 없을 때만 24x24 칸에 같은 굵기로 그리고 주석에 직접 그렸다고 밝힌다.
-- **사용**: 색 원 위에 얹는다. `<circle class="kafka" cx cy r/><use class="ic" href="#i-warehouse" x y width height/>`
-- **크기**: 이 페이지의 주인공은 r 40~48에 아이콘 48~56, 보통은 r 24~32에 아이콘 32~44, 작은 표시는 r 14~20에 아이콘 18~26.
-- 쓰는 `i-…`가 모두 스프라이트에 정의돼 있는지 확인한다.
-- 라이선스 전문은 `assets/icons/LICENSE-lucide.txt`에 있다. 다른 아이콘 세트를 쓰면 그 라이선스도 같은 폴더에 넣는다.
+### Supporting icons
+- **Sprite.** At the top of the article, directly inside `<div class="lesson …">`, put a hidden `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>…</defs></svg>`. Define only the icons the article uses with `<symbol id="i-이름" viewBox="0 0 24 24">`. Avoid blank lines. In the first comment line, record the source URL, version, license, and any icon-name mappings such as `i-check=circle-check`.
+- **Import.** Copy `<path>` values from [Lucide](https://lucide.dev) (ISC) at `https://cdn.jsdelivr.net/npm/lucide-static@<버전>/icons/<이름>.svg`. Pin the version, currently 1.25.0. Avoid `latest`. Draw an icon only if none is suitable. Use a 24x24 cell with the same stroke width and identify it as original in a comment.
+- **Place.** Set the icon on a colored circle. `<circle class="kafka" cx cy r/><use class="ic" href="#i-warehouse" x y width height/>`
+- **Size.** For the main subject, use r 40–48 and icon 48–56. For regular icons, use r 24–32 and icon 32–44. For small markers, use r 14–20 and icon 18–26.
+- Verify that every `i-…` reference has a sprite definition.
+- The full license is in `assets/icons/LICENSE-lucide.txt`. Put the license for any other icon set in the same folder.
 
-### 화살표와 겹침
-- `<marker>` id는 글 전체에서 겹치지 않게 짓는다(예: `sb1, sb2…`). marker의 `path`에는 fill을 직접 쓰지 않는다.
-- 한글은 글자 폭이 넓다. 이름표 글자 수 × 약 17px(`big`) 또는 13px(`chip`·`small`)로 폭을 어림해 서로·아이콘·카드 테두리와 겹치지 않게 둔다. 오른쪽 끝(x 400)을 넘지 않는지 확인한다.
-- 빌드한 뒤 `node scripts/check-diagrams.mjs <글 경로>`로 선 끊김, 글자 겹침·잘림, 단계 간격을 검사한다. 정상인 그림이 걸리면 스크립트의 판정 규칙을 고치고 자체 테스트(`--self-test`)에 그 사례를 넣는다.
-- [게시 전 검수](08-review.md#8-1-게시-전-체크리스트)에서 실제 화면의 잘림·겹침·색과 그림의 뜻을 따로 확인한다. 확인하지 못한 항목은 미확인으로 보고한다.
+### Arrows and overlap
+- Give each `<marker>` a unique id across the article, such as `sb1, sb2…`. Avoid setting fill directly on a marker `path`.
+- Korean characters are wide. Estimate label widths as the character count times about 17px for `big` or 13px for `chip` and `small`. Keep labels clear of one another, icons, and card borders. Check the right edge (x 400).
+- After building, run `node scripts/check-diagrams.mjs <글 경로>` for broken lines, text overlap or clipping, and step spacing. If a valid diagram is flagged, fix the script's rule and add the case to `--self-test`.
+- During [pre-publication review](08-review.md#8-1-pre-publication-checklist), check the rendered page for clipping, overlap, and color, then check the meaning of the image separately. Report any unverified items.

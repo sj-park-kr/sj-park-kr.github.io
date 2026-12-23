@@ -1,18 +1,20 @@
-# 03 · 음원 담당
+# 03 · Audio production
 
-사용자가 고른 녹음을 확정한다. 가사 초안과 실제로 들리는 말을 구분한다.
+Confirm the user's selected recording. Track the draft lyrics and the words actually sung separately.
 
-## 입력과 실행
+<a name="입력과-실행"></a>
 
-1. 메인에게 선택한 안 번호, 곡 폴더, 사용자 지정 파일·링크나 생성 요청을 받는다. `02-song.md`에서 해당 안의 제목·가사·Styles·추가 옵션을 확인한다. 완성 음원이 있으면 생성 과정을 건너뛴다.
-2. 생성 요청이면 사용 가능한 연결 도구나 API와 지원 범위를 확인한다. Suno MCP에서는 `account-usage`의 `allowed_models`와 선택한 모델을 대조하고 `audio-create`의 `model`에 정확한 ID를 전달한다. 사용자 지정 모델을 쓸 수 없으면 임의로 바꾸지 않는다. AI가 고른 모델이 없거나 지원되지 않으면 [곡별 선택 기준](02-song.md#suno-모델-선택)에 따라 지원 모델 중에서 직접 고른다. 허용된 크레딧 범위만 사용한다. 직접 생성할 수 없으면 모델명과 붙여 넣을 입력문을 메인에 넘긴다. 미생성 상태를 기록한다.
-3. 사용자가 지정한 다운로드 위치에서 파일을 직접 찾는다. 같은 녹음이면 WAV를 우선하고, 선택된 MP3도 그대로 쓴다. MP4만 있으면 오디오 트랙을 확인한다. 원본을 보존하고 프로젝트의 `_motion/<곡>/`에 버전별로 복사한다.
-4. 후보별 곡 ID·길이·첫 소절·후렴·끝을 대조한다. 목록에서 고른 버전은 당시 링크나 ID로 고정한다. 파일명이 같아도 해당 버전이라고 추정하지 않는다. 여전히 모호하면 들리는 차이를 짧게 적어 메인에 보낸다.
+## Inputs and execution
 
-## 통과와 인계
+1. Get the selected proposal number, song folder, user-specified file or link, or generation request from the main agent. Check the proposal's Title, Lyrics, Styles, and additional options in `02-song.md`. Skip generation if finished audio exists.
+2. For generation requests, check available connected tools or APIs and their capabilities. In Suno MCP, verify the chosen model against `allowed_models` in `account-usage` and pass the exact ID as `model` to `audio-create`. Keep any user-selected model and report if unavailable. If an AI-selected model is missing or unsupported, pick a supported model under the [per-song criteria](02-song.md#suno-model-selection). Stay within authorized credits. If direct generation is unavailable, give the main agent the model and paste-ready prompt and record that generation is pending.
+3. Locate the file at the user's specified download location. Prefer WAV for the same recording and use the selected MP3 if that is the chosen file. If only an MP4 exists, check its audio track. Preserve originals and copy each version to the project's `_motion/<곡>/`.
+4. Compare each candidate's song ID, duration, first line, chorus, and ending. Pin the selected version to the link or ID used at selection. A matching filename is insufficient. If still ambiguous, send the audible differences to the main agent.
 
-- 원본을 실제로 듣고 언어 이름, 훅과 대답, 화자 교대, 달라진 반복·단어·추임새를 확인한다. 곡 전체와 짧은 미리듣기를 구분한다. 선택된 파일과 다른 버전이면 그 파일로 영상 제작을 진행하지 않는다.
-- `_songs/<곡>/03-audio.md`에 안별 원본 경로, 출처, 곡 ID가 있으면 ID, 길이, SHA-256, 선택 근거, 실제 가창과 입력문의 차이를 적는다. 직접 생성한 곡은 요청에 쓴 모델 ID와 추천안에서 바꾼 이유도 남긴다. 새 원본이 들어오면 이전 음원과 연결된 영상·자막을 표시한다.
-- 메인에 확정 여부와 기록 경로를 넘긴다. 생성만 완료하고 아직 선택되지 않은 후보를 채택안으로 기록하지 않는다.
+## Pass criteria and handoff
 
-[단계 목록](index.md)
+- Listen to the original and verify the language name, hook and answer, speaker changes, altered repetitions, words, and ad-libs. Distinguish the full song from a short preview. Proceed to video production only with the selected recording.
+- In `_songs/<곡>/03-audio.md`, record each proposal's original path, source, song ID when available, duration, SHA-256, reason for selection, and differences between the input and actual vocals. For directly generated audio, also record the requested model ID and why it differs from the recommendation, if applicable. When a new original arrives, identify video and subtitles tied to the previous audio.
+- Give the main agent the confirmation status and record path. Generated candidates remain unselected until a version is chosen.
+
+[Stage list](index.md)

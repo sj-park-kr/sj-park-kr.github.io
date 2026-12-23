@@ -1,48 +1,59 @@
-## 17. 썸네일
+## 17. Thumbnails
 
-휴대폰 크기에서 **제목만 읽어도 무엇을 설명할지**, **글자를 가린 그림만 봐도 어떤 일이 생겼는지** 보여야 한다. 제작 시점은 [영상 제작과 유튜브 업로드](12-youtube-video.md#순서) 4단계다.
+At phone size, the **title alone must say what the video explains**, and the **image alone must show what happened**. Make the thumbnail in step 4 of [video production and YouTube upload](12-youtube-video.md#workflow).
 
-### 썸네일 구도와 장면 (반드시 지킨다)
-**썸네일은 모두 지점토(클레이) 느낌으로 만든다.** 초대형 노란 제목, 햇살 장식, 작은 사물로 빽빽한 입체 장면은 피한다.
+<a name="썸네일-구도와-장면-반드시-지킨다"></a>
 
-- 손자국과 눌린 자국이 보이는 무광 점토, 단색 파스텔 배경, 넓은 여백, 부드러운 그림자만 쓴다. 손이 나오면 손도 점토로 만든다.
-- 편마다 **배경색과 주인공**을 바꿔 구분한다. 같은 시리즈의 직전 2편과 같은 배경색은 쓰지 않는다.
+### Thumbnail composition and scene requirements
 
-#### 공통 규칙
-- **위쪽 40%**에는 작은 흰 둥근 [시리즈 태그](#썸네일-시리즈-마크)와 굵은 한글 두 줄 제목만 둔다. 첫 줄은 남색, 둘째 줄은 주황이다. 테두리·그림자·글자 뒤 상자가 없는 평면 글자를 쓴다. 제목과 부제는 가로 가운데에 둔다.
-- **아래 60%** 가운데에 주인공을 크게 둔다. 상대역이 있으면 비슷한 크기로 가운데 근처에 둔다. 아래 흰 알약에는 사례를 한 줄로 쓴다. 추가 글자는 장면 속 카드 한 장까지만 허용한다.
-- 글자(태그·제목·알약)는 오른쪽 10%에 두지 않는다. 주인공(캐릭터, 읽어야 하는 카드)과 그 상대역도 오른쪽 10%와 아래 15%에 두지 않는다.
-- 서비스 편은 [서비스 썸네일 구성](#서비스-썸네일-구성)을 따른다. 제품·도구 소개는 제품 이름을 제목에서 가장 크게 쓴다. 제품 캐릭터가 있으면 점토 주인공으로 쓴다.
-- 글이 비유로 설명하면 그 비유에서 핵심 문제가 일어나는 순간 하나를 그린다. 창고·컨베이어·상점 건물·택배 상자는 Kafka나 택배 비유 글에만 쓴다. 무관한 소품·실제 앱 화면·회사 로고 모음은 넣지 않는다.
+**Make every thumbnail in a modeling clay style.** Avoid oversized yellow titles, sunlight decorations, and crowded 3D scenes full of small objects.
 
-#### 서비스 썸네일 구성
+- Use matte clay with visible fingerprints and indentations, a solid pastel background, ample negative space, and soft shadows. Render any hands in clay too.
+- Vary the **background color and main subject** by episode. Use a different background color from the preceding two episodes in the series.
 
-- 두 줄 질문의 첫 줄에는 서비스와 기능을, 둘째 줄에는 시청자가 궁금해할 작동 원리를 쓴다.
-- 대표색과 외곽선으로 알아볼 수 있는 점토 아이콘이나 캐릭터 하나를 크게 둔다. 밝은 단색 배경과 경계가 분명해야 한다.
-- 주인공 안이나 바로 앞에 사용자의 조작을 넣고, 그 아래에 결과를 붙여 한 장면으로 만든다. 서비스 이름을 가려도 서비스·행동·결과를 짚을 수 있어야 한다.
+#### Shared rules
 
-### 썸네일 시리즈 마크
+- Use the **top 40%** for a small white rounded [series tag](#thumbnail-series-mark) and a bold two-line Korean title. Set the first line in navy and the second in orange. Use flat lettering without an outline, shadow, or box. Center the title and subtitle horizontally.
+- Place a large main subject in the middle of the **bottom 60%**. If it has a counterpart, give it a similar size and place it near the center. Put a one-line example in the white pill below. Limit extra text to one card in the scene.
+- Keep text (tag, title, pill) clear of the rightmost 10%. Keep the main subject, including any character or card that must be read, and its counterpart clear of the rightmost 10% and bottom 15%.
+- Follow the [service thumbnail layout](#service-thumbnail-layout) for service episodes. For a product or tool introduction, give the product name the largest type in the title. If the product has a mascot, use it as the main clay subject.
+- If the article uses an analogy, depict the single moment when its central problem occurs. Reserve warehouses, conveyors, storefronts, and parcels for articles about Kafka or delivery analogies. Exclude unrelated props, real app screens, and collections of company logos.
 
-위쪽 흰 태그의 `<시리즈 이름> N편`이 시리즈 마크다. 로고는 선택 사항이다. 별도 흰 배지로 얹지 않는다.
+<a name="서비스-썸네일-구성"></a>
 
-### 썸네일 생성
-**쇼츠 썸네일은 Codex가 내장 이미지 생성 도구로 직접 만든다. Gemini는 썸네일 생성·수정에 쓰지 않는다.**
+#### Service thumbnail layout
 
-- [지시서 틀](#지시서-틀)로 `_motion/<슬러그>/thumbnail-prompt.txt`를 작성한다.
-- 9:16 PNG 원본을 변환·재인코딩 없이 `_motion/<슬러그>/thumbnail.png`로 저장한다. 2MB 이상이면 다시 생성한다.
-- 생성한 썸네일이나 일부를 쇼츠 본편에 넣지 않는다.
+- Use the first line of the two-line question for the service and feature. Use the second for the mechanism that would interest viewers.
+- Feature one large clay icon or character with a recognizable outline and brand color. Keep its edges distinct against a light solid background.
+- Show the user's action on or directly in front of the main subject, with the result immediately below it. The viewer should be able to identify the service, action, and result with the service name covered.
 
-#### 지시서 틀
-첫머리에 `Vertical 9:16 YouTube Shorts thumbnail.`을 쓰고 아래 문장을 붙인다.
+### Thumbnail series mark
+
+Use `<시리즈 이름> N편` in the white tag at the top as the series mark. The logo is optional. Keep the mark within the existing tag.
+
+<a name="썸네일-생성"></a>
+
+### Thumbnail generation
+
+**Codex generates Shorts thumbnails directly with its built-in image tool. Do not use Gemini to generate or revise them.**
+
+- Write `_motion/<슬러그>/thumbnail-prompt.txt` using the [prompt template](#prompt-template).
+- Save the original 9:16 PNG as `_motion/<슬러그>/thumbnail.png` without conversion or re-encoding. Generate it again if it is 2 MB or larger.
+- Keep the generated thumbnail and its components out of the main Short.
+
+#### Prompt template
+
+Start with `Vertical 9:16 YouTube Shorts thumbnail.` and append the following.
 
 `Flat solid <색> background, no gradient, no texture, no room. Soft matte clay-style 3D render with visible hand-made clay texture, soft shadows only, no glossy plastic, no glow, no sparkles. Generous empty space. Only ONE main subject.`
 
-태그·제목·주인공·알약을 설명하고 표시할 한글 문구는 따옴표로 묶는다. 제목에는 `flat text with no outline, no shadow and no box behind it`과 `Center the tag and title horizontally on the canvas, with equal left and right margins of at least 10% each.`를 넣는다. `All text crisp, flat, perfectly spelled, no other text.`와 금지 소재 문장으로 끝낸다.
+Describe the tag, title, main subject, and pill. Quote the Korean text to display. Include `flat text with no outline, no shadow and no box behind it` and `Center the tag and title horizontally on the canvas, with equal left and right margins of at least 10% each.` for the title. End with `All text crisp, flat, perfectly spelled, no other text.` and a sentence listing excluded imagery.
 
-#### 생성 뒤 확인
+#### Post-generation checks
 
-- [시리즈명·편 번호](02-series-files.md#편수와-진행-순서의-예외)를 지시서와 완성 이미지에서 각각 대조하고 한글 철자와 깨진 글자를 확인한다. 직전 두 편과 배경색을 비교하고, 휴대폰 크기로 제목과 장면을 따로 본다. 그림이 글의 사례와 맞지 않거나 읽기 어려우면 사용자에게 보여 주기 전에 다시 만든다.
-- `check-posts.mjs --video`는 위에서 8~36% 구간의 태그·제목 중심을 잰다. 중앙에서 화면 폭의 2%보다 많이 벗어나면 오류를 낸다. 단독 검사는 `uv run -q --with pillow python scripts/check-thumbnail-center.py _motion/<슬러그>/thumbnail.png`로 한다.
+- Verify the [series name and episode number](02-series-files.md#exceptions-to-episode-count-and-order) in both the prompt and the finished image. Check Korean spelling and broken characters. Compare the background against the previous two episodes and assess the title and scene separately at phone size. Regenerate before showing the user if the image misrepresents the article's example or is hard to read.
+- `check-posts.mjs --video` measures the horizontal center of the tag and title between 8% and 36% from the top. It reports an error if they deviate by more than 2% of the image width. Run the standalone check with `uv run -q --with pillow python scripts/check-thumbnail-center.py _motion/<슬러그>/thumbnail.png`.
 
-### 채널 배너와 프로필
-밝은 단색 배경과 넓은 여백에 매끈한 무광 3D 피규어를 둔다. 배너 제목 글꼴은 Neo둥근모다(2026-12-11 사용자 결정).
+### Channel banner and profile
+
+Use a smooth matte 3D figure on a light solid background with ample negative space. Use Neo둥근모 for the banner title (user decision on 2026-12-11).

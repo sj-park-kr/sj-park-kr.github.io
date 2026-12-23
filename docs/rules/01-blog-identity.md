@@ -1,18 +1,18 @@
-## 1. 블로그 정체성: 기술 동화책
+## 1. Blog identity as a technical storybook
 
-**그림만 넘겨도 처음 본 문제가 왜 생겼고 어떻게 풀리는지 따라갈 수 있게 한다.** [먼저 볼 기준](index.md#먼저-볼-기준)을 글에서 이렇게 확인한다.
+**Readers should be able to follow why the problem happens and how it gets solved by flipping through the pictures alone.** Apply the [shared standards](index.md#shared-quality-bar) to articles as follows.
 
-- **첫 장**에서 독자가 아는 행동과 예상 밖의 결과를 함께 보여 준다. 주니어 개발자나 바이브 코딩을 하는 사람이 낯선 용어를 몰라도 무엇이 이상한지 짚을 수 있어야 한다.
-- **다음 장**에는 앞에서 생긴 의문에 답할 변화가 보인다. 같은 대상이 어디로 갔는지, 어떤 값 때문에 결과가 갈렸는지 그림으로 보여 준다. [페이지 제목](04-slides-writing.md#제목-h3)만 이어 읽어도 답이 이어져야 한다.
-- **마지막 장**에서 처음의 결과를 설명할 수 있어야 한다. 서비스 편은 사용자가 본 화면으로 돌아가고 개념 편은 언제 쓰고 무엇을 조심할지 보여 준다. [글 구성](03-article-structure.md)에서 흐름을 고른다.
+- **Start** with a familiar action and an unexpected result. Junior developers and vibe coders should be able to spot what looks wrong before they learn any new terms.
+- **On the next page**, show a change that answers the question raised by the previous page. Draw where the same object went or which value made the results diverge. Readers should be able to follow the answer through the [page titles](04-slides-writing.md#title-h3) alone.
+- **By the last page**, readers should be able to explain the original result. Service articles return to the screen the user saw. Concept articles show when to use the concept and what to watch for. Choose the sequence in [article structure](03-article-structure.md).
 
-### 하지 않는 것 (작성자가 직접 "별로"라고 한 것)
-- 소설처럼 이어지는 긴 서술, 표로 가득한 페이지, 한 페이지에 여러 설명, 설명 없는 이모지·아이콘 장식.
-- 본문에 요약 칸을 더 넣거나 페이지마다 비유와 실제 동작을 짝지어 반복하기. 한 줄 요약은 front matter `summary`가 맡는다.
-- 두 장을 오가거나 버튼을 눌러야 차이가 보이는 비교. [한 그림 안에서 같은 기준으로 비교한다](05-svg.md#나란히-비교-전후두-방식-비교).
-- 설치 순서와 명령어를 나열하는 실습. 선택에 필요한 명령·설정의 차이는 [P1](13-reader-pitfalls.md)처럼 바뀌는 부분만 보여 준다.
-- 쉽게 줄이면서 [동작 조건을 빼거나 확인하지 않은 사실을 단정하기](07-fact-checking.md). 결론을 바꾸는 조건은 본문에 남기고 상세 설정·기본값은 해당 편으로 연결한다.
+### Formats the author has rejected
+- Long, novel-like narration, pages full of tables, several explanations on one page, and emoji or icons used only as decoration.
+- Extra summary boxes or a page-by-page repetition of both an analogy and the real operation. The front matter `summary` supplies the one-line summary.
+- Comparisons that require flipping between pages or pressing a button. [Show both cases in one image using the same baseline](05-svg.md#side-by-side-comparisons).
+- Tutorials that list installation steps and commands. For commands or settings that readers need to choose between, [show only what changes](13-reader-pitfalls.md) as in P1.
+- Simplifications that [omit operating conditions or treat unverified claims as facts](07-fact-checking.md). Keep conditions that change the outcome in the article. Link to the episode covering detailed settings or defaults.
 
-### 영상과의 관계
-- [시리즈 전체 기획](02-series-files.md#진행-순서)에서 정한 심화 주제를 초보 개발자와 바이브 코더가 직접 설계할 때 판단할 수 있게 풀어 쓴다. 영상과 같은 사례·값·조건에서 출발해 단순한 구현이 어디서 막히는지, 어떤 구조로 풀고 무엇을 감수하는지 그림으로 보여 준다.
-- 영상을 보지 않아도 이해되도록 용어와 동작을 처음부터 설명한다. [아키텍처 편](03-article-structure.md#아키텍처-편)은 결과가 달라지는 조건이나 실패 시 처리까지 짚고 [공개된 구현과 설계 예시](07-fact-checking.md)를 구분한다.
+### Relationship to video
+- Use the advanced topics from the [series plan](02-series-files.md#production-and-publication-order) to help junior developers and vibe coders make their own design decisions. Start with the same example, values, and conditions as the video. Draw where the simplest implementation breaks down, what design addresses it, and what it costs.
+- Explain terms and behavior from the beginning so readers can follow without watching the video. In [architecture articles](03-article-structure.md#architecture-articles), include conditions that change outcomes and what happens on failure. [Distinguish published implementations from design examples](07-fact-checking.md).

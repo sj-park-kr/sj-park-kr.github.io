@@ -1,21 +1,25 @@
-## 쇼츠 기획과 대본 검수
+## Shorts planning and script review
 
-[쇼츠 필수 기준](16-shorts-style.md#쇼츠-필수-기준)을 적용한다. [기획 단계](#기획-단계)에서 현재 단계의 [작성 틀](#단계별-작성-틀)을 골라 쓴다.
+Apply the [Shorts requirements](16-shorts-style.md#shorts-requirements). In the [planning stages](#planning-stages), use the [template](#stage-templates) for the current stage.
 
-### 대본과 흐름
+<a name="대본과-흐름"></a>
 
-- **첫 장면**에서 시청자가 겪을 법한 상황과 예상 밖의 결과를 보여 준다. 첫 문장에 숫자·이름·결과 중 하나를 담아 이번 편의 핵심 질문부터 던진다(`~/.claude/youtube/voice.md`). 첫 3초 안에 무엇이 이상한지 드러낸 뒤 한 문장으로 답하고 사례를 푼다. 시청자가 예상할 답과 실제 결과가 다르면 도입부 후보마다 그 차이까지 한 번에 보여 준다. 조건을 숨긴 채 정답을 맞혀 보라는 질문만 던지면 반려한다. 예를 들어 “왜 2m 뒤의 상품을 두고 8m 앞까지 갈까요? 그래야 전체 이동 거리가 4m 줄거든요.”처럼 결과를 먼저 밝히고 이유를 본편에서 푼다. 앞 편의 용어도 처음 나올 때 쉬운 말로 푼다.
-- **제목과 썸네일**은 첫 장면의 의문을 살린다. 확인된 결과와 의외의 숫자 등으로 관심을 끌되 추정을 사실처럼 쓰거나 본편에서 답하지 못하는 질문을 약속하지 않는다.
-- **장면 사이**에는 앞의 답에서 생긴 의문이 있어야 한다. 한 과정은 결과까지 보여 준 뒤 비교나 이용 조건으로 넘어간다. `SPEC.md`에 방금 확인한 사실, 남은 질문, 다음 장면에서 답이 되는 대사와 동작을 짝지어 쓴다. 질문을 매번 읽을 필요는 없다. 계산할 이유를 먼저 밝힌 뒤 용어와 숫자를 꺼낸다.
-- **아키텍처·원리형**은 단순하게 구현하면 생기는 문제와 해결 방식을 한 사례로 잇는다. 반복 계산은 왜 반복하는지, 한 번에 무엇을 어떤 단위로 바꾸는지 설명한다. 선택과 탈락을 가른 값을 각각 짚는다. 중간 결과를 어디에 쓰는지 같은 사례로 보여 주고 효과와 한계를 짚는다.
-- **이름과 의미.** 알고리즘이나 처리 방식은 하는 일부터 풀어 말한다. 이름을 붙일 때는 [근거 자료](07-fact-checking.md)에서 확인한 서비스의 공식 명칭, 일반 기술 용어, 설명용 별칭을 구분한다. 설명을 위해 정한 수치와 범위는 처음 나올 때 예시라고 밝힌다.
-- **마지막 장면**에서 같은 사례로 이번 편의 첫 질문에 끝까지 답한다. 일반 회차는 이번 편에서 확인한 사실을 듣고 새로 생기는 의문으로 다음 편을 한 문장 예고한다. 기술을 몰라도 무엇이 이상한지 알 수 있게 묻는다. 사건 원인과 무관한 개인 보안 문제를 끌어오지 않는다. 예를 들어 서버가 다른 사람에게 고객 정보를 내줬다면 “서버는 왜 그 사람을 진짜 고객으로 받아들였을까요?”라고 묻는다. 질문이 미정이면 다음 편 주제와 예고 대사를 제안하고 승인받는다. 마지막 회차는 시리즈 첫머리의 사용자 장면을 다시 보여 주며 기술이 그 경험을 어떻게 만들었는지 한마디로 짚는다. 단편은 첫 질문의 답을 기억할 만한 한 문장으로 정리한다. 억지 구독 권유나 상투적인 인사 없이 [채널 공통 엔딩](16-shorts-style.md#채널-공통-엔딩)으로 끝낸다.
-- **대본만 읽어도** 순서가 이어지는지 TTS 생성 전에 확인한다. 별도 팁은 글이나 다음 편으로 넘기고 반복부터 줄인다. 설명에 필요한 시간은 [쇼츠 규격](12-youtube-video.md#쇼츠-규격) 안에서 확보한다. 화면 문구도 소리 내어 읽고 뜻이 이어지는 어절끼리 줄을 나눈다. 조사·어미와 줄바꿈을 기획서에 확정한다.
+### Script and flow
 
-#### 시청자 질문 조사
+- **Opening scene.** Show a plausible situation for the viewer and its unexpected outcome. Start with the episode's main question and include a number, name, or result in the first line (`~/.claude/youtube/voice.md`). Show what is unusual in the first three seconds, give a one-sentence answer, then explain the case. If the likely answer differs from the actual result, show that difference in each opening option. Reject openings that hide the conditions and simply ask the viewer to guess. For example, “왜 2m 뒤의 상품을 두고 8m 앞까지 갈까요? 그래야 전체 이동 거리가 4m 줄거든요.” gives the result first and leaves the reason for the main video. Explain terms from earlier episodes in plain language on first use.
+- **Title and thumbnail.** Carry over the opening question. Draw interest with verified results or surprising numbers. Clearly distinguish estimates from facts and promise only answers the video delivers.
+- **Between scenes.** Let each answer raise the next question. Show a process through its result before moving to comparisons or usage terms. In `SPEC.md`, pair the fact just established and the question left open with the line and action that answer it in the next scene. Use implied questions when appropriate. Give the reason for a calculation before introducing its terms and numbers.
+- **Architecture and principles.** Use one case to connect the problem introduced by a simple implementation to its solution. For repeated calculations, explain why they repeat and what changes per step and in what units. Identify the values that separate selected and rejected candidates. Use the same case to show how intermediate results are used, and cover the benefits and limits.
+- **Names and meanings.** Explain what an algorithm or process does before naming it. When naming it, distinguish official service terms confirmed in [sources](07-fact-checking.md), standard technical terms, and explanatory nicknames. Identify illustrative numbers and ranges as examples the first time they appear.
+- **Final scene.** Fully answer the opening question with the same example. In a regular episode, use one sentence to tease the next episode with a question arising from a fact established here. Phrase it so viewers can see what is unusual without technical knowledge. Keep personal security issues out if unrelated to the event's cause. For example, if a server gave customer data to the wrong person, ask “서버는 왜 그 사람을 진짜 고객으로 받아들였을까요?” If the question is undecided, propose the next episode's topic and tease for approval. In the final episode, return to the user scenario that opened the series and state how the technology produced that experience. For a standalone, summarize the answer to the opening question in one memorable sentence. Close with the [shared channel outro](16-shorts-style.md#shared-channel-outro), without forced subscription requests or canned sign-offs.
+- **Read the script on its own** before generating TTS to check the flow. Move optional tips to an article or later episode and cut repetition first. Reserve enough time for the explanation within [Shorts specifications](12-youtube-video.md#shorts-specifications). Read on-screen text aloud and break lines at meaningful word boundaries. Finalize particles, word endings, and line breaks in the plan.
 
-- 원리 설명·소개·리뷰를 포함해 질문을 정하는 쇼츠는 편수와 목차를 정하기 전에 [자료 조사 담당](16-shorts-style.md#역할-나누기)이 시청자 반응부터 확인한다. 유튜브 실사용 영상과 다른 제작자의 해설·재현 실험, 블로그 글, 관련 뉴스를 살핀다. 유튜브와 블로그 댓글·답글에서 반복되는 질문, 엇갈리는 해석, 설명이 끊긴 지점을 찾는다. 공식 문서·시연·제공 데이터와 대조한다.
-- [기획 실행 1단계](02-series-files.md#쇼츠-기획-실행)에서 다음 형식으로 기록한다. 원문 URL은 괄호 없이 적는다. 확인하지 못한 매체는 URL 대신 ‘미확인’, 요지 대신 구체적인 이유를 쓴다. 유튜브·블로그 댓글 중 하나라도 미확인이면 공개 커뮤니티 원문으로 보완한다.
+<a name="시청자-질문-조사"></a>
+
+#### Viewer question research
+
+- For Shorts that select a question, including explainers, introductions, and reviews, [the researcher](16-shorts-style.md#role-assignments) checks audience reactions before deciding the number of episodes and outline. Look at real-use YouTube videos, other creators' explanations and replication experiments, blog posts, and related news. Find repeated questions, conflicting interpretations, and gaps in YouTube and blog comments and replies. Cross-check against official documentation, demos, and provided data.
+- Record findings in the following format in [planning execution step 1](02-series-files.md#run-shorts-planning). Write original URLs without parentheses. For a medium you could not check, write ‘미확인’ in place of the URL and the specific reason instead of a summary. If either YouTube or blog comments are unverified, supplement with original public community posts.
 
 ```text
 - 유튜브 댓글 | 원문 URL | 댓글 요지
@@ -26,86 +30,98 @@
 - 선정 이유 | 어떤 반응을 보고 어떤 질문을 골랐는지
 ```
 
-- 메인이 원문과 요지를 대조한 뒤 목차 제안에 실제 질문과 출처, 선정 이유를 함께 보여 준다. 검색 결과 일부만 확인했으면 범위를 밝힌다. 게시글 전체의 댓글 수를 특정 의견의 지지 수로 쓰지 않는다.
-- 실제 질문은 원문 링크와 요지를 남긴다. 영상은 해당 시각도 적는다. 장면을 보고 조사자가 예상한 후속 질문은 따로 표시한다. 예를 들어 “내 차 지붕은 모형으로 보인다”는 답을 들으면 “그럼 모형이 없는 옆 차의 가려진 부분은 어떻게 그릴까?”가 남는다.
-- 질문마다 어떤 입력이 어떤 처리 과정을 거치는지, 조건이 바뀌면 왜 결과가 달라지거나 틀릴 수 있는지 조사한다. 댓글은 의문을 찾는 데 쓰고 기술 설명은 [1차 자료](07-fact-checking.md)로 검증한다. 제품에서 확인된 동작, 논문으로 설명할 수 있는 일반 원리, 별도 실험과 미확인 추정을 구분한다.
-- 조사 담당은 질문과 출처, 확인한 답과 남은 의문을 기획자에게 넘긴다. 시사 주제는 공개 SNS와 기사 속 당사자 반응도 살핀다. 기획자는 사용자가 처음 물은 현상에 1편의 결론이 직접 답하는지 확인한다. 증가 이유를 물었다면 무엇이 얼마나 늘었고 어떤 변화가 증가를 설명하는지 먼저 짚는다. 사례 하나의 작동 원리만으로 전체 추세를 설명할 수 없으면 범위를 밝힌다. 세부 기술은 그 답에서 생기는 질문 순으로 배치한다. 선택한 질문과 근거, 답을 보여 줄 장면을 `SPEC.md`에 적는다.
+- The lead compares summaries with originals, then includes the actual question, sources, and rationale in the proposed outline. Disclose a partial search review. Avoid using the total number of comments on a post as support for a particular opinion.
+- Record the original link and summary for actual questions. For video, add the timestamp. Label follow-up questions inferred by the researcher separately. For example, the answer “내 차 지붕은 모형으로 보인다” may raise the question “그럼 모형이 없는 옆 차의 가려진 부분은 어떻게 그릴까?”
+- For each question, research how inputs are processed and why changed conditions can change the result or make it wrong. Use comments to find questions and [primary sources](07-fact-checking.md) to verify the technical explanation. Distinguish confirmed product behavior, general principles supported by papers, separate experiments, and unverified speculation.
+- The researcher gives the planner questions, sources, verified answers, and open questions. For current affairs, also check public social media and reactions from people involved as reported in articles. The planner checks that episode 1 directly answers the phenomenon the user first asked about. If the question is about growth, start with what grew, by how much, and which change explains it. State the scope if one case's mechanism cannot explain the overall trend. Order technical details by the questions that arise from the answer. Record the chosen question, evidence, and scene that will show the answer in `SPEC.md`.
 
-#### 시청 이유
+<a name="시청-이유"></a>
 
-기술적으로 설명할 가치만으로 쇼츠를 만들지 않는다. 목차를 제안하기 전에 각 질문을 다음 기준으로 거른다. 원곡 하이라이트는 제외한다.
+#### Reasons to watch
 
-1. **이미 아는 내용인가?** 일반 시청자가 첫 질문만 듣고 할 답을 적는다. 조사한 실제 질문과 이번 질문이 다르면 그 차이를 밝힌다. 다른 현상에 대한 댓글로 관심을 입증하거나 억지로 오해를 만들면 반려한다.
-2. **예상과 무엇이 다른가?** 확인한 결과나 작동 원리 중 예상이 빗나가는 지점을 짚는다. 결론과 이유까지 뻔하면 질문을 다시 고른다.
-3. **첫 답을 듣고 왜 계속 볼까?** 답을 바로 알려 준 뒤에도 남는 의문을 적는다. 설명자가 다음에 꺼낼 시간·장소·계산 순서를 질문으로 바꾼 것뿐이면 반려한다.
-4. **중간에 무엇을 새로 알게 되나?** 앞의 의문을 풀면서 이해가 달라지는 대목을 짚는다. 같은 결론을 숫자만 바꿔 반복하거나 마지막에만 새 사실이 나오면 그 구간을 줄이거나 순서를 바꾼다.
-5. **보고 나서 남에게 뭘 전할까?** 시청자가 친구에게 들려줄 만한 사실을 자기 말 한 문장으로 쓴다. 제목을 되풀이하거나 막연한 감탄만 남으면 반려한다.
+Technical merit alone does not make a Short. Screen each question before proposing the outline. Skip this check for original-song highlights.
 
-기획자와 독립 검수자는 각각 한 줄을 쓴다. 하나라도 충족하지 못하면 메인은 다음 단계로 넘기지 않는다. 소재가 약하면 질문 선정으로, 전달이 약하면 대본 작성으로 돌려보낸다.
+1. **What does the viewer already know?** Write the answer a general viewer would give after hearing only the first question. Explain any difference between the researched question and the episode's question. Reject claims of interest based on comments about another phenomenon or fabricated misunderstandings.
+2. **What defies expectations?** Identify the verified outcome or mechanism that surprises viewers. Choose a new question if both the conclusion and the reason are obvious.
+3. **Why keep watching after the first answer?** Write down what is still unresolved after giving the answer up front. Reject questions that merely announce when, where, or in what order the presenter will explain something.
+4. **What is learned in the middle?** Identify the point where resolving an earlier question changes the viewer's understanding. Cut or reorder sequences that repeat one conclusion with different numbers or save all new information for the end.
+5. **What would the viewer tell a friend?** Write one fact the viewer might share in their own words. Reject a repeated title or a vague expression of surprise.
+
+The planner and independent reviewer each write one line. The lead advances the work only if all criteria pass. Return to question selection if the subject is weak, or scriptwriting if the delivery is weak.
 
 ```text
 - 시청 이유 | 시청자의 예상 | 확인한 결과나 원리 | 첫 답 뒤에 남는 의문 | 중간의 새 발견 | 친구에게 전할 한 문장
 ```
 
-#### 주제별 확인
+<a name="주제별-확인"></a>
 
-- **제품·서비스 소개와 리뷰**는 [조사에서 고른 질문](#시청자-질문-조사)을 [실제 사례](16-shorts-style.md#쇼츠-필수-기준) 하나로 푼다. 기능의 쓰임과 한계까지 짚는다.
-- 같은 처리 원리에서 입력값이나 참여자 수가 달라진 사례는 한 편에 묶는다. 원리를 한 번 설명하고 조건을 바꿔 달라진 결과를 보여 준다. 예를 들어 한 사람의 읽음 위치를 비교한 뒤 여러 사람에게 같은 비교를 적용해 단체 채팅의 미확인 인원수를 센다. [쇼츠 규격](12-youtube-video.md#쇼츠-규격) 안에서 핵심 과정을 생략하거나 설명을 서둘러야 할 때 [시리즈](02-series-files.md#진행-순서)로 나눈다. 편수를 확정하기 전에 `SPEC.md`에 다음 편이 풀 별도 질문과 한 편에 넣으면 빠지는 핵심 과정을 적는다. 각 편은 그 편의 질문에 답한다.
-- 글과 연결한 쇼츠의 주장·수치·기본값·적용 조건은 원문 글과 그 근거 자료에서 가져온다. 이야기로 풀면서 바꾸지 않는다.
-- **사건·사고형에만 적용**한다. 발생 시점과 사건 → 피해 규모와 사용자 영향 → 경로와 원인 → 유사 사례 → 기업·정부 대응 → 시청자가 할 수 있는 조치 순으로 엮는다. 해당하는 내용만 다루고 확인된 사실, 당사자 판단, 조사 중인 부분을 구분한다. 유사 사례의 원인이 같다고 단정하지 않는다. 가상 예시로 원리를 설명했다면 실제 사건으로 돌아와 무엇을 놓쳤고 이후 누가 무엇을 확인하거나 조치했는지 보여 준다. 조사 필요성만 말하고 확인된 결과를 생략하면 반려한다.
-- **신버전**은 공식 발표·릴리스 노트·가격표에서 주요 변화를 조사한다. 첫 사례에서 결과가 만들어지는 과정을 끝까지 푼다. 이전 버전과 같은 조건에서 무엇이 얼마나 달라졌는지 보여 주고, 시청자가 써 볼 때 드는 비용과 이용 조건을 잇는다. 비교 근거가 있을 때만 개선·인하를 말한다. 구독료·사용 한도·API 단가·작업당 비용을 구분하고 수치에 비교 대상과 적용 조건을 붙인다. 벤치마크는 시험 이름을 밝힌다.
-  - **AI 뉴스에서 직접 써 볼 수 있는 도구·모델**은 첫 사례로 돌아와 시청자가 바꿔 볼 한 가지를 구체적으로 제안한다. 예를 들어 광고 속 재료를 바꾼 요청문을 보여 주고 자기 재료로 만들어 보자고 권한다. 직접 쓴 입력 예시는 공식 시연의 원문과 구분한다. 기능을 더 넣느라 결말이 급하면 부가 시연부터 뺀다. 가격표나 막연한 권유로 끝나면 반려한다.
-- **원본의 논리를 다룰 때**는 질문, 주장과 근거, 관점이 바뀌는 계기, 결론을 기획서에 적는다. 완성된 대본에서 각각에 해당하는 문장을 짚고 빠진 연결을 보완한다.
+#### Topic-specific checks
 
-### 기획 단계
+- **Product and service introductions and reviews** answer [a question chosen in research](#viewer-question-research) with one [real example](16-shorts-style.md#shorts-requirements). Cover the feature's use and limits.
+- Group cases that use the same process with different inputs or participant counts in one episode. Explain the principle once, then change the conditions and show the result. For example, compare one person's read position, then make the same comparison for several people and count unread participants in a group chat. Split into a [series](02-series-files.md#production-and-publication-order) if [Shorts specifications](12-youtube-video.md#shorts-specifications) would force you to skip a key step or rush the explanation. Before deciding the number of episodes, record in `SPEC.md` the distinct question for the next episode and the key step that would be lost in a single episode. Each episode answers its own question.
+- Take claims, figures, defaults, and applicability for a Short linked to an article from that article and its sources. Preserve them when turning them into a story.
+- **For incidents only.** Organize applicable material in order of time and event, scale and user impact, path and cause, similar cases, company and government response, and actions viewers can take. Distinguish confirmed facts, involved parties' judgments, and open investigations. Verify causes before equating similar incidents. If a hypothetical example illustrates a principle, return to the incident and show what was missed, then who checked or did what afterward. Reject scripts that only call for investigation and omit confirmed findings.
+- **New versions.** Research major changes through official announcements, release notes, and price lists. Explain how the first example produces its result. Show what changed and by how much compared with the old version under the same conditions. Connect that to the cost and terms for viewers trying it. Claim improvements or price reductions only with a supported comparison. Distinguish subscription price, usage caps, API rates, and cost per task. Include the comparison baseline and applicable conditions with the figures. Name any benchmark.
+  - **For AI news covering tools or models viewers can try**, return to the first example and suggest one concrete input to change. For example, show a prompt that swaps ingredients from an ad and invite viewers to try their own ingredients. Distinguish your example input from the original official demo. If extra features rush the ending, remove secondary demos first. Reject an ending that stops at a price list or vague invitation.
+- **When explaining an original work's reasoning**, record its question, claims and evidence, the trigger for a change of perspective, and the conclusion in the plan. Identify each corresponding line in the finished script and fill gaps in the reasoning.
 
-메인은 한 번에 한 단계만 맡긴다. 답을 받아 통과 조건을 확인한 뒤 다음 작업을 요청한다. 누락은 해당 단계로 돌려보낸다. 검수 후 사용자에게 보여 줄 범위는 [대본 사전 검토](12-youtube-video.md#대본-사전-검토)를 따른다.
+<a name="기획-단계"></a>
 
-1. **질문 선정.** 사용자 요청과 [시리즈 목차](../todo.md)를 대조해 회차를 확인한다. ‘1편’처럼 회차를 지정했는데 목차가 없으면 [전체 기획](02-series-files.md#진행-순서)부터 제안한다. 임의로 단편 처리하지 않는다. 기획자는 조사 결과에서 시청자가 궁금해할 현상과 시스템이 풀어야 할 문제를 한 쌍으로 고른다. 메인은 [시청 이유](#시청-이유)와 시스템이 결정할 일이 모두 구체적일 때만 다음으로 넘어간다.
-2. **원리 검증.** 기획자는 [기술 원리](16-shorts-style.md#쇼츠-필수-기준)에 따라 사례 하나를 직접 풀어 근거와 함께 넘긴다. 아직 도입부·대사·화면은 만들지 않는다. 메인은 조건 하나를 바꿔 같은 기준으로 결과를 다시 구해 본다. 사용자가 제시한 반례가 있으면 먼저 검산한다. 값이 계속 커지거나 범위 안에 후보가 없거나 입력이 부족한 경우 등 해당 원리의 경계 조건을 살핀다. 정보가 모자라면 어디까지 판단할 수 있는지 밝힌다. 새 가정이 필요하거나 선택 이유가 빠졌으면 근거와 계산을 보완한다. 생략하면 첫 질문의 답이나 적용 범위를 오해할 반례만 본편에서 다룬다.
-3. **대본 작성.** 기획자는 검증한 사례로 [`yt-script`](16-shorts-style.md#yt--스킬-적용)를 호출하고 [대본과 흐름](#대본과-흐름)에 따라 대사만 쓴다. [대본 독립 검수](#대본-독립-검수)에서 원리 전달을 먼저 확인한다.
-4. **장면 계획.** 기획자는 통과한 대사에 장면별 자료와 동작을 붙인다. 검수자가 장면 대조를 마친 뒤 메인이 [사용자 승인](12-youtube-video.md#대본-사전-검토)을 받고 확정안을 `SPEC.md`에 남긴다.
+### Planning stages
 
-### 대본 독립 검수
+The lead assigns one stage at a time. Check the pass criteria before requesting the next task. Return omissions to the stage responsible. Follow [script pre-review](12-youtube-video.md#script-review-before-production) for what to show the user after review.
 
-- 대본을 쓰지 않은 검수자 1명이 두 단계로 나눠 본다. 승인된 대본을 유지하는 화면 수정은 생략한다.
-- **대사 검토.** 새 맥락의 검수자에게 먼저 대사만 준다. 검수자는 [시청 이유](#시청-이유)를 독립적으로 판단한다. 첫 답에서 새 발견까지 듣다가 넘길 만한 구간이 있으면 대사 번호와 이유를 적고 반려한다. 아래 [이해 확인 질문](#이해-확인-질문)에 대사 속 근거를 들어 답한다. 주제가 바뀔 때마다 앞 대사에서 생긴 질문과 다음 대사의 답을 짚는다. [주제별 결말](#주제별-확인)을 확인한다. 메인은 원리 검증 결과와 대본 원문을 대조한다. 기능·수치만 나열하거나 “AI가 알아서 정한다”로 건너뛰거나 검수자가 대사에 없는 연결을 보충해야 하면 반려한다.
-- **장면 대조.** 같은 검수자에게 장면 계획과 핵심 근거를 추가로 준다. 판단 과정이 어느 동작에 보이는지 짚고 사실관계와 난이도, 첫 3초의 흡입력과 결말까지의 흐름, 화면 구현 가능성을 확인한다. 문제가 있는 문장·장면과 이유, 수정 방향만 기획자에게 전달한다.
-- 기획자가 의견을 반영하고 직접 확인한다. 대사를 옮기거나 빼면 메인이 옮긴 자리와 빠진 자리의 앞뒤, 첫 질문부터 결말까지 다시 읽는다. 중대한 기술 오류를 바로잡거나 이야기 전체를 다시 쓴 경우에는 같은 검수자에게 재검을 맡긴다.
+1. **Select a question.** Check the user request against the [series outline](../todo.md) to identify the episode. If the user specifies an episode such as ‘1편’ and there is no outline, propose [series planning](02-series-files.md#production-and-publication-order) first. Avoid implicitly turning it into a standalone. From the research, the planner pairs a phenomenon that interests viewers with the problem the system must solve. The lead advances only when both the [reason to watch](#reasons-to-watch) and the system's decision are concrete.
+2. **Verify the principle.** The planner works through one case using the [technical principles](16-shorts-style.md#shorts-requirements) and hands over the result and evidence. Save hooks, dialogue, and visuals for later. The lead changes one condition and works out the result under the same rule. Check any user-provided counterexample first. Test relevant edge cases such as unbounded growth, no candidates in range, or insufficient input. State what can be determined from limited information. Add evidence and calculations if the example needs an extra assumption or omits the reason for a decision. Include only counterexamples whose omission could mislead viewers about the opening answer or scope.
+3. **Draft the script.** The planner invokes [`yt-script`](16-shorts-style.md#using-yt--skills) with the verified case and writes only dialogue under [script and flow](#script-and-flow). Check how it communicates the principle first in [independent script review](#independent-script-review).
+4. **Plan scenes.** The planner adds scene materials and actions to the approved dialogue. After the reviewer checks the scenes against the dialogue, the lead gets [user approval](12-youtube-video.md#script-review-before-production) and records the approved plan in `SPEC.md`.
 
-#### 이해 확인 질문
+<a name="대본-독립-검수"></a>
 
-이번 편의 원리를 이해하는 데 필요한 질문만 고른다. 검수자는 처음 보는 사람이 내릴 법한 잘못된 결론과 그 오해를 풀어 주는 대사나 동작을 짚는다. 해당 단계에서 제공된 내용으로 답할 수 없거나 배경지식으로 빈칸을 채웠다면 반려한다.
+### Independent script review
 
-- 무엇을 결정하려고 계산하나? 무엇과 비교해 어느 쪽을 남기고 왜 다른 쪽을 뺐나?
-- 왜 같은 계산을 다시 하나? 한 번 옮기면 무엇이 바뀌고 무엇이 그대로인가?
-- 값 하나를 바꾸면 같은 기준으로 어떤 결과가 나오나? 판단에 더 필요한 정보가 있나?
-- 화면에서 설명을 돕는 표시는 무엇인가? 실제로 어떤 정보를 남기고 어디에 쓰나?
-- 조건이 극단적으로 바뀌어도 같은 결론이 성립하나? 언제 실패할 수 있나?
+- One reviewer who did not write the script checks it in two stages. Skip this review for visual changes that preserve the approved script.
+- **Dialogue review.** Give the reviewer only the dialogue and a fresh context. The reviewer assesses the [reason to watch](#reasons-to-watch) independently. Reject any stretch between the first answer and the new discovery that viewers would likely skip, citing the line number and reason. Answer the [comprehension checks](#comprehension-checks) with evidence from the dialogue. At each topic shift, identify the question raised by the preceding line and the answer in the next. Check the [topic-specific ending](#topic-specific-checks). The lead compares the original script with the verified principle. Reject a list of features or numbers, a jump like “AI가 알아서 정한다”, or a gap the reviewer must fill from outside the dialogue.
+- **Scene comparison.** Give the same reviewer the scene plan and main evidence. Match each decision step to a visible action. Check factual accuracy, difficulty, the first three seconds, flow through the ending, and feasibility on screen. Send the planner only problematic lines or scenes, the reasons, and directions for revision.
+- The planner applies feedback and checks it. If dialogue is moved or removed, the lead reads around both the original and new positions and rereads from the opening question through the ending. Send major technical corrections or a full rewrite to the same reviewer for another pass.
 
-### 단계별 기록
+<a name="이해-확인-질문"></a>
 
-- 메인은 담당자를 배정할 때 슬러그·입력 파일·저장할 단계명을 지정한다. 담당자는 결과가 나오는 즉시 아래 명령으로 저장한 뒤 파일 경로와 결론을 보고한다. 메인은 실제 저장본을 읽고 통과 기준을 확인한 뒤 다음 담당자에게 파일을 넘긴다.
-- 명령 앞에 `node scripts/shorts-plan.mjs <슬러그>`를 붙인다. 결과 파일 대신 `-`를 주면 표준 입력을 읽는다. 결정·근거·출처·보류 사항·후속 작업을 남긴다. 대사 파일에는 발화문만 담는다.
-- `note <담당자> <결과.md>`로 조사·중간안·반려 이유·수정 지시·구현 결과·완성본 검수 결과를 각각 저장한다. 단계는 그대로 유지한다.
-- `handoff <단계> <담당자> <결과.md>`로 통과할 결과를 저장한다. 순서는 질문 선정 `question` → 원리와 재검산 `principle` → 대사 `script` → 독립 대사 검토 `script-review` → 장면 계획 `scenes` → 독립 장면 대조 `scene-review` → 사용자 대본 승인 원문과 대상 버전 `script-approval`이다. 반려 시 `note`에 기록하고 해당 단계를 수정한다.
-  - `question`과 `script-review`에 각각 [시청 이유](#시청-이유) 한 줄을 기록한다. `script-review`의 ‘중간의 새 발견’ 칸에는 첫 줄과 마지막 줄 사이의 대사 한 줄을 원문 그대로 쓴다. 원곡 하이라이트는 생략한다.
-  - `script`는 대사마다 줄을 나눈다. 빈 줄은 빼고 1부터 센다. `scenes`에는 대본의 모든 대사를 순서대로 `> 대사 원문` 형식으로 한 줄씩 인용한다.
-  - `script-review`에 다음 네 항목을 기록한다. 연결은 주제 전환마다 한 줄씩 쓰고 번호는 실제 인접 대사 번호로 바꾼다. 원곡 하이라이트는 흐름 네 칸과 장면별 대사 인용을 생략할 수 있다.
+#### Comprehension checks
+
+Select the questions needed to understand this episode's principle. The reviewer identifies an incorrect conclusion a new viewer might draw and the line or action that corrects it. Reject the stage if the provided material cannot answer a needed question or if the reviewer filled gaps with prior knowledge.
+
+- What decision does the calculation support? What gets compared, which candidate stays, and why is the other excluded?
+- Why repeat the calculation? What changes and what stays when you move one step?
+- If one value changes, what result does the same rule produce? Does the decision need more information?
+- Which visual marks only help explain the process? What information is actually stored and where is it used?
+- Does the conclusion hold under extreme conditions? When can it fail?
+
+<a name="단계별-기록"></a>
+
+### Stage records
+
+- On assignment, the lead specifies the slug, input files, and stage name to save. The assignee saves results immediately with the commands below, then reports the path and conclusion. The lead reads the saved file, checks the pass criteria, and gives the file to the next assignee.
+- Prefix commands with `node scripts/shorts-plan.mjs <슬러그>`. Pass `-` in place of the result file to read standard input. Record decisions, rationale, sources, unresolved items, and follow-up work. Dialogue files contain spoken lines only.
+- Use `note <담당자> <결과.md>` to save research, intermediate drafts, rejection reasons, revision instructions, implementation results, and final-review results individually. This keeps the current stage.
+- Use `handoff <단계> <담당자> <결과.md>` to save a result that passes. In order, use `question` for question selection, `principle` for verification and recalculation, `script` for dialogue, `script-review` for independent dialogue review, `scenes` for the scene plan, `scene-review` for independent scene comparison, and `script-approval` for the user's approval verbatim and the version approved. For a rejection, record a `note` and revise the current stage.
+  - Record one [reason to watch](#reasons-to-watch) line in each of `question` and `script-review`. In the ‘중간의 새 발견’ field for `script-review`, quote one original line between the first and last lines. Skip this check for original-song highlights.
+  - Write one dialogue line per line in `script`. Count from 1, skipping blanks. In `scenes`, quote every line in script order on a separate line using `> 대사 원문`.
+  - Record the following four items in `script-review`. Use one connection line per topic change and replace the numbers with the actual adjacent dialogue line numbers. Original-song highlights may omit the four flow fields and scene-by-scene dialogue quotations.
     ```text
     - 첫 대사 | 대본 첫 줄 원문 | 시청자가 품는 질문
     - 흐름 | 첫 질문 | 원리 | 달라진 결과 | 결말
     - 연결 1-2 | 앞 대사에서 생긴 질문 | 다음 대사가 주는 답
     - 마지막 대사 | 대본 마지막 줄 원문 | 첫 질문에 답한 대사와 그 답에서 예고의 의문이 생기는 이유(단편·마지막 회차는 첫 질문과 결말의 연결만 확인)
     ```
-  - `scene-review`에는 `- 장면 대조 | 대사의 판단 과정이 실제로 보이는 장면과 동작`을 적는다. 두 검수 모두 작성자와 구별되는 동일한 검수자 이름을 쓰고 통과한 경우 마지막 줄에 `판정: 통과`를 쓴다. 실행기는 형식·원문·순서를 확인한다. 실제 연결과 검수 독립성은 메인이 확인한다.
-- 대화 요약이나 담당 변경 뒤에는 메인이 `status`에서 현재 단계와 최신 검수·승인 내용을 확인한다. `read <단계>`로 유효한 대본과 해당 단계 원문을 읽고 마지막 수정 지시가 반영됐는지 대조한다. 첫 대사 검수자에게는 `read script` 출력만 전달한다. 같은 단계 재저장 시 이전 파일은 이력에 남고 이후 단계는 다시 진행한다. 최종 승인본을 `SPEC.md`에 반영한다.
+  - In `scene-review`, include `- 장면 대조 | 대사의 판단 과정이 실제로 보이는 장면과 동작`. Use the same reviewer name in both reviews, distinct from the author's. For a pass, write `판정: 통과` on the last line. The runner checks format, source text, and sequence. The lead checks actual continuity and reviewer independence.
+- After a conversation summary or reassignment, the lead checks `status` for the current stage and latest review and approval. Read the active script and source text for the relevant stage with `read <단계>` and verify that the latest revision request was applied. Give the first dialogue reviewer only `read script` output. Saving the same stage again archives the old file and requires rerunning later stages. Update `SPEC.md` with the final approved version.
 
-### 단계별 작성 틀
+### Stage templates
 
-1. **질문 선정** — 시리즈·회차 또는 단편 근거 [ ] · 시청자가 본 현상 [ ] · 조사에서 확인한 실제 질문과 출처 [ ] · 이번 편의 질문을 고른 이유 [ ] · 예상 후속 질문은 별도 표시 [ ] · 시스템이 결정할 일 [ ]
-2. **원리 검증** — 공개된 사실과 근거 [ ] · 예시 조건과 입력 [ ] · 후보별 계산 또는 상태 변화 [ ] · 판단 기준과 결과 [ ] · 메인이 바꾼 조건 하나와 재검산 결과 [ ] · 오해하기 쉬운 조건과 본편 반영 여부 [ ]
-3. **대본 작성** — [질문과 예상 밖 결과를 담은 첫 대사] / [판단 과정을 풀어 말한 대사] / [첫 질문에 답하는 대사] / [다음 편 예고 한 문장 또는 생략 근거]. 검수자에게는 대사만 보낸다.
-4. **장면 계획** — 장면 [ ] · 통과한 대사 [ ] · 자료와 출처 [ ] · 동작 전후 바뀌는 값 [ ] · [숫자와 통계](20-shorts-motion.md#숫자와-통계)가 핵심이면 기억할 값이나 관계 [ ] / 보여 주는 방식 [ ] · [예시 그림](18-shorts-screen.md#예시-일러스트)이면 고정 요소 [ ] / 이동 대상과 시작·도착 위치 [ ] / 경로·글자 [ ] / 재사용 파일·컴포넌트 [ ] / 신규 소품 [ ] · 확인한 사실 [ ] · 다음 장면에서 풀 질문 [ ]
+1. **Question selection** — Series and episode or reason for a standalone [ ] · Phenomenon viewers saw [ ] · Actual question and source from research [ ] · Reason for the episode question [ ] · Inferred follow-up questions marked separately [ ] · System's decision [ ]
+2. **Principle verification** — Public facts and sources [ ] · Example conditions and inputs [ ] · Calculation or state change by candidate [ ] · Decision rule and result [ ] · One condition changed by the lead and recalculation result [ ] · Conditions likely to cause confusion and whether the main video covers them [ ]
+3. **Scriptwriting** — [Opening line with question and unexpected result] / [Dialogue explaining the decision] / [Answer to the opening question] / [One-sentence next episode tease or reason for omitting it]. Send the reviewer only dialogue.
+4. **Scene planning** — Scene [ ] · Approved dialogue [ ] · Materials and sources [ ] · Value changing through the action [ ] · If [numbers and statistics](20-shorts-motion.md#numbers-and-statistics) are central, memorable value or relationship [ ] / visual treatment [ ] · For an [example illustration](18-shorts-screen.md#example-illustrations), fixed elements [ ] / moving subject and start and end positions [ ] / paths and text [ ] / reusable files and components [ ] / new props [ ] · Established fact [ ] · Question the next scene answers [ ]
 
-[쇼츠 제작 순서로 돌아가기](16-shorts-style.md#순서)
+[Return to Shorts production order](16-shorts-style.md#production-order)

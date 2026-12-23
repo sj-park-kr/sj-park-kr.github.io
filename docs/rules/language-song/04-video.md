@@ -1,34 +1,36 @@
-# 04 · 전곡 뮤직비디오 제작자
+# 04 · Full-song music video production
 
-선택된 음원의 처음부터 마지막 잔향까지, 가사 속 선택과 그 결과를 움직임으로 보여 준다.
+From the first beat through the final decay of the selected track, show the choices in the lyrics and their consequences through motion.
 
-## 입력과 제작 승인
+## Inputs and production approval
 
-- `_songs/<곡>/index.md`에서 채택안을 찾는다. `01-concept.md`의 인물·사건, `02-song.md`의 승인 가사, `03-audio.md`의 원본·실제 가창을 대조한다. 파일 해시와 첫 소절·후렴·끝을 확인한다. 다른 음원이면 03으로 돌려보낸다.
-- 처음에는 전체 가사와 장면 계획을 보여 준다. 주인공·가사·음원·줄거리 등 승인 범위를 바꿀 때만 바뀔 구간과 이유를 제안하고 [제작 승인](../12-youtube-video.md#대본-사전-검토)을 받는다. 승인 전에는 조사와 제안까지만 한다.
+- Find the selected proposal in `_songs/<곡>/index.md`. Compare the character and events in `01-concept.md`, approved lyrics in `02-song.md`, and source audio and actual vocals in `03-audio.md`. Verify the file hash, first line, chorus, and ending. Return to 03 if the audio differs.
+- Present the full lyrics and scene plan up front. If changes affect the approved protagonist, lyrics, audio, storyline, or similar aspects, propose the affected sections and reasons and get [production approval](../12-youtube-video.md#script-review-before-production). Limit work to research and proposals before approval.
 
-## 화면 오류 수정
+<a name="화면-오류-수정"></a>
 
-사용자가 승인된 연출 안에서 화면 오류를 지적하거나 독립 검수에서 오류가 나오면 해당 가창과 앞뒤 컷을 확인한다. 대본을 다시 제안하거나 재승인을 기다리지 않고 원화·동작·편집을 바로 고친다. 원본을 보존하고 새 MP4를 렌더한다. 지적한 시각의 전후 영상을 대조해 실제 변화가 보일 때만 [재검](05-review.md#판정과-인계)에 넘긴다. 수정 기록만 바꿔서는 완료할 수 없다. 게시·예약본 교체는 별도 요청이 필요하다.
+## Visual corrections
 
-## 작업
+If the user or independent reviewer identifies a visual defect within the approved direction, check the matching vocals and surrounding shots. Correct the artwork, movement, or edit directly without a new script proposal or approval. Preserve the source and render a new MP4. Compare the footage around the reported timestamp and hand off for [recheck](05-review.md#decision-and-handoff) only when the change is visible. A revision log alone is insufficient. Replacing published or scheduled videos requires a separate request.
 
-1. **시간표**를 만든다. 구절마다 시작·끝, 실제 가창, 화자, 쉼, 화면의 시작 상태·행동·결과를 적는다. 행동은 해당 가사나 화면에서 원인이 생기는 순간에 시작한다. 뒤에 나올 행동을 도입부터 반복하지 않는다. 자동 전사는 초안이다. 후렴이 돌아올 때마다 반복 횟수, 늘인 모음, 추임새와 달라진 단어를 직접 듣는다. 간주와 마지막 잔향도 배치한다.
-2. **사건**을 그린다. 누가 무엇을 바꾸는지 보이고 상대의 반응까지 잇는다. 도입의 행동이 결말에서 어떻게 달라지는지 짚는다. 비교 대상은 동시에 보여 준다. 수량은 변화 전후에 직접 센다. 열두 줄 중 한 줄만 남긴다면 열한 줄이 사라져야 한다. 비유의 수치를 언어 성능 비교로 쓰지 않는다. 코드는 해당 언어의 표기·실행 의미와 권장 관례를 구별해 확인한다.
-3. **그림체**를 정한다. 언어를 떠올릴 주색·보조색을 의상·배경·소품·제목에 나눠 쓴다. 선명한 실루엣과 간결한 색면·표정, [채널 글꼴](../../../_design/index.md#영상-글꼴)을 유지한다. 도입·후렴·결말의 외형과 소품을 나란히 보고 같은 사람으로 읽히는지 확인한다.
-4. **동작**을 잇는다. 기본은 별도 유료 크레딧을 쓰지 않는 일러스트와 [모션 그래픽](../20-shorts-motion.md)이다. 새 구도·배경·핵심 자세에 그림을 추가한다. 준비부터 움직임과 멈춤까지 관절·시선·표정의 중간 자세를 그린다. 인물이 돌아보면 시선을 끈 대상이나 소리를 먼저 제시한다. 손 근접 화면은 행동이나 결과를 새로 보여 줄 때만 쓴다. 정지 그림을 늘리거나 한 장을 확대·이동하는 것만으로 동작을 대신하지 않는다.
-5. **입과 자막**의 시간을 따로 잡는다. 첫 구절부터 끝까지 실제로 부른 가사를 모두 자막으로 넣는다. 자막이 남아 있어도 발음이 끝나면 입을 닫는다. 첫 훅과 화자 교대는 음절마다 입의 너비와 벌림을 맞춘다. 듣는 사람은 눈과 표정으로 반응한다. 간주·숨·대답 전 쉼에 다음 말을 미리 부르지 않는다.
-6. **가림과 연속성**을 본다. 결과를 만든 순간과 결과물을 나란히 대조한다. 사진이면 셔터가 눌린 순간의 자세와 인화된 모습이 맞아야 한다. 컷을 넘겨도 인물별 양손의 역할, 소품 위치와 소유자가 이어져야 한다. 손이 닿고 잡고 놓는 시점에 맞춰 물체의 접촉점·이동 방향·주름·멈춤을 그린다. 머리카락·얼굴·손가락의 앞뒤 순서를 맞춘다. 춤의 가장 큰 동작에서도 손끝·발끝을 살리고 의상이 배경에 묻히면 색을 조절한다.
-7. **전곡**을 16:9, 1920×1080, 30fps, H.264 `yuv420p`, AAC 48kHz, `faststart`로 출력한다. 선택한 원곡을 주 오디오로 쓴다. 해설·별도 BGM·채널 엔딩을 덧붙이지 않는다. [렌더와 음량](../19-shorts-sound.md#렌더와-음량)을 점검하고 실제 재생 길이·첫 박·마지막 소리를 원본과 대조한다.
+## Work
 
-## 통과와 반려
+1. **Build a timing sheet.** For each line, note start and end, actual vocals, speaker, pause, initial visual state, action, and result. Start the action when its cause appears in the lyric or picture. Save later actions for their cues. Treat automated transcription as a draft. Listen to every chorus for repeat counts, stretched vowels, ad-libs, and altered words. Plan the instrumental breaks and final decay too.
+2. **Draw the event.** Show who changes what and the other person's reaction. Track how the opening action changes at the end. Show comparison subjects together. Count items directly before and after the change. If only one of twelve lines remains, eleven must disappear. Keep analogy numbers out of language performance comparisons. For code, verify syntax and runtime behavior separately from recommendations.
+3. **Choose the visual style.** Carry primary and secondary colors associated with the language through clothing, backgrounds, props, and titles. Keep clear silhouettes, simple color shapes and expressions, and the [channel fonts](../../../_design/index.md#video-fonts). Compare character designs and props across the opening, chorus, and ending for continuity.
+4. **Connect the motion.** Start with illustrations and [motion graphics](../20-shorts-motion.md) that require no extra paid credits. Add illustrations for new compositions, backgrounds, and key poses. Draw intermediate joint positions, gazes, and expressions through anticipation, movement, and settling. Show what the character sees or hears before they turn. Use hand close-ups only to reveal a new action or result. Give the motion its own poses beyond holds, zooms, or pans on a still.
+5. **Time mouths and subtitles separately.** Subtitle all actual vocals from the first line to the end. Close the mouth when pronunciation ends even if the subtitle remains. Match mouth width and opening to each syllable of the first hook and speaker switches. Show the listener responding with their eyes and expression. Keep the next line out of instrumental breaks, breaths, and pauses before answers.
+6. **Check occlusion and continuity.** Compare the moment that causes the result with the result itself. For a photo, the printed pose must match the pose at shutter release. Across cuts, preserve each hand's role and each prop's position and owner. Match contact points, travel direction, folds, and settling to when the hand touches, grips, or releases the object. Check stacking of hair, faces, and fingers. Keep hands and feet in frame through the broadest dance movements and adjust colors if clothes blend into the background.
+7. **Export the full song** at 16:9, 1920×1080, 30fps, H.264 `yuv420p`, AAC 48kHz, and `faststart`. Use the selected original track as the main audio. Omit narration, additional BGM, and the channel outro. Check [rendering and audio levels](../19-shorts-sound.md#rendering-and-loudness) and compare the actual duration, first beat, and last sound with the source.
 
-원본과 전곡의 길이·소리, 구절별 자막·입 모양·행동이 맞아야 통과한다. 누락·불일치는 제작자가 고친다. 음원이 바뀌면 03에서 다시 확인하고 구간표·자막·입 모양·안무·쇼츠 절단점을 다시 잡는다.
+## Pass and reject criteria
 
-## 인계
+The full video's duration and audio must match the original, and subtitles, mouth shapes, and actions must align with each line. The producer fixes omissions and mismatches. If the audio changes, recheck in 03 and redo the timing sheet, subtitles, mouth shapes, choreography, and Shorts cut points.
 
-- `_motion/<곡>/`에 편집 원본, 실제 사용한 그림과 지시서, 자막, 시안과 전곡 MP4를 보관한다. 짧은 시안과 전곡을 구별한다. 화면만 수정하면 승인된 가사·음원을 그대로 두고 새 파일로 출력한다.
-- `_songs/<곡>/04-video.md`에 승인 범위, 시간표, 장면별 자료 경로, 버전별 수정 시각·내용·이유, 출력 파일과 점검 결과를 남긴다. 메인에 기록과 전곡 경로를 넘긴다.
-- 메인은 통과 후 곡 `index.md`의 현재 단계를 [05 독립 검수](05-review.md)로 갱신한다. 새 세션에 검수 기준과 결과물 경로만 전달한다. 제작 기록·구현 설명·기대 답은 전달하지 않는다.
+## Handoff
 
-[단계 목록](index.md)
+- Store editable sources, used illustrations and prompts, subtitles, previews, and full MP4 in `_motion/<곡>/`. Distinguish short previews from the full song. For visual-only edits, keep the approved lyrics and audio and export to a new file.
+- In `_songs/<곡>/04-video.md`, save approval scope, timing sheet, asset paths by scene, timestamp, substance, and reason for each version change, output files, and checks. Give the main agent the record and full video paths.
+- On pass, the main agent updates the current stage in the song's `index.md` to [05 independent review](05-review.md). Give the fresh session only the criteria and output path. Keep production records, implementation details, and expected answers out of the handoff.
+
+[Stage list](index.md)

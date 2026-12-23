@@ -4,30 +4,30 @@ product_ui: true
 title: "사용자가 겪는 구체적인 문제를 담은 질문"
 description: "검색 결과용 한 문장. 이 글이 답하는 질문들(뭐야·왜·어떻게·뭐가 달라·언제·뭘 조심)을 키워드로 담는다"
 date: YYYY-MM-DD HH:MM:SS +0900
-series: 시리즈id   # _data/series.yml 의 id. 새 시리즈면 거기에 먼저 추가
+series: 시리즈id   # id in _data/series.yml. Add new series there first.
 episode: 1
 summary: "글 상단과 목록에 보일 한 줄 요약. 입력값과 예상 밖 결과, 글에서 확인할 원인"
 ---
 
 <!--
-동화책 형식 작성 틀 (_drafts는 사이트에 올라가지 않음. 복사해서 _posts/시리즈id/YYYY-MM-DD-영문-슬러그.md 로 저장)
-- docs/rules/index.md의 '먼저 볼 기준'과 _design/index.md를 읽는다. 첫 장의 질문과 마지막 답을 정한 뒤 각 장에서 달라질 값·동작과 다음 장이 필요한 이유를 적는다.
-- 서비스 편은 화면 조작과 예상 밖 결과, 같은 대상의 중간 처리와 판정, 첫 화면에서 확인한 결과 순으로 짠다.
-- 개념 편은 불편한 점, 개념의 역할과 동작, 비슷한 방법과 차이, 쓸 때와 조심할 점 순으로 짠다. 아키텍처 편은 docs/rules/03-article-structure.md를 따른다.
-- 공통 부품과 product-art를 먼저 확인한다. 이름·사진·상태·기준점을 유지하고 달라진 값을 눈에 띄게 그린다.
-- 묶음 3개 이상, 묶음마다 페이지 2장 이상, 분량 상한 없음. 묶음 제목은 "짧은 이름: 설명".
-- 한 장에 h3 답 한 문장, 큰 svg 한 장, ol.steps 0~3줄, p.more(선택)를 넣는다. 제목만 이어 읽어도 답이 이어지고 그림만 봐도 변화가 보여야 한다.
-- 기술 용어는 첫 등장 때 역할과 함께 설명한다. 비유는 꼭 필요한 경우만 쓴다. 결과를 바꾸는 조건은 본문에 남기고 추가 자료는 p.more로 연결한다.
-- 비교할 두 가지는 한 그림 안에 같은 기준으로 나란히 그린다.
-- section/details 안에는 빈 줄과 마크다운 금지. marker id는 글 전체에서 겹치지 않게.
-- 아래 (괄호) 안내를 실제 내용으로 바꾸고 필요한 만큼 페이지를 복사한다. 비교와 origin은 필요할 때만 쓴다. h3는 ~해요, ~예요로 끝낸다.
+Storybook article template. _drafts is not published. Copy to _posts/시리즈id/YYYY-MM-DD-영문-슬러그.md.
+- Read "Shared quality bar" in docs/rules/index.md and read _design/index.md. Start with the first page's question and the final answer. For each page, note which value or action changes and why the next page is necessary.
+- For a service article, show the user's action and unexpected result, what happens to the same object and how the server decides, then the result on the opening screen.
+- For a concept article, show the inconvenience, what the concept does and how it works, how it differs from a similar approach, and when to use it and what to watch for. For architecture articles, follow docs/rules/03-article-structure.md.
+- Check shared components and product-art first. Preserve names, photos, states, and baselines. Make changed values easy to spot.
+- Use at least 3 groups with at least 2 pages each. There is no maximum. Format group titles as "짧은 이름: 설명".
+- Each page has one h3 sentence that answers a question, one large svg, 0–3 lines in ol.steps, and an optional p.more. Titles alone should tell the story, and illustrations alone should show the changes.
+- Explain the role of each technical term at first use. Use analogies only when needed. Keep conditions that change the result in the body and link extra material with p.more.
+- Compare two things side by side in one picture using the same baseline.
+- Keep blank lines and Markdown out of section/details. Use unique marker ids across the article.
+- Replace the parenthesized prompts with actual content, copying pages as needed. Use comparisons and origin only when useful. End h3 titles with ~해요 or ~예요.
 -->
 
 <div class="lesson lesson-hierarchy storybook">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
-<!-- 아이콘 원본: https://cdn.jsdelivr.net/npm/lucide-static@1.25.0/icons/ (ISC). 라이선스: assets/icons/LICENSE-lucide.txt. (이름이 다른 아이콘 대응: i-check=circle-check) -->
+<!-- Icon source: https://cdn.jsdelivr.net/npm/lucide-static@1.25.0/icons/ (ISC). License: assets/icons/LICENSE-lucide.txt. Icon alias: i-check=circle-check. -->
 <symbol id="i-store" viewBox="0 0 24 24">(Lucide store 아이콘의 path)</symbol>
 <symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
 </defs>
@@ -85,7 +85,7 @@ summary: "글 상단과 목록에 보일 한 줄 요약. 입력값과 예상 밖
 <section class="slide">
 <h3>(누가 무엇을 받아 어떻게 처리하는지)</h3>
 <svg class="dg" viewBox="0 0 400 260" role="img" aria-label="(그림 내용)">
-<!-- 첫 장의 같은 대상과 값이 어디에 쓰이는지 그린다. -->
+<!-- Show where the same object and value from the first page are used. -->
 </svg>
 <ol class="steps">
 <li>(처음 나오는 용어의 역할)</li>

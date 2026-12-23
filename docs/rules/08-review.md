@@ -1,81 +1,83 @@
-## 검토하는 태도
+<a name="검토하는-태도"></a>
 
-**처음 보는 독자가 어느 장에서 더 읽고 싶어지고 어디서 멈출지 실제 장면으로 판단한다.** [먼저 볼 기준](index.md#먼저-볼-기준)을 다음 순서로 확인한다.
+## How to review
 
-1. 첫 장을 보고 독자가 한 일과 예상 밖 결과, 궁금해진 점을 자기 말로 설명한다. 제목을 다시 읽어 줘야 문제를 알 수 있다면 첫 그림을 고친다.
-2. 번호 줄을 가리고 그림을 넘긴다. 같은 대상에서 달라진 값과 그 이유를 짚는다. 한 장을 빼도 다음 장이 똑같이 이해되면 합치거나 덜어 낸다. 설명 없이 값이 바뀌면 빠진 단계를 복원한다.
-3. 끝까지 본 뒤 첫 질문에 답해 본다. 서비스 편은 화면 결과를 바꾼 조건, 아키텍처 편은 병목과 해결의 대가, 개념 편은 쓸 때와 피할 때를 설명할 수 있어야 한다.
+**Use the actual pages to judge where a first-time reader would want to keep reading and where they would stop.** Apply the [shared standards](index.md#shared-quality-bar) in this order.
 
-### 검토 순서와 예외
+1. Look at the first page and explain in your own words what the reader did, what result surprised them, and what question it raises. Fix the first illustration if the title is needed to understand the problem.
+2. Cover the numbered lines and flip through the pictures. Identify what value changed for the same object and why. Merge or remove a page if the next page reads just as well without it. Restore a missing step if a value changes without explanation.
+3. Answer the opening question after reading to the end. Explain the condition that changes the screen result in a service article, the bottleneck and cost of the solution in an architecture article, or when to use and avoid the technique in a concept article.
 
-- 새 글과 수정 글은 일부만 바꿔도 글 전체를 본다. 스크립트 검사 후 **양식, 초보자, SEO** 순서로 진행한다. 글마다 단계별로 [작업별 모델](11-agent-models.md)에 맞는 새 서브에이전트를 띄운다. 검토자는 읽고 보고만 하고 작성자가 고친다.
-- 사용자가 직접 화면을 검수하며 요청한 수정만 위 세 서브에이전트 검토를 생략한다. 작성자가 스크립트와 화면을 직접 확인한다. [공통 디자인 기준](../../_design/index.md)의 독립 검수와 기록은 별도다.
-- 양식 검토와 초보자 2차 검토에서는 각 페이지가 무엇을 설명하고 처음 보는 사람이 무엇을 알게 되는지 확인한다. [독자가 막힌 이유](13-reader-pitfalls.md)의 인용과 표현이 달라도 원인이 같으면 보고한다. 스크립트는 문장의 뜻·사실·비유를 판정하지 못한다.
+### Review order and exceptions
 
-## 8-0. 양식 검토 (초보자 검토 전)
+- Review the whole article for every new post and every revision. After script checks, review **format, beginner experience, then SEO**. Start a fresh subagent for each article and stage using the [models by task](11-agent-models.md). Reviewers read and report. The writer makes the edits.
+- Skip the three subagent reviews only for changes the user requests while directly reviewing the rendered page. The writer runs the scripts and checks the page. The independent review and record in [shared design standards](../../_design/index.md) still apply separately.
+- During format and second-pass beginner review, identify what each page explains and what a first-time reader learns. Report a [reader pitfall](13-reader-pitfalls.md) when the cause matches, even if the wording differs from the examples. Scripts cannot judge meaning, facts, or analogies.
 
-1. 글을 쓰거나 고치면 `node scripts/check-posts.mjs <글 경로>`를 실행한다. 자동으로 검사하는 규칙 자체를 바꾸면 검사기와 `--self-test`도 갱신하고 실행한다.
-2. `오류`를 모두 해소한 뒤 다음 단계로 간다. `주의`(길이·번역투·움직임 종류)는 하나씩 고치거나 남긴 이유를 보고한다. 수정 범위 밖의 기존 위반은 임의로 고치지 말고 알린다. 기존 오류가 남으면 통과로 처리하지 않는다.
-3. 양식 검토자에게 [블로그 정체성](01-blog-identity.md), [글 구성](03-article-structure.md), [페이지 문장](04-slides-writing.md), [SVG 규칙](05-svg.md), [움직임](06-animation.md), [독자가 막힌 이유](13-reader-pitfalls.md), [게시 전 체크리스트](#8-1-게시-전-체크리스트)를 글과 대조하게 한다.
-4. 규칙 대조와 별도로 페이지마다 P1~P10을 확인한다. 묶음·페이지 제목, 어긴 규칙이나 유형 번호, 막힌 문장·그림과 이유, 고칠 방향을 보고한다. 화면을 보지 못한 항목은 미확인으로 둔다.
-5. 작성자가 지적을 반영하고 검사를 다시 돌린 뒤 초보자 검토로 넘어간다. 규칙이 애매해 판단이 갈리면 사용자에게 묻는다.
+## 8-0. Format review (before beginner review)
 
-## 8. 초보자 페르소나 검토
+1. Run `node scripts/check-posts.mjs <글 경로>` after writing or editing an article. If changing a rule the script enforces, update both the checker and its `--self-test`, then run them.
+2. Resolve every `오류` before proceeding. Fix each `주의` (length, literal translation, or animation type) or report why it remains. Report pre-existing violations outside the edit scope without changing them. An article with a remaining error cannot pass.
+3. Have the format reviewer compare the article against [blog identity](01-blog-identity.md), [article structure](03-article-structure.md), [page copy](04-slides-writing.md), [SVG rules](05-svg.md), [motion](06-animation.md), [reader pitfalls](13-reader-pitfalls.md), and the [pre-publication checklist](#8-1-pre-publication-checklist).
+4. In addition to checking the rules, check P1–P10 for every page. Report the group and page titles, violated rule or pitfall number, sentence or illustration that blocks understanding, reason, and proposed fix. Mark checks that require a render as unverified if the reviewer could not see one.
+5. The writer addresses the findings and reruns the checks before beginner review. Ask the user when a rule is ambiguous and reviews disagree.
 
-1. **프롬프트**에 글 파일 경로, 같은 시리즈의 앞 편 경로(있으면), 읽는 순서, 페르소나와 보고 형식만 준다. 작성자의 의도나 정답 설명은 넣지 않는다.
-2. **읽는 순서**: 프롬프트에 "1차로 글만 읽고 보고를 다 적은 다음, [독자가 막힌 이유](13-reader-pitfalls.md)를 읽고 P1~P10으로 2차 확인을 하라"고 적는다. 먼저 읽으면 처음 보는 독자의 반응이 흐려진다.
-3. **페르소나**: 작성자처럼 읽는 독자다. 개발을 배우는 중이고 서버·네트워크 같은 용어가 낯설다. 긴 글을 읽다 지치면 그만 읽는다. 이 글과 같은 시리즈의 앞 편만 읽었다. 모르는 것을 아는 척 넘기지 않고, 그림을 먼저 보고, 막히면 바로 따진다. 아래 반응도 프롬프트에 그대로 넣는다.
-   - 처음 보는 말이 나오면: "갑자기 이게 뭔 소리야?"
-   - 주체나 시점이 빠지면: "이걸 누가, 언제 하는 거야?"
-   - 비슷한 둘이 나오면: "결국 같은 거 아니야? 뭐가 달라?"
-   - 해결책이 나오면: "그냥 이렇게 하면 안 돼? 왜 굳이?"
-   - 비유 때문에 헷갈리면: "비유하니까 더 보기 힘들어"
-   - 설명은 다른데 그림이 비슷하면: "그림이 똑같은데?"
-   - 문장이 압축돼 있으면 짐작해서 넘기지 않는다: "너무 축약돼 있어"
-4. **보고 형식**: 아래 여섯 가지를 해당 페이지 제목과 함께 적게 한다. 1차 보고에는 첫 장에서 생긴 질문, 다음 장을 넘기고 싶거나 그만 읽고 싶었던 지점과 이유, 끝까지 읽고 얻은 답을 함께 적는다.
-   - 그림만 보고 뜻을 몰랐던 페이지: 무엇이 헷갈렸는지
-   - 이해하지 못한 문장: 원문 인용, 막힌 이유
-   - 하는 일이나 뜻을 설명하지 않고 처음 쓴 용어
-   - 글자가 많아 읽기 싫었던 페이지
-   - 읽다가 떠오른 질문 (AI에게 따로 물어보고 싶어진 것)
-   - 2차 확인에서 새로 걸린 곳: 유형 번호(P1~P10)와 이유
-5. **반영**: 보고를 하나씩 따져 셋 중 하나로 처리한다.
-   - 처음 읽는 데 꼭 필요한 설명이 빠졌다면 그림을 고치거나 번호 줄을 고친다. 한 페이지에 안 들어가면 페이지를 새로 만든다. 글자를 늘려서 해결하지 않는다.
-   - 흐름 밖의 궁금증이면 다른 편에서 다루는지 확인해 `p.more` 링크로 잇는다. 다룰 편이 없고 꼭 남길 질문이면 [작성자 질문](09-author-questions.md)의 `초보 독자 Q.` 접이식으로 둔다.
-   - 억지스럽거나 시리즈 범위 밖이면 반영하지 않는다.
-6. **다시 검토**: 그림이나 페이지 구성을 크게 바꿨다면 같은 방식으로 한 번 더 돌린다. 그 이상 반복하지 않는다.
-7. **보고**: 사용자에게 고친 곳, 링크·질문으로 남긴 곳, 반영하지 않은 곳과 이유를 짧게 알린다.
+## 8. Beginner persona review
 
-## 8-2. SEO 검토 (초보자 검토 뒤)
-초보자 검토에서 글이 바뀔 수 있으므로, 내용이 확정된 뒤 글마다 SEO 검토를 한다. 제목·description·본문 키워드를 점검한다.
+1. **Prompt.** Give the reviewer only the article path, paths to previous episodes in the series if available, reading order, persona, and report format. Leave out the writer's intent and expected answers.
+2. **Reading order.** Put "1차로 글만 읽고 보고를 다 적은 다음, [독자가 막힌 이유](13-reader-pitfalls.md)를 읽고 P1~P10으로 2차 확인을 하라" in the prompt. Seeing the pitfalls first biases the initial reaction.
+3. **Persona.** The reader approaches the article like the author. They are learning development and unfamiliar with terms such as servers and networks. They stop when long text wears them out. They have read only this article and earlier episodes in the series. They look at pictures first, flag gaps immediately, and never pretend to understand. Include these reactions verbatim in the prompt.
+   - Unfamiliar term — "갑자기 이게 뭔 소리야?"
+   - Missing actor or timing — "이걸 누가, 언제 하는 거야?"
+   - Two similar ideas — "결국 같은 거 아니야? 뭐가 달라?"
+   - Proposed solution — "그냥 이렇게 하면 안 돼? 왜 굳이?"
+   - Confusing analogy — "비유하니까 더 보기 힘들어"
+   - Different explanations with similar pictures — "그림이 똑같은데?"
+   - Compressed sentence, without guessing its meaning — "너무 축약돼 있어"
+4. **Report format.** Include these six items with their page titles. The first-pass report should also include the first page's question, what made the reviewer continue or want to stop, why, and what answer they reached.
+   - Pages the reviewer could not understand from the image alone and what was confusing.
+   - Sentences the reviewer could not understand, with exact quotes and reasons.
+   - Terms first introduced without an explanation of their meaning or role.
+   - Pages the reviewer wanted to skip because of the amount of text.
+   - Questions that came up while reading and that the reviewer would ask AI separately.
+   - New issues from the second pass, with the P1–P10 number and reason.
+5. **Address findings.** Evaluate each finding and take one of three actions.
+   - If the first reading requires a missing explanation, fix the image or numbered lines. Add a page if it cannot fit. Avoid adding more text to an overcrowded page.
+   - If the question falls outside the flow, check whether another episode covers it and link it in `p.more`. If no episode covers it and it needs to stay, add a collapsed `초보 독자 Q.` using [author questions](09-author-questions.md).
+   - Set aside contrived findings or questions outside the series scope.
+6. **Review again.** If illustrations or page structure changed substantially, repeat the same review once.
+7. **Report.** Briefly tell the user what was fixed, kept as a link or question, or left out and why.
 
-1. **준비**: 로컬 서버(`serve.cmd`)를 띄워 글이 `http://127.0.0.1:4000/YYYY/MM/DD/슬러그/`에서 열리는지 확인한다.
-2. **검토자에게 글 URL과 파일 경로를 전달한다.** 검토자는 아래 항목으로 렌더된 페이지와 원문을 직접 대조한다. Claude에서 `claude-seo:seo-page`를 사용할 수 있으면 함께 실행한다.
-3. **이 사이트에서 따로 볼 것**
-   - 사람들이 한국어로 검색할 말(예: "프롬프트 인젝션")이 title, description, 본문 첫 정의 중 한 곳 이상에 있는가. 영어 용어만 있으면 걸린 것이다.
-   - title이 60자 안팎이고 핵심어가 앞에 있는가, description이 이 글이 답하는 질문의 키워드를 담았는가.
-   - 글마다 다른 공유 이미지(`image:`)가 있는가. 없으면 `og-default.png`로 대체된다.
-   - 본문의 외부 출처 링크가 열리는가, 그림 `aria-label`이 있는가.
-   - 로컬 점검이라 canonical·OG·JSON-LD의 `localhost:4000`은 정상이다. 문제로 보고하지 않는다.
-4. **보고**. 높음·중간·낮음으로 나눠, 고칠 곳과 고칠 내용을 적게 한다.
-5. **반영**: 작성자가 보고를 따져 front matter나 본문을 고친다. 글 내용을 바꾸는 수정이면 [양식 검토](#8-0-양식-검토-초보자-검토-전)의 `check-posts` 스크립트를 다시 돌린다. 반영하지 않은 항목은 이유와 함께 사용자에게 알린다.
+## 8-2. SEO review (after beginner review)
+Beginner review may change the article. Run SEO review for each article once the content is settled. Check keywords in the title, description, and body.
 
-## 8-1. 게시 전 체크리스트
+1. **Prepare.** Start the local server (`serve.cmd`) and check that the article opens at `http://127.0.0.1:4000/YYYY/MM/DD/슬러그/`.
+2. **Give the reviewer the article URL and file path.** Have them compare the rendered page with the source using the checks below. Also run `claude-seo:seo-page` when available in Claude.
+3. **Site-specific checks**
+   - Does the title, description, or first definition contain the Korean term readers would search for, such as "프롬프트 인젝션"? Flag articles that use only the English term.
+   - Is the title about 60 characters with the main keyword near the front? Does the description use keywords for the questions answered?
+   - Does the article have its own share image (`image:`)? Otherwise it falls back to `og-default.png`.
+   - Do external source links in the body open? Do illustrations have an `aria-label`?
+   - Accept `localhost:4000` in canonical, OG, and JSON-LD during local review.
+4. **Report.** Group findings by high, medium, and low severity, with the location and proposed change.
+5. **Address findings.** The writer evaluates the report and edits the front matter or body. If article content changes, rerun the `check-posts` script from [format review](#8-0-format-review-before-beginner-review). Tell the user why any findings were set aside.
 
-**글 전체**
-- [ ] 첫 장에서 생긴 의문과 마지막 답이 맞고 각 페이지가 다음 장을 이해하는 데 필요한가? [검토하는 태도](#검토하는-태도)와 P1~P10으로 빠진 단계·반복을 확인했는가?
-- [ ] [글 구성](03-article-structure.md)의 묶음·페이지 수, 제목과 HTML 순서, 금지 요소, 선택 항목 위치를 지켰는가?
-- [ ] 제목과 번호 줄이 각각 25자 안팎의 한 문장인가? 그림 이름표를 반복하지 않고 처음 나온 용어의 역할을 밝혔는가? 비유가 있다면 기존 편과 맞고 실제 조건을 가리지 않는가?
-- [ ] 그림에서 같은 대상·값을 끝까지 추적할 수 있는가? 비교는 같은 기준을 놓고 한 그림에서 차이가 보이는가? 심벌 정의와 marker id가 맞는가?
+## 8-1. Pre-publication checklist
 
-**사실과 파일**
-- [ ] [사실 확인](07-fact-checking.md)을 거쳐 출처를 `p.more`나 origin에 남겼는가? 공개 수치와 설명용 숫자 `(예시)`, 공개된 구조와 설계 제안을 구분했는가?
-- [ ] 기존 글을 옮겼다면 원래 버전·기본값·날짜·동작 조건이 빠지지 않았는가?
-- [ ] 다른 편 링크가 실제로 열리고 `date`가 현재 시각보다 미래가 아닌가?
+**Whole article**
+- [ ] Does the last page answer the opening question? Does each page help the reader understand the next? Were missing steps and repetition checked using [the review method](#how-to-review) and P1–P10?
+- [ ] Does the article follow [article structure](03-article-structure.md) for group and page counts, titles, HTML order, prohibited elements, and optional element placement?
+- [ ] Is each title and numbered line one sentence of about 25 characters? Do numbered lines explain first-use terms without repeating labels? Does any analogy match earlier episodes and preserve real conditions?
+- [ ] Can readers track the same objects and values through the illustrations? Do comparisons show the difference in one image using the same baseline? Do symbol definitions and marker IDs match?
 
-**최종 화면과 기록**
-- [ ] 빌드 뒤 `node scripts/check-diagrams.mjs <글 경로>`로 선 끊김·겹침·잘림·단계 간격을 확인했는가?
-- [ ] [공통 디자인의 검수와 차단](../../_design/index.md#검수와-차단)에 따라 독립 검수와 해당 글의 검사·기록·검증을 마쳤는가? 장면별로 시선이 먼저 가는 대상, 글자 대비·줄바꿈·잘림·겹침, 상태 구분을 보고했는가?
-- [ ] 움직임이 있다면 한 주기 동안 전달 방향·순서가 맞고 동작 줄이기 설정에서도 결과와 기준이 보이는가?
-- [ ] 해당하는 검토와 수정 후 재검사를 마쳤는가? 미확인이나 실패는 통과로 기록하지 않는다.
-- [ ] [커밋과 push](10-git-workflow.md)는 사용자가 요청한 범위 안에서만 하는가?
+**Facts and files**
+- [ ] Were facts [verified](07-fact-checking.md) and sources added to `p.more` or origin? Are published figures distinct from illustrative numbers `(예시)` and published architecture distinct from design proposals?
+- [ ] If converting an existing article, are all original versions, defaults, dates, and operating conditions present?
+- [ ] Do other episode links open, and is `date` no later than the current time?
+
+**Final render and records**
+- [ ] After building, did `node scripts/check-diagrams.mjs <글 경로>` check broken lines, overlap, clipping, and step spacing?
+- [ ] Were independent review and the article's checks, records, and verification completed following [shared design review](../../_design/index.md#review-and-release-gates)? Does the report cover the first thing noticed in each scene, text contrast and wrapping, clipping and overlap, and how states are distinguished?
+- [ ] If there is motion, does one cycle show the correct direction and order? Do the result and decision rule remain visible with reduced motion?
+- [ ] Were all applicable reviews and post-edit checks completed? Record unverified or failed checks as such.
+- [ ] Are [commits and pushes](10-git-workflow.md) within the user-requested scope?

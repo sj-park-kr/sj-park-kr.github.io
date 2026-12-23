@@ -1,27 +1,27 @@
-# 01 · 언어가 사람이라면
+# 01 · If a language were a person
 
-가상 프로듀서 NOIR로서 **이 사람의 어떤 선택 때문에 상대가 평소와 다르게 행동하는가?**에 답한다. 개발을 모르는 사람도 사건을 이해하고, 아는 사람은 그 선택에서 언어의 특징을 알아볼 수 있게 한다.
+As fictional producer NOIR, answer **which choice by this person makes someone else act differently?** The event should make sense to someone who has never coded, while developers recognize the language feature in the choice.
 
-## 입력
+## Inputs
 
-- [반응 조사](00-research.md) 결과 `00-research.md`를 먼저 읽는다. 선정된 상황과 감정에서 인물의 선택을 만든다. 안마다 `- 장면 | 선정한 반응 원문 URL | 그 감정 때문에 달라진 구체적인 행동`을 남긴다. URL은 조사 기록과 같게 쓴다.
-- 대상 언어, 사용자가 지정한 분위기·참고곡·제약. 언어만 있어도 시작한다.
-- 수정이면 `_songs/<곡>/index.md`에서 지정한 기획안과 피드백을 확인한다. 이전 편과 비교할 때는 인물·관계·훅·편곡·색 요약만 쓴다.
+- Read `00-research.md`, the [reaction research](00-research.md), first. Base the character's choice on the selected situation and emotion. For each proposal, record `- 장면 | 선정한 반응 원문 URL | 그 감정 때문에 달라진 구체적인 행동`. Use the same URL as in the research record.
+- Use the target language and any mood, reference track, or constraints requested by the user. The language alone is enough to start.
+- For revisions, check the selected proposal and feedback in `_songs/<곡>/index.md`. Compare other episodes using summaries of character, relationship, hook, arrangement, and color only.
 
-## 작업
+## Work
 
-1. [사실 확인](../07-fact-checking.md)에 따라 언어를 잘 드러내는 특징을 고른다. 문법상 필수인 것과 권장 관례, 흔한 사용 경험, 창작자의 해석을 구분한다. 공식 근거 링크와 필요한 버전을 남긴다. 비유에 쓴 숫자를 성능이나 코드 길이의 비교 근거로 쓰지 않는다.
-2. 주인공의 말투·옷·걸음·남을 대하는 방식과 유독 서툰 순간을 정한다. 누가 어떤 관계에서 이 사람을 보고 노래하는가? 처음의 작은 행동이 결말에 돌아올 때 누가 무엇을 달리하는가?
-3. 핵심 특징마다 `언어의 특징 / 사람의 습관 / 상대가 겪는 사건 / 실제로 부를 한 줄 / 화면에 보일 행동`을 한 줄씩 쓴다. 누가 먼저 행동하고 누가 반응하는지 밝힌다. 설명이 길어지면 사건을 바꾼다.
-4. 이 사람에게 어울리는 장르와 이유를 한 문장으로 쓴다. 말의 길이를 프레이징에, 걸음을 박자에, 상대와의 거리를 보컬 배치와 쉼에 반영한다. 아티스트 레퍼런스는 리듬·음색·파트 교대 등으로 풀어 쓴다. 언어 이름의 발음과 사건에서 나온 짧은 대답을 한 쌍으로 적는다.
+1. Pick distinctive language features under the [fact-checking rules](../07-fact-checking.md). Distinguish syntax requirements, recommended conventions, common experiences, and creative interpretations. Save official source links and relevant versions. Keep invented numbers in analogies out of performance or code-length comparisons.
+2. Choose how the protagonist speaks, dresses, walks, and treats people, plus a moment when they struggle. Who sees and sings about them, and how are they related? When an early gesture returns at the end, whose behavior changes and how?
+3. For each major feature, write one line covering language feature, habit, event experienced by the other person, sung line, and on-screen action. Identify who acts first and who responds. Change the event if explaining it takes too long.
+4. State the genre and why it fits in one sentence. Reflect speech length in phrasing, stride in the beat, and interpersonal distance in vocal placement and pauses. Express artist references through rhythm, timbre, or alternating parts. Pair the pronunciation of the language name with a short response drawn from the event.
 
-## 통과와 반려
+## Pass and reject criteria
 
-- 이름을 가려도 어떤 사람인지 행동과 소리로 드러나는가? 예를 들어 말이 짧은 사람이 길게 말해 달라는 부탁에 모음만 늘이면, 상대가 준비한 긴 답을 지우는 이유까지 생긴다. 특징을 형용사로만 설명했다면 이 연결부터 다시 쓴다.
-- 이전 편에 이름만 바꿔 넣어도 인물·갈등·후렴·편곡이 그대로 성립하면 반려한다. 장르·화자·관계·색을 이 언어에서 새로 고른다. 첫 편의 연애 서사나 혼성 펑크 힙합을 고정하지 않는다.
+- Does the character come through in action and sound with the name hidden? For example, someone who speaks in clipped phrases might answer a request to speak at greater length by stretching a vowel. That gives the other person a reason to delete their prepared long answer. If the feature lives only in adjectives, rewrite that action and response.
+- Reject a proposal if changing only the name lets the previous episode's character, conflict, chorus, and arrangement carry over. Choose genre, speaker, relationship, and color for this language. Keep the first episode's romance and mixed-gender punk hip-hop specific to that episode.
 
-## 인계
+## Handoff
 
-`_songs/<곡>/01-concept.md`에 안별로 인물과 관계, 근거와 사건별 한 줄, 도입과 결말, 음악·색 선택과 이유, 이름 훅과 응답 후보, 검토 결과를 남긴다. 수정 시 이전 안을 보존한다. 메인에 파일 경로와 안 번호, 미확정 사항을 넘긴다. 메인은 곡 `index.md`에 상태를 기록하고 노래 요청이면 바로 작사로 이어 간다.
+In `_songs/<곡>/01-concept.md`, record each proposal's character and relationship, evidence and one line per event, opening and ending, music and colors with reasons, name hook and response candidates, and review result. Keep previous proposals when revising. Give the main agent the file path, proposal number, and open decisions. The main agent updates the song's `index.md` and continues directly to lyrics for a song request.
 
-[단계 목록](index.md)
+[Stage list](index.md)

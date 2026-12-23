@@ -1,49 +1,55 @@
-## 2. 시리즈와 파일 구조
+## 2. Series and file structure
 
-### 쇼츠 기획 실행
+<a name="쇼츠-기획-실행"></a>
 
-메인이 저장소 루트에서 [실행기](../../scripts/shorts-plan.mjs)를 호출한다. 다섯 단계 결과는 즉시 `_motion/<슬러그>/planning/`에 각각 Markdown으로 보존한다. `planning/index.md`는 이력, `shorts-plan.json`은 현재 유효한 기록과 진행 상태다. 세션을 재개하면 `status`와 이력에서 마지막 결정·보류 사유를 먼저 읽는다.
+### Run Shorts planning
 
-전체 기획도 초안이 나오는 즉시 [담당자별 기록](16-shorts-planning.md#단계별-기록)의 `note`로 저장한다. 기존 영상이나 이전 결정이 있으면 목차가 없어도 임의로 편수를 정하지 않는다. 충돌하면 `reopen <담당자> <사유.md>`로 이력을 보존한 채 1단계로 돌아가고, [주제 목록](../todo.md)에 확인된 내용과 미확정 범위를 표시한다. 재검토 중에는 `flow`가 보류 사유를 보여 준다. 목차를 복원하면 `save`로 재개한다.
+The main session calls the [runner](../../scripts/shorts-plan.mjs) from the repository root. Save each of the five stage results immediately as Markdown in `_motion/<슬러그>/planning/`. `planning/index.md` holds the history and `shorts-plan.json` holds current records and status. When resuming, read the last decision and any hold reason in `status` and the history first.
 
-1. **조회** — `node scripts/shorts-plan.mjs <슬러그> flow "시리즈명" <회차>`. 기존 기록과 대조한다. 사용자가 단편을 명시할 때만 `flow --single 1 "요청 원문"`을 쓴다. 영상 검사 옵션 `--standalone`은 글 연결 여부만 뜻한다.
-   - 다음 단계가 `research`이면 [시청자 질문 조사](16-shorts-planning.md#시청자-질문-조사)를 먼저 마치고 `node scripts/shorts-plan.mjs <슬러그> research <담당자> <조사.md>`로 저장한다. 같은 시리즈의 다음 편은 앞서 검증한 조사 파일을 재사용할 수 있다. 기존 승인본은 유지한다. `reopen` 후에는 조사 결과를 다시 등록한다. 원곡 하이라이트 부분만 잘라 쓰는 단편은 기존 절차를 따른다.
-2. **저장** — 메인이 전체 기획을 작성해 [주제 목록](../todo.md)에 `- [ ] 시리즈명 (총 N편)`과 들여쓴 `1. 질문`부터 N번까지 저장하고 `node scripts/shorts-plan.mjs <슬러그> save`를 실행한다. 조사 기록·총 편수·연속 번호·회차를 확인하고 목차 사본을 저장한다.
-3. **승인** — 전체 기획을 사용자에게 보여 준다. 해당 목차를 승인한 실제 답변이 있어야 `node scripts/shorts-plan.mjs <슬러그> resume "승인 원문"`을 실행한다. 동일한 목차에 받은 기존 승인은 재사용한다. 사용자 대화와 승인 문구의 일치는 메인이 확인한다.
-4. **회차 확인** — `resume`이 저장한 목차와 현재 목차를 대조하고 이번 질문과 다음 질문을 출력한다. 목차가 바뀌면 `save`로 갱신하고 변경된 기획을 승인받는다.
-5. **회차 기획 시작** — `resume`이 인계할 질문을 `brief`에 저장한다. 이후 [대본과 장면 계획](16-shorts-planning.md#기획-단계)을 진행한다. 대본 승인과 공개 승인은 별도다.
+Save the overall draft as soon as it exists with `note` from [role-specific records](16-shorts-planning.md#stage-records). Consult existing videos and decisions before setting an episode count, even if the outline is missing. If records conflict, use `reopen <담당자> <사유.md>` to return to stage 1 with the history intact. Record verified details and open questions in the [topic list](../todo.md). During review, `flow` displays the hold reason. Restore the outline and run `save` to resume.
 
-중단 후 `node scripts/shorts-plan.mjs <슬러그> status`로 확인한다. 3단계 완료 후에는 `verify`, 4단계 완료 후에는 `run brief`로 이어간다. 대본 승인 뒤 외부 TTS·Remotion은 `node scripts/shorts-plan.mjs <슬러그> run <실행파일> [인수...]`로 호출한다. 실행 경로는 현재 작업 폴더 기준이다. 기존 영상도 재제작·검수 전에 같은 절차로 기록을 복원한다.
+1. **Look up the plan.** Run `node scripts/shorts-plan.mjs <슬러그> flow "시리즈명" <회차>` and compare with existing records. Use `flow --single 1 "요청 원문"` only when the user explicitly requests a one-off video. The video check option `--standalone` only describes whether a post is linked.
+   - If `research` is next, complete [audience question research](16-shorts-planning.md#viewer-question-research) and save it with `node scripts/shorts-plan.mjs <슬러그> research <담당자> <조사.md>`. Later episodes may reuse verified research from the same series. Keep previously approved versions. Register the research again after `reopen`. One-off clips using only the original song highlight follow their existing procedure.
+2. **Save.** The main session writes the plan and records `- [ ] 시리즈명 (총 N편)` in the [topic list](../todo.md) with indented questions from `1. 질문` through N. Run `node scripts/shorts-plan.mjs <슬러그> save` to check the research record, count, consecutive numbering, and current episode, and save a copy of the outline.
+3. **Get approval.** Show the overall plan to the user. Run `node scripts/shorts-plan.mjs <슬러그> resume "승인 원문"` only after the user actually approves that outline. Reuse approval for the same outline. The main session verifies that the approval text matches the conversation.
+4. **Confirm the episode.** `resume` compares the saved and current outlines and prints this episode's question and the next one. If the outline changed, update it with `save` and get approval for the revised plan.
+5. **Start episode planning.** `resume` writes the handoff question to `brief`. Proceed with the [script and scene plan](16-shorts-planning.md#planning-stages). Script and publication approvals are separate.
 
-### 진행 순서
+After an interruption, check `node scripts/shorts-plan.mjs <슬러그> status`. Continue with `verify` after stage 3 and `run brief` after stage 4. Once the script is approved, invoke external TTS and Remotion with `node scripts/shorts-plan.mjs <슬러그> run <실행파일> [인수...]`. Executable paths are relative to the current directory. Restore records for existing videos through the same process before rebuilding or reviewing them.
 
-**한 번에 한 시리즈씩 전체를 먼저 기획한다. 제작과 공개 모두 회차별 쇼츠 → 롱폼 합본 → 블로그 글 순이다.** 기존 글 수정은 다른 시리즈도 가능하다.
+<a name="진행-순서"></a>
 
-1. **전체 기획.** [쇼츠 기획 실행](#쇼츠-기획-실행)으로 시작한다. [주제 목록](../todo.md)에 시리즈 이름·총 편수·회차별 질문을 적는다. 첫 쇼츠를 만들기 전에 시리즈 전체의 질문과 결말, 공통 사례, 각 편의 답과 다음 질문, 글에서 심화할 기술을 정한다.
-   - 목차 제안 전, 떨어진 회차까지 포함해 각 편에서 새로 설명하는 판단과 결과를 한 문장씩 대조한다. 같은 답으로 두 편의 질문이 모두 풀리면 [한 편으로 묶거나](16-shorts-planning.md#주제별-확인) 질문을 다시 나눈다. 앞 편에서 결과의 쓰임을 짚었다면 뒤 편에서 새로 풀 과정을 명시한다.
-2. **[쇼츠](16-shorts-planning.md#대본과-흐름).** 목차 순서대로 한 편씩 완성하고 [공개 승인과 예약](12-youtube-video.md#순서)을 진행한다.
-3. **[롱폼](21-longform.md).** 마지막 쇼츠까지 완성하면 회차 순서대로 엮어 한 편으로 만든다.
-4. **[블로그](01-blog-identity.md).** 롱폼까지 완성한 뒤 `episode` 순서대로 글을 쓴다. [글 검토](08-review.md)와 사용자 검토를 거쳐 [공개된 쇼츠를 연결](12-youtube-upload.md#글에-영상-붙이기)하고 시리즈 영상 공개 뒤 글을 발행한다.
+### Production and publication order
 
-- 이어서 작업할 때는 목차와 [영상 목록](../../_motion/index.md)·업로드 기록·[글 목록](../../_posts/index.md)을 대조한다. 이미 만든 쇼츠는 살리고 예약 시각은 유지한다.
-- 사용자와 정한 목차 순서를 지킨다. 새 아이디어는 후보로 남기고, 회차를 늘리기로 정하면 목차부터 갱신한다. 글까지 끝나면 편별 목차를 지우고 주제 목록 하단 "끝난 시리즈"에 이름과 총 편수 한 줄만 남긴다.
+**Plan one complete series at a time. Produce and publish the episode Shorts first, then the long-form compilation, then the blog posts.** Existing posts in other series can be edited during this process.
 
-### 편수와 진행 순서의 예외
-  - **AI 스킬 시리즈(`ai-skill`)는 예외다.** 좋은 스킬을 하나씩 소개하는 끝없는 시리즈라 총 편수와 목차를 정하지 않고, 진행 중인 시리즈와 상관없이 사용자가 스킬을 고르면 쓴다. 비유는 "조수(AI)에게 건네는 설명서(스킬)"다.
-    - 첫 묶음은 그 스킬 없이 하던 방법과 비교해 무엇이 달라지는지로 시작한다.
-    - 이름의 뜻과 공식 로고·캐릭터는 접이식에 숨기지 않고 본문 페이지로 보여 준다. 결과물이 눈에 보이는 도구는 직접 그린 도식만 두지 않고 공식 실물 화면도 넣는다. 파일 출처와 라이선스를 확인한다.
-  - **AI 뉴스 시리즈(`ai-news`)도 예외다.** 새 AI 도구·모델 소식을 하나씩 정리하는 끝없는 시리즈라 총 편수와 목차를 정하지 않고, 사용자가 소식을 고르면 쓴다(2026-12-10 사용자 요청).
-    - 쇼츠 기획 전에 [글의 회차](../../_posts/ai-news/index.md)와 [영상 목록](../../_motion/index.md)의 미공개 편까지 대조한다. 같은 소식은 기존 번호를 유지하고 새 소식은 다음 번호를 쓴다. `save` 전에 영상 목록에 `- [슬러그/](슬러그/index.md) AI 뉴스 N편`을 등록한다. 실행기는 글과 목록에서 중복·누락·불일치를 검사하고 공개 번호를 제작 회차 `episode`와 별도로 저장한다. `question`에 `AI 뉴스 N편`과 근거를 적는다.
-    - 공식 발표·문서의 예시를 중심으로 정리한다. 넣은 말(프롬프트)은 공개된 원문 그대로 쓰고, 공개되지 않은 말은 지어내지 않는다. 다만 영어로 된 부탁 예시(대화하듯 하는 말)는 우리말로 옮겨 보여 주고, 번역이라고 밝히며 원문 링크를 단다(2026-12-11 사용자 요청).
-    - 그림 자리에 공식 예시 이미지(`<a class="demo" href="원본"><img … alt="설명"></a>`)나 영상(`<video class="demo" … aria-label="설명">`)을 쓸 수 있다. 공식 유튜브 영상은 `<div class="post-video"><iframe src="https://www.youtube-nocookie.com/embed/영상ID" title="설명" …></iframe></div>`로 삽입한다(2026-12-11 사용자 요청). 발표에 공식 영상이 있으면 글에 넣고, 자료를 조사할 때 영상 삽입까지 확인한다. 파일을 저장소에 복사하지 않고 공식 서버 주소를 그대로 쓰며, 페이지마다 또는 `p.more`에 출처를 단다. 개념·비교 페이지는 다른 글처럼 SVG로 그린다.
-    - 기능마다 쓸 수 있는 곳, 가격, 제한은 확인한 날짜를 함께 적는다.
+1. **Overall plan.** Start with [Shorts planning](#run-shorts-planning). Record the series name, total count, and episode questions in the [topic list](../todo.md). Before making the first Short, decide the series question and ending, shared example, each episode's answer and follow-up question, and technology the article will cover in more depth.
+   - Before proposing the outline, write a sentence per episode describing its new decision and result. Compare all episodes, including nonadjacent ones. If the same answer resolves two questions, [combine the episodes](16-shorts-planning.md#topic-specific-checks) or revise their questions. If an earlier episode already explained how a result is used, specify the new process the later episode explains.
+2. **[Shorts](16-shorts-planning.md#script-and-flow).** Complete one episode at a time in outline order and follow [publication approval and scheduling](12-youtube-video.md#workflow).
+3. **[Long-form](21-longform.md).** After finishing the final Short, combine the episodes in order.
+4. **[Blog](01-blog-identity.md).** Once the long-form video is complete, write articles in `episode` order. Complete [article review](08-review.md) and user review, [link the published Shorts](12-youtube-upload.md#linking-a-video-to-an-article), and publish the articles after the series videos go live.
 
-### 시리즈 등록과 글 파일
+- When resuming, compare the outline with the [video index](../../_motion/index.md), upload logs, and [post index](../../_posts/index.md). Keep existing Shorts and their scheduled times.
+- Follow the outline order agreed with the user. Record new ideas as candidates. If the episode count increases, update the outline first. Once the blog posts are done, remove the episode outline and leave one line with the series name and total count under "끝난 시리즈" at the bottom of the topic list.
 
-- 시리즈는 `_data/series.yml`에 등록한다(id, title, emoji, logo, color, description). 새 시리즈라면 여기부터 추가한다.
-- `logo`는 공식 로고 파일 경로(예: `/assets/cursors/docker.svg`)다. 목록과 기존 시리즈 배지는 로고가 없으면 emoji를 쓴다. [야간 서재](15-night-design.md#형태를-강제하는-곳)의 글 머리글에는 이 대체 규칙을 적용하지 않는다. 새 시리즈는 `logo`를 함께 넣고 커서 메뉴에서도 고를 수 있게 한다. 커서에는 시리즈 이름이 아니라 실제 도구 이름으로 올리고, 이미 있는 로고는 다시 쓴다. 로고 파일을 새로 넣으면 공식 출처와 라이선스를 [cursor-icons.md](../cursor-icons.md)에 적는다.
-- 글 파일은 `_posts/<시리즈id>/YYYY-MM-DD-영문-슬러그.md`에 둔다. 폴더는 정리용일 뿐이고, 어느 시리즈인지는 front matter가 정한다.
-- 새 글은 [작성 틀](../../_drafts/lesson-template.md)의 front matter를 채운다. 화면 설정은 [공통 디자인](../../_design/index.md#구현)을 따른다. `episode`는 시리즈 안에서 중복되지 않는 숫자다. `date`는 현재 시각보다 미래로 잡지 않는다.
-- `youtube:`는 [공개와 썸네일 확인](12-youtube-video.md#순서) 뒤 업로드 스크립트가 기록한다.
-- 글 제목은 독자가 물을 질문으로 쓴다. `…달라진 점: …` 같은 설명형이나 `미쳤다`, `ㄷㄷ` 같은 자극적인 말투를 쓰지 않는다. 쇼츠 제목과 썸네일 문구는 [영상 규칙](12-youtube-video.md)을 따로 따른다.
-- 본문에 목차·번호·이전 편/다음 편 링크를 직접 쓰지 않는다. 목차는 h2·h3, 이전 편/다음 편은 전체 글의 발행 시각을 기준으로 자동 생성된다. 번호 표시와 스타일은 [야간 서재 디자인](15-night-design.md)을 따른다.
+<a name="편수와-진행-순서의-예외"></a>
+
+### Exceptions to episode count and order
+  - **The AI Skills series (`ai-skill`) is an exception.** It introduces useful skills one at a time, with no fixed count or outline. Write when the user chooses a skill, regardless of other active series. The analogy is "조수(AI)에게 건네는 설명서(스킬)".
+    - Open the first group by showing what changes compared with working without the skill.
+    - Show the meaning of the name and the official logo or character on main article pages. For tools that produce visible results, include official screenshots alongside original diagrams. Verify the file source and license.
+  - **The AI News series (`ai-news`) is also an exception.** It covers new AI tools and models, with no fixed count or outline. Write when the user chooses a story (2026-12-10 user request).
+    - Before planning a Short, compare [post numbers](../../_posts/ai-news/index.md) with the [video index](../../_motion/index.md), including unpublished videos. Reuse the number for the same story and assign the next number to a new story. Before `save`, add `- [슬러그/](슬러그/index.md) AI 뉴스 N편` to the video index. The runner checks both lists for duplicate, missing, or mismatched numbers and saves the public number separately from the production `episode`. Record `AI 뉴스 N편` and the basis for the number in `question`.
+    - Focus on examples from official announcements and documentation. Reproduce published prompts verbatim and avoid inventing unpublished ones. Translate conversational requests from English to Korean, identify them as translations, and link to the originals (2026-12-11 user request).
+    - An official sample image (`<a class="demo" href="원본"><img … alt="설명"></a>`) or video (`<video class="demo" … aria-label="설명">`) may replace an illustration. Embed official YouTube videos with `<div class="post-video"><iframe src="https://www.youtube-nocookie.com/embed/영상ID" title="설명" …></iframe></div>` (2026-12-11 user request). Include official announcement videos and verify embedding during research. Reference files on the official server and cite sources on each page or in `p.more`. Use SVG for concept and comparison pages.
+    - Record each feature's availability, price, limits, and verification date.
+
+### Series registration and article files
+
+- Register a series in `_data/series.yml` with id, title, emoji, logo, color, and description. Start there when creating a series.
+- `logo` points to an official logo file such as `/assets/cursors/docker.svg`. Lists and existing series badges fall back to emoji if the logo is missing. [Night Library post headers](15-night-design.md#where-the-layout-is-enforced) have no such fallback. Give new series a `logo` and make it available in the cursor menu. Label cursors by actual tool name and reuse existing logos. Record official sources and licenses for new logos in [cursor-icons.md](../cursor-icons.md).
+- Put posts in `_posts/<시리즈id>/YYYY-MM-DD-영문-슬러그.md`. The folder is for organization. Front matter determines the series.
+- Fill in [article template](../../_drafts/lesson-template.md) front matter for new posts. Follow [shared design](../../_design/index.md#implementation) for display settings. Use a unique numeric `episode` within the series and a `date` no later than the current time.
+- The upload script writes `youtube:` after [publication and thumbnail checks](12-youtube-video.md#workflow).
+- Title articles with a question the reader would ask. Avoid descriptive titles like `…달라진 점: …` and sensational wording like `미쳤다` or `ㄷㄷ`. Follow the [video rules](12-youtube-video.md) for Shorts titles and thumbnail text.
+- Leave the table of contents, numbering, and previous/next links to the site. The contents come from h2 and h3. Previous/next links follow publication time across all posts. Follow the [Night Library design](15-night-design.md) for numbering and styling.

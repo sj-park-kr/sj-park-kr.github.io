@@ -1,13 +1,13 @@
-# 00 · 언어를 써 본 사람들의 반응
+# 00 · Reactions from people who used the language
 
-인물과 장르를 정하기 전에 그 언어를 직접 쓴 사람이 어떤 순간에 무엇을 느꼈는지 찾는다.
+Before choosing a character and genre, find moments people experienced firsthand and how they felt.
 
-- 공개 학습기·회고·질문과 답글·영상 댓글 등에서 서로 다른 사람의 원문을 두 건 이상 직접 연다. 가능하면 한국어 사례와 서로 다른 반응을 살핀다. 반복되는 경험, 엇갈린 감정, 예상이 빗나간 순간을 찾는다.
-- 검색 요약, 밈, 전해 들은 평판만으로 감정을 단정하지 않는다. 확인하지 못한 자료는 사유를 적고 다른 공개 원문으로 보완한다. 본인이 표현한 감정과 조사자의 해석을 구분한다. 소수 경험을 전체의 평가로 확대하지 않는다.
-- 기술 동작은 [사실 확인](../07-fact-checking.md)에 따라 공식 문서와 대조한다. 언어 자체, 실행 환경, 도구의 차이를 적는다.
-- 가장 선명한 반응을 골라 어떤 기대와 실제 결과의 차이를 노래에 살릴지 적는다. 원문 문장을 가사로 복사하지 않는다.
+- Open at least two original sources from different people, such as public learning journals, retrospectives, questions and replies, or video comments. Look for Korean examples and contrasting reactions when available. Identify recurring experiences, mixed feelings, and surprises.
+- Treat search summaries, memes, and secondhand reputations as insufficient evidence of emotion. Note why any source could not be checked and use another accessible original. Distinguish stated emotions from the researcher's interpretation. Keep observations scoped to the people who reported them.
+- Verify technical behavior against official docs under the [fact-checking rules](../07-fact-checking.md). Identify which behavior comes from the language, runtime environment, or tooling.
+- Choose the clearest reaction and describe the gap between expectation and result that the song will convey. Write original lyrics.
 
-곡 폴더의 `00-research.md`에 아래 행을 쓴다. URL은 괄호 없이 적고 영상이면 해당 시각을 상황에 넣는다. 선정은 한 건 이상이다.
+Write the following rows in the song folder's `00-research.md`. Keep URLs unwrapped and include timestamps in the situation field for video sources. Select at least one reaction.
 
 ```text
 - 반응 | 원문 URL | 직접 겪은 구체적 상황 | 느낀 감정
@@ -16,6 +16,6 @@
 - 선정 | 위 반응 중 원문 URL | 이 감정을 노랫말에 살릴 이유
 ```
 
-메인에게 경로와 선정 이유를 넘긴다. 메인은 원문과 요지를 대조하고 `research`로 인계한다.
+Send the path and selection rationale to the main agent. The main agent checks the original sources against the summary and hands off with `research`.
 
-[단계 목록](index.md)
+[Stage list](index.md)
