@@ -83,5 +83,8 @@
 - 2026-12-22 · 세션 재개 후 단계가 빠지지 않도록 [대본·장면 검수 근거](../rules/16-shorts-planning.md#단계별-기록), [회차](../rules/02-series-files.md#편수와-진행-순서의-예외), [최종본 일치와 뉴스 확인 기록](../rules/12-youtube-upload.md#업로드)을 검사하고 공개 방식을 자동 선택한다.
 - 2026-12-22 · 뮤비에서 가사보다 앞선 동작과 장면 간 모순을 놓쳐 [가사로 예상한 장면과 실제 화면·인과·신체·접촉을 대조](../rules/language-song/05-review.md#재생-순서)하고, 승인 범위의 [화면 오류는 즉시 수정해 재검](../rules/language-song/04-video.md#화면-오류-수정)한다.
 - 2026-12-22 · 서버 사고 예고에서 개인 비밀번호로 화제가 새어 [이번 편의 결론에서 다음 질문을 고르고](../rules/16-shorts-planning.md#대본과-흐름) [대본 검수 때 연결 근거를 기록한다](../rules/16-shorts-planning.md#단계별-기록).
+- 2026-12-22 · 시청자가 많은 저녁에 여러 편을 함께 공개하도록 [AI 뉴스 포함 기본 예약을 한국 시각 20시로 통일](../rules/12-youtube-upload.md#업로드)했다.
+- 2026-12-22 · 기존 예약을 화면에서 수정하던 절차를 없애고 [유튜브 조회·변경·검증을 공식 API로 통일](../rules/12-youtube-upload.md#유튜브-api-전용)했다.
 - 2026-12-24 · 당연한 결론을 길게 설명하는 쇼츠를 걸러내기 위해 [시청 이유](../rules/16-shorts-planning.md#시청-이유)를 질문 선정과 독립 대사 검토에서 각각 확인하고 중간의 새 발견을 대본 원문과 대조한다.
 - 2026-12-24 · To keep agent guidance concise, apply the [production language policy](../rules/index.md) to internal rules, user replies, and published copy.
+- 2026-12-24 · In the 13-tool Wi-Fi trial (`video-skill-lab/fullbars23`), the author liked the story, captions and router motion but preferred the channel’s white background and clay props. The redraw used too much red and repeated the melting effect. Keep the existing production workflow, use the Agent Reach and Vibe Edit findings to [connect Korean IT audience questions to hooks and visible answers](../rules/16-shorts-planning.md#viewer-question-research), and [test upper text selectively](../rules/18-shorts-screen.md#narration-and-on-screen-sentences). The trial used `yt-dlp` for YouTube search, so use the official API here.

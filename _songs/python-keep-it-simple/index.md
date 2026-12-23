@@ -2,7 +2,7 @@
 
 가상 프로듀서 NOIR(누아르). 채택한 2안은 〈파파파파이썬 (나도)〉, 1안은 〈쉽게 말해 (Keep It Simple)〉다.
 
-**06 · [유튜브 티저](https://www.youtube.com/shorts/HhUcGElC_MA)** — 2026-12-22 [두 번째 후렴 36.87초](../../_motion/python-teaser/index.md). [본편](https://youtu.be/76Q9xMlZ240)과 [첫 후렴 쇼츠](https://www.youtube.com/shorts/cBBwDc7KC7w)는 2026-12-23 07:00 KST 예약. 공개 여부는 예약 시각 이후 기존 ID로 확인한다.
+**06 · [유튜브 티저](https://www.youtube.com/shorts/HhUcGElC_MA)** — 2026-12-22 [두 번째 후렴 36.87초](../../_motion/python-teaser/index.md). [본편](https://youtu.be/76Q9xMlZ240)과 [첫 후렴 쇼츠](https://www.youtube.com/shorts/cBBwDc7KC7w)는 2026-12-23 20:00 KST 예약. 공개 여부는 예약 시각 이후 기존 ID로 확인한다.
 
 2026-12-22 전곡 공개 · [인스타그램](https://www.instagram.com/dev.byte.kr/reel/DhN6vLZRuuT/) · [Threads](https://www.threads.com/@dev.byte.kr/post/DhN6w2njEtz).
 

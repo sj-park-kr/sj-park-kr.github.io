@@ -150,7 +150,7 @@ Skills for user requests
 
 | Request | Skill |
 |---|---|
-| Analyze where viewers leave (requires the retention CSV from Studio) | `yt-retention` |
+| Analyze where viewers leave using [API](12-youtube-upload.md#youtube-api-only) data or a user-provided CSV | `yt-retention` |
 | Draft comment replies | `yt-comment` |
 | Audit the full channel | `yt-audit` |
 | Research well-performing videos in the same field | `yt-viral` |

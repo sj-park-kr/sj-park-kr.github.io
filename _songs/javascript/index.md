@@ -1,6 +1,6 @@
 # IF CODE WAS HUMAN 03 · JAVASCRIPT
 
-**06 · 〈한 장 더〉 [유튜브 본편](https://www.youtube.com/watch?v=BLdP5-KQ7P0) 공개 예약 2026-12-26 18:00 KST** · [게시 기록](06-release.md) · [업로드 자료](../../_motion/javascript-long/index.md)
+**06 · 〈한 장 더〉 [유튜브 본편](https://www.youtube.com/watch?v=BLdP5-KQ7P0) 공개 예약 2026-12-26 20:00 KST** · [게시 기록](06-release.md) · [업로드 자료](../../_motion/javascript-long/index.md)
 
 [9판 전곡](../../_motion/javascript/javascript-v9.mp4) · [수정 10구간 재검 통과](05-review.md). 첫 셔터와 인화지 연결, 커튼과 리모컨, 손동작 수정. A 원곡과 셀 그림체 유지. [6판 변경 장면](scene-proposal-v6.md). 오르카에서 11–51.82초 재생 후 처음으로 되돌림.
 

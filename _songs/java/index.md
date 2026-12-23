@@ -2,9 +2,9 @@
 
 **[유튜브 티저](https://www.youtube.com/shorts/At1Ii8h_vIg) · 2026-12-25 20:00 KST 공개 예약** · 본편 86.1~117.9초, 세로 31.8초. 제목 아래에 본편 공개 시각을 넣었다.
 
-**[유튜브 본편](https://www.youtube.com/watch?v=_U8R_Xahk00) · 2026-12-26 16:00 KST 공개 예약** · NOIR 1안 〈내가 받아 (JAVA)〉. [WAV](../../_motion/java/java-v1.wav) · [클레이 5판](../../_motion/java/java-v5.mp4) · [가사](../../_motion/java/java-v5.srt). 2분 45초, 1920×1080, 30fps.
+**[유튜브 본편](https://www.youtube.com/watch?v=_U8R_Xahk00) · 2026-12-26 20:00 KST 공개 예약** · NOIR 1안 〈내가 받아 (JAVA)〉. [WAV](../../_motion/java/java-v1.wav) · [클레이 5판](../../_motion/java/java-v5.mp4) · [가사](../../_motion/java/java-v5.srt). 2분 45초, 1920×1080, 30fps.
 
-**[하이라이트 쇼츠](https://www.youtube.com/shorts/HcJjNOnzqMA) · 2026-12-27 16:00 KST 공개 예약** · [자료](../../_motion/java-highlight-short/index.md). 31.8초, 곡명과 가사만 표시.
+**[하이라이트 쇼츠](https://www.youtube.com/shorts/HcJjNOnzqMA) · 2026-12-27 20:00 KST 공개 예약** · [자료](../../_motion/java-highlight-short/index.md). 31.8초, 곡명과 가사만 표시.
 
 - 2026-12-22 15:29 KST. 4·5판 전체를 디코딩하고 바뀐 187프레임을 축소 대조했다. 지적된 10곳은 앞뒤 프레임을 함께 확인했다. 5판 Orca 전곡 재생은 백그라운드 화면 정지로 중단됐다. 새 탭에서 첫 7.4초를 재생해 222프레임 표시와 누락 0을 확인하고 0초에서 음소거를 풀었다.
 - [4판 지적](05-review-v4.md) · [5판 수정](04-video.md) · [재검 결과](05-review.md). 58·94·96초대 보컬, 88초대 기타리스트와 11·36·37·103초대 드럼의 한 프레임 자세를 앞뒤로 이어지는 동작에 맞췄다.

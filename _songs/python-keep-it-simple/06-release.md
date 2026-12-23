@@ -24,3 +24,7 @@
 - [세로 티저](../../_motion/python-keep-it-simple/python-blue-teaser.mp4) · [가사 20구간](../../_motion/python-keep-it-simple/python-blue-teaser.srt) · [편집 코드](../../_motion/python-keep-it-simple/teaser.py). 자바 예고편처럼 위에 곡명과 “12월 23일 오전 7시 공개”를 고정하고 아래에 가사를 넣었다. 본편의 그림과 색, 원곡을 유지하고 한 줄 고백과 열두 줄 답장은 쇼츠의 상하 구도를 재사용했다.
 - `teaser_cut_review` 발췌 구간 검수, `python_teaser_review` 완성본 통과. 전 구간 청취 및 10프레임 간격과 컷 전후 대조. 8.80초 들여쓰기, 13.60초 고백, 21.37초 답장과 34.27초 결말 확인. 1080×1920 30fps 1,106프레임, −15.4 LUFS, −1.5 dBTP. [사본과 검수본 해시 일치](../../_motion/python-teaser/index.md). Orca에서 16.42초까지 재생 확인 후 0초로 복귀.
 - “티저는.바로 올려줘”에 따라 [티저](https://www.youtube.com/shorts/HhUcGElC_MA)만 즉시 공개했다. [제목·설명](../../_motion/python-teaser/youtube.md) · [시계 표지](../../_motion/python-teaser/thumbnail.png) · [업로드 기록](../../_motion/python-teaser/youtube-upload.json). 음악 카테고리 10, 합성 콘텐츠 표시 전송. 16:12 KST 처리 성공과 public, 비로그인 재생 OK 37초, 채널 쇼츠 목록과 링크의 썸네일 확인. 본편과 첫 후렴은 기존 예약 유지.
+
+## 2026-12-22 · 예약 시각 변경
+
+- 본편과 첫 후렴 쇼츠를 12월 23일 20:00 KST로 변경했다. 공개된 티저에는 오전 7시로 표시된다. YouTube Data API에서 예약 시각을 다시 확인했다.

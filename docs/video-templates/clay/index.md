@@ -64,3 +64,10 @@ These transparent PNGs come from [orthographic 3D sources](../../../_motion/hipa
 - [Forked road surface](fork.png) 812×750 · [Straight road surface](lanes.png) 812×732. From the forked surface's top-left corner, the main road center is x=212 and the right road center is x=612. The straight surface's centerline is x=406.
 - [Camera](camera.png) 164×120 · [Lens](lens.png) 52×52. Center the lens at (82,65) relative to the camera's top-left corner.
 - [Interior](cabin.png) 800×656 · [Windshield](windshield.png) 720×196 · [Seat](seat.png) 300×263 · [Steering wheel](steering.png) 208×208. Relative to the interior's top-left corner, align the top-left of the windshield to (40,40), the seats to (58,343) and (442,343), and the steering wheel to (103,202).
+
+## Snowy road and gift sled
+
+These are two separate transparent PNGs. Copy the originals needed to `public/clay/`. Use `Layer` from [ClayRoad.tsx](../ClayRoad.tsx) in an SVG group. Put progress lines, tick marks, and text on separate layers.
+
+- [Gift sled](sled.png) 1536×1024. For deliveries or routes moving to the right. Align the bottom center (768,985) to the origin. `<Layer src="clay/sled.png" x={-75} y={-985*150/1536} width={150} height={100}/>`
+- [Snowy road segment](snow.png) 2172×724. Tile it across level snowy ground. The upper surface is at y=221, the bottom at y=487, and the left and right bounds at x=30–2140. With the upper-left surface as origin, use `<Layer src="clay/snow.png" x={-2} y={-14} width={136} height={136/3}/>`. Place the next tile 132px over.

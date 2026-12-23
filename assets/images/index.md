@@ -4,6 +4,8 @@
 
 ## 블로그·쇼츠 공용 클레이
 
+- [Wi-Fi router, plug and cable](clay-wifi.png) · [Crops and placement](../../docs/video-templates/clay/index.md#wi-fi-router-and-cable)
+
 - [밀키트 주방](clay-kitchen.png) · [항구](clay-harbor.png) · [공용 도구](clay-tools.png) · [소품별 사용법](../../docs/video-templates/clay/index.md#밀키트-주방과-항구)
 - [도서관](clay-library.png) · [기록과 자물쇠](clay-records.png) · [소품별 사용법](../../docs/video-templates/clay/index.md#도서관)
 - [택배 물류센터](clay-parcels.png) · [장비](clay-equipment.png) · [트럭 바퀴](clay-wheel.png) · [소품별 사용법](../../docs/video-templates/clay/index.md#택배-물류센터)

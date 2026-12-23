@@ -42,3 +42,7 @@
 - 사용자 요청 “웅 올려줘. 티저말고 하이라이트 자체도 그냥 쇼츠로도 발메일 이후에 올려줘”. [하이라이트](https://www.youtube.com/shorts/HcJjNOnzqMA)는 본편 다음 날인 2026-12-27 16:00 KST [공개 예약](../../_motion/java-highlight-short/youtube-upload.json). 티저와 본편 예약 유지. 개발 한 입 채널에서 음악 카테고리 10, 합성 콘텐츠 표시 전송, 처리 성공, [표지](../../_motion/java-highlight-short/thumbnail.png) 적용 성공. 공개 재생은 아직 확인 전이다.
 - [원본](../../_motion/java/java-highlight.mp4)과 [업로드 사본](../../_motion/java-highlight-short/java-highlight-short.mp4) SHA-256 `79C3BFCF2FE4F10776ED7F6176815B41DA1DC1FD776665DDA7DBDBC942BD3FBA` 일치. 티저와 오디오 패킷이 동일하다. 1080×1920, 30fps, 954프레임. [표지 지시서](../../_motion/java-highlight-short/thumbnail-prompt.txt)에 따라 하단 문구를 JAVA • HIGHLIGHT로 바꿨다.
 - [독립 검수](../../_motion/java-highlight-short/planning/index.md) highlight_review 통과. Orca 접근 제한으로 Chrome에서 31.8초를 끝까지 재생한 뒤 0초로 돌렸다. 재생 중 1프레임 누락. 원본 저장소가 읽기 전용이라 검수 해시는 임시 로컬 Git 저장소에 기록했다. 디자인·영상 검사 통과.
+
+## 2026-12-22 · 예약 시각 변경
+
+- 본편을 12월 26일 20:00 KST로, 하이라이트를 27일 20:00 KST로 변경했다. 티저는 25일 20:00 KST 그대로이며 본편 예고 문구는 오후 4시로 남아 있다. YouTube Data API에서 예약 시각을 다시 확인했다.

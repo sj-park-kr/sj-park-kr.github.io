@@ -49,7 +49,7 @@ Try cutting slow passages. Keep the cut if comprehension holds. Where the explan
 - Once a series is complete, assemble and publish its Shorts using the [long-form guide](21-longform.md).
 - Use the [planning stages and templates](16-shorts-planning.md#planning-stages), [example illustration rules](18-shorts-screen.md#example-illustrations), and [illustration templates](../video-templates/index.md#example-illustrations).
 - For any Short, start with the [required criteria](16-shorts-style.md#shorts-requirements), then follow the [production order](16-shorts-style.md#production-order) and [role assignments](16-shorts-style.md#role-assignments). Follow the distinct checks for [scripts](16-shorts-planning.md#independent-script-review), [finished videos](16-shorts-style.md#independent-review), and [revisions](16-shorts-style.md#shorts-re-review-scope).
-- Follow the [production and release approvals](12-youtube-video.md) and [upload, scheduling, and article links](12-youtube-upload.md).
+- Follow the [YouTube API-only policy](12-youtube-upload.md#youtube-api-only), [production and release approvals](12-youtube-video.md), and [upload, scheduling, and article links](12-youtube-upload.md).
 - For Instagram and Threads uploads and Instagram captions, see [social uploads](12-social-upload.md).
 - For Shorts thumbnails and channel banners, see [thumbnails](17-thumbnail.md).
 - For timelines, scene implementation and review, screen dimensions, pauses and overlaps, and captions, see [Shorts visuals](18-shorts-screen.md).

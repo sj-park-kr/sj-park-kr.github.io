@@ -28,7 +28,7 @@
 소셜 게시 예약은 없다. 다음 작업 시 이미 공개된 편도 후보에 포함한다.
 
 - 12월 22일 16:00 NOL 티켓 대기열 `nol-ticket-queue` · 18:00 넷플릭스 화질 `netflix-quality-01` · 19:00 드롭박스 4편 `dropbox-zones`
-- 12월 23일 16:00 드롭박스 5편 `dropbox-erasure-coding` · 18:00 배민 주문 `baemin-order`
+- 12월 23일 20:00 드롭박스 5편 `dropbox-erasure-coding` · 배민 주문 `baemin-order`
 
 ### 게시 완료
 

@@ -11,3 +11,7 @@
 - [업로드 폴더](../../_motion/javascript-long/index.md) · [챕터 10개](../../_motion/javascript-long/chapters.txt) · [썸네일 원본](../../_motion/javascript-long/thumbnail-original.png) · [적용본](../../_motion/javascript-long/thumbnail.png) · [ImageGen 지시서](../../_motion/javascript-long/thumbnail-prompt.txt). 두 자매가 함께 웃는 셀 원화와 파란 커튼, 곡명으로 구성. 1280×720 PNG, 320×180에서 확인.
 - 원본과 사본 SHA-256 `B48516C85332BF6C831BDE11AA0D4D2C6616C8F4EF9010938F5CA390F8875E31` 일치. 전곡 독립 검수 기록 확인, 디자인·영상 검사 통과.
 - 개발 한 입(Devbyte) [본편 BLdP5-KQ7P0](https://www.youtube.com/watch?v=BLdP5-KQ7P0) · [Studio](https://studio.youtube.com/video/BLdP5-KQ7P0/edit) · [예약 기록](../../_motion/javascript-long/youtube-upload.json). 기본 빈자리 2026-12-26 18:00 KST 예약. API에서 채널 UCuOC3z0BU_PFn9QP2fvEWKg, 음악 10, 처리 성공, 3분 59초, 예약 전 비공개와 시각 확인. Studio에서 AI 사용 ‘예’, 고화질 완료, 업로드된 썸네일, 예약됨 확인. 공개 재생과 공개 페이지 썸네일은 공개 이후 확인 가능.
+
+## 2026-12-22 · 예약 시각 변경
+
+- 본편을 12월 26일 20:00 KST로 변경했다. YouTube Data API에서 예약 시각을 다시 확인했다.

@@ -27,8 +27,8 @@ Follow [long-form production and publication](21-longform.md) for series compila
    - For Shorts, check the [final audio levels](19-shorts-sound.md#rendering-and-loudness) and narration [SRT](18-shorts-screen.md#srt-and-in-video-subtitles) for script alignment, duration, reading speed, gaps, and space before the outro. Skip narration checks for highlights using the original song. Save the printed publication approval SHA-256 with the reviewed version after the checks pass.
 6. **Pre-publication review.** Start with one link to the latest reviewed full video. Use a filename that distinguishes it from previous drafts and give timestamps for revised scenes. Include the thumbnail, title, description, hook and title candidates, and scores. **Wait for approval before uploading.**
 7. **Upload.** Match the MP4 hash in the upload folder to the approved final. Verify the latest edits, BGM, outro, `thumbnail.png`, and first title and description in `youtube.md` against the approved material, then [upload](12-youtube-upload.md#upload). Report a release time only for scheduled videos.
-8. **[Publication verification](12-youtube-upload.md#verification-and-recovery).** For scheduled videos only, rerun with `public` after the scheduled time. Omit the path for articles that have not been written. Immediate publication is handled in the same run. Verify that the video plays publicly and appears in the channel's Shorts list, then apply the thumbnail.
-9. **Thumbnail verification.** Check the custom thumbnail on both the channel's Shorts card and the link preview before linking the article.
+8. **[Publication verification](12-youtube-upload.md#verification-and-recovery).** For scheduled videos only, rerun with `public` after the scheduled time. Omit the path for articles that have not been written. Immediate publication is handled in the same run.
+9. **Thumbnail verification.** Link the article after verifying public visibility and custom thumbnail registration.
 10. **Report.** Give the user `https://www.youtube.com/shorts/<ID>`. [Link the article](12-youtube-upload.md#linking-a-video-to-an-article) once the article passes review.
 
 <a name="폴더와-파일"></a>

@@ -24,7 +24,7 @@ See the opening comment in each script for usage.
 ## Publishing
 
 - The private [dev-log-ops](https://github.com/sj-park-kr/dev-log-ops) repo owns Instagram and Threads publishing tools. See [social publishing](../docs/rules/12-social-upload.md#publishing) for usage.
-- [youtube-upload.mjs](youtube-upload.mjs) uploads, schedules, and links articles. For new Shorts, follow the [approved-file checks and immediate publication for AI news](../docs/rules/12-youtube-upload.md#upload). `status` checks processing and publish time for the saved ID. `thumbnail` replaces only `thumbnail.png` for the same ID. Put `<!-- youtube: synthetic-music -->` on the first line of `youtube.md` to apply the music category and synthetic-content disclosure on new uploads.
+- [youtube-upload.mjs](youtube-upload.mjs) uploads, schedules, and links articles under the [YouTube API-only policy](../docs/rules/12-youtube-upload.md#youtube-api-only). For new Shorts, follow the [approved-file and scheduling checks](../docs/rules/12-youtube-upload.md#upload). `status` checks processing, publish time, and custom thumbnail registration for the saved ID. `thumbnail` replaces only `thumbnail.png` for the same ID. `--self-test` checks publication-state detection without authentication. Put `<!-- youtube: synthetic-music -->` on the first line of `youtube.md` to apply the music category and synthetic-content disclosure on new uploads.
 - [youtube-analytics.mjs](youtube-analytics.mjs) shows channel and video performance and daily traffic. Run `node scripts/youtube-analytics.mjs YYYY-MM-DD YYYY-MM-DD` with US Pacific dates.
 - [publish-slot.mjs](publish-slot.mjs) calculates Shorts publish times.
 - [gscRequestIndex.js](gscRequestIndex.js) requests Google Search Console indexing.

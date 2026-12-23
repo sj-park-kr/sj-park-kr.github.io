@@ -41,6 +41,7 @@
 - Use the scene's first sentence for the title and the second for the description below. Through the final card, take each sentence in the main video verbatim from the TTS script. Show one sentence at a time **on the frame where its speech begins**. Include only spoken sentences.
 - Match on-screen sentences, actual speech, and subtitles down to particles, endings, and words. Differences are limited to pronunciation spellings for English and numbers (`Service` and `서비스`, `10.0.1.5` and `십 점 영 점 일 점 오`), commas and periods, and line breaks. Correct a screen that says `주소는 그대로` when the audio says `주소는 그대로예요`.
 - Exclude visual elements such as labels, code, and IP addresses inside cards and the shared outro's command and channel name from the main video's sentences.
+- **Optional upper text for IT Shorts.** At the opening or a surprising result, try a short question or key label in the upper [safe area](#frame-specifications-and-safe-areas). Use the exact spoken question or a label such as `신호 세기` when the signal stays full. Keep the usual lower subtitles and duplicate-line rule. Compare both versions muted at phone size. Keep the text only if it clarifies what to watch without crowding the action or repeating the subtitle.
 
 <a name="srt와-영상에-넣는-자막"></a>
 
