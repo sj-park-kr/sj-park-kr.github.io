@@ -14,5 +14,6 @@
 
 - 이어서 올릴 때 [게시 기록과 다음 후보](../channel-links.md#소셜-게시-기록)를 먼저 확인한다. 게시 후 두 플랫폼의 링크와 다음 후보를 갱신한다.
 - Orca에서 `@dev.byte.kr` 인스타그램·Threads 프로필 탭을 연다.
-- [인스타그램 스크립트](../../scripts/instagram-upload.mjs)에 영상 폴더와 `--threads --publish`를 넘기면 두 곳에 공개한다. `--publish`를 생략하면 게시 직전까지 준비한다.
-- [Threads 스크립트](../../scripts/threads-upload.mjs)로 Threads만 올릴 수 있다. `--topic=클로드`처럼 주제를 지정한다. 합성 음성 등이 포함된 편은 `--ai-label`로 표시한다.
+- [비공개 dev-log-ops](https://github.com/sj-park-kr/dev-log-ops)를 `dev-log`와 같은 상위 폴더에 복제한다. 게시 명령은 `dev-log` 폴더에서 실행한다.
+- `node ../dev-log-ops/scripts/instagram-upload.mjs _motion/<슬러그> --threads --publish`로 두 곳에 공개한다. `--publish`를 생략하면 게시 직전까지 준비한다.
+- `node ../dev-log-ops/scripts/threads-upload.mjs _motion/<슬러그> --publish`로 Threads만 올릴 수 있다. `--topic=클로드`처럼 주제를 지정한다. 합성 음성 등이 포함된 편은 `--ai-label`로 표시한다.
