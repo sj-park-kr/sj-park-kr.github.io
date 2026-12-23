@@ -14,6 +14,7 @@
 - [check-diagrams.mjs](check-diagrams.mjs): 글 그림의 선·글자 배치 검사
 - [check-thumbnail.mjs](check-thumbnail.mjs): 썸네일 용량 검사
 - [check-thumbnail-center.py](check-thumbnail-center.py): 썸네일 제목 가운데 정렬 검사
+- [social-caption.mjs](social-caption.mjs): 인스타그램 캡션과 Threads 본문 변환. 글 검사와 게시 도구에서 함께 쓴다.
 
 ## 생성
 
@@ -22,9 +23,7 @@
 
 ## 게시
 
-- [instagram-upload.mjs](instagram-upload.mjs): Orca의 `@dev.byte.kr` 탭에서 `_motion/<슬러그>`의 MP4·커버·`youtube.md` 문안으로 릴스 준비. `--threads`는 같은 영상의 Threads 게시물도 준비한다. 공개는 `--publish`, AI 표시는 `--ai-label`, 해시태그 교체는 `"--hashtags=#클로드 #클로드사용법"`. 공개 시도는 `instagram-upload.json`에 기록.
-- [threads-upload.mjs](threads-upload.mjs): Threads의 `@dev.byte.kr` 프로필 탭에서 MP4와 `youtube.md`로 게시물 준비. 기본 주제는 첫 해시태그이며 `"--topic=클로드"`로 바꿀 수 있다. 공개는 `--publish`, AI 표시는 `--ai-label`. 공개 시도는 `threads-upload.json`에 기록.
-- [social-upload.mjs](social-upload.mjs): Instagram·Threads의 영상 폴더 검사와 Orca 호출 공통 코드.
+- 인스타그램·Threads 게시 도구는 [비공개 dev-log-ops](https://github.com/sj-park-kr/dev-log-ops)에서 관리한다. 실행 방법은 [소셜 게시 규칙](../docs/rules/12-social-upload.md#게시)에 있다.
 - [youtube-upload.mjs](youtube-upload.mjs): 유튜브 업로드·예약·글 연결. 새 쇼츠는 [승인본 검사와 AI 뉴스 즉시 공개](../docs/rules/12-youtube-upload.md#업로드)를 적용한다. `status`는 기록된 영상 ID로 처리 상태와 공개 시각을 조회한다. `thumbnail`은 같은 ID에 `thumbnail.png`만 교체한다. `youtube.md` 첫 줄에 `<!-- youtube: synthetic-music -->`가 있으면 새 업로드에 음악 카테고리와 합성 콘텐츠 표시를 적용한다.
 - [youtube-analytics.mjs](youtube-analytics.mjs): 채널·영상별 실적과 일별 유입 조회. `node scripts/youtube-analytics.mjs YYYY-MM-DD YYYY-MM-DD` (미국 태평양 시간)
 - [publish-slot.mjs](publish-slot.mjs): 쇼츠 예약 시각 계산

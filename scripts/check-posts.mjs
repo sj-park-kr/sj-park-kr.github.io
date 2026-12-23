@@ -14,8 +14,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { thumbnailError } from './check-thumbnail.mjs';
 import { narration, newsEpisode, packageHash, requirePlan, subtitlePath } from './shorts-plan.mjs';
-import { instagramCaption } from './social-upload.mjs';
-import { threadTexts } from './threads-upload.mjs';
+import { instagramCaption, threadTexts } from './social-caption.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const read = path => readFileSync(path, 'utf8').replace(/^﻿/, '').replaceAll('\r\n', '\n');

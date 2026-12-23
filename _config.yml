@@ -24,6 +24,8 @@ exclude:
   - CLAUDE.md
   - AGENTS.md
   - docs/
+  - scripts/
+  - Gemfile
   - node_modules/
   - package.json
   - package-lock.json
