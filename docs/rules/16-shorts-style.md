@@ -1,5 +1,7 @@
 ## 16. Shorts production (video-shotcraft)
 
+For every new channel explainer, read the [channel workflow](16-hidden-if.md) and [visual references](../hidden-if-assets/index.md) before planning. Apply its opening, [native motion](16-hidden-if.md#native-motion) and ending decisions throughout planning, production and review.
+
 Follow the [first principles](index.md#shared-quality-bar) and fully explain the question raised by the opening scene. Viewers unfamiliar with earlier episodes or the article should be able to see and say **what changed and why**.
 
 <a name="쇼츠-필수-기준"></a>
@@ -58,7 +60,7 @@ Assign roles using [role assignments](#role-assignments). Cite the [first princi
    - For development topics, prioritize the terminal, IDE, or actual code output that best supports the explanation. Keep unrelated generated images and decorative fake code out of the background.
    - Where the location matters, use recognizable scenery and objects. For an airport, use a sky, clouds, and control tower to show location and depth. Avoid repeating decorative dots, grids, and neon across scenes.
 3. **Changes and actions.** Under [events and actions](#events-and-actions), choose movement, accumulation, separation, and state changes that show the principle. Choose camera and transition techniques in [scene planning](20-shorts-motion.md#scene-planning). Record what viewers should understand before, during, and after the first action before implementing it.
-4. **Shot card selection (镜头卡).** Skim frontmatter in `references/shots/*/`. Record each scene's card name, variant, and demo path. Use each technique as the main treatment in only one scene.
+4. **Select scene sources.** For the book opening and original 3D scenes, select the [composition and motion references](../hidden-if-assets/index.md#venue-study). Record the objects, controls and actions each scene needs. For Remotion shot cards, skim frontmatter in `references/shots/*/`. Record each scene's card name, variant, and demo path. Use each technique as the main treatment in only one scene.
 5. **Setup and TTS (parallel delegation).** Add the [video font](../../_design/index.md#video-fonts) and logo. Follow [narration TTS](../tts.md) to generate narration and edit pauses.
 6. **Finalize timing.** The planner sets `SHOTS`, `VO`, and `SUBS` to frame precision from actual speech boundaries. Record them with [scene motion values](20-shorts-motion.md#scene-planning) in `SPEC.md` §4. Include [holds and overlaps](18-shorts-screen.md#holds-and-overlaps) and [shared outro](#shared-channel-outro) timing.
 7. **Implement scenes and generate candidate effects in parallel.**
@@ -93,7 +95,15 @@ Assign roles using [role assignments](#role-assignments). Cite the [first princi
 
 ### Shared channel outro
 
-- Use the [shared template](../../_motion/channel/index.md) for every new Short. Record the last scene's background, text color, highlight color, and empty progress bar color in the plan and carry them into the outro. Use photos or illustrations with main-video text and shapes removed, and adjust contrast if needed. Use the default black terminal only if it fits the main video.
+#### Hidden IF
+
+Return to the person or object from the question. Let the viewer see what changed and why. Record the last shot, sound and hold in the approved scene plan. Check that the result stays visible long enough to register.
+
+- **Close the book.** Pull back continuously from the changed result until the same shot appears on the last page of the [opening book](16-hidden-if.md#build-the-opening-and-experiment). Match framing at the handoff. Pause on the spread, then reverse the opening motion of the pages and green cover. Give the cover the same time to close as it took to open. Subtract the last frame at the starting angle from the first frame at the final angle in each direction. Exclude pauses and moves where only the camera travels. For example, the Ethereum cover takes 126 intervals at 90 fps (1.4 s) each way. Align the page sounds and final contact.
+
+#### Other Shorts
+
+- Use the shared template in `_motion/channel/` for existing channel projects. Record the last scene's background, text color, highlight color, and empty progress bar color in the plan and carry them into the outro. Use photos or illustrations with main-video text and shapes removed, and adjust contrast if needed. Use the default black terminal only if it fits the main video.
 - The fixed sequence shows `$ devbyte install -y` being typed with keystroke audio, fills eight slots, then displays a checkmark and `개발 한 입` with a completion sound. The command is fictional and for display only.
 - Hold the main video for **27f (0.9 seconds)** after the later of the final speech or subtitle. Once [BGM](19-shorts-sound.md#bgm) ends, play the **72f (2.4 seconds)** outro once. Reserve 99f (3.3 seconds) total at 30fps.
 - In the final cut, measure the 27f hold and at least 30f of complete stillness at the end of the outro. Compare before and after the transition for continuity in background and colors. Check that main-video text is gone and the command and channel name are clear.
@@ -115,6 +125,7 @@ Assign roles using [role assignments](#role-assignments). Cite the [first princi
 
 | Task | Tool | Location |
 |---|---|---|
+| Original 3D scenes | Blender and Python | [Reference sources](../hidden-if-assets/index.md#venue-study) · [Flat caption compositing](18-shorts-screen.md#srt-and-in-video-subtitles) |
 | Video production | video-shotcraft skill (Remotion 4.0.484) | `C:\Users\PC001\develop\_ext\shotcraft\repo\SKILL.md` |
 | Sound effects | earshot (code-rendered sound effects) | `earshot` command (installed with `uv tool install`), docs in `C:\Users\PC001\develop\_ext\earshot\repo\docs\MAKE.md` |
 | Subtitles | Netflix Korean Timed Text Style Guide | [Shorts subtitle summary](18-shorts-screen.md#subtitles-netflix-korean-guide) |

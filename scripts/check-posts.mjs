@@ -4,10 +4,13 @@
 //   node scripts/check-posts.mjs <글 경로> [...]        지정한 글
 //   node scripts/check-posts.mjs --song _songs/<곡>/02-song.md   안별 Suno Styles 길이
 //   node scripts/check-posts.mjs --video _motion/<슬러그> [--standalone]   영상·youtube.md (ffprobe 필요)
+//   node scripts/check-posts.mjs --motion <mp4> <시작 초> [시작 초 ...]
+//   node scripts/check-posts.mjs --join <mp4> <이어지는 첫 프레임 번호> [...]
 //   node scripts/check-posts.mjs --self-test
 // "오류"는 규칙 위반이라 종료 코드 1, "주의"는 "25자 안팎"처럼 사람이 판단할 곳이다.
 // 문장의 뜻, 사실 관계, 비유 일관성은 검사하지 않는다. 그림 겹침은 check-diagrams.mjs가 본다.
 // shortcut: HTML을 정규식으로 읽는다. 동화책 형식의 정해진 태그 모양만 맞으며, 틀이 바뀌면 여기도 고친다.
+import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
@@ -379,7 +382,72 @@ function selfTest() {
   return failures.length ? 1 : 0;
 }
 
+function motionSample(input, steps) {
+  // A nearly unchanged frame can still contain small H.264 residuals.
+  const report = execFileSync('ffmpeg', ['-nostdin', '-v', 'error', ...input,
+    '-vf', 'crop=iw:ih*3/4:0:0,scale=270:360:flags=area,format=gray,' +
+      'tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-',
+    '-frames:v', String(steps), '-an', '-f', 'null', '-'], { encoding:'utf8' });
+  const differences = [...report.matchAll(/YAVG=(.+)/g)].slice(0,steps);
+  assert.equal(differences.length, steps, `시작 시점 뒤에 ${steps+1}프레임이 필요합니다`);
+  return differences.filter(m => Number(m[1]) > 0.1).length;
+}
+
+// Compare matched poses in 9 × 16 tiles. A small prop at an edge can vanish
+// without noticeably changing the center or the average of the whole frame.
+function joinDelta(frames) {
+  const area = 360*640;
+  assert.equal(frames.length, area*2, '접합 전후 두 프레임이 필요합니다');
+  const tiles = new Float64Array(9*16);
+  for (let i=0; i<area; i++) {
+    const tile = Math.floor(i/(360*40))*9 + Math.floor((i%360)/40);
+    tiles[tile] += Math.abs(frames[i]-frames[i+area]);
+  }
+  const peak = Math.max(...tiles);
+  return {peak:peak/1600, tile:tiles.indexOf(peak)};
+}
+
+function checkMotion([file,...times], joins=false) {
+  let flagged = 0;
+  if (file === '--self-test') {
+    const pair = Buffer.alloc(360*640*2);
+    assert.equal(joinDelta(pair).peak,0);
+    for(let y=0; y<40; y++) pair.fill(32,y*360+320,(y+1)*360);
+    assert.deepEqual(joinDelta(pair),{peak:32,tile:8});
+    for (const rate of [60,90]) {
+      for (const fps of [12,15,30,rate]) {
+        const count = motionSample(['-f','lavfi','-i',`testsrc2=size=360x640:rate=${fps},fps=${rate}`],rate/2);
+        assert.equal(count, Math.floor(fps/2));
+      }
+    }
+    console.log('움직임 검사 통과');
+  } else {
+    assert(file && times.length && times.every(t => joins ? /^[1-9]\d*$/.test(t) : /^\d+(?:\.\d+)?$/.test(t)),
+      '사용법: --motion <mp4> <시작 초> [...] 또는 --join <mp4> <두 번째 장면의 첫 프레임> [...]');
+    const fps = execFileSync('ffprobe', ['-v','error','-select_streams','v:0','-show_entries',
+      'stream=avg_frame_rate','-of','csv=p=0',file], {encoding:'utf8'}).trim();
+    assert.ok(['60/1','90/1'].includes(fps), '60fps 또는 90fps 영상을 사용하세요');
+    const rate = parseInt(fps,10);
+    const steps = rate/2;
+    for (const t of times) {
+      if (joins) {
+        const frames = execFileSync('ffmpeg',['-nostdin','-v','error','-ss',String((Number(t)-1)/rate),
+          '-i',file,'-frames:v','2','-vf','scale=360:640:flags=area,format=gray','-f','rawvideo','-']);
+        const {peak,tile} = joinDelta(frames);
+        console.log(`${t}f 최대 밝기 차이 ${peak.toFixed(2)} · ${Math.floor(tile/9)+1}행 ${tile%9+1}열`,peak>8?'· 접합부 확인':'');
+        if (peak>8) flagged=1;
+        continue;
+      }
+      const count = motionSample(['-ss',t,'-i',file],steps);
+      console.log(`${t}초부터 움직임 ${count}/${steps}`, count < steps ? '· 포즈 반복 또는 미세 움직임 확인' : '');
+      if (count < steps) flagged = 1;
+    }
+  }
+  return flagged;
+}
+
 function main(args) {
+  if (args[0] === '--motion' || args[0] === '--join') return checkMotion(args.slice(1),args[0]==='--join');
   if (args.includes('--self-test')) return selfTest();
   if (args[0] === '--song') {
     if (!args[1]) { console.error('곡 문서를 지정하세요: --song _songs/<곡>/02-song.md'); return 2; }

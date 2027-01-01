@@ -49,19 +49,21 @@ The tokens, contrast thresholds, and review procedures below are project convent
 
 ## Shorts and long-form video
 
+Start new Hidden IF explainers with the [eight approved concert frames](ethereum-venue.jpg). Follow the [visual direction](../docs/rules/16-hidden-if.md#visual-direction) and [reference notes](../docs/hidden-if-assets/index.md#venue-study) for the 3D scene, flat type and movement. The green book and serif cover keep their own lettering. The product UI and explainer templates below apply to their own layers.
+
 - Follow the [example illustration rules](../docs/rules/18-shorts-screen.md#example-illustrations) for original scenarios and analogies. For Shorts centered on values, records, or status, use the framing, motion, and checks in the [explanatory scene template](../docs/video-templates/index.md#shorts-explainer-scenes). Preserve the service's actual appearance in app and live-action scenes.
 - Follow the [Shorts model assignments](../docs/rules/16-shorts-style.md#role-assignments). In `SPEC.md`, the planner records each scene's initial state, change, and objects that carry over. Include changed values when a scene shows a calculation.
-- Run `node _design/check.mjs --tokens <영상프로젝트>`. In TSX, use `import {ui} from './product-tokens'` and values such as `ui.light.canvas`, `ui.light.text`, and `ui.light.font`. Regenerate and render after editing tokens.
+- For Remotion projects, run `node _design/check.mjs --tokens <영상프로젝트>`. In TSX, use `import {ui} from './product-tokens'` and values such as `ui.light.canvas`, `ui.light.text`, and `ui.light.font`. Regenerate and render after editing tokens.
 - Apply the [shared motion graphics rules](../docs/rules/20-shorts-motion.md) across formats. Use [Shorts visuals](../docs/rules/18-shorts-screen.md) for vertical video and the [long-form guide](../docs/rules/21-longform.md) for horizontal video.
-- Share example values, photos, and status meanings with the blog. In 9:16, explain by showing actions such as clicking, moving, saving, and retrying. Avoid reading article paragraphs verbatim or mimicking page turns. Follow the [scene transition](../docs/rules/18-shorts-screen.md#scene-transitions) and [thumbnail](../docs/rules/17-thumbnail.md) rules.
+- Share example values, photos, and status meanings with the blog. In 9:16, explain by showing actions such as clicking, moving, saving, and retrying. Avoid reading article paragraphs verbatim. Reserve the signature page turn for the [green book opening](../docs/rules/16-hidden-if.md#build-the-opening-and-experiment) or a change it physically demonstrates. Follow the [scene transition](../docs/rules/18-shorts-screen.md#scene-transitions) and [thumbnail](../docs/rules/17-thumbnail.md) rules.
 
 <a name="영상-글꼴"></a>
 
 ### Video fonts
 
-- Use **[LINE Seed Sans KR](https://seed.line.me/index_kr.html)** throughout the main body of Shorts and long-form videos, including Korean, Latin text, numbers, and units. Keep JetBrains Mono and Neo둥근모 for the command and channel name in the shared outro.
+- Use **[LINE Seed Sans KR](https://seed.line.me/index_kr.html)** throughout the main body of Shorts and long-form videos, including Korean, Latin text, numbers, and units. Keep the original book lettering.
 - Use **Regular 400** for diagram explanations, labels, ordinary values, and inactive chapters. Use **Bold 700** for titles, active captions, key changes, and the active chapter. Start with default letter spacing. Avoid squeezing text onto one line or making everything bold.
-- Copy `LINESeedKR-Rg.woff2` and `LINESeedKR-Bd.woff2` from the [channel assets](../_motion/channel/index.md) into the video's `public/fonts/`. If absent, get them from the official `Web/woff2` distribution. Register both weights under one family in `src/fonts.ts` and wait for them to load before rendering. Inherit `ui.light.font` in scenes, captions, SVGs, and chapters.
+- Copy `LINESeedKR-Rg.woff2` and `LINESeedKR-Bd.woff2` from the local `_motion/channel/` folder into the video's `public/fonts/`. If absent, get them from the official `Web/woff2` distribution. Register both weights under one family in `src/fonts.ts` and wait for them to load before rendering. Inherit `ui.light.font` in Remotion UI, SVG labels and chapters. Use [flat LINE Seed KR Bold](../docs/rules/18-shorts-screen.md#srt-and-in-video-subtitles) for narration captions.
 - Compare equivalent text roles in reused and new scenes. Check actual fonts and weights, wrapping of long captions, numeral width, and clipping during motion at both output orientations and phone size. If fallback fonts or synthetic weights appear, fix the loader and local styles first.
 
 <a name="검수와-차단"></a>

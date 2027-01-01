@@ -8,7 +8,7 @@ Identify what viewers should follow and what result they should see after the ac
 
 - In step 3 of [production order](16-shorts-style.md#production-order), choose the tracking subject and reference point, camera technique, subject and direction carried into the next scene, and transition. Apply the same criteria to a compilation's opening, connections, and closing.
 - In step 6, record start and end coordinates and scale, movement interval, easing, peak-speed interval, and settling frame in the scene timeline in `SPEC.md` §4. Specify the coordinate origin and units. Measure time from the scene start. Mark a locked camera as ‘고정’ and omit motion values.
-- The values below are starting points for a 30fps draft. Adjust to distance and actual speech. Give priority to [speech, holds, and scene boundaries](18-shorts-screen.md#holds-and-overlaps), [subtitles](18-shorts-screen.md#subtitles-netflix-korean-guide), and the [shared outro](16-shorts-style.md#shared-channel-outro).
+- The examples below use 30 fps. For [Hidden IF renders](16-hidden-if.md#native-motion), preserve the seconds and scale the frame counts once. Adjust to distance and actual speech. Give priority to [speech, holds, and scene boundaries](18-shorts-screen.md#holds-and-overlaps), [subtitles](18-shorts-screen.md#subtitles-netflix-korean-guide), and the [approved opening](16-hidden-if.md#build-the-opening-and-experiment) and [closing scene](16-shorts-style.md#shared-channel-outro).
 
 ### Camera selection
 
@@ -58,6 +58,10 @@ If intermediate counter values look like observations, keep the final number fix
 
 ### Transition selection
 
+- For Hidden IF, carry the viewer's gaze through each change of scene. Plan the last visible action, what stays in view and where the next action begins. Start the change while the old subject is still visible. Match direction, contact shadow, scale and sound. Reserve a direct cut for a deliberate break in time or meaning that a continuous move would obscure.
+- Within one space, follow the action or reveal the next prop with a short camera move. In the [venue study](../hidden-if-assets/index.md#venue-study), the seats stay visible as the stage recedes. A chair comes forward and its ticket rises beside the price. Keep the viewer’s point of reference through the move.
+- Keep two competing outcomes distinct. With nine tickets sold, show the refund beside the ten-seat minimum and the funds raised for the venue beside the nine-seat minimum. Keep the money in its own row as it moves. Never blend separate amounts, addresses, captions or decision states.
+
 - In standard card changes, crossfade only the changing illustrations for 10f. Start by moving the outgoing illustration up 10px and the incoming one from 14px below its final position. For names, numbers, and states sharing a position, display one value per frame. Cut directly for any text that would overlap.
 
 - Use a camera move to find the next subject in the same space. Use a hard cut to distinguish separate events immediately and a cross dissolve to show time passing.
@@ -68,6 +72,10 @@ If intermediate counter values look like observations, keep the final number fix
 For example, track a booking request to the server and cut while it travels right. The same request number continues right inside the server. Show its queue position on arrival, then pull back to reveal where it sits in the full queue.
 
 ### Motion review
+
+- For a local Hidden IF render at 60 or 90 fps, sample continuous movement in each major section, including motion before and after the book. Run `node scripts/check-posts.mjs --motion <film.mp4> <seconds> [seconds ...]` with the start of each half-second sample. The check measures 30 intervals at 60 fps or 45 at 90 fps. Pick visible travel above the caption band, away from cuts, easing endpoints and intentional rests. Record the timestamps and findings. Inspect flagged spans frame by frame against the source. Subtle changes, video noise and shadows affect the measurement. A passing count alone cannot prove genuine animation.
+- Watch each join muted on a phone. Verify the eye can follow the old subject to the new one, and that distinct events still read as distinct. Check for sudden changes in materials and exposure, especially after a light, label or material slot changes.
+- At each matched handoff, inspect the whole picture including all four corners and frames on both sides of the edit. When panning to the green book, clear or preserve every visible prop through the settling frame. A camera move that leaves part of the old desk visible requires the same desk at the start of the next shot. Use `node scripts/check-posts.mjs --join <movie.mp4> <frame> [frame ...]` at 60 or 90 fps. Supply the zero-based index of the first frame of the incoming shot at the encoded rate. The check compares adjacent frames in 9 by 16 regions and flags a mean luma change above 8 in any region. Inspect flagged areas in context. A planned subtitle appearing at the join can trigger a flag. Verify the background in the caption-free renders.
 
 - The implementer measures movement speed (px/f) and change in scale from consecutive camera centers and scales. Check the speed graph for unexpected stops at waypoints, abrupt acceleration or reversal, and residual movement after settling. Exclude cuts from the continuous motion calculation.
 - The independent reviewer checks that viewers can follow the subject at normal speed. Review transitions and settling at 0.5× speed and frame by frame. Compare the frames immediately before and after cuts and the start, middle, and end of continuous transitions.

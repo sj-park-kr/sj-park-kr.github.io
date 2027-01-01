@@ -12,6 +12,8 @@ Start with the [shared quality bar](rules/index.md#shared-quality-bar), then rea
 
 ## Documents
 
+- **Hidden IF** · [Visual direction](hidden-if-brand.md) · [Shorts production](rules/16-hidden-if.md) · [Approved concert frames](hidden-if-assets/index.md#venue-study)
+
 - Language songs, Suno, and full-length music videos start at the [main workflow](rules/22-language-song.md). Each worker reads only their [assigned stage](rules/language-song/index.md). See the [song catalog](../_songs/index.md) for lyrics and production records.
 - Find blog and social profiles in [channel links](channel-links.md).
 - Resume Instagram or Threads posting from the [publishing log and next candidates](channel-links.md#소셜-게시-기록).

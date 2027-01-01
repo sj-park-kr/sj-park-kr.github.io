@@ -9,6 +9,7 @@ See the opening comment in each script for usage.
 ## Checks
 
 - [check-posts.mjs](check-posts.mjs) checks article and video rules. Run `--song _songs/<곡>/02-song.md` to check [Suno Styles length](../docs/rules/language-song/02-song.md) by candidate.
+- `node scripts/check-posts.mjs --motion <mp4> <seconds> [seconds ...]` samples half-second motion intervals in a decoded vertical video at 60 or 90 fps for [native motion review](../docs/rules/20-shorts-motion.md#motion-review). Use `--motion --self-test` to test normal movement and held frames. Use `--join <mp4> <frame> [frame ...]` with the first frame of each matched shot to locate abrupt changes including at the screen edges.
 - [shorts-plan.mjs](shorts-plan.mjs) and its [regression tests](shorts-plan.test.mjs) implement the [Shorts planning workflow](../docs/rules/02-series-files.md#run-shorts-planning). Use `release` to record [approval to publish the final video](../docs/rules/12-youtube-upload.md#upload).
 - [language-song.mjs](language-song.mjs) and its [regression tests](language-song.test.mjs) support [six-stage song production and handoff](../docs/rules/22-language-song.md#execution-and-handoff). Start with `node scripts/language-song.mjs flow <곡> "요청 원문"`. For existing songs, use `status <곡>`.
 - [check-diagrams.mjs](check-diagrams.mjs) checks line and label placement in article illustrations.

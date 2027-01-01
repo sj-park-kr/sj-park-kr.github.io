@@ -43,6 +43,7 @@ Try cutting slow passages. Keep the cut if comprehension holds. Where the explan
 
 ## Video
 
+- For Hidden IF explainers, follow the [production guide](16-hidden-if.md) and [approved venue study](../hidden-if-assets/index.md#venue-study).
 - **Start Shorts planning** with `flow` from [series planning](02-series-files.md#run-shorts-planning). For a music highlight, enter from [music workflow stage 06](22-language-song.md#where-to-start). Check the results of all five steps before assigning an episode to the planner.
 - Apply [video fonts](../../_design/index.md#video-fonts) and [motion graphics](20-shorts-motion.md) to both Shorts and long-form video.
 - For series planning, production, and release order, read the [series workflow](02-series-files.md#production-and-publication-order).
