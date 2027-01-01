@@ -7,8 +7,11 @@ User-agent: Google-Extended
 User-agent: Applebot-Extended
 User-agent: meta-externalagent
 User-agent: Bytespider
-User-agent: PerplexityBot
 User-agent: Amazonbot
+Disallow: /
+
+User-agent: PerplexityBot
+Allow: /shortcom-intro/
 Disallow: /
 
 User-agent: *
@@ -16,3 +19,4 @@ Allow: /
 
 Sitemap: https://sj-park-kr.github.io/sitemap.xml
 Sitemap: https://sj-park-kr.github.io/profile/sitemap.xml
+Sitemap: https://sj-park-kr.github.io/shortcom-intro/sitemap.xml
